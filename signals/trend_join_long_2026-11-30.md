@@ -1,10 +1,10 @@
 **Trend-join Long — 2026-11-30**
-2 valid entries out of 37 pre-market gappers (generated 2026-11-30 11:36:29 EST)
+2 valid entries out of 33 pre-market gappers (generated 2026-11-30 12:06:09 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| CRWD | 10:22 | $226.76 | +7.63% | CrowdStrike Holdings Inc. |
-| BB | 10:43 | $9.36 | +3.92% | Plus, Mr. |
+| CRWD | 10:22 | $226.76 | +7.99% | CrowdStrike Holdings Inc. |
+| BB | 10:43 | $9.36 | +4.85% | Plus, Mr. |
 
 Not triggered:
 - AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -19,6 +19,7 @@ Not triggered:
 - AXTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BNTX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- CBRS: SHORT_HISTORY — Only 137 trading days of history (< 200 needed for SMA200)
 - CIFR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - COHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CORZ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -26,6 +27,7 @@ Not triggered:
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ENPH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- EQPT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FLY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GDS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -33,12 +35,6 @@ Not triggered:
 - GOOG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GOOGL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - HPE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- INTR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - IONQ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - IREN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - KLAC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- LIND: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
-- LITE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- LRCX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- LUMN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MARA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)

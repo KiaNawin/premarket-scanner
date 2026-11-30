@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-11-30",
-  "generated_at_et": "2026-11-30 11:36:29 EST",
+  "generated_at_et": "2026-11-30 12:06:09 EST",
   "source_premarket_file": "premarket_scan_2026-11-30.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 37,
+  "candidates": 33,
   "valid_count": 2,
   "valid_entries": [
     {
       "ticker": "CRWD",
       "signal_time_et": "2026-11-30 10:22",
       "entry_price": 226.76,
-      "last_price": 232.78,
-      "gap_pct": 7.63,
+      "last_price": 234.085,
+      "gap_pct": 7.99,
       "yesterday_high": 217.61,
       "yesterday_close": 217.2,
       "sma200": 178.3824,
@@ -30,8 +30,8 @@
       "ticker": "BB",
       "signal_time_et": "2026-11-30 10:43",
       "entry_price": 9.355,
-      "last_price": 9.405,
-      "gap_pct": 3.92,
+      "last_price": 9.485,
+      "gap_pct": 4.85,
       "yesterday_high": 9.09,
       "yesterday_close": 9.05,
       "sma200": 7.3361,
@@ -50,8 +50,8 @@
       "yesterday_close": 217.2,
       "sma200": 178.3824,
       "premarket_high": 223.96,
-      "last_price": 232.78,
-      "last_bar_et": "11:36",
+      "last_price": 234.085,
+      "last_bar_et": "12:06",
       "high_of_day": 234.92,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -63,9 +63,9 @@
       "entry_price": 226.76,
       "hod_before_signal": 226.7599,
       "low_5m": 222.9,
-      "gap_pct": 7.63,
+      "gap_pct": 7.99,
       "catalyst": "CrowdStrike Holdings Inc.",
-      "market_cap": 240566173696
+      "market_cap": 241468768256
     },
     {
       "ticker": "BB",
@@ -76,8 +76,8 @@
       "yesterday_close": 9.05,
       "sma200": 7.3361,
       "premarket_high": 9.34,
-      "last_price": 9.405,
-      "last_bar_et": "11:36",
+      "last_price": 9.485,
+      "last_bar_et": "12:06",
       "high_of_day": 9.49,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -89,9 +89,9 @@
       "entry_price": 9.355,
       "hod_before_signal": 9.3,
       "low_5m": 9.225,
-      "gap_pct": 3.92,
+      "gap_pct": 4.85,
       "catalyst": "Plus, Mr.",
-      "market_cap": 5521038336
+      "market_cap": 5570935808
     },
     {
       "ticker": "AAOI",
@@ -102,8 +102,8 @@
       "yesterday_close": 40.9,
       "sma200": 114.7648,
       "premarket_high": 42.99,
-      "last_price": 42.04,
-      "last_bar_et": "11:36",
+      "last_price": 42.765,
+      "last_bar_et": "12:06",
       "high_of_day": 44.8,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -112,9 +112,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.17,
+      "gap_pct": 3.43,
       "catalyst": "A $2.2 billion hyperscaler deal and a $550 million stock sale landed within a week of each other, and AAOI shareholders are caught between demand and dilution.",
-      "market_cap": 3822842112
+      "market_cap": 3839407872
     },
     {
       "ticker": "ALAB",
@@ -125,19 +125,19 @@
       "yesterday_close": 206.84,
       "sma200": 259.4642,
       "premarket_high": 217.64,
-      "last_price": 217.08,
-      "last_bar_et": "11:36",
+      "last_price": 219.07,
+      "last_bar_et": "12:06",
       "high_of_day": 220.23,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.97,
+      "gap_pct": 6.12,
       "catalyst": "Today's big story: Will The Nasdaq Jump Before Dec 31.",
-      "market_cap": 37921595392
+      "market_cap": 38312230912
     },
     {
       "ticker": "AMAT",
@@ -148,8 +148,8 @@
       "yesterday_close": 322.04,
       "sma200": 447.0604,
       "premarket_high": 332.43,
-      "last_price": 336.2,
-      "last_bar_et": "11:36",
+      "last_price": 337.92,
+      "last_bar_et": "12:05",
       "high_of_day": 340.479,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -158,9 +158,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.61,
-      "catalyst": "Investing.com -- In a note on Monday, Bernstein named the chip stocks that it believes look attractive even if revenue estimates are cut sharply.",
-      "market_cap": 267390746624
+      "gap_pct": 4.9,
+      "catalyst": "Record earnings and a surging memory business could not stop Applied Materials from sliding in November.",
+      "market_cap": 268220071936
     },
     {
       "ticker": "AMKR",
@@ -171,8 +171,8 @@
       "yesterday_close": 34.33,
       "sma200": 55.8163,
       "premarket_high": 35.76,
-      "last_price": 35.9801,
-      "last_bar_et": "11:36",
+      "last_price": 36.135,
+      "last_bar_et": "12:05",
       "high_of_day": 36.275,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -181,9 +181,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.02,
+      "gap_pct": 5.24,
       "catalyst": "Export controls on Nvidia and high end semiconductors have turned a once niche policy story into a live risk and potential opening for investors who care about where chips are made and who can buy them.",
-      "market_cap": 8936036352
+      "market_cap": 8953382912
     },
     {
       "ticker": "ANT",
@@ -191,9 +191,9 @@
       "signal": false,
       "reason": "Only 6 trading days of history (< 200 needed for SMA200)",
       "history_days": 6,
-      "gap_pct": 8.23,
+      "gap_pct": 9.73,
       "catalyst": "Anthropic will delay training next frontier model for six weeks.",
-      "market_cap": 1330248286208
+      "market_cap": 1349162106880
     },
     {
       "ticker": "APLD",
@@ -204,8 +204,8 @@
       "yesterday_close": 12.99,
       "sma200": 29.3373,
       "premarket_high": 13.59,
-      "last_price": 13.84,
-      "last_bar_et": "11:36",
+      "last_price": 13.99,
+      "last_bar_et": "12:06",
       "high_of_day": 14.1599,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -214,9 +214,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.08,
-      "catalyst": "Cipher Digital stock closed at $5.68 on Friday, 80.5% below its highest close of the past year.",
-      "market_cap": 4201669376
+      "gap_pct": 7.81,
+      "catalyst": "Today's big story: Will The Nasdaq Jump Before Dec 31.",
+      "market_cap": 4236474112
     },
     {
       "ticker": "ASTS",
@@ -227,9 +227,9 @@
       "yesterday_close": 26.85,
       "sma200": 70.1514,
       "premarket_high": 28.1,
-      "last_price": 29.33,
-      "last_bar_et": "11:36",
-      "high_of_day": 29.64,
+      "last_price": 29.82,
+      "last_bar_et": "12:06",
+      "high_of_day": 29.85,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -237,9 +237,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.05,
+      "gap_pct": 10.43,
       "catalyst": "Key TakeawaysAST SpaceMobile shares jumped 9% after Barclays upgraded the stock to Equal Weight from Underweight and cut its price target to $30 from $60.",
-      "market_cap": 11705264128
+      "market_cap": 11883588608
     },
     {
       "ticker": "ASX",
@@ -250,8 +250,8 @@
       "yesterday_close": 31.34,
       "sma200": 34.5922,
       "premarket_high": 33.83,
-      "last_price": 33.56,
-      "last_bar_et": "11:36",
+      "last_price": 33.61,
+      "last_bar_et": "12:06",
       "high_of_day": 33.83,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -260,9 +260,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.18,
+      "gap_pct": 7.29,
       "catalyst": "Asian equities traded in the US as American depositary receipts opened the week higher Monday mornin.",
-      "market_cap": 74174472192
+      "market_cap": 74262781952
     },
     {
       "ticker": "AVGO",
@@ -273,8 +273,8 @@
       "yesterday_close": 312.34,
       "sma200": 367.1566,
       "premarket_high": 324.66,
-      "last_price": 327.24,
-      "last_bar_et": "11:36",
+      "last_price": 327.775,
+      "last_bar_et": "12:06",
       "high_of_day": 328.25,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -283,9 +283,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.8,
+      "gap_pct": 4.91,
       "catalyst": "A week after the S&P 500's best week since April 2025, bargain hunters went back to the chip aisle on the last day of November, scooping up memory makers and Broadcom and walking right past Nvidia.",
-      "market_cap": 1561836257280
+      "market_cap": 1564103671808
     },
     {
       "ticker": "AXTI",
@@ -296,19 +296,19 @@
       "yesterday_close": 36.37,
       "sma200": 66.6485,
       "premarket_high": 38.799,
-      "last_price": 38.73,
-      "last_bar_et": "11:36",
+      "last_price": 39.1,
+      "last_bar_et": "12:06",
       "high_of_day": 40.41,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
       "gap_pct": 7.09,
       "catalyst": "AXT, ARW and VIAV stand out as momentum stocks, combining strong annual gains with recent pullbacks that fit a momentum strategy.",
-      "market_cap": 2556599552
+      "market_cap": 2557828608
     },
     {
       "ticker": "BE",
@@ -319,8 +319,8 @@
       "yesterday_close": 163.02,
       "sma200": 224.0805,
       "premarket_high": 171.47,
-      "last_price": 175.06,
-      "last_bar_et": "11:36",
+      "last_price": 176.5012,
+      "last_bar_et": "12:06",
       "high_of_day": 179.69,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -329,9 +329,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.71,
+      "gap_pct": 8.13,
       "catalyst": "Key TakeawaysIREN jumped 8%, with Seagate and Bloom Energy, after Leopold Aschenbrenner’s hedge fund letter said the market prices GPU renters on little beyond signed contracts.",
-      "market_cap": 51917320192
+      "market_cap": 52137582592
     },
     {
       "ticker": "BNTX",
@@ -342,8 +342,8 @@
       "yesterday_close": 88.65,
       "sma200": 94.6812,
       "premarket_high": 96.71,
-      "last_price": 92.16,
-      "last_bar_et": "11:36",
+      "last_price": 92.41,
+      "last_bar_et": "12:04",
       "high_of_day": 96.74,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -352,9 +352,19 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.21,
+      "gap_pct": 4.58,
       "catalyst": "MRNA's ambitious oncology investments and expanding vaccine portfolio drive growth, but rising costs and uncertain revenues test its financial recovery.",
-      "market_cap": 22901127168
+      "market_cap": 22973026304
+    },
+    {
+      "ticker": "CBRS",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 137 trading days of history (< 200 needed for SMA200)",
+      "history_days": 137,
+      "gap_pct": 3.02,
+      "catalyst": "CBRS and Advanced Micro Devices are riding the AI infrastructure boom, but accelerating inference demand, hyperscaler wins and revenue visibility could give one an edge.",
+      "market_cap": 23576184832
     },
     {
       "ticker": "CIFR",
@@ -365,8 +375,8 @@
       "yesterday_close": 5.68,
       "sma200": 16.7658,
       "premarket_high": 5.99,
-      "last_price": 6.2293,
-      "last_bar_et": "11:36",
+      "last_price": 6.2475,
+      "last_bar_et": "12:06",
       "high_of_day": 6.37,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -375,9 +385,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 10.48,
-      "catalyst": "Cipher Digital stock closed at $5.68 on Friday, 80.5% below its highest close of the past year.",
-      "market_cap": 2859127296
+      "gap_pct": 10.12,
+      "catalyst": "Today's big story: Will The Nasdaq Jump Before Dec 31.",
+      "market_cap": 2861409280
     },
     {
       "ticker": "COHR",
@@ -388,9 +398,9 @@
       "yesterday_close": 223.79,
       "sma200": 296.0891,
       "premarket_high": 238.5,
-      "last_price": 242.24,
-      "last_bar_et": "11:36",
-      "high_of_day": 245.55,
+      "last_price": 244.319,
+      "last_bar_et": "12:06",
+      "high_of_day": 245.6295,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -398,9 +408,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.54,
-      "catalyst": "A $2.2 billion hyperscaler deal and a $550 million stock sale landed within a week of each other, and AAOI shareholders are caught between demand and dilution.",
-      "market_cap": 47853080576
+      "gap_pct": 9.26,
+      "catalyst": "Today's big story: Will The Nasdaq Jump Before Dec 31.",
+      "market_cap": 48109125632
     },
     {
       "ticker": "CORZ",
@@ -411,8 +421,8 @@
       "yesterday_close": 11.36,
       "sma200": 19.1512,
       "premarket_high": 11.8022,
-      "last_price": 12.15,
-      "last_bar_et": "11:36",
+      "last_price": 12.18,
+      "last_bar_et": "12:06",
       "high_of_day": 12.26,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -421,9 +431,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.48,
-      "catalyst": "Key TakeawaysCoreWeave shares jumped 5% on a $4.",
-      "market_cap": 3931281408
+      "gap_pct": 7.35,
+      "catalyst": "Today's big story: Will The Nasdaq Jump Before Dec 31.",
+      "market_cap": 3928027136
     },
     {
       "ticker": "CRDO",
@@ -434,8 +444,8 @@
       "yesterday_close": 115.57,
       "sma200": 180.7962,
       "premarket_high": 121.6637,
-      "last_price": 120.2,
-      "last_bar_et": "11:36",
+      "last_price": 120.93,
+      "last_bar_et": "12:05",
       "high_of_day": 123.67,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -444,9 +454,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.08,
+      "gap_pct": 4.66,
       "catalyst": "Credo Technology Group Holding Ltd (NASDAQ:CRDO) stock rose Monday as investors positioned themselves ahead of the connectivity technology company’s second-quarter fiscal 2027 earnings report, scheduled for Tuesday…",
-      "market_cap": 22596519936
+      "market_cap": 22726207488
     },
     {
       "ticker": "CRWV",
@@ -457,8 +467,8 @@
       "yesterday_close": 44.15,
       "sma200": 87.0041,
       "premarket_high": 45.54,
-      "last_price": 47.61,
-      "last_bar_et": "11:36",
+      "last_price": 47.815,
+      "last_bar_et": "12:06",
       "high_of_day": 48.97,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -467,9 +477,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.72,
+      "gap_pct": 8.31,
       "catalyst": "CoreWeave is seeking a $4.3 billion secured loan backed by AI chips deployed under its contract with Meta.",
-      "market_cap": 26466021376
+      "market_cap": 26646763520
     },
     {
       "ticker": "DELL",
@@ -480,8 +490,8 @@
       "yesterday_close": 316.96,
       "sma200": 351.9549,
       "premarket_high": 329.28,
-      "last_price": 330.35,
-      "last_bar_et": "11:36",
+      "last_price": 333.195,
+      "last_bar_et": "12:06",
       "high_of_day": 337.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -490,9 +500,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.24,
+      "gap_pct": 4.76,
       "catalyst": "Dell founder Michael Dell voices frustration with a lack of people accepting his free money by way of Trump accounts.",
-      "market_cap": 210139283456
+      "market_cap": 211363217408
     },
     {
       "ticker": "ENPH",
@@ -503,9 +513,9 @@
       "yesterday_close": 21.69,
       "sma200": 39.3998,
       "premarket_high": 22.14,
-      "last_price": 22.5,
-      "last_bar_et": "11:36",
-      "high_of_day": 22.5,
+      "last_price": 22.68,
+      "last_bar_et": "12:06",
+      "high_of_day": 22.7697,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -513,9 +523,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.39,
+      "gap_pct": 4.47,
       "catalyst": "Enphase Energy (ENPH) reported earnings 30 days ago.",
-      "market_cap": 2965824768
+      "market_cap": 3000226304
+    },
+    {
+      "ticker": "EQPT",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.6204,
+      "yesterday_high": 16.36,
+      "yesterday_close": 16.29,
+      "sma200": 20.2182,
+      "premarket_high": 16.11,
+      "last_price": 16.84,
+      "last_bar_et": "12:06",
+      "high_of_day": 16.94,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.22,
+      "catalyst": "We just published a list of the 9 Worst IPOs of 2026, and EquipmentShare.com Inc.",
+      "market_cap": 4265373184
     },
     {
       "ticker": "FLY",
@@ -526,8 +559,8 @@
       "yesterday_close": 19.44,
       "sma200": 26.6117,
       "premarket_high": 20.06,
-      "last_price": 20.37,
-      "last_bar_et": "11:36",
+      "last_price": 20.78,
+      "last_bar_et": "12:06",
       "high_of_day": 21.05,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -536,9 +569,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.25,
-      "catalyst": "Two space stocks reported the same day, and both are down this year.",
-      "market_cap": 3510689536
+      "gap_pct": 6.02,
+      "catalyst": "Key TakeawaysRocket Lab shares rose 6% after Deutsche Bank warned of a launch deficit of up to 100 Falcon 9-equivalent launches by 2030 if SpaceX keeps Starship for itself.",
+      "market_cap": 3539028992
     },
     {
       "ticker": "FPS",
@@ -549,8 +582,8 @@
       "yesterday_close": 19.66,
       "sma200": 37.1166,
       "premarket_high": 20.57,
-      "last_price": 20.775,
-      "last_bar_et": "11:36",
+      "last_price": 20.97,
+      "last_bar_et": "12:06",
       "high_of_day": 21.19,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -559,9 +592,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.52,
+      "gap_pct": 7.15,
       "catalyst": "US stocks fell back on November 25 after a sharp rally earlier in the week.",
-      "market_cap": 6313855488
+      "market_cap": 6412794880
     },
     {
       "ticker": "GDS",
@@ -572,8 +605,8 @@
       "yesterday_close": 13.49,
       "sma200": 33.9512,
       "premarket_high": 14.02,
-      "last_price": 14.1,
-      "last_bar_et": "11:36",
+      "last_price": 14.09,
+      "last_bar_et": "12:06",
       "high_of_day": 14.4,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -582,9 +615,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.82,
+      "gap_pct": 4.6,
       "catalyst": "We just published the list of the 10 Best Up and Coming Data Center Stocks to Buy for 2027, and GDS Holdings ranked 8th on this list Few corners of the market have been as volatile as data centers.",
-      "market_cap": 2835343104
+      "market_cap": 2831335680
     },
     {
       "ticker": "GLW",
@@ -595,19 +628,19 @@
       "yesterday_close": 105.08,
       "sma200": 155.9621,
       "premarket_high": 109.0,
-      "last_price": 108.7,
-      "last_bar_et": "11:36",
+      "last_price": 109.32,
+      "last_bar_et": "12:05",
       "high_of_day": 109.71,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.52,
+      "gap_pct": 3.87,
       "catalyst": "AI borrowing has jumped fivefold since 2023, and the last time companies took on debt this fast to build ahead of demand, the lenders collected first.",
-      "market_cap": 93685981184
+      "market_cap": 94099456000
     },
     {
       "ticker": "GOOG",
@@ -618,9 +651,9 @@
       "yesterday_close": 272.44,
       "sma200": 333.9432,
       "premarket_high": 278.2758,
-      "last_price": 287.34,
-      "last_bar_et": "11:36",
-      "high_of_day": 287.68,
+      "last_price": 287.49,
+      "last_bar_et": "12:06",
+      "high_of_day": 288.18,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -628,9 +661,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.19,
-      "catalyst": "A week after the S&P 500's best week since April 2025, bargain hunters went back to the chip aisle on the last day of November, scooping up memory makers and Broadcom and walking right past Nvidia.",
-      "market_cap": 3522231009280
+      "gap_pct": 5.55,
+      "catalyst": "Stock Market Today: The Dow Jones index rises Monday, but Nvidia slips ahead of Jensen Huang's congressional testimony.",
+      "market_cap": 3537167974400
     },
     {
       "ticker": "GOOGL",
@@ -641,9 +674,9 @@
       "yesterday_close": 274.96,
       "sma200": 336.1359,
       "premarket_high": 281.0,
-      "last_price": 290.485,
-      "last_bar_et": "11:36",
-      "high_of_day": 290.63,
+      "last_price": 290.729,
+      "last_bar_et": "12:06",
+      "high_of_day": 291.455,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -651,9 +684,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.3,
-      "catalyst": "A week after the S&P 500's best week since April 2025, bargain hunters went back to the chip aisle on the last day of November, scooping up memory makers and Broadcom and walking right past Nvidia.",
-      "market_cap": 3559481671680
+      "gap_pct": 5.8,
+      "catalyst": "Stock Market Today: The Dow Jones index rises Monday, but Nvidia slips ahead of Jensen Huang's congressional testimony.",
+      "market_cap": 3577444302848
     },
     {
       "ticker": "HPE",
@@ -664,9 +697,9 @@
       "yesterday_close": 42.76,
       "sma200": 43.0965,
       "premarket_high": 43.65,
-      "last_price": 44.94,
-      "last_bar_et": "11:36",
-      "high_of_day": 45.08,
+      "last_price": 45.21,
+      "last_bar_et": "12:06",
+      "high_of_day": 45.24,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -674,32 +707,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.67,
+      "gap_pct": 5.45,
       "catalyst": "Hewlett Packard Enterprise's GreenLake platform, private AI infrastructure and integrated hybrid cloud portfolio strengthen its enterprise appeal in fiscal 2027.",
-      "market_cap": 58996281344
-    },
-    {
-      "ticker": "INTR",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.2634,
-      "yesterday_high": 4.77,
-      "yesterday_close": 4.66,
-      "sma200": 6.2923,
-      "premarket_high": 4.83,
-      "last_price": 4.8,
-      "last_bar_et": "11:36",
-      "high_of_day": 4.87,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.22,
-      "catalyst": "Inter & Co.",
-      "market_cap": 2121615104
+      "market_cap": 59417403392
     },
     {
       "ticker": "IONQ",
@@ -710,8 +720,8 @@
       "yesterday_close": 24.97,
       "sma200": 40.6867,
       "premarket_high": 25.9153,
-      "last_price": 26.425,
-      "last_bar_et": "11:36",
+      "last_price": 26.59,
+      "last_bar_et": "12:06",
       "high_of_day": 26.82,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -720,9 +730,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.93,
+      "gap_pct": 6.31,
       "catalyst": "Rigetti missed revenue estimates by more than half, and its stock has cratered this year.",
-      "market_cap": 12247205888
+      "market_cap": 12298771456
     },
     {
       "ticker": "IREN",
@@ -733,8 +743,8 @@
       "yesterday_close": 13.61,
       "sma200": 41.1301,
       "premarket_high": 14.28,
-      "last_price": 14.7205,
-      "last_bar_et": "11:36",
+      "last_price": 14.895,
+      "last_bar_et": "12:06",
       "high_of_day": 15.65,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -743,9 +753,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.49,
-      "catalyst": "Key TakeawaysIREN disclosed a short-term AI cloud contract at $40 million per megawatt a year, well above its earlier Microsoft and Nvidia deals.",
-      "market_cap": 6282611200
+      "gap_pct": 9.38,
+      "catalyst": "Today's big story: Will The Nasdaq Jump Before Dec 31.",
+      "market_cap": 6338244096
     },
     {
       "ticker": "KLAC",
@@ -756,8 +766,8 @@
       "yesterday_close": 140.86,
       "sma200": 181.7404,
       "premarket_high": 146.0,
-      "last_price": 146.15,
-      "last_bar_et": "11:36",
+      "last_price": 146.745,
+      "last_bar_et": "12:05",
       "high_of_day": 147.87,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -766,125 +776,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.0,
+      "gap_pct": 4.08,
       "catalyst": "The legal clash between Apple and OpenAI is pulling the curtain back on where the real power sits in artificial intelligence: the factories, cloud platforms, and chip makers that keep these models running.",
-      "market_cap": 190955651072
-    },
-    {
-      "ticker": "LIND",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 1.6993,
-      "yesterday_high": 32.63,
-      "yesterday_close": 32.49,
-      "sma200": 25.944,
-      "premarket_high": 40.88,
-      "last_price": 40.45,
-      "last_bar_et": "11:36",
-      "high_of_day": 40.51,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 24.61,
-      "catalyst": "Conde Nast's parent company, Advance, completed an a $3.2 billion deal to buy the cruise line Lindblad Expeditions.",
-      "market_cap": 2657044992
-    },
-    {
-      "ticker": "LITE",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 62.7265,
-      "yesterday_high": 516.25,
-      "yesterday_close": 514.63,
-      "sma200": 814.8305,
-      "premarket_high": 543.1,
-      "last_price": 539.87,
-      "last_bar_et": "11:36",
-      "high_of_day": 555.55,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.09,
-      "catalyst": "A $2.2 billion hyperscaler deal and a $550 million stock sale landed within a week of each other, and AAOI shareholders are caught between demand and dilution.",
-      "market_cap": 49058721792
-    },
-    {
-      "ticker": "LRCX",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 17.7171,
-      "yesterday_high": 194.44,
-      "yesterday_close": 192.69,
-      "sma200": 282.6597,
-      "premarket_high": 200.4,
-      "last_price": 200.7251,
-      "last_bar_et": "11:36",
-      "high_of_day": 202.76,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.26,
-      "catalyst": "Key TakeawaysSK hynix doubled its daily buyback orders to about 700,000 shares, roughly $628 million a day at the Nov.",
-      "market_cap": 251220770816
-    },
-    {
-      "ticker": "LUMN",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.3436,
-      "yesterday_high": 3.86,
-      "yesterday_close": 3.79,
-      "sma200": 6.8664,
-      "premarket_high": 3.9257,
-      "last_price": 4.0189,
-      "last_bar_et": "11:36",
-      "high_of_day": 4.02,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.94,
-      "catalyst": "Lumen Technologies, Inc.",
-      "market_cap": 4104684032
-    },
-    {
-      "ticker": "MARA",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.7079,
-      "yesterday_high": 5.69,
-      "yesterday_close": 5.59,
-      "sma200": 10.5095,
-      "premarket_high": 5.74,
-      "last_price": 5.835,
-      "last_bar_et": "11:36",
-      "high_of_day": 6.02,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.3,
-      "catalyst": "Key TakeawaysMARA Holdings shares jumped 5% on closing its Long Ridge gas plant purchase without issuing new shares.",
-      "market_cap": 2266327296
+      "market_cap": 191294439424
     }
   ],
-  "scan_time_et": "11:36"
+  "scan_time_et": "12:06"
 }
