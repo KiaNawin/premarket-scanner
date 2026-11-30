@@ -1,10 +1,10 @@
 **Trend-join Long — 2026-11-30**
-2 valid entries out of 32 pre-market gappers (generated 2026-11-30 12:35:42 EST)
+2 valid entries out of 30 pre-market gappers (generated 2026-11-30 13:06:41 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| CRWD | 10:22 | $226.76 | +7.41% | Cybersecurity stocks rose amid speculation that advanced artificial intelligence models may be close to breaking RSA encryption. |
-| BB | 10:43 | $9.36 | +4.53% | Plus, Mr. |
+| CRWD | 10:22 | $226.76 | +8.14% | Cybersecurity stocks rose amid speculation that advanced artificial intelligence models may be close to breaking RSA encryption. |
+| BB | 10:43 | $9.36 | +4.81% | Plus, Mr. |
 
 Not triggered:
 - AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -27,6 +27,7 @@ Not triggered:
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ENPH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- EQPT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FLY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GDS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -34,6 +35,3 @@ Not triggered:
 - GOOG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GOOGL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - HPE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- INTC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- IONQ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- IREN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
