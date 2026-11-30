@@ -224,6 +224,20 @@ ways — a Black-Scholes estimate at the stock plan's exit (entry IV, sold at mi
 real bid after the close — as % of the premium paid at the ask, i.e. in R if the premium is 1R
 (`history/options_trades.csv`, "🧾 ออปชันเงา" block in the EOD message). Settings: `"options"` in `trade_config.json`.
 
+## 🏦 Long-term label in intraday alerts (`INVEST_GATE`)
+
+Every 🚨/🎯 alert is a **trade** (⚡ เล่นรอบ: stop, sell at the target or the close). Each stock in the alert also gets
+one 🏦 line saying whether it is a **long-term add** for the Dime portfolio:
+`✅ เติมได้` (weekly add gate passed — tier, Stage, reason, daily setup), `⛔ ยังไม่ให้เติม` (reason) or
+`ไม่ได้ถืออยู่`, plus `📅 งบออก …` when earnings are within 7 days and `⚠️ เก่า N วัน` if the list is older than 4 days.
+
+How it stays private: the home PC run (`portfolio_stage run`, 05:30) sends the gate of every holding to the
+repository **secret** `INVEST_GATE` with the GitHub CLI (`gh secret set`, value on stdin). Secrets cannot be read
+from outside and are masked in logs; the 🏦 line exists only in the Telegram message, never in `history/` or `signals/`.
+Setup once on the PC: install GitHub CLI, run `gh auth login`, keep `gate_export: enabled: true` in `config.yaml`.
+The morning Telegram ends with `🏦 ป้ายลงทุนยาวส่งขึ้น GitHub แล้ว …` (or a ⚠️ line if it failed).
+No secret → alerts look exactly as before.
+
 ## 🎯 ข้อ A — Pullback to support (`pullback_scanner.py`)
 Second intraday entry, on the **momentum list** instead of the gappers. Before the open,
 `.github/workflows/momentum.yml` runs the whole-market momentum scan (same rules as the PC's

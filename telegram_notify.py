@@ -20,7 +20,9 @@ Quick test:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import html
+import json
 import os
 import sys
 import time
@@ -383,29 +385,98 @@ def _f(x):
 
 ALERT_HEADER = "🚨 Trend-join Long — สัญญาณเข้าใหม่"
 PB_ALERT_HEADER = "🎯 ข้อ A ย่อลงแนวรับ — สัญญาณเข้าใหม่"
+TRADE_TAG = "⚡ เล่นรอบ (แผนนี้ = บัญชีเทรด: stop / ขายที่เป้า หรือตอนปิด)"
+GATE_ENV = "INVEST_GATE"
+GATE_MAX_AGE_DAYS = 4
+_TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
+_SIG_TH = {"first_retest": "retest ครั้งแรก", "base_tight": "ฐานแน่น"}
+
+
+def load_invest_gate(raw: str | None = None) -> dict | None:
+    """Long-term add gate pushed every morning from the home PC (GitHub secret INVEST_GATE).
+    None when not configured or unreadable — the alert then shows no 🏦 line."""
+    raw = os.environ.get(GATE_ENV) if raw is None else raw
+    if not raw:
+        return None
+    try:
+        g = json.loads(raw)
+        return g if isinstance(g, dict) and isinstance(g.get("t"), dict) else None
+    except ValueError:
+        return None
+
+
+def _th_date(iso: str) -> str:
+    try:
+        d = dt.date.fromisoformat(iso)
+        return f"{d.day} {_TH_MONTHS[d.month - 1]}"
+    except (TypeError, ValueError):
+        return str(iso)
+
+
+def invest_line(ticker: str, gate: dict | None, today: dt.date | None = None) -> str | None:
+    """One line telling whether this trade signal is also a long-term add for the Dime portfolio."""
+    if not gate:
+        return None
+    as_of = gate.get("as_of", "")
+    src = f"รายชื่อ {_th_date(as_of)}"
+    try:
+        age = ((today or dt.date.today()) - dt.date.fromisoformat(as_of)).days
+        if age > GATE_MAX_AGE_DAYS:
+            src += f" ⚠️ เก่า {age} วัน"
+    except (TypeError, ValueError):
+        pass
+    g = gate["t"].get(ticker)
+    if g is None:
+        return f"   🏦 ลงทุนยาว: ไม่ได้ถืออยู่ในพอร์ต — นับเป็นเล่นรอบเท่านั้น ({src})"
+    bits = [b for b in (f"tier {g['tier']}" if g.get("tier") else None,
+                        f"Stage {g['st']}" if g.get("st") is not None else None) if b]
+    if g.get("ok"):
+        head = "✅ เติมได้"
+        if g.get("why"):
+            bits.append(_e(g["why"]))
+        if g.get("sig"):
+            bits.append("จังหวะรายวัน: " + _SIG_TH.get(g["sig"], _e(g["sig"])))
+    else:
+        head = "⛔ ยังไม่ให้เติม"
+        if g.get("why"):
+            bits.append(_e(g["why"]))
+    line = f"   🏦 ลงทุนยาว: {head} — " + " · ".join(bits) + f" ({src})"
+    if g.get("earn"):
+        line += f"\n   📅 งบออก {_th_date(g['earn'])} — ถ้าจะถือข้ามคืน/เก็บยาว ระวังราคากระโดดหลังงบ"
+    return line
+
+
+def _with_gate(block: list[str], ticker: str, gate: dict | None) -> list[str]:
+    line = invest_line(ticker, gate)
+    return block + [line] if line else block
 
 
 def build_alert(new_entries: list[dict], scan_time_et: str | None = None, pullbacks: list[dict] | None = None,
-                paired: dict | None = None) -> str:
+                paired: dict | None = None, gate: dict | None = None) -> str:
     """Short, loud message for signals that appeared for the first time today.
     new_entries = Scanner B rows, pullbacks = ข้อ A rows, paired = {ticker: ข้อ A row} for stocks that fired
-    both in the same check (shown inside the 🚨 block so each stock gets one message)."""
+    both in the same check (shown inside the 🚨 block so each stock gets one message).
+    gate = load_invest_gate() result; adds a 🏦 long-term line per stock (message only — never stored)."""
     pullbacks, paired = pullbacks or [], paired or {}
     lines = []
     if new_entries:
         title = ALERT_HEADER + ("" if len(new_entries) == 1 else f" ×{len(new_entries)}")
         lines.append(f"<b>{title}</b>" + (f"  (เช็กเวลา {scan_time_et} ET)" if scan_time_et else ""))
+        lines.append(TRADE_TAG)
         for r in new_entries:
-            lines += [""] + setup_lines(r)
+            block = setup_lines(r)
             if r["ticker"] in paired:
-                lines += pullback_lines(paired[r["ticker"]], header=False)
+                block += pullback_lines(paired[r["ticker"]], header=False)
+            lines += [""] + _with_gate(block, r["ticker"], gate)
     if pullbacks:
         if lines:
             lines.append("")
         title = PB_ALERT_HEADER + ("" if len(pullbacks) == 1 else f" ×{len(pullbacks)}")
         lines.append(f"<b>{title}</b>" + (f"  (เช็กเวลา {scan_time_et} ET)" if scan_time_et and not new_entries else ""))
+        if not new_entries:
+            lines.append(TRADE_TAG)
         for r in pullbacks:
-            lines += [""] + pullback_lines(r)
+            lines += [""] + _with_gate(pullback_lines(r), r["ticker"], gate)
     return "\n".join(lines)
 
 

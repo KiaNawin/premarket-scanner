@@ -191,7 +191,7 @@ def send_new_alerts(rep: dict | None, day: dt.date, args, pb: dict | None = None
     delivered = True
     if send_b or send_a:
         msg = tg.build_alert(send_b, rep.get("scan_time_et") if rep else (pb or {}).get("check_time_et"),
-                             pullbacks=send_a, paired=paired)
+                             pullbacks=send_a, paired=paired, gate=tg.load_invest_gate())
         if args.dry_run:
             print("----- ALERT (sound on) -----\n" + msg)
         else:

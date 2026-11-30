@@ -244,3 +244,11 @@ events:                               # "งบ & ข่าวใหญ่สั
     - 'insights'
     - 'key (metrics|performance)'
   exclude_questions: true             # drop headlines ending in "?" (opinion pieces, not news)
+
+# ---- long-term "add gate" -> GitHub secret INVEST_GATE (read by the intraday alerts on GitHub)
+# Needs the GitHub CLI on this PC, logged in once: gh auth login
+gate_export:
+  enabled: true
+  repo: KiaNawin/premarket-scanner
+  secret: INVEST_GATE
+  earnings_days: 7                    # show "📅 งบออก …" in alerts when earnings are this close

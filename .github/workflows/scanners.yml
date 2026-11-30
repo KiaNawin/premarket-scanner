@@ -40,6 +40,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INVEST_GATE: ${{ secrets.INVEST_GATE }}
           BENZINGA_API_KEY: ${{ secrets.BENZINGA_API_KEY }}   # optional
         run: |
           if [ -n "${{ inputs.slot }}" ]; then

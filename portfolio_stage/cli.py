@@ -493,11 +493,26 @@ def cmd_run(args, cfg) -> int:
         V.mark_alerts(out_dir, vres)
     V.print_result(vres)
 
+    # ---- long-term "add gate" -> GitHub secret, so intraday alerts can label a signal as a long-term add too
+    gate_note = None
+    if vres["ok"] and meta_out["last_bar_complete"] and not stale_reason:
+        from . import gate_export as GX
+        try:
+            gate_ok, gate_note = GX.push(GX.build_payload(rows, as_of.isoformat(),
+                                                          GX.settings(cfg)["earnings_days"]), cfg, out_dir)
+        except Exception as e:                                # never let this break the daily run
+            gate_note = f"⚠️ ป้ายลงทุนยาว: error {type(e).__name__}: {e}"
+        print(gate_note)
+
     if getattr(args, "telegram", False):
         from . import notify as N
         tcfg = cfg.get("telegram", {})
         if alerts or not vres["ok"] or tcfg.get("send_when_no_alerts", True):
-            sent = N.send(N.build_message(meta_out, alerts, rows, vres), silent=tcfg.get("silent", False))
+            msg = N.build_message(meta_out, alerts, rows, vres)
+            if gate_note:
+                import html as _html
+                msg += "\n" + _html.escape(gate_note)
+            sent = N.send(msg, silent=tcfg.get("silent", False))
             print("✓ ส่ง Telegram แล้ว" if sent else "✗ ส่ง Telegram ไม่สำเร็จ — เช็ก TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID ใน .env")
             if ures is not None:
                 N.send(U.telegram_text(as_of.isoformat(), ures, cfg["momentum"]["telegram_rows"]),
