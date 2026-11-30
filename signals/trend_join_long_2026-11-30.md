@@ -1,22 +1,38 @@
 **Trend-join Long — 2026-11-30**
-0 valid entries out of 16 pre-market gappers (generated 2026-11-30 09:05:01 EST)
+0 valid entries out of 32 pre-market gappers (generated 2026-11-30 09:35:02 EST)
 
 _No valid entries yet._
 
 Not triggered:
+- AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ANT: SHORT_HISTORY — Only 6 trading days of history (< 200 needed for SMA200)
-- ASX: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- AXTI: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- BNTX: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- CHA: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- LIND: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- MCHP: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- MU: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- ASX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- AXTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BNTX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- COHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- CRDO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- CRWD: WAITING — Before 10:00 ET signal window
+- DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- INTR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- LIND: WAITING — Before 10:00 ET signal window
+- LITE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- MRNA: WAITING — Before 10:00 ET signal window
+- MRVL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- MU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- NET: WAITING — Before 10:00 ET signal window
+- OUST: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- PANW: WAITING — Before 10:00 ET signal window
+- RBRK: WAITING — Before 10:00 ET signal window
 - SKHY: SHORT_HISTORY — Only 99 trading days of history (< 200 needed for SMA200)
-- SLS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- SMMT: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- SNDK: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- STX: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- TSLA: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- UMC: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- WDC: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- SLS: WAITING — Before 10:00 ET signal window
+- SMMT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- SMTC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- STX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- TSLA: WAITING — Before 10:00 ET signal window
+- TSM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- UMC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- VRT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- WDC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- YPF: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
