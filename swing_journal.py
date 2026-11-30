@@ -11,8 +11,12 @@ Per alert (settings: "swing" in trade_config.json):
 Variants (swing.variants), each alert is replayed once per variant. Rows store the rule id, so letters can be
 reassigned in trade_config.json without touching history; ids no longer listed are kept but not compared:
   orig     as above (the stop stays where it started)                       — retired 2026-11-02
-  be3r     once 3R is sold, the stop on the rest moves up to the entry price  (A)
-  be3r_d1  be3r + sell everything at the signal day's close unless 3R was hit that day   (B)
+  be3r     once 3R is sold, the stop on the rest moves up to the entry price  (A) — retired 2026-12-01
+  be3r_d1  be3r + sell everything at the signal day's close unless 3R was hit that day   (B) — retired 2026-12-01
+  half2r   the alert's own stop and size (same as the intraday plan); sell 1/2 at 2R and move the stop to the
+           entry; the rest until a daily close below EMA9; no 2R on the signal day -> out at the close  (C)
+           = the intraday plan until 2R, then half of it keeps running
+Per-variant keys in trade_config.json: stop_from ("plan"), partials, be_after, day1_exit_unless.
 Replay
   signal day      1-minute bars after the signal (stop first when stop and target touch in the same minute)
   following days  daily bars: open below the stop -> filled at the open; otherwise stop first, then targets
@@ -130,10 +134,28 @@ def _close_out(r: dict, price: float, reason: str, day: str) -> None:
     r["open_r"] = None
 
 
+def _partials(r: dict, cfg: dict) -> list:
+    return _variant(r, cfg).get("partials") or cfg["swing"]["partials"]
+
+
 def _partial_targets(r: dict, cfg: dict) -> list[tuple[str, float, float]]:
     risk, entry = float(r["risk_per_share"]), float(r["entry"])
     done = {x.split("@")[0] for x in _legs(r)}
-    return [(f"{n:g}R", entry + n * risk, f) for n, f in cfg["swing"]["partials"] if f"{n:g}R" not in done]
+    return [(f"{n:g}R", entry + n * risk, f) for n, f in _partials(r, cfg) if f"{n:g}R" not in done]
+
+
+def _plan_from_alert(sig: dict, cfg: dict) -> dict | None:
+    """stop_from = "plan": the alert's own frozen stop and size (identical to the intraday plan)."""
+    entry, stop = _num(sig.get("entry")), _num(sig.get("stop"))
+    if not entry or stop is None or stop >= entry:
+        return None
+    risk_ps = entry - stop
+    shares = _num(sig.get("shares"))
+    if shares is None:
+        shares = int(cfg["risk_per_trade_usd"] // risk_ps)
+    return {"entry": round(entry, 4), "stop": round(stop, 4), "risk_per_share": round(risk_ps, 4),
+            "stop_pct": round(risk_ps / entry * 100, 2), "low_5m": _num(sig.get("low_5m")), "shares": int(shares),
+            "risk_usd": round(int(shares) * risk_ps, 2)}
 
 
 def _partial_taken(r: dict) -> bool:
@@ -154,19 +176,28 @@ def _mark(r: dict, close: float, high: float | None = None) -> None:
 def open_trade(sig: dict, minute, cfg: dict, variant: str = "orig") -> dict:
     """New row from a frozen alert + that day's 1-minute bars (replays the signal day)."""
     sc = cfg["swing"]
-    low = _num(sig.get("low_5m"))
-    if low is None:
-        low = TP.low_before_signal(minute, sig.get("signal_time_et"), sc["stop_candles"], sc["candle_minutes"])
     r = {"date": sig["date"], "ticker": sig["ticker"], "variant": variant, "signal_time_et": sig.get("signal_time_et"),
          "status": "skip"}
-    plan = TP.make_swing_plan({"entry": sig.get("entry"), "low_5m": low}, cfg)
-    if not plan:
-        r["note"] = "no 1-minute data around the signal (stop not computable)"
-        return r
+    if _variant(r, cfg).get("stop_from") == "plan":
+        plan = _plan_from_alert(sig, cfg)
+        if not plan:
+            r["note"] = "alert has no frozen plan stop"
+            return r
+    else:
+        low = _num(sig.get("low_5m"))
+        if low is None:
+            low = TP.low_before_signal(minute, sig.get("signal_time_et"), sc["stop_candles"], sc["candle_minutes"])
+        plan = TP.make_swing_plan({"entry": sig.get("entry"), "low_5m": low}, cfg)
+        if not plan:
+            r["note"] = "no 1-minute data around the signal (stop not computable)"
+            return r
+    tg = {f"{n:g}R": round(plan["entry"] + n * plan["risk_per_share"], 4) for n, _ in _partials(r, cfg)}
     r.update(entry=plan["entry"], stop=plan["stop"], risk_per_share=plan["risk_per_share"], stop_pct=plan["stop_pct"],
-             low_5m=plan["low_5m"], target_3r=plan["targets"].get("3R"), target_5r=plan["targets"].get("5R"),
+             low_5m=plan.get("low_5m"), target_3r=tg.get("3R"), target_5r=tg.get("5R"),
              shares=plan["shares"], risk_usd=plan["risk_usd"], status="open", remaining=1.0, legs="",
              realized_r=0.0, days_held=0, last_checked=sig["date"])
+    if "3R" not in tg and "5R" not in tg:
+        r["note"] = "targets " + " ".join(f"{k}={v:g}" for k, v in tg.items())
     if minute is None or getattr(minute, "empty", True):
         r.update(status="skip", note="no 1-minute bars for the signal day (retried next evening)")
         return r

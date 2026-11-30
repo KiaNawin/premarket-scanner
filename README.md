@@ -197,18 +197,23 @@ Score a past day manually: Actions → *Daily summary (EOD)* → Run workflow �
 ---
 
 ## 🧪 Swing test (shadow plan, `swing_journal.py`)
-Each 🚨 alert also shows a second plan, tested side by side on the same alerts before anything changes:
-stop = low of the last two 5-minute candles before the signal (at least 0.5 % below entry); sell 1/3 at 3R,
-1/3 at 5R, and hold the rest until the first daily close below EMA9 (time limit 20 trading days). The EOD job
-replays the signal day on 1-minute bars, then every later day on daily bars (gap below the stop = filled at the
-open), keeps one row per alert in **`history/swing_trades.csv`**, and adds a "🧪 Swing test" block to the summary:
-win rate / avg R / total R of the swing plan next to the intraday plan's results on the same alerts. Alerts since
-`swing.start_date` (2026-10-26) are back-filled automatically (Yahoo keeps 1-minute bars ~30 days).
-Two variants are tested on every alert (`swing.variants`): **A** = once 3R is sold, the stop on the remaining shares
-moves up to the entry price; **B** = A, but if 3R isn't reached on the signal day everything is sold at that day's
-close (only trades already at 3R are held overnight). Rows store a rule id (`be3r`, `be3r_d1`), so the letters can
-be reassigned without touching history; the first test (`orig`, stop never moves) was retired on 2026-11-02.
-Settings: `"swing"` in `trade_config.json` (`account_usd` + `risk_pct` for %-of-account sizing).
+Each 🚨 alert is also replayed with a swing plan, side by side on the same alerts, before anything changes. The EOD
+job replays the signal day on 1-minute bars, then every later day on daily bars (gap below the stop = filled at the
+open), keeps one row per alert and variant in **`history/swing_trades.csv`**, and adds a "🧪" block to the summary
+(win rate / avg R / total R next to the intraday plan on the same alerts). Alerts since `swing.start_date` are
+back-filled automatically (Yahoo keeps 1-minute bars ~30 days). Rows store a rule id, so letters can change.
+
+**Current test — C `half2r` (since 2026-12-01):** the alert's own stop and size (identical to the intraday plan);
+no 2R on the signal day → everything out at the close (same as the intraday plan); at 2R sell half and move the
+stop to the entry; the other half runs until the first daily close below EMA9 (time limit 20 trading days).
+So C = the intraday plan until 2R, then half of the winner keeps running (never worse than +1R once 2R is hit).
+
+**Retired** (rows kept, no longer updated): `orig` (2026-11-02); `be3r` (A: 5-min-low stop, 1/3 at 3R and 5R,
+stop to entry after 3R) and `be3r_d1` (B: A + out at the day-1 close without 3R) on 2026-12-01 — over 89 alerts
+(26 Oct–27 Nov) the intraday plan made +30R (51 % wins, worst drawdown −5R) vs A +7.9R and B +8.2R incl. open trades
+(35 % / 44 % wins, drawdowns −25.6R / −16.2R); the tight 5-min-low stop was hit far more often.
+Settings: `"swing"` in `trade_config.json` — per variant `stop_from` ("plan"), `partials`, `be_after`,
+`day1_exit_unless`.
 
 ## Size filter (mid & large caps only)
 Scanner A keeps only stocks with a **market cap ≥ $2B** (Yahoo quote `marketCap`; unknown caps such as ETFs are

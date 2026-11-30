@@ -13,6 +13,15 @@ import telegram_notify as TG
 import trade_plan as TP
 
 ET = "America/New_York"
+LEGACY = [{"name": "A", "id": "be3r", "label": "ถึง 3R แล้วเลื่อน stop ไปทุน", "be_after": "3R"},
+          {"name": "B", "id": "be3r_d1", "label": "A + ขายหมดตอนปิดวันแรกถ้าไม่ถึง 3R", "be_after": "3R",
+           "day1_exit_unless": "3R"}]                     # retired 2026-12-01, kept to test the replay engine
+
+
+def legacy_cfg():
+    cfg = TP.load_config()
+    cfg["swing"]["variants"] = [dict(v) for v in LEGACY]
+    return cfg
 
 
 def minutes(day, rows):
@@ -49,13 +58,17 @@ class Plan(unittest.TestCase):
 
     def test_alert_shows_test_line(self):
         r = {"ticker": "AAA", "entry_price": 100, "signal_time_et": "2026-11-02 10:12",
+             "plan": {"stop": 99, "risk_per_share": 1, "stop_pct": 1.0, "shares": 100, "position_usd": 10000,
+                      "risk_usd": 100, "targets": {"1R": 101, "2R": 102}, "breakout_level": 99.5,
+                      "breakout_name": "HOD"},
              "swing_plan": TP.make_swing_plan({"entry_price": 100, "low_5m": 98}, self.cfg)}
-        self.assertIn("🧪 ทดสอบเงา: stop $98.00", "\n".join(TG.setup_lines(r)))
+        txt = "\n".join(TG.setup_lines(r))
+        self.assertIn("🧪 ทดสอบเงา: stop/ขนาดเดียวกับแผนนี้ · ถึง 2R $102.00 ขายครึ่ง", txt)
 
 
 class Replay(unittest.TestCase):
     def setUp(self):
-        self.cfg = TP.load_config()
+        self.cfg = legacy_cfg()
 
     def test_stopped_on_signal_day(self):
         m = minutes("2026-11-02", [("10:12", 100, 99, 100), ("10:20", 100.5, 97.9, 98)])
@@ -130,7 +143,7 @@ class Sync(unittest.TestCase):
             f.write(json.dumps(SIG) + "\n")                                    # old alert: no low_5m stored
             f.write(json.dumps({**SIG, "ticker": "BBB"}) + "\n")
         self.csv = os.path.join(self.tmp, "swing.csv")
-        self.cfg = TP.load_config()
+        self.cfg = legacy_cfg()
         self.cfg["swing"]["start_date"] = "2026-11-01"
         self.mins = {"AAA": minutes("2026-11-02", [("10:05", 101, 98, 100), ("10:12", 100.5, 99, 100),
                                                    ("13:00", 101, 99, 100.5)])}       # BBB: no data
@@ -176,6 +189,52 @@ class Sync(unittest.TestCase):
         out = self.run_sync(dt.date(2026, 11, 2))
         self.assertEqual(sorted((r["ticker"], r["variant"]) for r in out["new"]),
                          [("AAA", "be3r_d1"), ("BBB", "be3r"), ("BBB", "be3r_d1")])   # old B row is today's A
+
+
+PSIG = {**SIG, "stop": 98.0, "risk_per_share": 2.0, "shares": 50, "risk_usd": 100.0, "low_5m": 99.5}
+
+
+class Half2R(unittest.TestCase):
+    """C: the intraday plan until 2R, then half keeps running (stop to entry, exit on a close below EMA9)."""
+    def setUp(self):
+        self.cfg = TP.load_config()
+        self.assertEqual([v["id"] for v in SJ.variants(self.cfg)], ["half2r"])     # A and B retired
+
+    def test_uses_the_alert_plan_stop_not_the_5min_low(self):
+        m = minutes("2026-11-02", [("10:12", 100, 99, 100), ("10:20", 100.5, 99.2, 99.3)])
+        r = SJ.open_trade(PSIG, m, self.cfg, "half2r")
+        self.assertEqual((r["stop"], r["risk_per_share"], r["shares"]), (98.0, 2.0, 50))
+        self.assertEqual(r["exit_reason"], "day-1 close (no 2R)")                 # 99.2 > 98: not stopped
+        self.assertAlmostEqual(r["result_r"], -0.35, places=2)                      # out at the close like the plan
+
+    def test_stop_before_2r_is_minus_1(self):
+        m = minutes("2026-11-02", [("10:12", 100, 99, 100), ("10:20", 101, 97.5, 98)])
+        r = SJ.open_trade(PSIG, m, self.cfg, "half2r")
+        self.assertEqual((r["exit_reason"], r["result_r"]), ("stop", -1.0))
+
+    def test_half_at_2r_then_breakeven(self):
+        m = minutes("2026-11-02", [("10:12", 100, 99, 100), ("11:00", 104.2, 100, 104), ("15:59", 104, 103, 103.5)])
+        r = SJ.open_trade(PSIG, m, self.cfg, "half2r")
+        self.assertEqual((r["status"], r["active_stop"], r["remaining"]), ("open", 100.0, 0.5))
+        self.assertAlmostEqual(float(r["realized_r"]), 1.0, places=3)              # 1/2 x 2R
+        hist = [(f"2026-10-{d:02d}", 95, 96, 94, 95) for d in range(1, 31)]
+        SJ.advance(r, daily(hist + [("2026-11-02", 100, 104.2, 99, 103.5), ("2026-11-03", 102, 102.5, 99.8, 100.5)]),
+                   self.cfg, dt.date(2026, 11, 3))
+        self.assertEqual((r["exit_reason"], r["result_r"]), ("stop (BE)", 1.0))    # never worse than +1R after 2R
+
+    def test_runner_exits_on_close_below_ema9(self):
+        m = minutes("2026-11-02", [("10:12", 100, 99, 100), ("11:00", 104.2, 100, 104)])
+        r = SJ.open_trade(PSIG, m, self.cfg, "half2r")
+        hist = [(f"2026-10-{d:02d}", 100, 101, 99, 100) for d in range(1, 31)]
+        d = daily(hist + [("2026-11-02", 100, 104.2, 99, 104), ("2026-11-03", 105, 112, 104.5, 111),
+                          ("2026-11-04", 108, 108.5, 101.5, 102)])
+        SJ.advance(r, d, self.cfg, dt.date(2026, 11, 4))
+        self.assertEqual(r["exit_reason"], "close < EMA9")
+        self.assertAlmostEqual(r["result_r"], round(1.0 + 0.5 * (102 - 100) / 2, 2), places=2)
+
+    def test_old_alert_without_plan_is_skipped(self):
+        r = SJ.open_trade(SIG, minutes("2026-11-02", [("10:12", 100, 99, 100)]), self.cfg, "half2r")
+        self.assertEqual((r["status"], r["note"]), ("skip", "alert has no frozen plan stop"))
 
 
 if __name__ == "__main__":

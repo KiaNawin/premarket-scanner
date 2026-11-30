@@ -173,10 +173,9 @@ def setup_lines(r: dict) -> list[str]:
             f"   ล่าสุด {_money(r.get('last_price'))} · Gap {r.get('gap_pct') or 0:+.2f}%",
         ]
     sp = r.get("swing_plan")
-    if sp:
-        tg = " · ".join(f"{k} {_money(v)}" for k, v in sp["targets"].items())
-        out.append(f"   🧪 ทดสอบเงา: stop {_money(sp['stop'])} (low 5 นาที, {sp['stop_pct']:.1f}%) · {tg} · "
-                   f"{sp['shares']:,} หุ้น · ที่เหลือถือจนปิดต่ำกว่า EMA9")
+    if sp and p and (p.get("targets") or {}).get("2R"):
+        out.append(f"   🧪 ทดสอบเงา: stop/ขนาดเดียวกับแผนนี้ · ถึง 2R {_money(p['targets']['2R'])} ขายครึ่ง แล้วเลื่อน stop ไปทุน "
+                   "· ที่เหลือถือจนปิดต่ำกว่า EMA9")
     if r.get("catalyst"):
         out.append(f"   📰 {_e(r['catalyst'])}")
     return out
@@ -244,7 +243,7 @@ def swing_section(sw: dict | None) -> list[str]:
     """Shadow swing variants vs the intraday plan, on the same alerts."""
     if not sw:
         return []
-    out = ["", "<b>🧪 ทดสอบเงา (สวิง) — ขาย 1/3 ที่ 3R, 1/3 ที่ 5R, ที่เหลือจนปิดต่ำกว่า EMA9; ถึง 3R แล้วเลื่อน stop ไปทุน</b>"]
+    out = ["", "<b>🧪 ทดสอบเงา (สวิงแบบผสม) — แผนวันเดียวจนถึง 2R แล้วขายครึ่ง ที่เหลือ stop ทุน ถือจนปิดต่ำกว่า EMA9</b>"]
     seen, news = set(), []
     for r in sw.get("new", []):                                                     # one line per new alert
         if (r["date"], r["ticker"]) not in seen:

@@ -11,7 +11,7 @@
   ],
   "exit_target_r": 2,
   "swing": {
-    "_help": "Shadow test only (shown as 🧪 in alerts, compared in the EOD summary). Stop = low of the last 2 five-minute candles. Sell partials at 3R and 5R, the rest on the first daily close below EMA9. account_usd + risk_pct size the trade (null = use risk_per_trade_usd). variants: each alert is tested once per variant; 'id' is stored in history/swing_trades.csv, 'name' is only the letter shown (be3r = stop to entry after the 3R sale; be3r_d1 = also sell everything at the signal day's close unless 3R was reached).",
+    "_help": "Shadow test only (🧪 in alerts, compared in the EOD summary). Each alert is replayed once per variant; 'id' is stored in history/swing_trades.csv, 'name' is the letter shown. Per-variant keys: stop_from (plan = the alert's own stop and size; default = low of the last 2 five-minute candles), partials ([[R, fraction]], default the swing partials below), be_after (stop to entry after that partial), day1_exit_unless (sell everything at the signal day's close unless that target was hit). The rest exits on the first daily close below EMA trail_ema. Retired 2026-12-01 (rows kept, no longer updated): be3r (A) and be3r_d1 (B) — 89 alerts: intraday +30R vs A +7.9R / B +8.2R.",
     "enabled": true,
     "stop_candles": 2,
     "candle_minutes": 5,
@@ -33,17 +33,13 @@
     "start_date": "2026-10-26",
     "variants": [
       {
-        "name": "A",
-        "id": "be3r",
-        "label": "ถึง 3R แล้วเลื่อน stop ไปทุน",
-        "be_after": "3R"
-      },
-      {
-        "name": "B",
-        "id": "be3r_d1",
-        "label": "A + ขายหมดตอนปิดวันแรกถ้าไม่ถึง 3R",
-        "be_after": "3R",
-        "day1_exit_unless": "3R"
+        "name": "C",
+        "id": "half2r",
+        "label": "stop แผนเดิม · ขายครึ่งที่ 2R แล้ว stop ไปทุน · ที่เหลือจนปิด < EMA9 · ไม่ถึง 2R ขายตอนปิด",
+        "stop_from": "plan",
+        "partials": [[2, 0.5]],
+        "be_after": "2R",
+        "day1_exit_unless": "2R"
       }
     ]
   },
