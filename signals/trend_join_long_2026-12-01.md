@@ -1,11 +1,10 @@
 **Trend-join Long — 2026-12-01**
-3 valid entries out of 34 pre-market gappers (generated 2026-12-01 13:36:30 EST)
+2 valid entries out of 33 pre-market gappers (generated 2026-12-01 14:07:20 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| CCL | 10:10 | $29.66 | +4.10% | Royal Caribbean's 100-plus destination projects and Asia-Pacific expansion could strengthen itinerary appeal as 2027 bookings advance at record rates. |
-| COMP | 10:52 | $10.96 | +5.65% | US stocks rose on Tuesday as Nvidia CEO Jensen Huang faced questioning by lawmakers and the AI trade steadied, offsetting pressure from rising oil prices and Treasury yields. |
-| DXCM | 13:07 | $86.08 | +3.95% | MayTech Global Investments, an investment management company, released its “MayTech Global Growth Strategy” third-quarter 2026 investor letter. |
+| CCL | 10:10 | $29.66 | +3.74% | Royal Caribbean's 100-plus destination projects and Asia-Pacific expansion could strengthen itinerary appeal as 2027 bookings advance at record rates. |
+| COMP | 10:52 | $10.96 | +5.56% | US stocks rose on Tuesday as Nvidia CEO Jensen Huang faced questioning by lawmakers and the AI trade steadied, offsetting pressure from rising oil prices and Treasury yields. |
 
 Not triggered:
 - AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -26,10 +25,12 @@ Not triggered:
 - AVGO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AXTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BKR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BLSH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BMNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BULL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CBRS: SHORT_HISTORY — Only 138 trading days of history (< 200 needed for SMA200)
+- CDE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CELH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CIFR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - COHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -37,5 +38,3 @@ Not triggered:
 - CORZ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CSCO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- DDOG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
