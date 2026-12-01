@@ -62,6 +62,58 @@ def cash_usd(accounts: list[dict], fx: float | None) -> tuple[float | None, list
     return (A.r2(total) if accounts else None), rows, problems
 
 
+# ---------------------------------------------------------------------------- gold
+TROY_OZ_G = 31.1034768
+GOLD_TICKER = "GC=F"                                 # COMEX gold, USD per troy ounce
+
+
+def read_gold(path: str) -> list[dict]:
+    """portfolio/gold.csv: account, grams, cost, cost_currency, as_of, note (missing file = no gold)."""
+    if not path or not os.path.exists(path):
+        return []
+    out = []
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            try:
+                g = float(str(r.get("grams") or "").replace(",", ""))
+            except ValueError:
+                continue
+            try:
+                cost = float(str(r.get("cost") or "").replace(",", ""))
+            except ValueError:
+                cost = None
+            out.append({"account": (r.get("account") or "").strip(), "grams": g, "cost": cost,
+                        "cost_currency": (r.get("cost_currency") or "USD").strip().upper(),
+                        "as_of": (r.get("as_of") or "").strip() or None, "note": (r.get("note") or "").strip() or None})
+    return out
+
+
+def gold_value(items: list[dict], usd_per_oz: float | None, fx: float | None) -> tuple[float | None, float | None, list[dict], list[str]]:
+    """(value_usd, cost_usd, rows, problems). Value = grams / 31.1035 x COMEX price; THB cost converted at today's rate."""
+    if not items:
+        return None, None, [], []
+    rows, problems, val, cost = [], [], 0.0, 0.0
+    for it in items:
+        v = it["grams"] / TROY_OZ_G * usd_per_oz if usd_per_oz else None
+        c = it["cost"] if it["cost_currency"] == "USD" else (it["cost"] / fx if it["cost"] is not None and fx else None)
+        if v is None:
+            problems.append(f"{it['account']}: no gold price")
+        rows.append({**it, "usd": A.r2(v), "thb": A.r2(v * fx) if v is not None and fx else None, "cost_usd": A.r2(c),
+                     "pl_pct": A.r2((v / c - 1) * 100) if v is not None and c else None})
+        val += v or 0
+        cost += c or 0
+    return (A.r2(val) if usd_per_oz else None), (A.r2(cost) if cost else None), rows, problems
+
+
+def gold_price() -> tuple[float | None, str | None]:
+    try:
+        df = D._download([GOLD_TICKER], "5d").get(GOLD_TICKER)
+        c = df["Close"].dropna()
+        return float(c.iloc[-1]), c.index[-1].date().isoformat()
+    except Exception:
+        return None, None
+
+
 # ---------------------------------------------------------------------------- history
 def _trade_date(iso: str) -> dt.date:
     t = dt.datetime.fromisoformat(iso)
@@ -178,7 +230,12 @@ def build(rows: dict, held: dict, trades: list[dict], prices: dict, fx_df, cfg: 
         why["cash_usd"] = cash_err
     if problems:
         why["cash"] = "; ".join(problems)
-    total = A.r2(stocks + (cash or 0))
+    gold_items = read_gold(cfg["paths"].get("gold"))
+    gold_px, gold_date = gold_price() if gold_items else (None, None)
+    gold, gold_cost, gold_rows, gproblems = gold_value(gold_items, gold_px, fx)
+    if gproblems:
+        why["gold_usd"] = "; ".join(gproblems)
+    total = A.r2(stocks + (cash or 0) + (gold or 0))
 
     hist_actual = actual_history(trades, prices, as_of)
     hist_back = backcast(held, prices, cfg["portfolio"]["backcast_days"])
@@ -204,6 +261,9 @@ def build(rows: dict, held: dict, trades: list[dict], prices: dict, fx_df, cfg: 
         "day_change_usd": day, "day_change_pct": A.r2(day / (stocks - day) * 100) if day is not None and stocks - day else None,
         "month_change_usd": A.r2(month), "month_change_pct": A.r2(month / prev_month_val * 100) if month is not None and prev_month_val else None,
         "month_basis": basis,
+        "gold_usd": gold, "gold_thb": thb(gold), "gold_cost_usd": gold_cost,
+        "gold": {"items": gold_rows, "usd_per_oz": A.r2(gold_px), "price_date": gold_date, "ticker": GOLD_TICKER}
+        if gold_items else None,
         "cash": {"accounts": cash_rows, "as_of": max((a["as_of"] for a in accounts if a.get("as_of")), default=None)},
         "history_start": hist_actual[0][0] if hist_actual else None,
         "null_reasons": why,

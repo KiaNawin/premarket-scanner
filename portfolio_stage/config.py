@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULTS = {
     "benchmark": "SPY",
     "paths": {"trades": "portfolio/trades.csv", "meta": "portfolio/meta.csv", "output": "output",
-              "cache": "cache", "slips": "slips", "cash": "portfolio/cash.csv",
+              "cache": "cache", "slips": "slips", "cash": "portfolio/cash.csv", "gold": "portfolio/gold.csv",
               "cost_basis": "portfolio/cost_basis.csv",
               "history": "portfolio/history.csv"},
     "groups": ["semi", "tech", "cyber", "power", "space", "health", "fin", "def"],

@@ -31,7 +31,8 @@ def build_message(meta: dict, alerts: list[tuple[str, str]], rows: dict, vres: d
     sm = meta.get("summary") or {}
     if sm.get("total_usd") is not None:
         thb = f" (฿{sm['total_thb']:,.0f})" if sm.get("total_thb") else ""
-        cash = f" + เงินสด ${sm['cash_usd']:,.0f}" if sm.get("cash_usd") else ""
+        cash = (f" + เงินสด ${sm['cash_usd']:,.0f}" if sm.get("cash_usd") else "") + \
+               (f" + ทอง ${sm['gold_usd']:,.0f}" if sm.get("gold_usd") else "")
         day = f" · วันนี้ {sm['day_change_usd']:+,.0f} ({sm['day_change_pct']:+.2f}%)" if sm.get("day_change_pct") is not None else ""
         head.append(f"รวม ${sm['total_usd']:,.0f}{thb}{cash}{day}")
     s2 = sum(1 for r in rows.values() if r.get("stage") == 2)
