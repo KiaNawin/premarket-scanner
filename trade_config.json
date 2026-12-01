@@ -65,12 +65,14 @@
     "min_market_cap": 2000000000.0
   },
   "options": {
-    "_help": "🧾 ออปชันเงา: ทุกสัญญาณ 🚨/🎯 เลือก call หมดอายุ ≥ min_dte วัน strike ต่ำกว่าราคาเข้าที่ใกล้สุด แล้วเทียบผลกับซื้อหุ้น · liquid = spread ≤ max_spread_pct% และ OI ≥ min_open_interest",
+    "_help": "🧾 ออปชันเงา: ทุกสัญญาณ 🚨/🎯 เลือก call รุ่นรายเดือน (ศุกร์ที่ 3) ที่หมดอายุ ≥ min_dte วัน (ถ้าไม่มีใช้รุ่นแรกที่ ≥ min_dte) strike ต่ำกว่าราคาเข้าที่ใกล้สุด แล้วเทียบผลกับซื้อหุ้น · quality: ok = spread ≤ max_spread_pct% และ (OI ของ strike ≥ min_open_interest หรือ OI ทั้งรุ่น ≥ min_expiry_oi) · bad_quote = รุ่นนั้นมีคนเทรดเยอะแต่ราคา Yahoo ผิดปกติ · thin = สภาพคล่องต่ำจริง",
     "enabled": true,
-    "min_dte": 7,
+    "min_dte": 14,
+    "prefer_monthly": true,
     "max_dte": 60,
     "max_spread_pct": 15,
     "min_open_interest": 100,
+    "min_expiry_oi": 1000,
     "rate": 0.04
   }
 }

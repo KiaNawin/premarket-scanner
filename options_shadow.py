@@ -3,9 +3,16 @@
 🧾 Options shadow test — would buying a call have beaten buying the stock?
 
 Nothing is traded. For every new 🚨 (Scanner B) or 🎯 (ข้อ A) alert, right after the alert is sent:
-  * pick one call: the first expiry at least min_dte days out, strike = highest strike at or below the
-    stock entry (slightly in the money, delta ~0.55-0.65), and save its bid / ask / IV / open interest
-    -> history/options_signals/<date>.jsonl
+  * pick one call: the first MONTHLY expiry (3rd Friday) at least min_dte days out (falls back to the first
+    expiry >= min_dte when no monthly fits max_dte), strike = highest strike at or below the stock entry
+    (slightly in the money, delta ~0.55-0.65), and save its bid / ask / IV / open interest, plus the open
+    interest and volume of ALL calls in that expiry -> history/options_signals/<date>.jsonl
+  * quality (since 2026-12-02):
+        ok         spread <= max_spread_pct and (strike OI >= min_open_interest or expiry OI >= min_expiry_oi)
+        bad_quote  the expiry is actively traded (expiry OI >= min_expiry_oi) but Yahoo's bid/ask looks wrong
+                   (bid 0 or spread > max_spread_pct) — a data problem, not proof the option is illiquid
+        thin       little open interest in the whole expiry -> really illiquid
+    liquid = quality == "ok". One record per ticker, kind and day (repeat alerts are ignored).
 At the end-of-day run, for each recorded call:
   * est   = Black-Scholes value at the stock plan's exit price and time, with the entry IV
             (sold at mid − half the entry spread). This is a model: it ignores IV changes.
@@ -28,12 +35,12 @@ ET = ZoneInfo("America/New_York")
 BASE = os.path.dirname(os.path.abspath(__file__))
 SIGNALS_DIR = os.path.join(BASE, "history", "options_signals")
 TRADES_CSV = os.path.join(BASE, "history", "options_trades.csv")
-DEFAULTS = {"enabled": True, "min_dte": 7, "max_dte": 60, "max_spread_pct": 15.0, "min_open_interest": 100,
-            "rate": 0.04}
+DEFAULTS = {"enabled": True, "min_dte": 14, "max_dte": 60, "prefer_monthly": True, "max_spread_pct": 15.0,
+            "min_open_interest": 100, "min_expiry_oi": 1000, "rate": 0.04}
 FIELDS = ["date", "ticker", "kind", "signal_time_et", "contract", "expiry", "strike", "dte", "stock_entry",
           "ask", "bid", "mid", "spread_pct", "iv", "open_interest", "liquid", "stock_exit", "stock_exit_time_et",
           "stock_exit_reason", "stock_r", "stock_pct", "est_value", "est_pct", "close_bid", "close_iv",
-          "close_pct", "stock_close", "note"]
+          "close_pct", "stock_close", "note", "exp_oi", "exp_volume", "quality"]
 
 
 def load_config() -> dict:
@@ -68,8 +75,19 @@ def years_to_expiry(expiry: str, at: dt.datetime) -> float:
 
 
 # ----------------------------------------------------------------------------- contract choice (pure)
+def is_monthly(expiry: str) -> bool:
+    """Standard monthly expiry: 3rd Friday (or the Thursday before it when Friday is a holiday)."""
+    d = dt.date.fromisoformat(expiry)
+    return (d.weekday() == 4 and 15 <= d.day <= 21) or (d.weekday() == 3 and 14 <= d.day <= 20)
+
+
 def pick_expiry(expiries: list[str], today: dt.date, cfg: dict) -> str | None:
     ok = [e for e in sorted(expiries) if cfg["min_dte"] <= (dt.date.fromisoformat(e) - today).days <= cfg["max_dte"]]
+    if cfg.get("prefer_monthly", True):
+        monthly = [e for e in ok if dt.date.fromisoformat(e).weekday() == 4 and is_monthly(e)]
+        monthly = monthly or [e for e in ok if is_monthly(e)]
+        if monthly:
+            return monthly[0]
     return ok[0] if ok else None
 
 
@@ -80,15 +98,36 @@ def pick_strike(calls: list[dict], spot: float) -> dict | None:
     return below[-1] if below else (calls[0] if calls else None)
 
 
-def quote_fields(c: dict, cfg: dict) -> dict:
+def _int(x) -> int:
+    try:
+        x = float(x)
+        return 0 if x != x else int(x)
+    except (TypeError, ValueError):
+        return 0
+
+
+def expiry_activity(calls: list[dict]) -> tuple[int, int]:
+    """(open interest, volume) summed over every call of the expiry."""
+    return sum(_int(c.get("openInterest")) for c in calls), sum(_int(c.get("volume")) for c in calls)
+
+
+def quote_fields(c: dict, cfg: dict, exp_oi: int | None = None, exp_volume: int | None = None) -> dict:
     bid, ask = float(c.get("bid") or 0), float(c.get("ask") or 0)
     mid = (bid + ask) / 2 if bid and ask else float(c.get("lastPrice") or 0)
     spread = (ask - bid) / mid * 100 if bid and ask and mid else None
-    oi = int(c.get("openInterest") or 0)
-    liquid = bool(ask) and spread is not None and spread <= cfg["max_spread_pct"] and oi >= cfg["min_open_interest"]
+    oi = _int(c.get("openInterest"))
+    active = (exp_oi or 0) >= cfg["min_expiry_oi"]
+    quote_ok = bool(bid) and bool(ask) and spread is not None and spread <= cfg["max_spread_pct"]
+    if quote_ok and (oi >= cfg["min_open_interest"] or active):
+        quality = "ok"
+    elif active:
+        quality = "bad_quote"
+    else:
+        quality = "thin"
     return {"contract": c.get("contractSymbol"), "strike": float(c["strike"]), "ask": round(ask, 4),
             "bid": round(bid, 4), "mid": round(mid, 4), "spread_pct": round(spread, 1) if spread is not None else None,
-            "iv": round(float(c.get("impliedVolatility") or 0), 4), "open_interest": oi, "liquid": liquid}
+            "iv": round(float(c.get("impliedVolatility") or 0), 4), "open_interest": oi,
+            "exp_oi": exp_oi, "exp_volume": exp_volume, "quality": quality, "liquid": quality == "ok"}
 
 
 # ----------------------------------------------------------------------------- data
@@ -106,8 +145,12 @@ def record_alerts(day: dt.date, rows: list[dict], kind: str, chain=yahoo_chain, 
     if not cfg.get("enabled", True) or not rows:
         return []
     now = now or dt.datetime.now(ET)
+    seen = {(x["ticker"], x["kind"]) for x in _load(day, out_dir)}      # repeat alerts (two workflows) -> skip
     saved = []
     for r in rows:
+        if (r["ticker"], kind) in seen:
+            continue
+        seen.add((r["ticker"], kind))
         entry = (r.get("plan") or {}).get("entry") or r.get("entry_price")
         rec = {"date": day.isoformat(), "ticker": r["ticker"], "kind": kind, "signal_time_et": r.get("signal_time_et"),
                "stock_entry": entry, "quote_time_et": now.strftime("%H:%M")}
@@ -117,17 +160,22 @@ def record_alerts(day: dt.date, rows: list[dict], kind: str, chain=yahoo_chain, 
             if not exp:
                 rec["note"] = "ไม่มีออปชันที่อายุเหมาะ" if expiries else "หุ้นนี้ไม่มีออปชัน"
             else:
-                c = pick_strike(get_calls(exp), float(entry))
+                calls = get_calls(exp)
+                c = pick_strike(calls, float(entry))
                 if c is None:
                     rec["note"] = "ไม่มี strike"
                 else:
-                    rec.update(expiry=exp, dte=(dt.date.fromisoformat(exp) - day).days, **quote_fields(c, cfg))
+                    eoi, evol = expiry_activity(calls)
+                    rec.update(expiry=exp, dte=(dt.date.fromisoformat(exp) - day).days,
+                               **quote_fields(c, cfg, eoi, evol))
                     if rec["iv"]:
                         rec["delta"] = round(bs_delta(float(entry), rec["strike"], years_to_expiry(exp, now),
                                                       cfg["rate"], rec["iv"]), 2)
         except Exception as e:
             rec["note"] = f"ดึงออปชันไม่ได้: {type(e).__name__}"
         saved.append(rec)
+    if not saved:
+        return []
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, f"{day.isoformat()}.jsonl"), "a", encoding="utf-8") as f:
         for rec in saved:
@@ -191,11 +239,13 @@ def score_day(day: dt.date, stock_rows: dict[str, list[dict]], chain=yahoo_chain
     """stock_rows = {"B": scored 🚨 rows, "A": scored 🎯 rows} from trade_journal.score_day."""
     cfg = load_config()
     sigs = _load(day, out_dir)
-    have = {(r["date"], r["ticker"], r["kind"]) for r in _read_csv(trades_csv)}
+    old = _read_csv(trades_csv)
+    have = {(r["date"], r["ticker"], r["kind"]) for r in old}
     new = []
     for s in sigs:
         if (s["date"], s["ticker"], s["kind"]) in have:
             continue
+        have.add((s["date"], s["ticker"], s["kind"]))                 # duplicate records of one alert -> once
         stock = next((r for r in stock_rows.get(s["kind"], []) if r.get("ticker") == s["ticker"]), None)
         q = None
         if s.get("contract") and s.get("expiry"):
@@ -206,19 +256,39 @@ def score_day(day: dt.date, stock_rows: dict[str, list[dict]], chain=yahoo_chain
                 q = None
         new.append(score_row(s, stock, q, day, cfg))
     if new:
-        exists = os.path.exists(trades_csv)
         os.makedirs(os.path.dirname(trades_csv), exist_ok=True)
-        with open(trades_csv, "a", encoding="utf-8", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
-            if not exists:
+        header_ok = False
+        if os.path.exists(trades_csv):
+            with open(trades_csv, encoding="utf-8-sig", newline="") as f:
+                header_ok = next(csv.reader(f), []) == FIELDS
+        if header_ok:
+            with open(trades_csv, "a", encoding="utf-8", newline="") as f:
+                csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore").writerows(new)
+        else:                                                           # new columns -> rewrite once with the new header
+            with open(trades_csv, "w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
                 w.writeheader()
-            w.writerows(new)
+                w.writerows(old + new)
     return new
 
 
+def _dedupe(rows: list[dict]) -> list[dict]:
+    seen, out = set(), []
+    for r in rows:
+        k = (r.get("date"), r.get("ticker"), r.get("kind"))
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    return out
+
+
 def stats(trades_csv: str = TRADES_CSV) -> dict:
-    rows = _read_csv(trades_csv)
+    rows = _dedupe(_read_csv(trades_csv))                       # older files hold a few repeated alerts
     liq = [r for r in rows if r.get("liquid") in ("True", "true") and _f(r.get("est_pct")) is not None]
+    quality = {}
+    for r in rows:
+        if r.get("quality"):
+            quality[r["quality"]] = quality.get(r["quality"], 0) + 1
 
     def blk(vals):
         vals = [v for v in vals if v is not None]
@@ -226,7 +296,7 @@ def stats(trades_csv: str = TRADES_CSV) -> dict:
             return {"n": 0}
         return {"n": len(vals), "win": sum(v > 0 for v in vals) / len(vals), "avg": sum(vals) / len(vals),
                 "total": sum(vals)}
-    return {"signals": len(rows), "liquid": len(liq), "since": rows[0]["date"] if rows else None,
+    return {"signals": len(rows), "liquid": len(liq), "since": rows[0]["date"] if rows else None, "quality": quality,
             "est_r": blk([_f(r["est_pct"]) / 100 for r in liq]),
             "close_r": blk([_f(r.get("close_pct")) / 100 if _f(r.get("close_pct")) is not None else None for r in liq]),
             "stock_r": blk([_f(r.get("stock_r")) for r in liq])}

@@ -333,13 +333,19 @@ def options_eod_section(opt: dict | None) -> list[str]:
             out.append(f"   ❔ {tag} {_e(r['ticker'])} — {_e(r.get('note') or 'ไม่มีข้อมูล')}")
             continue
         exp = str(r.get("expiry") or "")[5:]
-        liq = "" if r.get("liquid") in (True, "True") else " ⚠️สภาพคล่องต่ำ"
+        q = r.get("quality")
+        liq = ("" if r.get("liquid") in (True, "True") else
+               " ⚠️ราคา Yahoo ไม่น่าเชื่อ (OI ทั้งรุ่นสูง)" if q == "bad_quote" else " ⚠️สภาพคล่องต่ำ")
         close = (f" · ถือถึงปิดจริง {float(r['close_pct']):+.0f}%" if r.get("close_pct") not in (None, "") else "")
         stock_r = r.get("stock_r")
         out.append(f"   {tag} {_e(r['ticker'])} call {float(r['strike']):g} หมดอายุ {exp} ซื้อ {_money(float(r['ask']))}: "
                    f"ประมาณ <b>{float(r['est_pct']):+.0f}%</b>{close}"
                    + (f" · หุ้น {float(stock_r):+.2f}R" if stock_r not in (None, "") else "") + liq)
     st = opt.get("stats") or {}
+    qc = st.get("quality") or {}
+    if qc:
+        out.append(f"คุณภาพราคา (ตั้งแต่ 2 ธ.ค.): ใช้ได้ {qc.get('ok', 0)} · ราคา Yahoo ไม่น่าเชื่อ {qc.get('bad_quote', 0)} · "
+                   f"สภาพคล่องต่ำจริง {qc.get('thin', 0)}")
     if st.get("liquid"):
         b = lambda x: (f"{x['n']} ไม้ · ชนะ {x['win']:.0%} · เฉลี่ย {x['avg']:+.2f}R · รวม <b>{x['total']:+.2f}R</b>"
                        if x.get("n") else "ยังไม่มีข้อมูล")
