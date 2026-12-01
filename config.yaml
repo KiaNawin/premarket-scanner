@@ -132,6 +132,23 @@ rates:                                # US Treasury yields (3M/2Y/5Y/10Y/30Y) in
   jump_5d_bp: 20                      # alert when 10Y rises this many bp in 5 trading days
   jump_21d_bp: 40                     # ... or this many in a month
 
+credit:                               # corporate credit spreads (FRED, ICE BofA OAS, a day behind) — morning + web page
+  enabled: true
+  widen_21d_bp:                       # "widening" = spread up this many bp in a month ...
+    HY: 50
+    BB: 40
+    BBB: 25
+  from_low_bp:                        # ... or this far above its 1-year low
+    HY: 100
+    BB: 75
+    BBB: 40
+  gap_widen_21d_bp: 150               # CCC minus BB widening this much in a month = stress in the weakest names (ตึงตัว)
+  levels:                             # HY spread level -> status (first = เตือน, last = วิกฤต)
+    - [500, เตือน]
+    - [700, วิกฤต]
+  spy_near_high_pct: 5                # divergence flag: SPY within 5% of its 52-week high ...
+  divergence_from_low_bp: 75          # ... while HY is ≥75bp above its 1-year low
+
 books:                                # real-money swing trades kept apart from the investment portfolio
   trade:                              # python -m portfolio_stage ingest slips/trade --book trade
     trades: portfolio/trade_book/trades.csv

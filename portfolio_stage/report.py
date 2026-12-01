@@ -18,14 +18,14 @@ import os
 
 from .analysis import round_px
 
-ALERT_ORDER = ["Stop broken", "Bond yield", "Stage change", "Accumulation", "Gap", "Earnings this week", "Big news this week", "Weights",
+ALERT_ORDER = ["Stop broken", "Bond yield", "Credit spread", "Stage change", "Accumulation", "Gap", "Earnings this week", "Big news this week", "Weights",
                "Support/resistance", "Missing data", "Portfolio data"]
-ALERT_ICONS = {"Bond yield": "🏛", "Stop broken": "🔴", "Stage change": "🔄", "Accumulation": "🧺", "Gap": "⚡", "Earnings this week": "📅",
+ALERT_ICONS = {"Bond yield": "🏛", "Credit spread": "💳", "Stop broken": "🔴", "Stage change": "🔄", "Accumulation": "🧺", "Gap": "⚡", "Earnings this week": "📅",
                "Big news this week": "📰", "Weights": "⚖️", "Support/resistance": "📍",
                "Missing data": "❓", "Portfolio data": "📝"}
 
 
-ALERT_TH = {"Bond yield": "Bond yield สหรัฐ", "Stop broken": "หลุด stop", "Stage change": "เปลี่ยน Stage", "Accumulation": "ตัวช่วยสะสม", "Gap": "Gap",
+ALERT_TH = {"Bond yield": "Bond yield สหรัฐ", "Credit spread": "Credit spread", "Stop broken": "หลุด stop", "Stage change": "เปลี่ยน Stage", "Accumulation": "ตัวช่วยสะสม", "Gap": "Gap",
             "Earnings this week": "งบสัปดาห์นี้", "Big news this week": "ข่าวใหญ่สัปดาห์นี้", "Weights": "น้ำหนักพอร์ต",
             "Support/resistance": "แนวรับ/แนวต้าน", "Missing data": "ข้อมูลขาด", "Portfolio data": "ข้อมูลพอร์ต"}
 

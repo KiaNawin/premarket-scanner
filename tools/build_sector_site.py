@@ -167,6 +167,14 @@ def main() -> int:
             out["rates"] = RT.site_payload(ys, RT.analyze(ys, cfg, yerr))
         except Exception as e:
             out["rates"] = {"error": f"{type(e).__name__}: {e}"}
+    if cfg.get("credit", {}).get("enabled", True):           # corporate credit spreads block
+        try:
+            from portfolio_stage import credit as CR
+            cs, cerr = CR.fetch()
+            spy_close = prices[bench]["Close"]
+            out["credit"] = CR.site_payload(cs, CR.analyze(cs, cfg, cerr, spy_close), spy_close)
+        except Exception as e:
+            out["credit"] = {"error": f"{type(e).__name__}: {e}"}
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

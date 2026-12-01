@@ -471,6 +471,17 @@ def cmd_run(args, cfg) -> int:
             import traceback
             traceback.print_exc()
             meta_out["rates"] = {"error": f"{type(e).__name__}: {e}"}
+    if cfg["credit"]["enabled"]:                          # corporate credit spreads: is credit pricing risk first?
+        try:
+            from . import credit as CR
+            cser, cerr = CR.fetch()
+            meta_out["credit"] = CR.analyze(cser, cfg, cerr, spy["Close"] if spy is not None else None)
+            old_credit = R.previous_meta(cfg["paths"]["output"], as_of.isoformat()).get("credit")
+            alerts = [("Credit spread", x) for x in CR.alerts(meta_out["credit"], old_credit, cfg)] + alerts
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            meta_out["credit"] = {"error": f"{type(e).__name__}: {e}"}
     meta_out["last_bar_complete"] = bar_complete
     meta_out["data_through"] = _last_bar_date(spy).isoformat() if _last_bar_date(spy) else None
     if stale_reason:

@@ -230,6 +230,18 @@ fast 10Y rise (≥20bp in 5 days / ≥40bp in a month), 10Y crossing 4.5 % / 5.0
 10Y−2Y curve inverting or turning positive. The web page shows a year of each tenor and the curve today vs 1 month
 and 1 year ago. Thresholds: `rates` in `config.yaml`.
 
+## 💳 Corporate credit spreads (`portfolio_stage/credit.py`)
+Is the bond market pricing risk before the stock market? Option-adjusted spreads from FRED (ICE BofA, a day behind):
+HY (`BAMLH0A0HYM2`), BB, B, CCC and BBB, plus the AAA effective yield for reference only (it moves with Treasury yields
+and the Fed, not with credit risk — which is why the popular "S&P 500 vs AAA yield" chart is not used as a signal).
+Status, worst wins: **ปกติ** · **ตึงตัว** (HY ≥+50bp in a month or ≥+100bp off its 1-year low, or CCC−BB ≥+150bp in a
+month = stress in the weakest names) · **เตือน** (BB or BBB widening too = reaching good companies, or HY ≥500bp) ·
+**วิกฤต** (HY ≥700bp). Divergence flag: SPY within 5 % of its 52-week high while HY is ≥75bp off its low. The morning
+message gets a short block; alerts fire only on a status change, the divergence flag turning on/off, or BBB at a
+1-year wide. The web page shows HY (inverted axis) against SPY and the four rating buckets on a log scale.
+Thresholds: `credit` in `config.yaml`. FRED may only carry a few years of ICE history, so only bp changes and
+1-year ranges are used.
+
 ## Size filter (mid & large caps only)
 Scanner A keeps only stocks with a **market cap ≥ $2B** (Yahoo quote `marketCap`; unknown caps such as ETFs are
 dropped) and lowers the gap threshold to **3 %**, because big stocks rarely gap 5 %. The funnel in the 30-min

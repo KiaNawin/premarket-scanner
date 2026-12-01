@@ -121,6 +121,16 @@ footer p{margin:6px 0;max-width:80ch}
   </div>
 </section>
 
+<section class="band" id="credit" hidden>
+  <h2>Credit spread — ตลาดหุ้นกู้กังวลก่อนตลาดหุ้นไหม</h2>
+  <p class="ylead" id="cstatus"></p>
+  <div class="ychips" id="cchips"></div>
+  <div class="ygrid">
+    <div class="panel"><div class="fig yfig" id="crfig"><svg id="crchart" role="img" aria-label="HY spread (แกนกลับหัว) เทียบ S&amp;P 500 ย้อนหลัง 1 ปี"></svg></div><div class="ykey" id="crkey"></div></div>
+    <div class="panel"><div class="fig yfig" id="cqfig"><svg id="cqchart" role="img" aria-label="spread แยกตามเกรด"></svg></div><div class="ykey" id="cqkey"></div></div>
+  </div>
+</section>
+
 <section class="band">
   <h2>รอบของแต่ละ sector</h2>
   <div class="meta">Stage แบบ Weinstein จากกราฟรายสัปดาห์ · ตัวเลขข้างชื่อ = จำนวนวันทำการใน stage นี้</div>
@@ -137,7 +147,8 @@ footer p{margin:6px 0;max-width:80ch}
 <footer class="band">
   <p><b>วิธีอ่าน</b> แกนนอน = ความแรงเทียบ SPY (เกิน 100 = แรงกว่าตลาด) · แกนตั้ง = ความแรงนั้นกำลังเร่งขึ้นหรือชะลอ (เกิน 100 = เร่งขึ้น) · sector มักหมุนตามเข็มนาฬิกา: กำลังฟื้น → นำตลาด → อ่อนแรง → ตามหลัง</p>
   <p id="method"></p>
-  <p>ข้อมูลราคาจาก Yahoo Finance หลังตลาดปิด · คำนวณจากราคาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</p>
+  <p><b>Credit spread</b> = yield หุ้นกู้ลบ yield พันธบัตรรัฐบาลอายุเท่ากัน · กว้างขึ้น = ผู้ให้กู้ต้องการผลตอบแทนชดเชยความเสี่ยงของบริษัทมากขึ้น · ความตึงที่อยู่แค่ CCC = เฉพาะบริษัทอ่อนแอ, ลามถึง BB/BBB = กว้างทั้งตลาด · ใช้ spread แทน yield ของ AAA เพราะ yield ขยับตามดอกเบี้ย Fed เป็นหลัก</p>
+  <p>ข้อมูลราคาจาก Yahoo Finance หลังตลาดปิด · spread จาก FRED (ICE BofA) · คำนวณจากราคาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</p>
 </footer>
 
 <script>
@@ -350,8 +361,77 @@ function drawCurve() {
   s.innerHTML = h;
 }
 
+const CQ = ["BBB", "BB", "B", "CCC"];
+const CC = {BBB: "--impr", BB: "--lead", B: "--weak", CCC: "--lag", HY: "--lag"};
+const CTONE = {"ปกติ": "--lead", "ตึงตัว": "--weak", "เตือน": "--lag", "วิกฤต": "--lag"};
+
+function credit() {
+  const C = D.credit, sec = document.getElementById("credit");
+  if (!C || C.error || !C.spreads || !C.spreads.HY) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const hy = C.spreads.HY;
+  document.getElementById("cstatus").innerHTML = `<b style="color:var(${CTONE[C.status] || "--mute"})">${esc(C.status)}</b> · HY ${hy.last_bp}bp` +
+    (C.status_why?.length ? ` · ${esc(C.status_why.join(" · "))}` : " · ยังไม่มีสัญญาณกว้างขึ้นผิดปกติ") +
+    (C.divergence ? ` · <b style="color:var(--lag)">⚠️ หุ้นยังไม่รับรู้</b> (SPY ห่างจุดสูงสุด ${sgn(C.spy_from_high_pct)}% แต่ HY ห่างจุดต่ำ 1 ปี ${bp(hy.from_low_bp)})` : "") +
+    ` <span style="color:var(--mute)">· ข้อมูลถึง ${esc(C.as_of || "")}</span>`;
+  const chip = (k, x) => `<div><b>${x.last_bp}bp</b>${k} · เดือน <span class="${x.chg_21d_bp > 0 ? "dn" : x.chg_21d_bp < 0 ? "up" : ""}">${bp(x.chg_21d_bp)}</span> · จากจุดต่ำ 1 ปี ${bp(x.from_low_bp)}</div>`;
+  const g = C.ccc_bb_gap, a = C.aaa_yield;
+  document.getElementById("cchips").innerHTML = ["HY", ...CQ].filter(k => C.spreads[k]).map(k => chip(k, C.spreads[k])).join("") +
+    (g ? `<div><b>${g.now_bp}bp</b>CCC − BB · เดือน ${bp(g.chg_21d_bp)}</div>` : "") +
+    (a ? `<div><b>${a.last.toFixed(2)}%</b>AAA yield (อ้างอิง) · เดือน ${bp(a.chg_21d_bp)}</div>` : "");
+  document.getElementById("crkey").innerHTML = `<span style="--c:var(--lag)">HY spread (แกนขวา กลับหัว: ลง = หุ้นกู้กังวลขึ้น)</span><span style="--c:var(--mute)">S&amp;P 500 (SPY)</span>`;
+  document.getElementById("cqkey").innerHTML = CQ.filter(k => C.history?.[k]).map(k => `<span style="--c:var(${CC[k]})">${k}</span>`).join("") +
+    `<span style="--c:transparent">แกน log · bp เหนือพันธบัตรรัฐบาล · FRED (ICE BofA) ช้ากว่า 1 วัน</span>`;
+  drawCredit(); drawQuality();
+}
+
+function months(x0, x1, W, X, H) {
+  let h = ""; const ms = []; for (let d = new Date(x0); d <= x1; d.setMonth(d.getMonth() + 1)) { const t = new Date(d.getFullYear(), d.getMonth(), 1).getTime(); if (t >= x0) ms.push(t); }
+  ms.filter((_, i) => W < 520 ? i % 3 === 0 : i % 2 === 0).forEach(t => h += `<text x="${X(t)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${new Date(t).toLocaleDateString("th-TH", {month: "short"})}</text>`);
+  return h;
+}
+
+function drawCredit() {
+  const C = D?.credit, s = document.getElementById("crchart"); if (!C?.history?.HY?.length || !s.clientWidth) return;
+  const W = s.clientWidth, H = s.clientHeight, m = {l: 48, r: 48, t: 14, b: 28};
+  const hy = C.history.HY.filter(p => p[1] != null).map(([d, v]) => [Date.parse(d), v]);
+  const spy = (C.history.SPY || []).filter(p => p[1] != null).map(([d, v]) => [Date.parse(d), v]);
+  const xs = hy.concat(spy).map(p => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const X = x => m.l + (x - x0) / (x1 - x0 || 1) * (W - m.l - m.r);
+  let a0 = Math.min(...hy.map(p => p[1])), a1 = Math.max(...hy.map(p => p[1])); const pa = (a1 - a0) * .1 || 20; a0 -= pa; a1 += pa;
+  const YH = v => m.t + (v - a0) / (a1 - a0) * (H - m.t - m.b);                 // inverted: wider spread = lower
+  let h = niceTicks(a0, a1, 5).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${YH(v)}" y2="${YH(v)}" stroke="var(--line)"/><text x="${W - m.r + 6}" y="${YH(v) + 4}" font-size="12" fill="var(--lag)">${v.toFixed(0)}</text>`).join("");
+  if (spy.length) {
+    let b0 = Math.min(...spy.map(p => p[1])), b1 = Math.max(...spy.map(p => p[1])); const pb = (b1 - b0) * .1 || 1; b0 -= pb; b1 += pb;
+    const YS = v => m.t + (1 - (v - b0) / (b1 - b0)) * (H - m.t - m.b);
+    h += niceTicks(b0, b1, 5).map(v => `<text x="${m.l - 6}" y="${YS(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v.toFixed(0)}</text>`).join("");
+    h += `<path d="${spy.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${YS(y).toFixed(1)}`).join("")}" fill="none" stroke="var(--mute)" stroke-width="1.6"/>`;
+  }
+  h += `<path d="${hy.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${YH(y).toFixed(1)}`).join("")}" fill="none" stroke="var(--lag)" stroke-width="2.4"/>`;
+  h += months(x0, x1, W, X, H);
+  s.innerHTML = h;
+}
+
+function drawQuality() {
+  const C = D?.credit, s = document.getElementById("cqchart"); if (!C?.history || !s.clientWidth) return;
+  const W = s.clientWidth, H = s.clientHeight, m = {l: 44, r: 40, t: 14, b: 28};
+  const series = CQ.filter(k => C.history[k]?.length).map(k => [k, C.history[k].filter(p => p[1] > 0).map(([d, v]) => [Date.parse(d), v])]);
+  const all = series.flatMap(([, p]) => p); if (!all.length) return;
+  const x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0]));
+  const l0 = Math.log10(Math.min(...all.map(p => p[1])) * .85), l1 = Math.log10(Math.max(...all.map(p => p[1])) * 1.15);
+  const X = x => m.l + (x - x0) / (x1 - x0 || 1) * (W - m.l - m.r), Y = v => m.t + (1 - (Math.log10(v) - l0) / (l1 - l0)) * (H - m.t - m.b);
+  let h = [50, 100, 200, 300, 500, 1000, 2000].filter(v => Math.log10(v) >= l0 && Math.log10(v) <= l1)
+    .map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`).join("");
+  h += months(x0, x1, W, X, H);
+  series.forEach(([k, p]) => {
+    h += `<path d="${p.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join("")}" fill="none" stroke="var(${CC[k]})" stroke-width="1.8"/>`;
+    const [lx, ly] = p[p.length - 1]; h += `<text x="${X(lx) + 5}" y="${Y(ly) + 4}" font-size="12" font-weight="600" fill="var(${CC[k]})">${k}</text>`;
+  });
+  s.innerHTML = h;
+}
+
 function select(etf) { st.sel = st.sel === etf ? null : etf; drawRRG(); drawCycle(); list(); }
-function all() { header(); drawRRG(); drawCycle(); list(); table(); rates(); }
+function all() { header(); drawRRG(); drawCycle(); list(); table(); rates(); credit(); }
 
 document.getElementById("v-rrg").onclick = () => { st.view = "rrg"; setPressed(["v-rrg", "v-ret"], "v-rrg"); drawRRG(); };
 document.getElementById("v-ret").onclick = () => { st.view = "ret"; setPressed(["v-rrg", "v-ret"], "v-ret"); drawRRG(); };
@@ -359,8 +439,8 @@ document.getElementById("p-25").onclick = () => { st.len = 25; setPressed(["p-25
 document.getElementById("p-63").onclick = () => { st.len = 63; setPressed(["p-25", "p-63"], "p-63"); drawRRG(); };
 document.getElementById("s-1").onclick = () => { st.step = 1; setPressed(["s-1", "s-5"], "s-1"); drawRRG(); };
 document.getElementById("s-5").onclick = () => { st.step = 5; setPressed(["s-1", "s-5"], "s-5"); drawRRG(); };
-const ro = new ResizeObserver(() => { drawRRG(); drawCycle(); drawYields(); drawCurve(); });
-ro.observe(document.getElementById("fig")); ro.observe(document.getElementById("cfig")); ro.observe(document.getElementById("yfig")); ro.observe(document.getElementById("cfig2"));
+const ro = new ResizeObserver(() => { drawRRG(); drawCycle(); drawYields(); drawCurve(); drawCredit(); drawQuality(); });
+ro.observe(document.getElementById("fig")); ro.observe(document.getElementById("cfig")); ro.observe(document.getElementById("yfig")); ro.observe(document.getElementById("cfig2")); ro.observe(document.getElementById("crfig")); ro.observe(document.getElementById("cqfig"));
 const mq = matchMedia("(prefers-color-scheme: dark)"); mq.addEventListener?.("change", all);
 
 const boot = d => { D = d; all(); };

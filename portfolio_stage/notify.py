@@ -46,6 +46,13 @@ def build_message(meta: dict, alerts: list[tuple[str, str]], rows: dict, vres: d
         rl = []
     if rl:
         head += [""] + rl
+    try:
+        from .credit import summary_lines as credit_lines
+        cl = credit_lines(meta.get("credit") or {})
+    except Exception:
+        cl = []
+    if cl:
+        head += ([] if rl else [""]) + cl
     miss = meta.get("missing_tickers") or {}
     if miss:
         head.append(f"⚠️ ไม่มีข้อมูล {len(miss)} ตัว ({html.escape(', '.join(miss))}) — ยอดรวมและการวิเคราะห์ไม่ครบ")
