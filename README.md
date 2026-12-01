@@ -255,8 +255,9 @@ No secret → alerts look exactly as before.
 Second intraday entry, on the **momentum list** instead of the gappers. Before the open,
 `.github/workflows/momentum.yml` runs the whole-market momentum scan (same rules as the PC's
 `portfolio_stage momentum`) and saves every *strong* stock (with or without a daily setup) to
-`watchlists/momentum_YYYY-MM-DD.json` (market data only). Every Scanner B run (5-min alert checks
-10:00–11:30 ET and the 30-min cycles until 14:35) also checks these stocks:
+`watchlists/momentum_YYYY-MM-DD.json` (market data only). The 5-min `--alert` run checks these stocks
+09:50–15:40 ET (full Scanner B + ข้อ A 10:00–11:30, ข้อ A only before and after; cron-job.org must trigger
+the alerts workflow every 5 min over that range), and the 30-min cycles check them too:
 
 1. support = daily EMA9, EMA21 and the first-retest level, each only if yesterday closed above it
 2. a 5-minute bar's low comes within 0.3×ATR14 of the level (may dip 0.5×ATR under it)

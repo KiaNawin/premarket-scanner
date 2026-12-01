@@ -42,6 +42,7 @@ B_END = dt.time(15, 0)                              # Scanner B runs until 15:00
 B_DELAY = dt.timedelta(minutes=5)
 ALERT_START, ALERT_END = dt.time(10, 0), dt.time(11, 30)   # fast 5-min Scanner B checks (--alert)
 PB_START = dt.time(9, 50)                                   # ข้อ A pullback checks start (first signal bar ends 09:45)
+PB_END = dt.time(15, 40)                                    # last ข้อ A check (last signal bar ends 15:30, config end_et)
 STEP = dt.timedelta(minutes=30)
 
 # NYSE calendar (NYSE Group announcement of 2025-12-23; update yearly: nyse.com/markets/hours-calendars)
@@ -237,6 +238,23 @@ def _results_by_ticker(path: str | None) -> dict[str, dict]:
         return {}
 
 
+def pullback_end(d: dt.date) -> dt.time:
+    """Last 5-min ข้อ A check: 15:40 ET, or 10 min after the close on early-close days."""
+    close = dt.datetime.combine(d, market_close(d)) + dt.timedelta(minutes=10)
+    return min(PB_END, close.time())
+
+
+def run_pullback_only(now: dt.datetime, args) -> int:
+    """5-min check outside the Scanner B alert window: ข้อ A pullbacks only (no Scanner A refresh).
+    Same one-message-per-stock-per-day rule as the full alert check."""
+    day = now.date()
+    pb = check_pullbacks(day, now)
+    sent = send_new_alerts(None, day, args, pb)
+    n = sum(1 for r in (pb or {}).get("evaluated", []) if r.get("signal"))
+    print(f"Pullback check {now:%H:%M} ET: {n} signals today, {len(sent)} new.")
+    return 0
+
+
 def run_alert(now: dt.datetime, args) -> int:
     """Fast check every 5 min: refresh Scanner A (no news), run Scanner B, alert only on NEW signals.
 
@@ -426,7 +444,7 @@ def main() -> int:
     mode.add_argument("--eod", action="store_true",
                       help="After the close: score today's alerts, update history/trades.csv, send daily summary")
     mode.add_argument("--alert", action="store_true",
-                      help="Fast Scanner B check (10:00–11:30 ET); Telegram only for NEW valid entries")
+                      help="5-min check: Scanner B + ข้อ A 10:00–11:30 ET, ข้อ A only 09:50–10:00 and 11:30–15:40; Telegram only for NEW entries")
     ap.add_argument("--dry-run", action="store_true", help="Print the Telegram message instead of sending")
     ap.add_argument("--tickers", help="Limit Scanner A to these tickers (testing)")
     ap.add_argument("--scan-dir", default="scans")
@@ -436,7 +454,7 @@ def main() -> int:
     ap.add_argument("--date", help="--eod: score this date (YYYY-MM-DD) instead of today")
     ap.add_argument("--no-refresh", action="store_true",
                     help="--alert: don't re-run Scanner A, just re-check the last 30-min report's tickers")
-    ap.add_argument("--force", action="store_true", help="--alert: run even outside 10:00–11:30 ET / non-trading days")
+    ap.add_argument("--force", action="store_true", help="--alert: run the full check even outside 10:00–11:30 ET / non-trading days")
     ap.add_argument("--state-file", default=os.path.join("state", "last_slot.txt"),
                     help="Remembers the last completed slot so repeated triggers don't send twice")
     args = ap.parse_args()
@@ -484,9 +502,13 @@ def main() -> int:
             if not is_trading_day(now.date()):
                 print(f"{now.date()} is not a US trading day — nothing to do.")
                 return 0
-            if not (ALERT_START <= now.time() <= ALERT_END):
-                print(f"{now:%H:%M} ET is outside the {ALERT_START:%H:%M}–{ALERT_END:%H:%M} alert window — nothing to do.")
-                return 0
+            t = now.time()
+            if ALERT_START <= t <= ALERT_END:
+                return run_alert(now, args)
+            if PB_START <= t <= pullback_end(now.date()):          # before 10:00 and after 11:30: ข้อ A only
+                return run_pullback_only(now, args)
+            print(f"{now:%H:%M} ET is outside the {PB_START:%H:%M}–{pullback_end(now.date()):%H:%M} alert window — nothing to do.")
+            return 0
         return run_alert(now, args)
 
     if args.once:

@@ -164,5 +164,31 @@ class Dedup(unittest.TestCase):
             self.assertEqual(sent, [])
 
 
+class AlertWindow(unittest.TestCase):
+    """--alert: full check 10:00–11:30, ข้อ A only 09:50–10:00 and 11:30–15:40 (13:10 on early-close days)."""
+
+    def route(self, day, hm):
+        now = dt.datetime.combine(day, dt.time.fromisoformat(hm), ET)
+        calls = []
+        with mock.patch.object(run_cycle, "run_alert", side_effect=lambda n, a: calls.append("full") or 0), \
+             mock.patch.object(run_cycle, "run_pullback_only", side_effect=lambda n, a: calls.append("pb") or 0), \
+             mock.patch.object(run_cycle.dt, "datetime", wraps=dt.datetime) as m, \
+             mock.patch.object(sys, "argv", ["run_cycle.py", "--alert"]):
+            m.now.return_value = now
+            run_cycle.main()
+        return calls[0] if calls else None
+
+    def test_routes(self):
+        d = dt.date(2026, 12, 2)
+        self.assertEqual(self.route(d, "09:40"), None)
+        self.assertEqual(self.route(d, "09:55"), "pb")
+        self.assertEqual(self.route(d, "10:30"), "full")
+        self.assertEqual(self.route(d, "13:05"), "pb")
+        self.assertEqual(self.route(d, "15:35"), "pb")
+        self.assertEqual(self.route(d, "15:50"), None)
+        self.assertEqual(self.route(dt.date(2026, 12, 24), "13:20"), None)     # early close 13:00
+        self.assertEqual(self.route(dt.date(2026, 12, 24), "12:55"), "pb")
+
+
 if __name__ == "__main__":
     unittest.main()
