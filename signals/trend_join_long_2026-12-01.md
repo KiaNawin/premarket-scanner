@@ -1,11 +1,10 @@
 **Trend-join Long — 2026-12-01**
-3 valid entries out of 31 pre-market gappers (generated 2026-12-01 11:35:40 EST)
+2 valid entries out of 31 pre-market gappers (generated 2026-12-01 12:06:21 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| CCL | 10:10 | $29.66 | +4.59% | Royal Caribbean's 100-plus destination projects and Asia-Pacific expansion could strengthen itinerary appeal as 2027 bookings advance at record rates. |
-| COMP | 10:52 | $10.96 | +5.13% | US stocks crept higher in premarket trading on Tuesday ahead of economic data and Nvidia CEO Jensen Huang's questioning by lawmakers. |
-| COGT | 11:15 | $38.90 | +3.11% | Cogent Biosciences (NASDAQ:COGT) said the U.S. |
+| CCL | 10:10 | $29.66 | +4.35% | Royal Caribbean's 100-plus destination projects and Asia-Pacific expansion could strengthen itinerary appeal as 2027 bookings advance at record rates. |
+| COMP | 10:52 | $10.96 | +5.65% | There's good reason to take SpaceX's latest ambitions seriously. |
 
 Not triggered:
 - ACHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -28,11 +27,12 @@ Not triggered:
 - BMNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BULL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CBRS: SHORT_HISTORY — Only 138 trading days of history (< 200 needed for SMA200)
+- CDE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CELH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CIFR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - COHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - COIN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CORZ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- CRCL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FANG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
