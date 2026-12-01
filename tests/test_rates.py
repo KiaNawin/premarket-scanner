@@ -70,5 +70,32 @@ class Rates(unittest.TestCase):
         self.assertIn("<b>10Y</b> ขึ้นเหนือ", msg)
 
 
+class TwoYear(unittest.TestCase):
+    CSV = ('Date,"1 Mo","3 Mo","2 Yr","10 Yr"\n12/01/2026,4.30,4.21,4.62,5.05\n'
+           '11/28/2026,4.29,4.20,4.55,4.92\n11/26/2026,4.28,,4.50,4.90\n')
+
+    def test_parse_treasury(self):
+        s = RT.parse_treasury(self.CSV, "2 Yr")
+        self.assertEqual(list(s.values), [4.50, 4.55, 4.62])
+        self.assertEqual(s.index[-1].strftime("%Y-%m-%d"), "2026-12-01")
+
+    def test_fallback_order(self):
+        from unittest import mock
+        good = pd.Series(np.full(300, 4.6), index=IDX)
+        with mock.patch.object(RT, "fetch_treasury", side_effect=TimeoutError), \
+             mock.patch.object(RT, "fetch_fred", return_value=good), \
+             mock.patch("portfolio_stage.data._download", return_value={}):
+            out, err = RT.fetch()
+        self.assertIn("2Y", out)
+        self.assertIn("ใช้ FRED", err["2Y"])
+        with mock.patch.object(RT, "fetch_treasury", side_effect=TimeoutError), \
+             mock.patch.object(RT, "fetch_fred", side_effect=TimeoutError), \
+             mock.patch.object(RT, "_yahoo_one", return_value=None), \
+             mock.patch("portfolio_stage.data._download", return_value={}):
+            out, err = RT.fetch()
+        self.assertNotIn("2Y", out)
+        self.assertIn("Treasury TimeoutError", err["2Y"])
+
+
 if __name__ == "__main__":
     unittest.main()

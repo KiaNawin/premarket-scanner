@@ -3,7 +3,8 @@ US Treasury yields — how fast and how high yields are moving, for the morning 
 
 Tenors (daily closes):
   3M  ^IRX   (Yahoo, 13-week bill)      5Y  ^FVX   (Yahoo)
-  2Y  DGS2   (FRED CSV, no key; a day behind)   10Y ^TNX (Yahoo)   30Y ^TYX (Yahoo)
+  2Y  treasury.gov daily par yield curve -> FRED DGS2 -> Yahoo 2YY=F (first that answers)
+  10Y ^TNX (Yahoo)   30Y ^TYX (Yahoo)
 Per tenor: last level, change in basis points over 1 / 5 / 21 trading days, 52-week high/low and where today sits.
 Curve: 10Y − 2Y and 10Y − 3M now, 1 month ago, 1 year ago (inverted = below 0).
 Alerts (config `rates`), only for what is NEW since the previous run:
@@ -24,6 +25,10 @@ YAHOO = {"3M": "^IRX", "5Y": "^FVX", "10Y": "^TNX", "30Y": "^TYX"}
 FRED = {"2Y": "DGS2"}
 ORDER = ["3M", "2Y", "5Y", "10Y", "30Y"]
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+TREASURY_URL = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+                "{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv")
+TREASURY_COL = {"2Y": "2 Yr"}
+YAHOO_FALLBACK = {"2Y": "2YY=F"}                    # CBOT 2-year yield futures, last resort
 
 
 def r(x, n=2):
@@ -35,7 +40,29 @@ def r(x, n=2):
 
 
 # ----------------------------------------------------------------------------- data
-def fetch_fred(sid: str, timeout: int = 20) -> pd.Series | None:
+def parse_treasury(text: str, col: str) -> pd.Series:
+    """Treasury daily par yield curve CSV -> series for one column (e.g. "2 Yr")."""
+    df = pd.read_csv(io.StringIO(text))
+    s = pd.to_numeric(df[col], errors="coerce")
+    s.index = pd.to_datetime(df["Date"], format="%m/%d/%Y", errors="coerce")
+    return s[s.index.notna()].dropna().sort_index()
+
+
+def fetch_treasury(col: str, years: int = 2, timeout: int = 40) -> pd.Series:
+    """Official daily closes from treasury.gov (same day, after ~18:00 ET)."""
+    import datetime as _dt
+    import requests
+    this = _dt.date.today().year
+    parts = []
+    for y in range(this - years + 1, this + 1):
+        resp = requests.get(TREASURY_URL.format(year=y), timeout=timeout, headers={"User-Agent": "Mozilla/5.0"})
+        resp.raise_for_status()
+        parts.append(parse_treasury(resp.text, col))
+    s = pd.concat(parts).sort_index()
+    return s[~s.index.duplicated(keep="last")]
+
+
+def fetch_fred(sid: str, timeout: int = 40) -> pd.Series | None:
     import requests
     resp = requests.get(FRED_URL.format(sid=sid), timeout=timeout, headers={"User-Agent": "Mozilla/5.0"})
     resp.raise_for_status()
@@ -63,14 +90,33 @@ def fetch(period: str = "2y") -> tuple[dict[str, pd.Series], dict[str, str]]:
             out[tenor] = s
     except Exception as e:
         errors["yahoo"] = f"{type(e).__name__}: {e}"
-    for tenor, sid in FRED.items():
-        try:
-            s = fetch_fred(sid)
-            if s is not None and len(s):
-                out[tenor] = s[s.index >= s.index[-1] - pd.Timedelta(days=760)]
-        except Exception as e:
-            errors[tenor] = f"FRED {type(e).__name__}"
+    for tenor, sid in FRED.items():                  # 2Y: treasury.gov -> FRED -> Yahoo futures
+        tried = []
+        for name, get in (("Treasury", lambda: fetch_treasury(TREASURY_COL[tenor])),
+                          ("FRED", lambda: fetch_fred(sid)),
+                          ("Yahoo", lambda: _yahoo_one(YAHOO_FALLBACK[tenor], period))):
+            try:
+                s = get()
+                if s is not None and len(s) > 30:
+                    out[tenor] = s[s.index >= s.index[-1] - pd.Timedelta(days=760)]
+                    if tried:
+                        errors[tenor] = f"ใช้ {name} ({'; '.join(tried)})"
+                    break
+                tried.append(f"{name} ว่าง")
+            except Exception as e:
+                tried.append(f"{name} {type(e).__name__}")
+        else:
+            errors[tenor] = "; ".join(tried)
     return out, errors
+
+
+def _yahoo_one(sym: str, period: str) -> pd.Series | None:
+    from . import data as D
+    df = D._download([sym], period).get(sym)
+    if df is None or df.empty:
+        return None
+    s = df["Close"].dropna()
+    return s / 10 if len(s) and s.median() > 20 else s
 
 
 # ----------------------------------------------------------------------------- analysis (pure)
