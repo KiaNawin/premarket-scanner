@@ -27,11 +27,11 @@ import pandas as pd
 
 from . import analysis as A
 
-LABELS = {"falling": "Falling — wait (selling not exhausted / new lows)",
-          "base": "Base (Stage 1) — start accumulating",
-          "breakout": "Breakout + higher low — add",
-          "stage2": "Stage 2 — full position",
-          "shallow": "Shallow pullback — not a deep decline, nothing to rebuild"}
+LABELS = {"falling": "ยังลง — รอก่อน (แรงขายยังไม่หมด / ทำจุดต่ำใหม่)",
+          "base": "ทำฐาน (Stage 1) — เริ่มสะสม",
+          "breakout": "ทะลุฐาน + ยก low — เติม",
+          "stage2": "Stage 2 — ถือเต็มขนาด",
+          "shallow": "ย่อตื้น — ไม่ได้ลงลึก ไม่ต้องสะสมใหม่"}
 
 
 def weekly_ohlc(df: pd.DataFrame, through: dt.date) -> pd.DataFrame:
@@ -123,14 +123,14 @@ def evaluate(df: pd.DataFrame, fri: dt.date, stage: int | None, cfg: dict) -> tu
     out["state"], out["label"] = state, LABELS[state]
     why = []
     if bo_week is not None and state != "breakout" and state != "stage2":
-        why.append(f"breakout of {out['breakout_week']} failed: back inside the base")
+        why.append(f"ทะลุฐานสัปดาห์ {out['breakout_week']} ไม่สำเร็จ: กลับเข้าฐาน")
     if state == "falling":
         if out["weeks_since_low"] < ac["min_base_weeks"]:
-            why.append(f"new low {out['weeks_since_low']} week(s) ago")
+            why.append(f"ทำจุดต่ำใหม่เมื่อ {out['weeks_since_low']} สัปดาห์ก่อน")
         if not exhausted:
-            why.append(f"weekly RSI hasn't been below {ac['oversold_rsi']} (min {out['rsi_w_min']})")
+            why.append(f"RSI รายสัปดาห์ยังไม่เคยต่ำกว่า {ac['oversold_rsi']} (ต่ำสุด {out['rsi_w_min']})")
         if (out.get("base_width_pct") or 0) > ac["max_base_width_pct"]:
-            why.append(f"range {out['base_width_pct']:.0f}% still too wide")
+            why.append(f"กรอบราคา {out['base_width_pct']:.0f}% ยังกว้างเกิน")
     out["why"] = "; ".join(why) or None
     return out, None
 
@@ -141,9 +141,9 @@ def alert_text(t: str, new: dict, old: dict | None) -> str | None:
         return None
     extra = []
     if new.get("ema200w"):
-        extra.append(f"{new['dist_ema200w_pct']:+.0f}% vs weekly EMA200 ${new['ema200w']:,.2f}")
+        extra.append(f"{new['dist_ema200w_pct']:+.0f}% จาก EMA200 รายสัปดาห์ ${new['ema200w']:,.2f}")
     if new.get("rsi_w") is not None:
-        extra.append(f"weekly RSI {new['rsi_w']:.0f}")
+        extra.append(f"RSI รายสัปดาห์ {new['rsi_w']:.0f}")
     return f"**{t}** {old['state']} → **{new['state']}**: {LABELS[new['state']]}" + (f" ({', '.join(extra)})" if extra else "")
 
 
@@ -151,23 +151,23 @@ def add_gate(stage: int | None, acc: dict | None) -> dict:
     """Weekly view decides WHETHER adding is allowed; daily signals (first_retest / base_tight) only say WHEN."""
     state = (acc or {}).get("state")
     if stage == 2:
-        return {"allowed": True, "by": "weekly Stage 2", "reason": None}
+        return {"allowed": True, "by": "Stage 2 รายสัปดาห์", "reason": None}
     if state == "breakout":
-        return {"allowed": True, "by": "accumulate: breakout + higher low", "reason": None}
+        return {"allowed": True, "by": "สะสม: ทะลุฐาน + ยก low", "reason": None}
     if state == "base":
-        return {"allowed": True, "by": "accumulate: base (Stage 1) — small adds only", "reason": None}
+        return {"allowed": True, "by": "สะสม: ทำฐาน (Stage 1) — เติมทีละน้อย", "reason": None}
     if state == "falling":
-        reason = "weekly: still falling — " + ((acc or {}).get("why") or "wait for a base")
+        reason = "รายสัปดาห์: ยังลงอยู่ — " + ((acc or {}).get("why") or "รอให้ทำฐาน")
     elif stage == 3:
-        reason = "weekly Stage 3 (topping) — don't add"
+        reason = "Stage 3 รายสัปดาห์ (ทำยอด) — ไม่เติม"
     elif stage == 4:
-        reason = "weekly Stage 4 (declining) — wait for a base"
+        reason = "Stage 4 รายสัปดาห์ (ขาลง) — รอให้ทำฐาน"
     elif stage == 1:
-        reason = "weekly Stage 1 not confirmed as a base yet"
+        reason = "Stage 1 รายสัปดาห์ ยังไม่ยืนยันว่าเป็นฐาน"
     elif stage is None and state is None:
-        reason = "not enough weekly data"
+        reason = "ข้อมูลรายสัปดาห์ไม่พอ"
     else:
-        reason = f"weekly Stage {stage}, accumulate {state}"
+        reason = f"Stage {stage} รายสัปดาห์, สะสม: {state}"
     return {"allowed": False, "by": None, "reason": reason}
 
 

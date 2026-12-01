@@ -25,6 +25,11 @@ ALERT_ICONS = {"Stop broken": "🔴", "Stage change": "🔄", "Accumulation": "�
                "Missing data": "❓", "Portfolio data": "📝"}
 
 
+ALERT_TH = {"Stop broken": "หลุด stop", "Stage change": "เปลี่ยน Stage", "Accumulation": "ตัวช่วยสะสม", "Gap": "Gap",
+            "Earnings this week": "งบสัปดาห์นี้", "Big news this week": "ข่าวใหญ่สัปดาห์นี้", "Weights": "น้ำหนักพอร์ต",
+            "Support/resistance": "แนวรับ/แนวต้าน", "Missing data": "ข้อมูลขาด", "Portfolio data": "ข้อมูลพอร์ต"}
+
+
 def grouped_alerts(alerts: list[tuple[str, str]]) -> list[tuple[str, list[str]]]:
     sections: dict[str, list[str]] = {}
     for kind, text in alerts:
@@ -163,11 +168,11 @@ def write_outputs(out_dir: str, meta: dict, rows: dict, alerts: list[tuple[str, 
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L))
 
-    A = [f"# Alerts — {meta['as_of']}", ""]
+    A = [f"# แจ้งเตือนพอร์ต — {meta['as_of']}", ""]
     if not alerts:
-        A.append("Nothing to check today.")
+        A.append("วันนี้ไม่มีอะไรต้องเช็ก")
     else:
         for kind, items in grouped_alerts(alerts):
-            A += [f"## {kind}", *[f"- {x}" for x in items], ""]
+            A += [f"## {ALERT_ICONS.get(kind, '')} {ALERT_TH.get(kind, kind)}".replace("##  ", "## "), *[f"- {x}" for x in items], ""]
     with open(os.path.join(out_dir, "alerts.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(A) + "\n")

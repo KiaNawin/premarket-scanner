@@ -92,16 +92,19 @@ def build(prices: dict, spy_daily, fri, rows: dict, sector_by_ticker: dict, cfg:
             "other_weight_pct": A.r2(weights.get("other", 0) / total * 100) if total else None}
 
 
-def telegram_text(sec: dict) -> str:
+def telegram_text(sec: dict, site_url: str | None = None) -> str:
     import html
     icons = {"Leading": "🟢", "Improving": "🔵", "Weakening": "🟡", "Lagging": "🔴", None: "⚪"}
-    lines = [f"<b>🧭 Sector rotation — week ending {sec['week_ending']}</b>",
-             "<i>vs SPY · 4w / 13w excess return · your weight</i>", ""]
+    th = {"Leading": "นำตลาด", "Improving": "กำลังฟื้น", "Weakening": "อ่อนแรง", "Lagging": "ตามหลัง"}
+    lines = [f"<b>🧭 Sector rotation — สัปดาห์ที่จบ {sec['week_ending']}</b>",
+             "<i>เทียบ SPY · ผลตอบแทนส่วนเกิน 4 / 13 สัปดาห์ · น้ำหนักในพอร์ต</i>", ""]
     for r in sec["rows"]:
-        moved = (f" (was {r['quadrant_4w_ago']})" if r.get("quadrant_4w_ago") and r["quadrant_4w_ago"] != r.get("quadrant")
+        moved = (f" (เดิม {th.get(r['quadrant_4w_ago'], r['quadrant_4w_ago'])})" if r.get("quadrant_4w_ago") and r["quadrant_4w_ago"] != r.get("quadrant")
                  else "")
         f = lambda x: "—" if x is None else f"{x:+.1f}"
-        w = f" · you {r['portfolio_weight_pct']:.0f}%" if r.get("portfolio_weight_pct") else ""
+        w = f" · พอร์ต {r['portfolio_weight_pct']:.0f}%" if r.get("portfolio_weight_pct") else ""
         lines.append(f"{icons.get(r.get('quadrant'))} <b>{html.escape(r['etf'])}</b> {html.escape(r['name'])}: "
-                     f"{r.get('quadrant') or '—'}{moved} · {f(r.get('ret_4w'))} / {f(r.get('ret_13w'))}{w}")
+                     f"{th.get(r.get('quadrant'), '—')}{moved} · {f(r.get('ret_4w'))} / {f(r.get('ret_13w'))}{w}")
+    if site_url:
+        lines += ["", f'<a href="{html.escape(site_url, quote=True)}">ดูกราฟ sector rotation รายวัน</a>']
     return "\n".join(lines)

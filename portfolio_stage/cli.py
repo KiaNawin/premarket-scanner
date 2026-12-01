@@ -258,7 +258,7 @@ def cmd_run(args, cfg) -> int:
         r["history_label"] = f"history {n}d" if n < 200 else None
         lag = int(__import__("numpy").busday_count(df.index[-1].date(), as_of))
         if lag > cfg["data"]["stale_days"]:
-            r["stale"] = f"last bar {df.index[-1].date()} ({lag} trading days old)"
+            r["stale"] = f"แท่งล่าสุด {df.index[-1].date()} (เก่า {lag} วันทำการ)"
         w = A.weekly_closes(df["Close"], fri)
         st = A.compute_stage(w, cfg)
         rs, rs_note = A.mansfield_rs(w, spy_w, cfg) if spy_w is not None else (None, f"benchmark {bench} missing")
@@ -524,7 +524,7 @@ def cmd_run(args, cfg) -> int:
                 with open(sent_path, encoding="utf-8") as f:
                     last_sent = f.read().strip()
             if sec.get("rows") and sec["week_ending"] != last_sent:          # once per week
-                if N.send(SC.telegram_text(sec), silent=tcfg.get("silent", False)):
+                if N.send(SC.telegram_text(sec, cfg["sectors"].get("site_url")), silent=tcfg.get("silent", False)):
                     os.makedirs(os.path.dirname(sent_path), exist_ok=True)
                     with open(sent_path, "w", encoding="utf-8") as f:
                         f.write(sec["week_ending"])
@@ -552,10 +552,14 @@ def cmd_momentum(args, cfg) -> int:
     return 1 if res["error"] else 0
 
 
+TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
+WHEN_TH = {"before open": "ก่อนตลาดเปิด", "after close": "หลังตลาดปิด", "time TBD": "ยังไม่ระบุเวลา"}
+
+
 def short_date(iso: str | None) -> str:
     try:
         d = dt.date.fromisoformat(iso)
-        return f"{d:%b} {d.day}"
+        return f"{d.day} {TH_MONTHS[d.month - 1]}"
     except (TypeError, ValueError):
         return ""
 
@@ -598,29 +602,29 @@ def level_events(r: dict, old: dict, cfg: dict) -> list[str]:
     if op is not None:
         s1, r1, tp = olv.get("S1"), olv.get("R1"), olv.get("TP1")
         if s1 is not None and op >= s1 > p:
-            nxt = f" → next support S1 {_px(lv['S1'])}" if lv.get("S1") else " → no support below"
-            out.append(f"broke support S1 {_px(s1)} (now {_px(p)}){nxt}")
+            nxt = f" → แนวรับถัดไป S1 {_px(lv['S1'])}" if lv.get("S1") else " → ไม่มีแนวรับด้านล่าง"
+            out.append(f"หลุดแนวรับ S1 {_px(s1)} (ตอนนี้ {_px(p)}){nxt}")
             crossed.add("S1")
         if r1 is not None and op <= r1 < p:
             nxt = lv.get("R1") or lv.get("TP1")
             hit_tp = tp is not None and tp == r1
-            out.append(f"broke out above R1 {_px(r1)}{' = TP1' if hit_tp else ''} (now {_px(p)})"
-                       + (f" → next {_px(nxt)}" if nxt else ""))
+            out.append(f"ทะลุแนวต้าน R1 {_px(r1)}{' = TP1' if hit_tp else ''} (ตอนนี้ {_px(p)})"
+                       + (f" → ถัดไป {_px(nxt)}" if nxt else ""))
             crossed.add("R1")
             if hit_tp:
                 crossed.add("TP1")
         if tp is not None and "TP1" not in crossed and op < tp <= p:
-            out.append(f"reached target TP1 {_px(tp)} (now {_px(p)}) — consider taking profit / raising the stop")
+            out.append(f"ถึงเป้า TP1 {_px(tp)} (ตอนนี้ {_px(p)}) — พิจารณาขายทำกำไร / เลื่อน stop ขึ้น")
             crossed.add("TP1")
 
     def near(px, lvl, atr):
         return None not in (px, lvl, atr) and atr > 0 and abs(px - lvl) <= k * atr
 
-    for key, word in (("S1", "support"), ("R1", "resistance")):
+    for key, word in (("S1", "แนวรับ"), ("R1", "แนวต้าน")):
         lvl = lv.get(key)
         if key in crossed or not near(p, lvl, a) or near(op, olv.get(key), oa):
             continue
-        out.append(f"approaching {word} {key} {_px(lvl)} — {abs(p - lvl) / p * 100:.1f}% away "
+        out.append(f"ใกล้{word} {key} {_px(lvl)} — ห่าง {abs(p - lvl) / p * 100:.1f}% "
                    f"({abs(p - lvl) / a:.1f}×ATR)")
     return out
 
@@ -632,54 +636,54 @@ def build_alerts(rows, held, meta, missing, cfg, prev, as_of: dt.date | None = N
     prev_date, prev_rows = prev
     out = []
     for t, why in missing.items():
-        out.append(("Missing data", f"**{t}** no price data — {why}"))
+        out.append(("Missing data", f"**{t}** ไม่มีข้อมูลราคา — {why}"))
     for t, p in held.items():
         for w in p.warnings:
             out.append(("Portfolio data", f"**{t}** {w}"))
         m = meta.get(t, {})
         if not m.get("group") or m.get("quality") not in cfg["qualities"] or m.get("group") not in cfg["groups"]:
-            out.append(("Portfolio data", f"**{t}** group/quality missing or invalid in meta.csv "
+            out.append(("Portfolio data", f"**{t}** group/quality ใน meta.csv ว่างหรือไม่ถูกต้อง "
                                           f"(group={m.get('group') or '-'}, quality={m.get('quality') or '-'})"))
     for t, r in rows.items():
         p = r.get("p")
         if r.get("stale"):
-            out.append(("Missing data", f"**{t}** stale data: {r['stale']}"))
+            out.append(("Missing data", f"**{t}** ข้อมูลเก่า: {r['stale']}"))
         old = (prev_rows or {}).get(t) or {}
         if old.get("stage") is not None and r.get("stage") is not None and old["stage"] != r["stage"]:
-            out.append(("Stage change", f"**{t}** S{old['stage']} → S{r['stage']} (vs {prev_date})"))
+            out.append(("Stage change", f"**{t}** S{old['stage']} → S{r['stage']} (เทียบ {prev_date})"))
         stop_hit = p is not None and old.get("stop") is not None and p < old["stop"]
         if stop_hit:
-            out.append(("Stop broken", f"**{t}** ${p:,.2f} below last stop ${old['stop']:,.2f}"))
+            out.append(("Stop broken", f"**{t}** ${p:,.2f} ต่ำกว่า stop เดิม ${old['stop']:,.2f}"))
         from .accumulate import alert_text
         acc_line = alert_text(t, r.get("accumulate") or {}, old.get("accumulate"))
         if acc_line:
             out.append(("Accumulation", acc_line))
         out += [("Support/resistance", f"**{t}** {x}") for x in level_events(r, old, cfg)
-                if not (stop_hit and x.startswith("broke support"))]          # the stop line already says it
+                if not (stop_hit and x.startswith("หลุดแนวรับ"))]          # the stop line already says it
         mkt = spy_gap or 0.0
         if r.get("gap_pct") is not None and abs(r["gap_pct"] - mkt) >= ac["gap_pct"]:
             if r.get("gap_basis") == "open":
-                day = f", closed {r['day_change_pct']:+.1f}%" if r.get("day_change_pct") is not None else ""
-                out.append(("Gap", f"**{t}** gapped {r['gap_pct']:+.1f}% at the open (SPY {mkt:+.1f}%{day})"))
+                day = f", ปิด {r['day_change_pct']:+.1f}%" if r.get("day_change_pct") is not None else ""
+                out.append(("Gap", f"**{t}** gap {r['gap_pct']:+.1f}% ตอนเปิด (SPY {mkt:+.1f}%{day})"))
             else:
-                out.append(("Gap", f"**{t}** {r['gap_pct']:+.1f}% pre-market vs previous close"))
+                out.append(("Gap", f"**{t}** {r['gap_pct']:+.1f}% ก่อนตลาดเปิด เทียบราคาปิดเมื่อวาน"))
         ev = r.get("events") or {}
         old_ev = old.get("events") or {}
         old_up = {e.get("date") for e in old_ev.get("earnings", []) if not e.get("reported")}
         old_done = {e.get("date") for e in old_ev.get("earnings", []) if e.get("reported")}
         for e in ev.get("earnings", []):
-            when = f" ({e['when']})" if e.get("when") else ""
+            when = f" ({WHEN_TH.get(e['when'], e['when'])})" if e.get("when") else ""
             if not new_earnings_event(e, old_up, old_done, as_of):
                 continue
             if e.get("reported"):
                 eps = ""
                 if e.get("eps_actual") is not None:
-                    eps = f" · EPS {e['eps_actual']:g}" + (f" vs {e['eps_est']:g} est" if e.get("eps_est") is not None else "") \
+                    eps = f" · EPS {e['eps_actual']:g}" + (f" vs คาด {e['eps_est']:g}" if e.get("eps_est") is not None else "") \
                           + (f" ({e['surprise_pct']:+.1f}%)" if e.get("surprise_pct") is not None else "")
-                out.append(("Earnings this week", f"**{t}** reported {short_date(e['date'])}{when}{eps}"))
+                out.append(("Earnings this week", f"**{t}** ประกาศงบแล้ว {short_date(e['date'])}{when}{eps}"))
             else:
-                est = f" · est EPS {e['eps_est']:g}" if e.get("eps_est") is not None else ""
-                out.append(("Earnings this week", f"**{t}** reports {short_date(e['date'])}{when}{est}"))
+                est = f" · คาด EPS {e['eps_est']:g}" if e.get("eps_est") is not None else ""
+                out.append(("Earnings this week", f"**{t}** ประกาศงบ {short_date(e['date'])}{when}{est}"))
         seen = {news_key(n) for n in old_ev.get("news", [])}
         for n in ev.get("news", []):
             if news_key(n) in seen:                       # already sent in the previous run
@@ -692,15 +696,15 @@ def build_alerts(rows, held, meta, missing, cfg, prev, as_of: dt.date | None = N
         flagged_before = omv is not None and abs(omv) >= cfg["events"]["move_pct"] and not old_ev.get("news") \
             and (omv > 0) == ((mv or 0) > 0)
         if mv is not None and abs(mv) >= cfg["events"]["move_pct"] and not ev.get("news") and not flagged_before:
-            out.append(("Big news this week", f"**{t}** {mv:+.1f}% in 5 days — no matching news found"))
+            out.append(("Big news this week", f"**{t}** {mv:+.1f}% ใน 5 วัน — ไม่เจอข่าวที่เกี่ยวข้อง"))
         for e in ev.get("errors", []):
-            out.append(("Missing data", f"**{t}** news/earnings: {e}"))
+            out.append(("Missing data", f"**{t}** ดึงข่าว/งบไม่ได้: {e}"))
         if r.get("weight_pct") and r["weight_pct"] > ac["max_weight_pct"]:
-            out.append(("Weights", f"**{t}** {r['weight_pct']:.1f}% (over {ac['max_weight_pct']:g}%)"))
+            out.append(("Weights", f"**{t}** {r['weight_pct']:.1f}% (เกิน {ac['max_weight_pct']:g}%)"))
     c_total = sum(r.get("weight_pct") or 0 for r in rows.values() if r.get("tier") == "C")
     if c_total > ac["max_quality_c_pct"]:
         names = ", ".join(t for t, r in rows.items() if r.get("tier") == "C")
-        out.append(("Weights", f"Quality C total {c_total:.1f}% (over {ac['max_quality_c_pct']:g}%): {names}"))
+        out.append(("Weights", f"Quality C รวม {c_total:.1f}% (เกิน {ac['max_quality_c_pct']:g}%): {names}"))
     return out
 
 

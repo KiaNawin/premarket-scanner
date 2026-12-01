@@ -48,8 +48,8 @@ class Rotation(unittest.TestCase):
             {"etf": "XLK", "name": "Technology", "quadrant": "Lagging", "quadrant_4w_ago": "Lagging",
              "ret_4w": -2.0, "ret_13w": -4.0, "portfolio_weight_pct": 30.0}]}
         msg = SC.telegram_text(sec)
-        self.assertIn("XLV</b> Health Care: Leading (was Improving)", msg)
-        self.assertIn("XLK</b> Technology: Lagging · -2.0 / -4.0 · you 30%", msg)
+        self.assertIn("XLV</b> Health Care: นำตลาด (เดิม กำลังฟื้น)", msg)
+        self.assertIn("XLK</b> Technology: ตามหลัง · -2.0 / -4.0 · พอร์ต 30%", msg)
 
 
 class Details(unittest.TestCase):

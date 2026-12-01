@@ -132,7 +132,8 @@ class Dedup(unittest.TestCase):
         args = types.SimpleNamespace(state_dir=tmp, dry_run=False)
         sent = []
         with mock.patch.object(run_cycle.tg, "send_telegram", side_effect=lambda m, silent: sent.append(m) or True), \
-             mock.patch.object(run_cycle.trade_journal, "record_alerts"):
+             mock.patch.object(run_cycle.trade_journal, "record_alerts"), \
+             mock.patch("options_shadow.record_alerts"):
             run_cycle.send_new_alerts(rep, DAY, args, pb)
         return sent
 

@@ -130,13 +130,13 @@ class TelegramMessage(unittest.TestCase):
         alerts = [("Support/resistance", "**NVDA** 0.5% above support $116.24"),
                   ("Stop broken", "**INTC** $30.78 < stop <b>"), ("Stage change", "**AT&T** S2 → S3")]
         msg = N.build_message(meta, alerts, rows)
-        self.assertLess(msg.index("Stop broken"), msg.index("Stage change"))           # most important first
-        self.assertLess(msg.index("Stage change"), msg.index("Support/resistance"))
+        self.assertLess(msg.index("หลุด stop"), msg.index("เปลี่ยน Stage"))           # most important first
+        self.assertLess(msg.index("เปลี่ยน Stage"), msg.index("แนวรับ/แนวต้าน"))
         self.assertIn("<b>AT&amp;T</b>", msg)
         self.assertIn("&lt;b&gt;", msg)                                                 # raw text escaped
         for tag in re.findall(r"<[^>]*>", msg):
             self.assertTrue(tag in ("<b>", "</b>", "<i>", "</i>", "</a>") or tag.startswith('<a href="https://'), tag)
-        self.assertIn("Nothing to check today", N.build_message(meta, [], rows))
+        self.assertIn("วันนี้ไม่มีอะไรต้องเช็ก", N.build_message(meta, [], rows))
 
 
 class Events(unittest.TestCase):

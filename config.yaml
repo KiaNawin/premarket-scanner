@@ -121,6 +121,7 @@ sectors:                              # weekly sector rotation vs SPY (meta.sect
   ratio_weeks: 10                     # rs_ratio = 100 x RS / 10-week average of RS (RS = ETF / SPY)
   momentum_weeks: 4                   # rs_momentum = 100 x rs_ratio / 4-week average of rs_ratio
   tail_weeks: 52                      # weekly path kept for the rotation chart
+  site_url: https://kianawin.github.io/premarket-scanner/   # link at the end of the weekly Telegram message ("" = none)
   # etfs / Yahoo sector mapping: defaults in portfolio_stage/config.py (override here if needed)
 
 books:                                # real-money swing trades kept apart from the investment portfolio

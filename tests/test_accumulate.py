@@ -41,7 +41,7 @@ class States(unittest.TestCase):
     def test_falling_while_making_new_lows(self):
         a = self.run_(path((100, 100, 40), (100, 30, 30)))
         self.assertEqual(a["state"], "falling")
-        self.assertIn("new low", a["why"])
+        self.assertIn("ทำจุดต่ำใหม่", a["why"])
 
     def test_base_after_exhaustion_and_no_new_low(self):
         a = self.run_(path((100, 100, 40), (100, 30, 20)) + [31, 32] * 5)          # crash (RSI<30), then dull range
@@ -56,7 +56,7 @@ class States(unittest.TestCase):
         self.assertTrue(good["higher_low"])
         bad = self.run_(base + [35, 38, 34, 31, 30.5, 30.5])                      # falls back into the base
         self.assertNotEqual(bad["state"], "breakout")
-        self.assertIn("failed", bad["why"])
+        self.assertIn("ไม่สำเร็จ", bad["why"])
 
     def test_stage2_and_shallow(self):
         self.assertEqual(self.run_(path((50, 100, 80)), stage=2)["state"], "stage2")
@@ -86,7 +86,7 @@ class Gate(unittest.TestCase):
         g = AC.add_gate(4, {"state": "falling", "why": "new low 1 week(s) ago"})
         self.assertFalse(g["allowed"])
         self.assertIn("new low", g["reason"])
-        self.assertIn("topping", AC.add_gate(3, {"state": "shallow"})["reason"])
+        self.assertIn("ทำยอด", AC.add_gate(3, {"state": "shallow"})["reason"])
 
     def test_daily_says_when_only_if_allowed(self):
         row = {"first_retest": {"level": 10, "date": "2026-10-20"}, "base_tight": {"ok": False}}
@@ -94,7 +94,7 @@ class Gate(unittest.TestCase):
         self.assertEqual((shown["signal"], shown["shown"]), ("first_retest", True))
         hidden = AC.daily_entry(row, AC.add_gate(4, {"state": "falling", "why": "x"}))
         self.assertEqual((hidden["signal"], hidden["shown"]), ("first_retest", False))
-        self.assertIn("still falling", hidden["hidden_reason"])
+        self.assertIn("ยังลงอยู่", hidden["hidden_reason"])
         none = AC.daily_entry({"first_retest": None, "base_tight": {"ok": False}}, AC.add_gate(2, None))
         self.assertEqual((none["signal"], none["shown"], none["hidden_reason"]), (None, False, None))
 

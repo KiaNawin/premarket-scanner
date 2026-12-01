@@ -340,7 +340,7 @@ class AlertNoise(unittest.TestCase):
     def test_gap_is_open_vs_close_and_relative_to_spy(self):
         r = {"gap_pct": -6.0, "gap_basis": "open", "day_change_pct": -9.0}
         al = self.alerts(r, spy_gap=-0.5)
-        self.assertIn("gapped -6.0% at the open (SPY -0.5%, closed -9.0%)", al[0][1])
+        self.assertIn("gap -6.0% ตอนเปิด (SPY -0.5%, ปิด -9.0%)", al[0][1])
         self.assertEqual(self.alerts(r, spy_gap=-3.0), [])                     # market-wide gap: only 3% excess
 
     def test_stop_broken_hides_duplicate_support_break(self):
@@ -463,27 +463,27 @@ class LevelAlerts(unittest.TestCase):
         old = {"p": 101, "atr": 2, "levels": {"S1": 100, "S2": 95, "R1": 110, "TP1": 110}}
         out = self.ev(98, {"S1": 95, "S2": 90, "R1": 100, "TP1": 100}, old)
         self.assertEqual(len(out), 1)
-        self.assertIn("broke support S1 $100.00", out[0])
-        self.assertIn("next support S1 $95.00", out[0])
+        self.assertIn("หลุดแนวรับ S1 $100.00", out[0])
+        self.assertIn("แนวรับถัดไป S1 $95.00", out[0])
 
     def test_breakout_equal_to_tp1_is_one_alert(self):
         old = {"p": 108, "atr": 2, "levels": {"S1": 100, "S2": 95, "R1": 110, "TP1": 110}}
         out = self.ev(112, {"S1": 110, "S2": 100, "R1": 120, "TP1": 120}, old)
         self.assertEqual(len(out), 1)
-        self.assertIn("broke out above R1 $110.00 = TP1", out[0])
+        self.assertIn("ทะลุแนวต้าน R1 $110.00 = TP1", out[0])
 
     def test_tp1_above_r1(self):
         old = {"p": 118, "atr": 2, "levels": {"S1": 110, "S2": 100, "R1": None, "TP1": 120}}
         out = self.ev(121, {"S1": 110, "S2": 100, "R1": None, "TP1": 127}, old)
-        self.assertTrue(any("reached target TP1 $120.00" in x for x in out))
+        self.assertTrue(any("ถึงเป้า TP1 $120.00" in x for x in out))
 
     def test_approach_only_when_new(self):
         lv = {"S1": 99.5, "S2": 95, "R1": 120, "TP1": 120}
-        self.assertTrue(any("approaching support S1" in x for x in self.ev(100, lv)))          # first run
+        self.assertTrue(any("ใกล้แนวรับ S1" in x for x in self.ev(100, lv)))          # first run
         old = {"p": 100.2, "atr": 2, "levels": lv}
         self.assertEqual(self.ev(100, lv, old), [])                                            # already near
         far = {"p": 105, "atr": 2, "levels": lv}
-        self.assertTrue(any("approaching support S1" in x for x in self.ev(100, lv, far)))     # newly near
+        self.assertTrue(any("ใกล้แนวรับ S1" in x for x in self.ev(100, lv, far)))     # newly near
 
     def test_quiet_in_the_middle(self):
         lv = {"S1": 90, "S2": 85, "R1": 110, "TP1": 110}

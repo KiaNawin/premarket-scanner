@@ -105,7 +105,7 @@ def holdings(trades: list[dict], include_closed: bool = False) -> dict[str, Posi
             p.cost += sh * px + fee
         elif side == "SELL":
             if sh > p.shares + EPS:
-                p.warnings.append(f"SELL {sh} on {r['datetime'][:10]} exceeds held {p.shares:.6f} — missing slip?")
+                p.warnings.append(f"ขาย {sh} หุ้นวันที่ {r['datetime'][:10]} มากกว่าที่ถือ {p.shares:.6f} — สลิปหายไปหรือเปล่า?")
             avg = p.cost / p.shares if p.shares > EPS else px
             sold = min(sh, p.shares) if p.shares > EPS else sh
             p.realized += sh * px - fee - avg * sold
