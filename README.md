@@ -106,7 +106,7 @@ It sleeps until each slot, handles US daylight saving and holidays by itself. Ke
 
 **Option B — GitHub Actions (no computer needed)**
 1. Push this folder to a GitHub repo.
-2. Settings → Secrets and variables → Actions → add `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (and optionally `BENZINGA_API_KEY`).
+2. Settings → Secrets and variables → Actions → add `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (and optionally `BENZINGA_API_KEY`, and `FRED_API_KEY` — a free key from fred.stlouisfed.org used for credit spreads and the 2Y yield; also put `FRED_API_KEY=...` in `.env` on the PC).
 3. `.github/workflows/scanners.yml` fires every 30 min and runs the matching slot; results are committed to `scans/`, `signals/`, `watchlists/`. Use **Actions → Scanners → Telegram → Run workflow** (optionally with slot `10:00`) to test.
    * GitHub can start scheduled jobs a few minutes late; Scanner B then runs right after Scanner A.
    * ~13 runs/day uses roughly 2,000+ Actions minutes/month — free for **public** repos; a private repo may exceed the free 2,000 minutes.

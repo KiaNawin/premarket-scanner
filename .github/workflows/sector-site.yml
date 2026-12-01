@@ -27,6 +27,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python tools/build_sector_site.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # free key from fred.stlouisfed.org (credit spreads, 2Y)
       - name: Save
         run: |
           git config user.name "scanner-bot"

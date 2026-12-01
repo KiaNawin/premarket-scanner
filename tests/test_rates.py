@@ -105,5 +105,39 @@ class TwoYear(unittest.TestCase):
         self.assertIn("Treasury TimeoutError", err["2Y"])
 
 
+class FredApi(unittest.TestCase):
+    def test_parse(self):
+        js = {"observations": [{"date": "2026-11-28", "value": "3.10"}, {"date": "2026-11-27", "value": "."},
+                               {"date": "2026-12-01", "value": "3.18"}]}
+        s = RT.parse_fred_api(js)
+        self.assertEqual(list(s.values), [3.10, 3.18])
+
+    def test_key_used_then_csv_fallback(self):
+        from unittest import mock
+
+        class Resp:
+            def __init__(self, code, js=None, text=""):
+                self.status_code, self._js, self.text = code, js, text
+
+            def json(self):
+                return self._js
+        calls = []
+
+        def get(url, **kw):
+            calls.append((url, (kw.get("params") or {}).get("api_key")))
+            if "api.stlouisfed.org" in url:
+                return Resp(200, {"observations": [{"date": "2026-12-01", "value": "3.2"}]})
+            return Resp(500)
+        with mock.patch.dict(os.environ, {"FRED_API_KEY": "abc"}), mock.patch("requests.get", side_effect=get):
+            s = RT.fetch_fred("BAMLH0A0HYM2")
+        self.assertEqual(float(s.iloc[-1]), 3.2)
+        self.assertEqual(calls[0][1], "abc")
+        with mock.patch.dict(os.environ, {"FRED_API_KEY": ""}), mock.patch("requests.get", side_effect=get):
+            with self.assertRaises(RuntimeError) as cm:
+                RT.fetch_fred("BAMLH0A0HYM2")
+        self.assertIn("ไม่มี FRED_API_KEY", str(cm.exception))
+        self.assertIn("CSV HTTP 500", str(cm.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -60,7 +60,7 @@ def fetch() -> tuple[dict[str, pd.Series], dict[str, str]]:
             else:
                 errors[name] = "FRED ไม่มีข้อมูล"
         except Exception as e:
-            errors[name] = f"FRED {type(e).__name__}"
+            errors[name] = f"FRED {e}" if isinstance(e, RuntimeError) else f"FRED {type(e).__name__}"
     return out, errors
 
 

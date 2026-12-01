@@ -25,6 +25,7 @@ YAHOO = {"3M": "^IRX", "5Y": "^FVX", "10Y": "^TNX", "30Y": "^TYX"}
 FRED = {"2Y": "DGS2"}
 ORDER = ["3M", "2Y", "5Y", "10Y", "30Y"]
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
+FRED_API = "https://api.stlouisfed.org/fred/series/observations"   # official API; needs FRED_API_KEY (free)
 TREASURY_BASE = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
 TREASURY_URLS = [                                    # tried in order; the site has changed formats before
     TREASURY_BASE + "daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}",
@@ -94,15 +95,48 @@ def fetch_treasury(tenor: str, years: int = 2, timeout: int = 40) -> pd.Series:
     raise RuntimeError("/".join(fails))
 
 
-def fetch_fred(sid: str, timeout: int = 40) -> pd.Series | None:
+def parse_fred_api(js: dict) -> pd.Series:
+    """FRED API JSON (observations) -> series; "." = missing."""
+    obs = js.get("observations") or []
+    s = pd.Series({pd.Timestamp(o["date"]): o.get("value") for o in obs if o.get("date")}, dtype=object)
+    return pd.to_numeric(s, errors="coerce").dropna().sort_index()
+
+
+def fetch_fred(sid: str, timeout: int = 40, days: int = 800) -> pd.Series | None:
+    """FRED series: the official API when FRED_API_KEY is set (env or .env), else the public CSV.
+    Raises RuntimeError naming each route that failed."""
+    import datetime as _dt
+    import os
     import requests
-    resp = requests.get(FRED_URL.format(sid=sid), timeout=timeout, headers=HTTP_HEADERS)
-    resp.raise_for_status()
-    df = pd.read_csv(io.StringIO(resp.text))
-    df.columns = ["date", "v"]
-    s = pd.to_numeric(df["v"], errors="coerce")
-    s.index = pd.to_datetime(df["date"])
-    return s.dropna()
+    fails = []
+    key = (os.environ.get("FRED_API_KEY") or "").strip()
+    if key:
+        try:
+            resp = requests.get(FRED_API, timeout=timeout, headers=HTTP_HEADERS, params={
+                "series_id": sid, "api_key": key, "file_type": "json",
+                "observation_start": (_dt.date.today() - _dt.timedelta(days=days)).isoformat()})
+            if resp.status_code != 200:
+                raise RuntimeError(f"API HTTP {resp.status_code}")
+            s = parse_fred_api(resp.json())
+            if len(s):
+                return s
+            fails.append("API ว่าง")
+        except Exception as e:
+            fails.append(str(e) if isinstance(e, RuntimeError) else f"API {type(e).__name__}")
+    else:
+        fails.append("ไม่มี FRED_API_KEY")
+    try:
+        resp = requests.get(FRED_URL.format(sid=sid), timeout=timeout, headers=HTTP_HEADERS)
+        if resp.status_code != 200:
+            raise RuntimeError(f"CSV HTTP {resp.status_code}")
+        df = pd.read_csv(io.StringIO(resp.text))
+        df.columns = ["date", "v"]
+        s = pd.to_numeric(df["v"], errors="coerce")
+        s.index = pd.to_datetime(df["date"])
+        return s.dropna()
+    except Exception as e:
+        fails.append(str(e) if isinstance(e, RuntimeError) else f"CSV {type(e).__name__}")
+    raise RuntimeError(" / ".join(fails))
 
 
 def fetch(period: str = "2y") -> tuple[dict[str, pd.Series], dict[str, str]]:
