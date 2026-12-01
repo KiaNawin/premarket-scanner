@@ -1,48 +1,45 @@
 **Trend-join Long — 2026-12-01**
-0 valid entries out of 42 pre-market gappers (generated 2026-12-01 09:05:09 EST)
+0 valid entries out of 39 pre-market gappers (generated 2026-12-01 09:35:06 EST)
 
 _No valid entries yet._
 
 Not triggered:
-- AAOI: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- AG: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- ALAB: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- AMKR: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- APLD: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- ASX: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- AXTI: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- BE: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- BLSH: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- BMNR: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- BULL: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- AGLT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ALM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- AMKR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- APLD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ASST: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ASX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BLSH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BMNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BULL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CBRS: SHORT_HISTORY — Only 138 trading days of history (< 200 needed for SMA200)
-- CDE: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- CIFR: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- COHR: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- COIN: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- CRCL: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- CRDO: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- ENPH: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- EXK: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- FPS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- GLXY: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- HOOD: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- HUT: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- IREN: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- LITE: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- MARA: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- MP: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- MRVL: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- MSTR: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NBIS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NVDA: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NVTS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NXE: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- ONDS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- PENG: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- PURR: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- QBTS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- RELY: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- RGTI: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- RIG: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- RIOT: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- CELH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- CIFR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- COHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- COIN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- CRCL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ENPH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- GLXY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- HOOD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- HUT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- IREN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- MARA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- MSTR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- NBIS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- NVDA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- PENG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- PURR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- RELY: WAITING — Before 10:00 ET signal window
+- RIG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- RIOT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- SKHY: SHORT_HISTORY — Only 100 trading days of history (< 200 needed for SMA200)
+- SMCI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- TEM: WAITING — Before 10:00 ET signal window
+- UMC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- VICR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- VLO: WAITING — Before 10:00 ET signal window
+- VRT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- VSH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
