@@ -25,8 +25,16 @@ YAHOO = {"3M": "^IRX", "5Y": "^FVX", "10Y": "^TNX", "30Y": "^TYX"}
 FRED = {"2Y": "DGS2"}
 ORDER = ["3M", "2Y", "5Y", "10Y", "30Y"]
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"
-TREASURY_URL = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
-                "{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv")
+TREASURY_BASE = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+TREASURY_URLS = [                                    # tried in order; the site has changed formats before
+    TREASURY_BASE + "daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}",
+    TREASURY_BASE + "daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv",
+    TREASURY_BASE + "daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&submit=time+series+1",
+    TREASURY_BASE + "pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value={year}",
+]
+TREASURY_XML_TAG = {"2Y": "BC_2YEAR"}
+HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                              "Chrome/124.0 Safari/537.36", "Accept": "text/csv,application/xml,text/html,*/*"}
 TREASURY_COL = {"2Y": "2 Yr"}
 YAHOO_FALLBACK = {"2Y": "2YY=F"}                    # CBOT 2-year yield futures, last resort
 
@@ -48,23 +56,47 @@ def parse_treasury(text: str, col: str) -> pd.Series:
     return s[s.index.notna()].dropna().sort_index()
 
 
-def fetch_treasury(col: str, years: int = 2, timeout: int = 40) -> pd.Series:
-    """Official daily closes from treasury.gov (same day, after ~18:00 ET)."""
+def parse_treasury_xml(text: str, tag: str) -> pd.Series:
+    """Treasury XML (Atom) feed -> series for one field (e.g. BC_2YEAR)."""
+    import re
+    dates, vals = [], []
+    for entry in text.split("<entry")[1:]:
+        d = re.search(r"NEW_DATE[^>]*>([0-9-]{10})", entry)
+        v = re.search(rf"{tag}[^>]*>([0-9.]+)<", entry)
+        if d and v:
+            dates.append(d.group(1))
+            vals.append(float(v.group(1)))
+    return pd.Series(vals, index=pd.to_datetime(dates), dtype=float).sort_index()
+
+
+def fetch_treasury(tenor: str, years: int = 2, timeout: int = 40) -> pd.Series:
+    """Official daily closes from treasury.gov (same day, after ~18:00 ET). Raises with every URL's failure."""
     import datetime as _dt
     import requests
     this = _dt.date.today().year
-    parts = []
-    for y in range(this - years + 1, this + 1):
-        resp = requests.get(TREASURY_URL.format(year=y), timeout=timeout, headers={"User-Agent": "Mozilla/5.0"})
-        resp.raise_for_status()
-        parts.append(parse_treasury(resp.text, col))
-    s = pd.concat(parts).sort_index()
-    return s[~s.index.duplicated(keep="last")]
+    fails = []
+    for url in TREASURY_URLS:
+        try:
+            parts = []
+            for y in range(this - years + 1, this + 1):
+                resp = requests.get(url.format(year=y), timeout=timeout, headers=HTTP_HEADERS)
+                if resp.status_code != 200:
+                    raise RuntimeError(f"HTTP {resp.status_code}")
+                parts.append(parse_treasury_xml(resp.text, TREASURY_XML_TAG[tenor]) if "/xml" in url
+                             else parse_treasury(resp.text, TREASURY_COL[tenor]))
+            s = pd.concat(parts).sort_index()
+            s = s[~s.index.duplicated(keep="last")]
+            if len(s) > 30:
+                return s
+            fails.append("ว่าง")
+        except Exception as e:
+            fails.append(str(e) if isinstance(e, RuntimeError) else type(e).__name__)
+    raise RuntimeError("/".join(fails))
 
 
 def fetch_fred(sid: str, timeout: int = 40) -> pd.Series | None:
     import requests
-    resp = requests.get(FRED_URL.format(sid=sid), timeout=timeout, headers={"User-Agent": "Mozilla/5.0"})
+    resp = requests.get(FRED_URL.format(sid=sid), timeout=timeout, headers=HTTP_HEADERS)
     resp.raise_for_status()
     df = pd.read_csv(io.StringIO(resp.text))
     df.columns = ["date", "v"]
@@ -92,7 +124,7 @@ def fetch(period: str = "2y") -> tuple[dict[str, pd.Series], dict[str, str]]:
         errors["yahoo"] = f"{type(e).__name__}: {e}"
     for tenor, sid in FRED.items():                  # 2Y: treasury.gov -> FRED -> Yahoo futures
         tried = []
-        for name, get in (("Treasury", lambda: fetch_treasury(TREASURY_COL[tenor])),
+        for name, get in (("Treasury", lambda: fetch_treasury(tenor)),
                           ("FRED", lambda: fetch_fred(sid)),
                           ("Yahoo", lambda: _yahoo_one(YAHOO_FALLBACK[tenor], period))):
             try:
@@ -104,7 +136,7 @@ def fetch(period: str = "2y") -> tuple[dict[str, pd.Series], dict[str, str]]:
                     break
                 tried.append(f"{name} ว่าง")
             except Exception as e:
-                tried.append(f"{name} {type(e).__name__}")
+                tried.append(f"{name} {e}" if isinstance(e, RuntimeError) else f"{name} {type(e).__name__}")
         else:
             errors[tenor] = "; ".join(tried)
     return out, errors

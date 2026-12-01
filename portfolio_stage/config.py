@@ -53,7 +53,7 @@ DEFAULTS = {
                                         "Energy": "XLE", "Industrials": "XLI", "Consumer Cyclical": "XLY",
                                         "Consumer Defensive": "XLP", "Utilities": "XLU", "Basic Materials": "XLB",
                                         "Real Estate": "XLRE", "Communication Services": "XLC"}},
-    "rates": {"enabled": True, "levels": [[4.5, "เฝ้าระวัง"], [5.0, "สูง"]], "jump_5d_bp": 20, "jump_21d_bp": 40},
+    "rates": {"enabled": True, "levels": [[5.25, "เฝ้าระวัง"], [5.5, "สูง"]], "jump_5d_bp": 20, "jump_21d_bp": 40},
     "credit": {"enabled": True, "widen_21d_bp": {"HY": 50, "BB": 40, "BBB": 25},
                "from_low_bp": {"HY": 100, "BB": 75, "BBB": 40}, "gap_widen_21d_bp": 150,
                "levels": [[500, "เตือน"], [700, "วิกฤต"]], "spy_near_high_pct": 5.0, "divergence_from_low_bp": 75},

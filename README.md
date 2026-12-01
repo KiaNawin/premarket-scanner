@@ -224,9 +224,9 @@ One-time setup: **Settings › Pages › Build and deployment › Deploy from a 
 "Sector rotation page" workflow once. The site is public (the repo is public), so nothing from the portfolio goes there.
 
 ## 🏛 US Treasury yields (`portfolio_stage/rates.py`)
-3M / 5Y / 10Y / 30Y from Yahoo (^IRX ^FVX ^TNX ^TYX) and 2Y from FRED (DGS2, a day behind). The morning message
+3M / 5Y / 10Y / 30Y from Yahoo (^IRX ^FVX ^TNX ^TYX) and 2Y from treasury.gov (CSV, then XML feed), FRED DGS2 or Yahoo 2YY=F, whichever answers first. The morning message
 gets a short block (levels, 5-day change in bp, 10Y−2Y) and alerts — only when new since the previous run — for a
-fast 10Y rise (≥20bp in 5 days / ≥40bp in a month), 10Y crossing 4.5 % / 5.0 %, a 52-week high in 10Y or 30Y, and the
+fast 10Y rise (≥20bp in 5 days / ≥40bp in a month), 10Y crossing 5.25 % / 5.5 %, a 52-week high in 10Y or 30Y, and the
 10Y−2Y curve inverting or turning positive. The web page shows a year of each tenor and the curve today vs 1 month
 and 1 year ago. Thresholds: `rates` in `config.yaml`.
 

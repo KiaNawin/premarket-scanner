@@ -127,8 +127,8 @@ sectors:                              # weekly sector rotation vs SPY (meta.sect
 rates:                                # US Treasury yields (3M/2Y/5Y/10Y/30Y) in the morning message + web page
   enabled: true
   levels:                             # 10Y level -> status (checked low to high)
-    - [4.5, เฝ้าระวัง]
-    - [5.0, สูง]
+    - [5.25, เฝ้าระวัง]                # 10Y has sat near 5 % since Oct 2026; 52-week high 5.31 % (1 Dec)
+    - [5.5, สูง]
   jump_5d_bp: 20                      # alert when 10Y rises this many bp in 5 trading days
   jump_21d_bp: 40                     # ... or this many in a month
 

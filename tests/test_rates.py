@@ -34,14 +34,14 @@ class Rates(unittest.TestCase):
         self.assertEqual(RT.alerts(res, None, self.cfg), [])                 # first run: nothing
 
     def test_fast_rise_and_level(self):
-        old = RT.analyze({"2Y": flat(4.3), "10Y": flat(4.4)}, self.cfg)
-        new = RT.analyze({"2Y": flat(4.3), "10Y": flat(4.4, jump=0.25)}, self.cfg)
+        old = RT.analyze({"2Y": flat(4.9), "10Y": flat(5.1)}, self.cfg)
+        new = RT.analyze({"2Y": flat(4.9), "10Y": flat(5.1, jump=0.25)}, self.cfg)
         self.assertEqual(new["tenors"]["10Y"]["chg_5d_bp"], 25)
         self.assertEqual(new["status"], "เฝ้าระวัง")
         self.assertTrue(any("ใน 5 วัน" in w for w in new["status_why"]))
         al = RT.alerts(new, old, self.cfg)
         self.assertTrue(any("ขึ้นเร็ว +25bp ใน 5 วัน" in a for a in al))
-        self.assertTrue(any("ขึ้นเหนือ 4.50%" in a for a in al))
+        self.assertTrue(any("ขึ้นเหนือ 5.25%" in a for a in al))
         self.assertTrue(any("สูงสุดในรอบ 52 สัปดาห์" in a for a in al))
 
     def test_inversion_alert(self):
@@ -65,7 +65,7 @@ class Rates(unittest.TestCase):
         from portfolio_stage import notify as N
         res = RT.analyze({"2Y": flat(3.8), "10Y": flat(4.2)}, self.cfg)
         meta = {"as_of": "2026-12-02", "total_value": 1000, "positions": 1, "rates": res}
-        msg = N.build_message(meta, [("Bond yield", "**10Y** ขึ้นเหนือ 4.50% (เฝ้าระวัง) — ตอนนี้ 4.55%")], {})
+        msg = N.build_message(meta, [("Bond yield", "**10Y** ขึ้นเหนือ 5.25% (เฝ้าระวัง) — ตอนนี้ 5.30%")], {})
         self.assertIn("🏛 Bond yield สหรัฐ", msg)
         self.assertIn("<b>10Y</b> ขึ้นเหนือ", msg)
 
@@ -78,6 +78,14 @@ class TwoYear(unittest.TestCase):
         s = RT.parse_treasury(self.CSV, "2 Yr")
         self.assertEqual(list(s.values), [4.50, 4.55, 4.62])
         self.assertEqual(s.index[-1].strftime("%Y-%m-%d"), "2026-12-01")
+
+    def test_parse_xml(self):
+        xml = ('<feed><entry><content><m:properties><d:NEW_DATE m:type="Edm.DateTime">2026-11-28T00:00:00</d:NEW_DATE>'
+               '<d:BC_2YEAR m:type="Edm.Double">4.55</d:BC_2YEAR></m:properties></content></entry>'
+               '<entry><content><m:properties><d:NEW_DATE m:type="Edm.DateTime">2026-12-01T00:00:00</d:NEW_DATE>'
+               '<d:BC_2YEAR m:type="Edm.Double">4.62</d:BC_2YEAR></m:properties></content></entry></feed>')
+        s = RT.parse_treasury_xml(xml, "BC_2YEAR")
+        self.assertEqual(list(s.values), [4.55, 4.62])
 
     def test_fallback_order(self):
         from unittest import mock
