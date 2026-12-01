@@ -1,11 +1,10 @@
 **Trend-join Long — 2026-12-01**
-3 valid entries out of 35 pre-market gappers (generated 2026-12-01 12:35:57 EST)
+2 valid entries out of 34 pre-market gappers (generated 2026-12-01 13:06:32 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| CCL | 10:10 | $29.66 | +4.63% | Royal Caribbean's 100-plus destination projects and Asia-Pacific expansion could strengthen itinerary appeal as 2027 bookings advance at record rates. |
-| COMP | 10:52 | $10.96 | +4.94% | Wall Street is starting December on a positive note, with AI-related stocks leading gains, although rising Treasury yields and uncertainty around interest rates remain key concerns for investors. |
-| COGT | 11:15 | $38.90 | +3.41% | Cogent Biosciences (NASDAQ:COGT) said the U.S. |
+| CCL | 10:10 | $29.66 | +4.19% | Royal Caribbean's 100-plus destination projects and Asia-Pacific expansion could strengthen itinerary appeal as 2027 bookings advance at record rates. |
+| COMP | 10:52 | $10.96 | +5.56% | U.S. stocks were ticking higher, with chip and crypto-linked stocks leading gains. |
 
 Not triggered:
 - AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -16,7 +15,6 @@ Not triggered:
 - ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ALM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AMD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- AMKR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ANT: SHORT_HISTORY — Only 7 trading days of history (< 200 needed for SMA200)
 - APLD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ARM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -36,7 +34,8 @@ Not triggered:
 - COHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - COIN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CORZ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- CRCL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CSCO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- DDOG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- DXCM: NO_SIGNAL — Failing now: price_above_high_of_day
