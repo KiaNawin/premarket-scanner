@@ -223,6 +223,13 @@ a point every 1 or 5 days), 3-month vs 1-month return minus SPY, a Weinstein-sta
 One-time setup: **Settings › Pages › Build and deployment › Deploy from a branch › `main` / `/docs`**, then run the
 "Sector rotation page" workflow once. The site is public (the repo is public), so nothing from the portfolio goes there.
 
+## 🏛 US Treasury yields (`portfolio_stage/rates.py`)
+3M / 5Y / 10Y / 30Y from Yahoo (^IRX ^FVX ^TNX ^TYX) and 2Y from FRED (DGS2, a day behind). The morning message
+gets a short block (levels, 5-day change in bp, 10Y−2Y) and alerts — only when new since the previous run — for a
+fast 10Y rise (≥20bp in 5 days / ≥40bp in a month), 10Y crossing 4.5 % / 5.0 %, a 52-week high in 10Y or 30Y, and the
+10Y−2Y curve inverting or turning positive. The web page shows a year of each tenor and the curve today vs 1 month
+and 1 year ago. Thresholds: `rates` in `config.yaml`.
+
 ## Size filter (mid & large caps only)
 Scanner A keeps only stocks with a **market cap ≥ $2B** (Yahoo quote `marketCap`; unknown caps such as ETFs are
 dropped) and lowers the gap threshold to **3 %**, because big stocks rarely gap 5 %. The funnel in the 30-min

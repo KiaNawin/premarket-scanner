@@ -124,6 +124,14 @@ sectors:                              # weekly sector rotation vs SPY (meta.sect
   site_url: https://kianawin.github.io/premarket-scanner/   # link at the end of the weekly Telegram message ("" = none)
   # etfs / Yahoo sector mapping: defaults in portfolio_stage/config.py (override here if needed)
 
+rates:                                # US Treasury yields (3M/2Y/5Y/10Y/30Y) in the morning message + web page
+  enabled: true
+  levels:                             # 10Y level -> status (checked low to high)
+    - [4.5, เฝ้าระวัง]
+    - [5.0, สูง]
+  jump_5d_bp: 20                      # alert when 10Y rises this many bp in 5 trading days
+  jump_21d_bp: 40                     # ... or this many in a month
+
 books:                                # real-money swing trades kept apart from the investment portfolio
   trade:                              # python -m portfolio_stage ingest slips/trade --book trade
     trades: portfolio/trade_book/trades.csv

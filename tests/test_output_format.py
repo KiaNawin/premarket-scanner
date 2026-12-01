@@ -112,7 +112,8 @@ class OutputFormat(unittest.TestCase):
                 mock.patch.object(EV, "earnings_events", return_value=([], None)), \
                 mock.patch.object(F, "analyst", side_effect=lambda yt, cfg, d: self.analyst.get(yt, {})), \
                 mock.patch("portfolio_stage.details.details", side_effect=lambda yt, cfg, d: self.detail(yt)), \
-                mock.patch.object(EV, "big_news", return_value=([], None)):
+                mock.patch.object(EV, "big_news", return_value=([], None)), \
+                mock.patch("portfolio_stage.rates.fetch", return_value=({}, {"test": "offline"})):
             rc = cli.cmd_run(args, self.cfg)
         out = os.path.join(self.cfg["paths"]["output"], cli._now_et().date().isoformat())
         doc, ohlc, alerts = (self._read(out, n) for n in ("portfolio_stage.json", "ohlc.json", "alerts.md"))

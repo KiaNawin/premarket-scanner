@@ -18,14 +18,14 @@ import os
 
 from .analysis import round_px
 
-ALERT_ORDER = ["Stop broken", "Stage change", "Accumulation", "Gap", "Earnings this week", "Big news this week", "Weights",
+ALERT_ORDER = ["Stop broken", "Bond yield", "Stage change", "Accumulation", "Gap", "Earnings this week", "Big news this week", "Weights",
                "Support/resistance", "Missing data", "Portfolio data"]
-ALERT_ICONS = {"Stop broken": "🔴", "Stage change": "🔄", "Accumulation": "🧺", "Gap": "⚡", "Earnings this week": "📅",
+ALERT_ICONS = {"Bond yield": "🏛", "Stop broken": "🔴", "Stage change": "🔄", "Accumulation": "🧺", "Gap": "⚡", "Earnings this week": "📅",
                "Big news this week": "📰", "Weights": "⚖️", "Support/resistance": "📍",
                "Missing data": "❓", "Portfolio data": "📝"}
 
 
-ALERT_TH = {"Stop broken": "หลุด stop", "Stage change": "เปลี่ยน Stage", "Accumulation": "ตัวช่วยสะสม", "Gap": "Gap",
+ALERT_TH = {"Bond yield": "Bond yield สหรัฐ", "Stop broken": "หลุด stop", "Stage change": "เปลี่ยน Stage", "Accumulation": "ตัวช่วยสะสม", "Gap": "Gap",
             "Earnings this week": "งบสัปดาห์นี้", "Big news this week": "ข่าวใหญ่สัปดาห์นี้", "Weights": "น้ำหนักพอร์ต",
             "Support/resistance": "แนวรับ/แนวต้าน", "Missing data": "ข้อมูลขาด", "Portfolio data": "ข้อมูลพอร์ต"}
 
@@ -48,6 +48,19 @@ DETAIL_KEYS = ["accumulate", "add_gate", "daily_entry", "quality_pct", "profile"
 KEYS = SPEC_KEYS + SWING_KEYS + VALUE_KEYS + ["atr", "slope", "trend_label", "tt_score", "rs_mansfield", "ret3m_vs_spy", "support",
                     "resistance", "stop", "target", "rr", "earnings_date", "earnings_soon", "history_days", "mcap",
                     "rev_growth", "ni", "fcf", "shares_chg"] + DETAIL_KEYS
+
+
+def previous_meta(out_root: str, as_of: str) -> dict:
+    """meta block of the latest earlier run ({} if none)."""
+    dirs = sorted(d for d in glob.glob(os.path.join(out_root, "????-??-??"))
+                  if os.path.basename(d) < as_of and os.path.exists(os.path.join(d, "portfolio_stage.json")))
+    if not dirs:
+        return {}
+    try:
+        with open(os.path.join(dirs[-1], "portfolio_stage.json"), encoding="utf-8") as f:
+            return json.load(f).get("meta") or {}
+    except (OSError, ValueError):
+        return {}
 
 
 def previous_run(out_root: str, as_of: str) -> tuple[str | None, dict | None]:

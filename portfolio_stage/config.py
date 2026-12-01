@@ -53,6 +53,7 @@ DEFAULTS = {
                                         "Energy": "XLE", "Industrials": "XLI", "Consumer Cyclical": "XLY",
                                         "Consumer Defensive": "XLP", "Utilities": "XLU", "Basic Materials": "XLB",
                                         "Real Estate": "XLRE", "Communication Services": "XLC"}},
+    "rates": {"enabled": True, "levels": [[4.5, "เฝ้าระวัง"], [5.0, "สูง"]], "jump_5d_bp": 20, "jump_21d_bp": 40},
     "universe": {"enabled": True, "min_price": 3.0, "min_dollar_volume": 5_000_000, "history_period": "1y",
                  "download_batch": 250},
     "momentum": {"min_ret_pct": 30.0, "max_rank_top_pct": 10, "min_adv20_usd": 20_000_000, "min_price": 5.0,

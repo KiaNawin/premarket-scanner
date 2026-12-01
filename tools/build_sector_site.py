@@ -160,6 +160,13 @@ def main() -> int:
         print("no benchmark data", file=sys.stderr)
         return 1
     out = build(prices, etfs, bench, cfg)
+    if cfg.get("rates", {}).get("enabled", True):            # US Treasury yields block
+        try:
+            from portfolio_stage import rates as RT
+            ys, yerr = RT.fetch()
+            out["rates"] = RT.site_payload(ys, RT.analyze(ys, cfg, yerr))
+        except Exception as e:
+            out["rates"] = {"error": f"{type(e).__name__}: {e}"}
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))

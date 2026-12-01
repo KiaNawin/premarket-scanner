@@ -460,6 +460,17 @@ def cmd_run(args, cfg) -> int:
             import traceback
             traceback.print_exc()
             meta_out["sectors"] = {"error": f"{type(e).__name__}: {e}"}
+    if cfg["rates"]["enabled"]:                           # US Treasury yields: context + alerts on fast rises
+        try:
+            from . import rates as RT
+            yser, yerr = RT.fetch()
+            meta_out["rates"] = RT.analyze(yser, cfg, yerr)
+            old_rates = R.previous_meta(cfg["paths"]["output"], as_of.isoformat()).get("rates")
+            alerts = [("Bond yield", x) for x in RT.alerts(meta_out["rates"], old_rates, cfg)] + alerts
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            meta_out["rates"] = {"error": f"{type(e).__name__}: {e}"}
     meta_out["last_bar_complete"] = bar_complete
     meta_out["data_through"] = _last_bar_date(spy).isoformat() if _last_bar_date(spy) else None
     if stale_reason:

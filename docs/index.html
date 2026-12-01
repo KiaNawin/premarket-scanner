@@ -51,6 +51,13 @@ svg text{font-family:inherit;paint-order:stroke;stroke:var(--bg);stroke-width:4p
 .qh{font-size:13px;color:var(--mute);padding:10px 10px 2px}
 .up{color:var(--lead)}.dn{color:var(--lag)}
 .cyc{height:290px;min-height:290px}
+.ygrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;margin-top:16px}
+.yfig{height:300px;min-height:300px}
+.ylead{font-size:17px;margin:6px 0 0;max-width:70ch}
+.ychips{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px}
+.ychips div{font-size:13px;color:var(--mute)}.ychips b{display:block;font-size:20px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ykey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);padding:10px 16px 14px}
+.ykey span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
 .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
 .scroll{overflow-x:auto;margin-top:14px}
@@ -63,7 +70,7 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer p{margin:6px 0;max-width:80ch}
 .sample{display:inline-block;font-size:13px;color:var(--weak);margin-left:8px}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.fig{height:92vw;max-height:520px}}
+@media(max-width:860px){.ygrid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.fig{height:92vw;max-height:520px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.ctl{padding:12px}.seg button{padding:8px 10px}}
 @media(prefers-reduced-motion:no-preference){.trail{transition:opacity .25s}}
 </style>
@@ -103,6 +110,16 @@ footer p{margin:6px 0;max-width:80ch}
     </aside>
   </div>
 </header>
+
+<section class="band" id="rates" hidden>
+  <h2>Bond yield สหรัฐ</h2>
+  <p class="ylead" id="ystatus"></p>
+  <div class="ychips" id="ychips"></div>
+  <div class="ygrid">
+    <div class="panel"><div class="fig yfig" id="yfig"><svg id="ychart" role="img" aria-label="yield ย้อนหลัง 1 ปี"></svg></div><div class="ykey" id="ykey"></div></div>
+    <div class="panel"><div class="fig yfig" id="cfig2"><svg id="curve" role="img" aria-label="yield curve"></svg></div><div class="ykey" id="ckey"></div></div>
+  </div>
+</section>
 
 <section class="band">
   <h2>รอบของแต่ละ sector</h2>
@@ -275,8 +292,66 @@ function header() {
     .map(([c, n]) => `<span style="--c:var(${c})">${n}</span>`).join("");
 }
 
+const TEN = ["3M", "2Y", "5Y", "10Y", "30Y"];
+const TC = {"3M": "--lag", "2Y": "--weak", "5Y": "--lead", "10Y": "--impr", "30Y": "--mute"};
+function niceTicks(lo, hi, n) { const s0 = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(s0)), k = [1, 2, 2.5, 5, 10].find(k => k * p >= s0) * p, a = []; for (let v = Math.ceil(lo / k) * k; v <= hi + 1e-9; v += k) a.push(+v.toFixed(4)); return a; }
+const bp = x => x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(0) + "bp";
+
+function rates() {
+  const R = D.rates, sec = document.getElementById("rates");
+  if (!R || R.error || !R.tenors || !Object.keys(R.tenors).length) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const t10 = R.tenors["10Y"] || {}, c = (R.curve || {})["10Y-2Y"];
+  const tone = {"ปกติ": "--lead", "ขึ้นเร็ว": "--weak", "เฝ้าระวัง": "--weak", "สูง": "--lag"}[R.status] || "--mute";
+  document.getElementById("ystatus").innerHTML = `<b style="color:var(${tone})">${esc(R.status)}</b> · 10Y ${t10.last?.toFixed(2) ?? "—"}%` +
+    (R.status_why?.length ? ` · ${esc(R.status_why.join(" · "))}` : "") +
+    ` <span style="color:var(--mute)">· ข้อมูลถึง ${esc(R.as_of || "")}</span>`;
+  document.getElementById("ychips").innerHTML = TEN.filter(t => R.tenors[t]).map(t => { const x = R.tenors[t];
+    return `<div><b>${x.last.toFixed(2)}%</b>${t} · 5 วัน <span class="${x.chg_5d_bp > 0 ? "dn" : x.chg_5d_bp < 0 ? "up" : ""}">${bp(x.chg_5d_bp)}</span> · เดือน ${bp(x.chg_21d_bp)}</div>`; }).join("") +
+    (c ? `<div><b class="${c.inverted ? "dn" : ""}">${bp(c.now_bp)}</b>10Y − 2Y${c.inverted ? " (กลับหัว)" : ""}</div>` : "");
+  document.getElementById("ykey").innerHTML = TEN.filter(t => R.history?.[t]).map(t => `<span style="--c:var(${TC[t]})">${t}</span>`).join("") + `<span style="--c:transparent">ย้อนหลัง 1 ปี · 2Y จาก FRED ช้ากว่า 1 วัน</span>`;
+  document.getElementById("ckey").innerHTML = `<span style="--c:var(--impr)">วันนี้</span><span style="--c:var(--weak)">1 เดือนก่อน</span><span style="--c:var(--mute)">1 ปีก่อน</span>`;
+  drawYields(); drawCurve();
+}
+
+function drawYields() {
+  const R = D?.rates, s = document.getElementById("ychart"); if (!R?.history || !s.clientWidth) return;
+  const W = s.clientWidth, H = s.clientHeight, m = {l: 40, r: 44, t: 14, b: 28};
+  const series = TEN.filter(t => R.history[t]?.length).map(t => [t, R.history[t].map(([d, v]) => [Date.parse(d), v]).filter(p => p[1] != null)]);
+  const all = series.flatMap(([, p]) => p); if (!all.length) return;
+  const x0 = Math.min(...all.map(p => p[0])), x1 = Math.max(...all.map(p => p[0]));
+  let y0 = Math.min(...all.map(p => p[1])), y1 = Math.max(...all.map(p => p[1])); const pad = (y1 - y0) * .08 || .2; y0 -= pad; y1 += pad;
+  const X = x => m.l + (x - x0) / (x1 - x0 || 1) * (W - m.l - m.r), Y = y => m.t + (1 - (y - y0) / (y1 - y0)) * (H - m.t - m.b);
+  let h = niceTicks(y0, y1, 5).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v.toFixed(1)}</text>`).join("");
+  const months = []; for (let d = new Date(x0); d <= x1; d.setMonth(d.getMonth() + 1)) { const t = new Date(d.getFullYear(), d.getMonth(), 1).getTime(); if (t >= x0) months.push(t); }
+  months.filter((_, i) => W < 520 ? i % 3 === 0 : i % 2 === 0).forEach(t => h += `<text x="${X(t)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${new Date(t).toLocaleDateString("th-TH", {month: "short"})}</text>`);
+  const ends = [];
+  series.forEach(([t, p]) => { const main = t === "10Y";
+    h += `<path d="${p.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join("")}" fill="none" stroke="var(${TC[t]})" stroke-width="${main ? 2.4 : 1.3}" opacity="${main ? 1 : .7}"/>`;
+    const [lx, ly] = p[p.length - 1]; ends.push({t, x: X(lx), y: Y(ly)}); });
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+  h += ends.map(e => `<text x="${e.x + 5}" y="${e.y + 4}" font-size="12" font-weight="${e.t === "10Y" ? 600 : 400}" fill="var(${TC[e.t]})">${e.t}</text>`).join("");
+  s.innerHTML = h;
+}
+
+function drawCurve() {
+  const R = D?.rates, s = document.getElementById("curve"); if (!R?.curves?.now?.length || !s.clientWidth) return;
+  const W = s.clientWidth, H = s.clientHeight, m = {l: 40, r: 16, t: 14, b: 28}, lines = [["y1", "--mute", 1.2], ["m1", "--weak", 1.6], ["now", "--impr", 2.6]];
+  const vals = lines.flatMap(([k]) => (R.curves[k] || []).map(p => p[1])).filter(v => v != null);
+  let y0 = Math.min(...vals), y1 = Math.max(...vals); const pad = (y1 - y0) * .12 || .2; y0 -= pad; y1 += pad;
+  const ten = TEN.filter(t => R.curves.now.some(p => p[0] === t));
+  const X = t => m.l + ten.indexOf(t) / Math.max(1, ten.length - 1) * (W - m.l - m.r), Y = y => m.t + (1 - (y - y0) / (y1 - y0)) * (H - m.t - m.b);
+  let h = niceTicks(y0, y1, 5).map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v.toFixed(1)}</text>`).join("");
+  h += ten.map(t => `<text x="${X(t)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${t}</text>`).join("");
+  lines.forEach(([k, c, w]) => { const p = (R.curves[k] || []).filter(q => ten.includes(q[0]) && q[1] != null); if (!p.length) return;
+    h += `<path d="${p.map(([t, v], i) => `${i ? "L" : "M"}${X(t)},${Y(v)}`).join("")}" fill="none" stroke="var(${c})" stroke-width="${w}"/>` +
+      p.map(([t, v]) => `<circle cx="${X(t)}" cy="${Y(v)}" r="${k === "now" ? 4 : 2.5}" fill="var(${c})"/>`).join(""); });
+  h += (R.curves.now || []).filter(q => ten.includes(q[0])).map(([t, v]) => `<text x="${X(t)}" y="${Y(v) - 9}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${v.toFixed(2)}</text>`).join("");
+  s.innerHTML = h;
+}
+
 function select(etf) { st.sel = st.sel === etf ? null : etf; drawRRG(); drawCycle(); list(); }
-function all() { header(); drawRRG(); drawCycle(); list(); table(); }
+function all() { header(); drawRRG(); drawCycle(); list(); table(); rates(); }
 
 document.getElementById("v-rrg").onclick = () => { st.view = "rrg"; setPressed(["v-rrg", "v-ret"], "v-rrg"); drawRRG(); };
 document.getElementById("v-ret").onclick = () => { st.view = "ret"; setPressed(["v-rrg", "v-ret"], "v-ret"); drawRRG(); };
@@ -284,8 +359,8 @@ document.getElementById("p-25").onclick = () => { st.len = 25; setPressed(["p-25
 document.getElementById("p-63").onclick = () => { st.len = 63; setPressed(["p-25", "p-63"], "p-63"); drawRRG(); };
 document.getElementById("s-1").onclick = () => { st.step = 1; setPressed(["s-1", "s-5"], "s-1"); drawRRG(); };
 document.getElementById("s-5").onclick = () => { st.step = 5; setPressed(["s-1", "s-5"], "s-5"); drawRRG(); };
-const ro = new ResizeObserver(() => { drawRRG(); drawCycle(); });
-ro.observe(document.getElementById("fig")); ro.observe(document.getElementById("cfig"));
+const ro = new ResizeObserver(() => { drawRRG(); drawCycle(); drawYields(); drawCurve(); });
+ro.observe(document.getElementById("fig")); ro.observe(document.getElementById("cfig")); ro.observe(document.getElementById("yfig")); ro.observe(document.getElementById("cfig2"));
 const mq = matchMedia("(prefers-color-scheme: dark)"); mq.addEventListener?.("change", all);
 
 const boot = d => { D = d; all(); };

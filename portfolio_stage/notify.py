@@ -39,6 +39,13 @@ def build_message(meta: dict, alerts: list[tuple[str, str]], rows: dict, vres: d
     ok = sum(1 for r in rows.values() if r.get("flag") == "✅")
     warn = sum(1 for r in rows.values() if r.get("flag") == "⚠️")
     head.append(f"Stage 2: {s2} (✅ {ok} · ⚠️ {warn}) · Stage 4: {s4}")
+    try:
+        from .rates import summary_lines
+        rl = summary_lines(meta.get("rates") or {})
+    except Exception:
+        rl = []
+    if rl:
+        head += [""] + rl
     miss = meta.get("missing_tickers") or {}
     if miss:
         head.append(f"⚠️ ไม่มีข้อมูล {len(miss)} ตัว ({html.escape(', '.join(miss))}) — ยอดรวมและการวิเคราะห์ไม่ครบ")

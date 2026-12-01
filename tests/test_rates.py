@@ -1,0 +1,74 @@
+"""US Treasury yields: levels, fast rises, curve, alerts only when new."""
+import os
+import sys
+import unittest
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from portfolio_stage import rates as RT  # noqa: E402
+from portfolio_stage.config import load_config  # noqa: E402
+
+IDX = pd.bdate_range(end="2026-12-01", periods=300)
+
+
+def flat(v, jump=0.0, days=5):
+    x = np.full(len(IDX), v, dtype=float)
+    if jump:
+        x[-days:] += np.linspace(jump / days, jump, days)
+    return pd.Series(x, index=IDX)
+
+
+class Rates(unittest.TestCase):
+    def setUp(self):
+        self.cfg = load_config()
+
+    def test_calm(self):
+        res = RT.analyze({"3M": flat(4.0), "2Y": flat(3.8), "10Y": flat(4.2), "30Y": flat(4.6)}, self.cfg)
+        self.assertEqual(res["status"], "ปกติ")
+        self.assertEqual(res["tenors"]["10Y"]["chg_5d_bp"], 0)
+        self.assertEqual(res["curve"]["10Y-2Y"]["now_bp"], 40)
+        self.assertFalse(res["curve"]["10Y-2Y"]["inverted"])
+        self.assertEqual(RT.alerts(res, res, self.cfg), [])
+        self.assertEqual(RT.alerts(res, None, self.cfg), [])                 # first run: nothing
+
+    def test_fast_rise_and_level(self):
+        old = RT.analyze({"2Y": flat(4.3), "10Y": flat(4.4)}, self.cfg)
+        new = RT.analyze({"2Y": flat(4.3), "10Y": flat(4.4, jump=0.25)}, self.cfg)
+        self.assertEqual(new["tenors"]["10Y"]["chg_5d_bp"], 25)
+        self.assertEqual(new["status"], "เฝ้าระวัง")
+        self.assertTrue(any("ใน 5 วัน" in w for w in new["status_why"]))
+        al = RT.alerts(new, old, self.cfg)
+        self.assertTrue(any("ขึ้นเร็ว +25bp ใน 5 วัน" in a for a in al))
+        self.assertTrue(any("ขึ้นเหนือ 4.50%" in a for a in al))
+        self.assertTrue(any("สูงสุดในรอบ 52 สัปดาห์" in a for a in al))
+
+    def test_inversion_alert(self):
+        old = RT.analyze({"2Y": flat(4.0), "10Y": flat(4.2)}, self.cfg)
+        new = RT.analyze({"2Y": flat(4.4), "10Y": flat(4.2)}, self.cfg)
+        self.assertTrue(new["curve"]["10Y-2Y"]["inverted"])
+        self.assertTrue(any("กลับหัว" in a for a in RT.alerts(new, old, self.cfg)))
+
+    def test_summary_and_site(self):
+        ser = {"3M": flat(4.0), "2Y": flat(3.8), "10Y": flat(4.2), "30Y": flat(4.6)}
+        res = RT.analyze(ser, self.cfg)
+        lines = RT.summary_lines(res)
+        self.assertIn("Bond yield สหรัฐ", lines[0])
+        self.assertIn("10Y 4.20%", lines[1])
+        site = RT.site_payload(ser, res)
+        self.assertEqual([p[0] for p in site["curves"]["now"]], ["3M", "2Y", "10Y", "30Y"])
+        self.assertGreater(len(site["history"]["10Y"]), 200)
+        self.assertEqual(RT.summary_lines({}), [])
+
+    def test_morning_message_block(self):
+        from portfolio_stage import notify as N
+        res = RT.analyze({"2Y": flat(3.8), "10Y": flat(4.2)}, self.cfg)
+        meta = {"as_of": "2026-12-02", "total_value": 1000, "positions": 1, "rates": res}
+        msg = N.build_message(meta, [("Bond yield", "**10Y** ขึ้นเหนือ 4.50% (เฝ้าระวัง) — ตอนนี้ 4.55%")], {})
+        self.assertIn("🏛 Bond yield สหรัฐ", msg)
+        self.assertIn("<b>10Y</b> ขึ้นเหนือ", msg)
+
+
+if __name__ == "__main__":
+    unittest.main()
