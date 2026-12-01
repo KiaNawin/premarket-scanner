@@ -1,20 +1,25 @@
 **Trend-join Long — 2026-12-01**
-1 valid entry out of 37 pre-market gappers (generated 2026-12-01 10:35:15 EST)
+2 valid entries out of 31 pre-market gappers (generated 2026-12-01 11:05:58 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| CCL | 10:10 | $29.66 | +3.13% | Royal Caribbean's 100-plus destination projects and Asia-Pacific expansion could strengthen itinerary appeal as 2027 bookings advance at record rates. |
+| CCL | 10:10 | $29.66 | +4.19% | Royal Caribbean's 100-plus destination projects and Asia-Pacific expansion could strengthen itinerary appeal as 2027 bookings advance at record rates. |
+| COMP | 10:52 | $10.96 | +3.80% | VGT is trading nearly 20% below its high for this year. |
 
 Not triggered:
-- AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ACHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ADI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AGLT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- AKAM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ALM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AMD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ANT: SHORT_HISTORY — Only 7 trading days of history (< 200 needed for SMA200)
 - APLD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ARM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ASST: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ASX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AVGO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- AXTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BLSH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BMNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -28,17 +33,6 @@ Not triggered:
 - CRCL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRDO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- DDOG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- GLW: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- GLXY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- HOOD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- HUT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- IONQ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- IREN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- LITE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- LUNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MARA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MP: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MRVL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MSTR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FCX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
