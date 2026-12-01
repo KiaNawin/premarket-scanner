@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sector Rotation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+/* VOICE  work, calm: a quiet market page you can read at night without squinting
+   IDEA   the relative-rotation chart a fund desk pins up: four soft quadrants, each sector a trail
+   PICTURE the rotation chart with 5-week trails, large; a cycle hill for Weinstein stages below
+   COLOUR white / deep slate night; green leading, blue improving, amber weakening, rose lagging, all muted
+   TYPE   IBM Plex Sans Thai throughout (Thai + Latin), tabular figures
+   LAYOUT laptop: title + finding, chart left 2/3 with sector list right; phone: title, chart, list */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121a22);--ink:light-dark(#1d2933,#e3e9ee);--mute:light-dark(#6b7883,#93a1ad);
+--line:light-dark(#e6eaee,#25313c);--soft:light-dark(#f5f7f9,#18222c);
+--lead:light-dark(#2e9466,#5cc495);--impr:light-dark(#3a76c4,#73a6ea);--weak:light-dark(#c08a26,#e0b35c);--lag:light-dark(#c4545c,#e58a90);
+--leadbg:light-dark(#eef8f2,#15281f);--imprbg:light-dark(#eef4fc,#152230);--weakbg:light-dark(#fcf7ec,#2a2418);--lagbg:light-dark(#fcf0f1,#2c1c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.02em;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:22px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+.lead{font-size:17px;margin:10px 0 0;max-width:62ch}
+.meta{color:var(--mute);font-size:14px;margin-top:6px}
+.top{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.figs{display:flex;flex-wrap:wrap;gap:8px 22px}
+.figs div{font-size:13px;color:var(--mute)}.figs b{display:block;font-size:22px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;margin-top:22px}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.main{display:flex;flex-direction:column}.main .fig{flex:1}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{font:inherit;font-size:14px;border:0;background:none;color:var(--mute);padding:8px 12px;min-height:38px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.seg button:focus-visible,.row:focus-visible,th button:focus-visible{outline:2px solid var(--impr);outline-offset:2px}
+.fig{position:relative;height:min(62vw,560px);min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:inherit;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.note{font-size:13px;color:var(--mute);padding:10px 16px 14px}
+.list{padding:6px}
+.row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;cursor:pointer;border:0;background:none;width:100%;font:inherit;color:inherit;text-align:left}
+.row:hover,.row.on{background:var(--soft)}
+.dot{width:10px;height:10px;border-radius:50%}
+.row small{display:block;color:var(--mute);font-size:13px}
+.row .v{font-variant-numeric:tabular-nums;font-size:15px;text-align:right;white-space:nowrap}
+.qh{font-size:13px;color:var(--mute);padding:10px 10px 2px}
+.up{color:var(--lead)}.dn{color:var(--lag)}
+.cyc{height:290px;min-height:290px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{font-weight:500;color:var(--mute);font-size:13px}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.chip{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--cb);color:var(--c)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:6px 0;max-width:80ch}
+.sample{display:inline-block;font-size:13px;color:var(--weak);margin-left:8px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.fig{height:92vw;max-height:520px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.ctl{padding:12px}.seg button{padding:8px 10px}}
+@media(prefers-reduced-motion:no-preference){.trail{transition:opacity .25s}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1 id="title">Sector rotation เทียบ SPY</h1>
+      <p class="lead" id="finding">กำลังโหลดข้อมูล…</p>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+
+  <div class="grid">
+    <section class="panel main" aria-label="แผนภาพการหมุนเวียน">
+      <div class="ctl">
+        <div class="seg" role="group" aria-label="มุมมอง">
+          <button id="v-rrg" aria-pressed="true">ความแรงเทียบ SPY</button>
+          <button id="v-ret" aria-pressed="false">3 เดือน / 1 เดือน</button>
+        </div>
+        <div class="seg" role="group" aria-label="ความยาวเส้นทาง">
+          <button id="p-25" aria-pressed="true">5 สัปดาห์</button>
+          <button id="p-63" aria-pressed="false">3 เดือน</button>
+        </div>
+        <div class="seg" role="group" aria-label="จุดทุก">
+          <button id="s-1" aria-pressed="false">1 วัน</button>
+          <button id="s-5" aria-pressed="true">5 วัน</button>
+        </div>
+      </div>
+      <div class="fig" id="fig"><svg id="rrg" role="img" aria-label="แผนภาพ sector rotation"></svg></div>
+      <div class="note" id="note"></div>
+    </section>
+    <aside class="panel" aria-label="รายชื่อ sector">
+      <div class="list" id="list"></div>
+    </aside>
+  </div>
+</header>
+
+<section class="band">
+  <h2>รอบของแต่ละ sector</h2>
+  <div class="meta">Stage แบบ Weinstein จากกราฟรายสัปดาห์ · ตัวเลขข้างชื่อ = จำนวนวันทำการใน stage นี้</div>
+  <div class="fig cyc" id="cfig"><svg id="cyc" role="img" aria-label="วงจร stage ของแต่ละ sector"></svg></div>
+  <div class="legend" id="clegend"></div>
+</section>
+
+<section class="band">
+  <h2>ตัวเลขทั้งหมด</h2>
+  <div class="meta">ผลตอบแทนลบ SPY เป็นจุด % · แตะหัวคอลัมน์เพื่อเรียง</div>
+  <div class="scroll"><table id="tbl"></table></div>
+</section>
+
+<footer class="band">
+  <p><b>วิธีอ่าน</b> แกนนอน = ความแรงเทียบ SPY (เกิน 100 = แรงกว่าตลาด) · แกนตั้ง = ความแรงนั้นกำลังเร่งขึ้นหรือชะลอ (เกิน 100 = เร่งขึ้น) · sector มักหมุนตามเข็มนาฬิกา: กำลังฟื้น → นำตลาด → อ่อนแรง → ตามหลัง</p>
+  <p id="method"></p>
+  <p>ข้อมูลราคาจาก Yahoo Finance หลังตลาดปิด · คำนวณจากราคาเท่านั้น ไม่ใช่คำแนะนำการลงทุน</p>
+</footer>
+
+<script>
+{
+const Q = {Leading:{th:"นำตลาด",c:"--lead",b:"--leadbg"},Improving:{th:"กำลังฟื้น",c:"--impr",b:"--imprbg"},
+           Weakening:{th:"อ่อนแรง",c:"--weak",b:"--weakbg"},Lagging:{th:"ตามหลัง",c:"--lag",b:"--lagbg"}};
+const QORDER = ["Leading","Improving","Weakening","Lagging"];
+const PH = {base:"ฐาน",early_up:"เริ่มขึ้น",main_up:"ขาขึ้นหลัก",late_up:"ขาขึ้นช่วงท้าย",topping:"ทำยอด",decline:"ขาลง",late_decline:"ขาลงช่วงท้าย"};
+const PHX = {base:.10,early_up:.27,main_up:.40,late_up:.50,topping:.60,decline:.78,late_decline:.92};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col = q => `var(${(Q[q]||{c:"--mute"}).c})`;
+const sgn = (x, d=1) => x == null ? "—" : (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(d);
+const st = {view:"rrg", len:25, step:5, sel:null, sort:"q", dir:1};
+let D = null;
+
+function trail(r) {
+  const p = r.path || [], n = Math.min(p.length, st.len + 1), seg = p.slice(-n);
+  const out = [];
+  for (let i = seg.length - 1; i >= 0; i -= st.step) out.unshift(seg[i]);
+  return out;
+}
+const XY = pt => st.view === "rrg" ? [pt[1], pt[2]] : [pt[3], pt[4]];
+
+function setPressed(ids, on) { ids.forEach(id => document.getElementById(id).setAttribute("aria-pressed", id === on)); }
+
+function drawRRG() {
+  const s = document.getElementById("rrg"), W = s.clientWidth, H = s.clientHeight;
+  if (!D || !W) return;
+  const small = W < 520, m = {l: small ? 34 : 46, r: small ? 54 : 70, t: 16, b: small ? 34 : 40};
+  const rows = D.rows.filter(r => r.path && r.path.length);
+  const cx = st.view === "rrg" ? 100 : 0;
+  let ex = 0, ey = 0;
+  rows.forEach(r => trail(r).forEach(pt => { const [x, y] = XY(pt); if (x != null) ex = Math.max(ex, Math.abs(x - cx)); if (y != null) ey = Math.max(ey, Math.abs(y - cx)); }));
+  ex = (ex || 1) * 1.12; ey = (ey || 1) * 1.12;
+  const X = x => m.l + (x - cx + ex) / (2 * ex) * (W - m.l - m.r), Y = y => m.t + (1 - (y - cx + ey) / (2 * ey)) * (H - m.t - m.b);
+  const x0 = X(cx), y0 = Y(cx), L = m.l, R = W - m.r, T = m.t, B = H - m.b;
+  const quad = [["Improving", L, T, x0, y0], ["Leading", x0, T, R, y0], ["Lagging", L, y0, x0, B], ["Weakening", x0, y0, R, B]];
+  const lab = st.view === "rrg" ? {Leading:"นำตลาด",Improving:"กำลังฟื้น",Weakening:"อ่อนแรง",Lagging:"ตามหลัง"}
+                                : {Leading:"แรงทั้ง 3 และ 1 เดือน",Improving:"1 เดือนดีขึ้น",Weakening:"1 เดือนแผ่ว",Lagging:"อ่อนทั้งสองช่วง"};
+  let h = quad.map(([q, a, b, c, d]) => `<rect x="${a}" y="${b}" width="${c - a}" height="${d - b}" fill="var(${Q[q].b})"/>`).join("");
+  h += quad.map(([q, a, b, c, d]) => {
+    const left = q === "Improving" || q === "Lagging", top = q === "Improving" || q === "Leading";
+    return `<text x="${left ? a + 10 : c - 10}" y="${top ? b + 20 : d - 10}" text-anchor="${left ? "start" : "end"}" font-size="13" fill="var(${Q[q].c})" font-weight="500">${lab[q]}</text>`;
+  }).join("");
+  h += `<line x1="${L}" x2="${R}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="1.5"/><line x1="${x0}" x2="${x0}" y1="${T}" y2="${B}" stroke="var(--line)" stroke-width="1.5"/>`;
+  const ticks = (lo, hi, n) => { const st0 = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(st0)), k = [1, 2, 2.5, 5, 10].find(k => k * p >= st0) * p; const a = []; for (let v = Math.ceil(lo / k) * k; v <= hi; v += k) a.push(+v.toFixed(6)); return a; };
+  const fmt = v => st.view === "rrg" ? (+v).toFixed(Math.abs(ex) < 3 ? 1 : 0) : (v > 0 ? "+" : "") + Math.round(v) + "%";
+  ticks(cx - ex, cx + ex, small ? 3 : 6).forEach(v => h += `<text x="${X(v)}" y="${B + 18}" text-anchor="middle" font-size="12" fill="var(--mute)">${fmt(v)}</text>`);
+  ticks(cx - ey, cx + ey, small ? 4 : 6).forEach(v => h += `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(v)}</text>`);
+  h += `<text x="${R}" y="${H - 4}" text-anchor="end" font-size="12" fill="var(--mute)">${st.view === "rrg" ? "ความแรงเทียบ SPY →" : "3 เดือน เทียบ SPY →"}</text>`;
+  h += `<text x="${x0 + 6}" y="${T + 38}" font-size="12" fill="var(--mute)">${st.view === "rrg" ? "↑ ความเร่ง" : "↑ 1 เดือน เทียบ SPY"}</text>`;
+  const labels = [];
+  rows.forEach(r => {
+    const pts = trail(r).map(XY).filter(([x, y]) => x != null && y != null);
+    if (!pts.length) return;
+    const on = st.sel == null || st.sel === r.etf, c = col(r.quadrant), op = on ? 1 : .18;
+    const d = pts.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join("");
+    h += `<g class="trail" opacity="${op}" data-etf="${esc(r.etf)}"><path d="${d}" fill="none" stroke="${c}" stroke-width="${st.sel === r.etf ? 2.4 : 1.6}" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>`;
+    h += pts.slice(0, -1).map(([x, y], i) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${1.6 + 1.4 * i / pts.length}" fill="${c}" opacity=".6"/>`).join("");
+    const [lx, ly] = pts[pts.length - 1];
+    h += `<circle cx="${X(lx)}" cy="${Y(ly)}" r="${st.sel === r.etf ? 7 : 5.5}" fill="${c}" stroke="var(--bg)" stroke-width="2"/></g>`;
+    labels.push({etf: r.etf, x: X(lx), y: Y(ly), op, c});
+  });
+  labels.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labels.length; i++) for (let j = 0; j < i; j++) {
+    const a = labels[j], b = labels[i];
+    if (Math.abs(a.x - b.x) < 44 && b.y - a.y < 15) b.y = a.y + 15;
+  }
+  h += labels.map(l => `<text x="${Math.min(l.x + 9, W - 4)}" y="${l.y + 4}" font-size="13" font-weight="600" fill="var(--ink)" opacity="${l.op}" text-anchor="${l.x + 50 > W ? "end" : "start"}" dx="${l.x + 50 > W ? -18 : 0}">${esc(l.etf)}</text>`).join("");
+  s.innerHTML = h;
+  s.querySelectorAll(".trail").forEach(g => g.addEventListener("click", () => select(g.dataset.etf)));
+  const days = st.len === 25 ? "5 สัปดาห์" : "3 เดือน";
+  document.getElementById("note").textContent = (st.view === "rrg"
+    ? `เส้นหาง = ${days} ล่าสุด จุดทุก ${st.step} วันทำการ · จุดใหญ่ = วันล่าสุด · กึ่งกลาง 100 = เท่ากับ SPY`
+    : `แกนนอน = ผลตอบแทน 3 เดือนลบ SPY · แกนตั้ง = 1 เดือนลบ SPY · เส้นหาง ${days}`) + " · แตะ sector เพื่อดูเส้นเดียว";
+}
+
+function drawCycle() {
+  const s = document.getElementById("cyc"), W = s.clientWidth, H = s.clientHeight;
+  if (!D || !W) return;
+  const m = {l: 16, r: 16, t: 44, b: 70}, small = W < 560;
+  const cy = x => { const t = (x - m.l) / (W - m.l - m.r); return m.t + (H - m.t - m.b) * (.5 - .5 * Math.cos(2 * Math.PI * (t - .6))); };
+  let path = ""; for (let x = m.l; x <= W - m.r; x += 4) path += `${x === m.l ? "M" : "L"}${x},${cy(x).toFixed(1)}`;
+  const zones = [["ฐาน (Stage 1)", 0, .2, "--impr"], ["ขาขึ้น (Stage 2)", .2, .55, "--lead"], ["ทำยอด (Stage 3)", .55, .68, "--weak"], ["ขาลง (Stage 4)", .68, 1, "--lag"]];
+  let h = zones.map(([n, a, b, c]) => { const xa = m.l + a * (W - m.l - m.r), xb = m.l + b * (W - m.l - m.r);
+    return `<rect x="${xa}" y="${m.t - 24}" width="${xb - xa}" height="${H - m.t - m.b + 44}" fill="var(${c}bg)" opacity=".7"/>` +
+      `<text x="${(xa + xb) / 2}" y="${H - m.b + 40}" text-anchor="middle" font-size="${small ? 11 : 13}" fill="var(${c})" font-weight="500">${small ? n.replace(/ \(.*\)/, "") : n}</text>`; }).join("");
+  h += `<path d="${path}" fill="none" stroke="var(--mute)" stroke-width="1.5" opacity=".5"/>`;
+  const items = D.rows.filter(r => r.phase).map(r => {
+    const base = PHX[r.phase], spread = r.phase === "main_up" ? .12 : .06, k = Math.min(1, (r.stage_days || 0) / 160);
+    return {r, t: Math.min(.98, base - spread / 2 + spread * k)};
+  }).sort((a, b) => a.t - b.t);
+  let lastX = -99, lane = 0;
+  items.forEach(it => {
+    const x = m.l + it.t * (W - m.l - m.r);
+    lane = x - lastX < (small ? 30 : 40) ? lane + 1 : 0; lastX = x;
+    const y = cy(x), c = `var(${it.r.stage === 2 ? "--lead" : it.r.stage === 1 ? "--impr" : it.r.stage === 3 ? "--weak" : "--lag"})`;
+    const k2 = Math.floor(lane / 2) % 2, below = lane % 2 === 1;
+    const ty = below ? y + 20 + k2 * 15 : y - 12 - k2 * 15, on = st.sel == null || st.sel === it.r.etf;
+    h += `<g opacity="${on ? 1 : .25}" class="cpt" data-etf="${esc(it.r.etf)}" style="cursor:pointer">` +
+      (lane ? `<line x1="${x}" x2="${x}" y1="${below ? y + 6 : y - 6}" y2="${below ? ty - 12 : ty + 3}" stroke="${c}" stroke-width="1" opacity=".5"/>` : "") +
+      `<circle cx="${x}" cy="${y}" r="5.5" fill="${c}" stroke="var(--bg)" stroke-width="2"/>` +
+      `<text x="${x}" y="${ty}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${esc(it.r.etf)}<tspan font-weight="400" fill="var(--mute)"> ${it.r.stage_days ?? ""}</tspan></text></g>`;
+  });
+  s.innerHTML = h;
+  s.querySelectorAll(".cpt").forEach(g => g.addEventListener("click", () => select(g.dataset.etf)));
+}
+
+function list() {
+  const by = q => D.rows.filter(r => r.quadrant === q);
+  document.getElementById("list").innerHTML = QORDER.filter(q => by(q).length).map(q =>
+    `<div class="qh" style="color:${col(q)}">${Q[q].th} · ${by(q).length}</div>` + by(q).map(r => {
+      const v = r.returns?.["4w"]?.ex, moved = r.quadrant_5w_ago && r.quadrant_5w_ago !== r.quadrant ? ` · จาก${Q[r.quadrant_5w_ago].th}` : "";
+      return `<button class="row${st.sel === r.etf ? " on" : ""}" data-etf="${esc(r.etf)}"><span class="dot" style="background:${col(q)}"></span>` +
+        `<span><b>${esc(r.etf)}</b> ${esc(r.name_th)}<small>${esc(r.name)}${moved}</small></span>` +
+        `<span class="v ${v > 0 ? "up" : v < 0 ? "dn" : ""}">${sgn(v)}<small>4 สัปดาห์</small></span></button>`;
+    }).join("")).join("");
+  document.querySelectorAll(".row").forEach(b => b.addEventListener("click", () => select(b.dataset.etf)));
+}
+
+function table() {
+  const cols = [["etf","ETF"],["q","กลุ่ม"],["1w","1 สัปดาห์"],["4w","4 สัปดาห์"],["13w","13 สัปดาห์"],["ytd","ตั้งแต่ต้นปี"],["stage","Stage"],["sma","เทียบ SMA30w"]];
+  const val = (r, k) => k === "etf" ? r.etf : k === "q" ? QORDER.indexOf(r.quadrant) : k === "stage" ? (r.stage ?? 9) * 1000 + (r.stage_days ?? 0) : k === "sma" ? r.vs_sma30w_pct : r.returns?.[k]?.ex;
+  const rows = [...D.rows].sort((a, b) => { const x = val(a, st.sort), y = val(b, st.sort); return (x == null) - (y == null) || (x > y ? 1 : x < y ? -1 : 0) * st.dir; });
+  const cell = x => `<td class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${sgn(x)}</td>`;
+  document.getElementById("tbl").innerHTML = `<thead><tr>${cols.map(([k, n]) => `<th><button data-k="${k}">${n}${st.sort === k ? (st.dir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr><td><b>${esc(r.etf)}</b> <span style="color:var(--mute)">${esc(r.name_th)}</span></td>` +
+      `<td>${r.quadrant ? `<span class="chip" style="--c:${col(r.quadrant)};--cb:var(${Q[r.quadrant].b})">${Q[r.quadrant].th}</span>` : "—"}</td>` +
+      ["1w", "4w", "13w", "ytd"].map(k => cell(r.returns?.[k]?.ex)).join("") +
+      `<td>${r.stage ? `${r.stage} · ${esc(PH[r.phase] || "")} <span style="color:var(--mute)">${r.stage_days ?? ""} วัน</span>` : "—"}</td>` +
+      cell(r.vs_sma30w_pct).replace("</td>", r.vs_sma30w_pct != null ? "%</td>" : "</td>") + `</tr>`).join("") + "</tbody>";
+  document.querySelectorAll("#tbl th button").forEach(b => b.addEventListener("click", () => { st.dir = st.sort === b.dataset.k ? -st.dir : (b.dataset.k === "etf" || b.dataset.k === "q" ? 1 : -1); st.sort = b.dataset.k; table(); }));
+}
+
+function header() {
+  const names = q => D.rows.filter(r => r.quadrant === q).map(r => r.etf);
+  const lead = names("Leading"), impr = names("Improving"), weak = names("Weakening");
+  const parts = [];
+  if (lead.length) parts.push(`นำตลาด ${lead.join(", ")}`);
+  if (impr.length) parts.push(`กำลังฟื้น ${impr.join(", ")}`);
+  if (weak.length) parts.push(`เริ่มอ่อนแรง ${weak.join(", ")}`);
+  document.getElementById("finding").textContent = parts.length ? parts.join(" · ") : "ยังไม่มี sector ใดแรงกว่า SPY ชัดเจน";
+  const moved = D.rows.filter(r => r.quadrant_5w_ago && r.quadrant_5w_ago !== r.quadrant).length;
+  document.getElementById("meta").innerHTML = `ข้อมูลถึง ${esc(D.data_through)} · อัปเดต ${esc(D.generated_at)} · ${moved} sector เปลี่ยนกลุ่มใน 5 สัปดาห์` +
+    (D.sample ? `<span class="sample">ข้อมูลตัวอย่าง (ไม่ใช่ราคาจริง)</span>` : "");
+  const b = D.benchmark_returns || {};
+  document.getElementById("figs").innerHTML = [["SPY 1 สัปดาห์", b["1w"]], ["SPY 4 สัปดาห์", b["4w"]], ["SPY 13 สัปดาห์", b["13w"]]]
+    .map(([n, v]) => `<div><b class="${v > 0 ? "up" : v < 0 ? "dn" : ""}">${sgn(v)}%</b>${n}</div>`).join("");
+  document.getElementById("method").textContent = D.method ? `สูตร: ${D.method.rs_ratio} · ${D.method.rs_momentum} · ${D.method.stage}` : "";
+  document.getElementById("clegend").innerHTML = [["--impr", "Stage 1 ฐาน"], ["--lead", "Stage 2 ขาขึ้น"], ["--weak", "Stage 3 ทำยอด"], ["--lag", "Stage 4 ขาลง"]]
+    .map(([c, n]) => `<span style="--c:var(${c})">${n}</span>`).join("");
+}
+
+function select(etf) { st.sel = st.sel === etf ? null : etf; drawRRG(); drawCycle(); list(); }
+function all() { header(); drawRRG(); drawCycle(); list(); table(); }
+
+document.getElementById("v-rrg").onclick = () => { st.view = "rrg"; setPressed(["v-rrg", "v-ret"], "v-rrg"); drawRRG(); };
+document.getElementById("v-ret").onclick = () => { st.view = "ret"; setPressed(["v-rrg", "v-ret"], "v-ret"); drawRRG(); };
+document.getElementById("p-25").onclick = () => { st.len = 25; setPressed(["p-25", "p-63"], "p-25"); drawRRG(); };
+document.getElementById("p-63").onclick = () => { st.len = 63; setPressed(["p-25", "p-63"], "p-63"); drawRRG(); };
+document.getElementById("s-1").onclick = () => { st.step = 1; setPressed(["s-1", "s-5"], "s-1"); drawRRG(); };
+document.getElementById("s-5").onclick = () => { st.step = 5; setPressed(["s-1", "s-5"], "s-5"); drawRRG(); };
+const ro = new ResizeObserver(() => { drawRRG(); drawCycle(); });
+ro.observe(document.getElementById("fig")); ro.observe(document.getElementById("cfig"));
+const mq = matchMedia("(prefers-color-scheme: dark)"); mq.addEventListener?.("change", all);
+
+const boot = d => { D = d; all(); };
+if (window.SECTOR_DATA) boot(window.SECTOR_DATA);
+else fetch("data/sectors.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(boot)
+  .catch(e => { document.getElementById("finding").textContent = "โหลดข้อมูลไม่ได้ (" + e.message + ") — ลองรีเฟรชอีกครั้ง"; });
+}
+</script>
+</body>
+</html>

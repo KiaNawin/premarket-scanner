@@ -215,6 +215,14 @@ stop to entry after 3R) and `be3r_d1` (B: A + out at the day-1 close without 3R)
 Settings: `"swing"` in `trade_config.json` — per variant `stop_from` ("plan"), `partials`, `be_after`,
 `day1_exit_unless`.
 
+## 🌐 Sector rotation page (GitHub Pages)
+`docs/index.html` is a static page that reads `docs/data/sectors.json`, rebuilt after every US close by
+`.github/workflows/sector-site.yml` (`python tools/build_sector_site.py`). Universe: the 11 SPDR sectors + SMH vs SPY
+(market data only). Views: relative rotation (RS-ratio / RS-momentum on daily closes, 5-week or 3-month trails,
+a point every 1 or 5 days), 3-month vs 1-month return minus SPY, a Weinstein-stage cycle, and a sortable table.
+One-time setup: **Settings › Pages › Build and deployment › Deploy from a branch › `main` / `/docs`**, then run the
+"Sector rotation page" workflow once. The site is public (the repo is public), so nothing from the portfolio goes there.
+
 ## Size filter (mid & large caps only)
 Scanner A keeps only stocks with a **market cap ≥ $2B** (Yahoo quote `marketCap`; unknown caps such as ETFs are
 dropped) and lowers the gap threshold to **3 %**, because big stocks rarely gap 5 %. The funnel in the 30-min
