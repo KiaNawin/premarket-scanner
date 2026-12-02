@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-02**
-5 valid entries out of 14 pre-market gappers (generated 2026-12-02 14:06:18 EST)
+5 valid entries out of 14 pre-market gappers (generated 2026-12-02 14:35:01 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 Not triggered:
 - BKD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CBRS: SHORT_HISTORY — Only 139 trading days of history (< 200 needed for SMA200)
-- CELH: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_high_of_day
+- CELH: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day
 - GTLB: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - HUT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - LFTO: SHORT_HISTORY — Only 125 trading days of history (< 200 needed for SMA200)
