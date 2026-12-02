@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-02",
-  "generated_at_et": "2026-12-02 13:35:32 EST",
+  "generated_at_et": "2026-12-02 14:06:18 EST",
   "source_premarket_file": "premarket_scan_2026-12-02.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -11,14 +11,14 @@
     "Signal only after 10:00 AM ET"
   ],
   "candidates": 14,
-  "valid_count": 4,
+  "valid_count": 5,
   "valid_entries": [
     {
       "ticker": "NWL",
       "signal_time_et": "2026-12-02 10:03",
       "entry_price": 6.8,
-      "last_price": 7.065,
-      "gap_pct": 20.39,
+      "last_price": 7.02,
+      "gap_pct": 18.26,
       "yesterday_high": 5.99,
       "yesterday_close": 5.86,
       "sma200": 4.9791,
@@ -30,21 +30,21 @@
       "ticker": "ARGX",
       "signal_time_et": "2026-12-02 10:11",
       "entry_price": 1164.165,
-      "last_price": 1156.4,
-      "gap_pct": 17.08,
+      "last_price": 1156.77,
+      "gap_pct": 17.13,
       "yesterday_high": 1000.98,
       "yesterday_close": 986.78,
       "sma200": 867.4547,
       "premarket_high": 1151.11,
       "hod_before_signal": 1160.755,
-      "catalyst": "Argenx scored a \"bull case\" for its neuropathy treatment Wednesday, sending the stock soaring into record-high territory."
+      "catalyst": "Healthcare stocks rose Wednesday afternoon, with the NYSE Healthcare Index and the State Street Heal."
     },
     {
       "ticker": "BB",
       "signal_time_et": "2026-12-02 11:47",
       "entry_price": 10.185,
-      "last_price": 10.7104,
-      "gap_pct": 6.37,
+      "last_price": 10.67,
+      "gap_pct": 5.78,
       "yesterday_high": 10.06,
       "yesterday_close": 10.04,
       "sma200": 7.3997,
@@ -53,11 +53,24 @@
       "catalyst": "BlackBerry heads into December earnings with QNX growth momentum, improving cybersecurity prospects and stronger retail optimism."
     },
     {
+      "ticker": "RIOT",
+      "signal_time_et": "2026-12-02 12:00",
+      "entry_price": 20.625,
+      "last_price": 20.575,
+      "gap_pct": 3.37,
+      "yesterday_high": 20.245,
+      "yesterday_close": 19.89,
+      "sma200": 19.5087,
+      "premarket_high": 19.66,
+      "hod_before_signal": 20.58,
+      "catalyst": "Riot Platforms has had a sharp run lately, and the jump in enthusiasm now puts a spotlight on a simple question."
+    },
+    {
       "ticker": "OKTA",
       "signal_time_et": "2026-12-02 13:03",
       "entry_price": 215.07,
-      "last_price": 215.75,
-      "gap_pct": 4.46,
+      "last_price": 214.355,
+      "gap_pct": 4.08,
       "yesterday_high": 214.93,
       "yesterday_close": 206.28,
       "sma200": 135.2428,
@@ -76,8 +89,8 @@
       "yesterday_close": 5.86,
       "sma200": 4.9791,
       "premarket_high": 6.45,
-      "last_price": 7.065,
-      "last_bar_et": "13:35",
+      "last_price": 7.02,
+      "last_bar_et": "14:06",
       "high_of_day": 7.17,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -89,9 +102,9 @@
       "entry_price": 6.8,
       "hod_before_signal": 6.76,
       "low_5m": 6.67,
-      "gap_pct": 20.39,
+      "gap_pct": 18.26,
       "catalyst": "Newell Brands' (NWL) current management team and recovery strategy is credible, and the company is e.",
-      "market_cap": 3001169920
+      "market_cap": 2950050048
     },
     {
       "ticker": "ARGX",
@@ -102,8 +115,8 @@
       "yesterday_close": 986.78,
       "sma200": 867.4547,
       "premarket_high": 1151.11,
-      "last_price": 1156.4,
-      "last_bar_et": "13:35",
+      "last_price": 1156.77,
+      "last_bar_et": "14:05",
       "high_of_day": 1173.63,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -115,9 +128,9 @@
       "entry_price": 1164.165,
       "hod_before_signal": 1160.755,
       "low_5m": 1151.75,
-      "gap_pct": 17.08,
-      "catalyst": "Argenx scored a \"bull case\" for its neuropathy treatment Wednesday, sending the stock soaring into record-high territory.",
-      "market_cap": 72657461248
+      "gap_pct": 17.13,
+      "catalyst": "Healthcare stocks rose Wednesday afternoon, with the NYSE Healthcare Index and the State Street Heal.",
+      "market_cap": 72686231552
     },
     {
       "ticker": "BB",
@@ -128,9 +141,9 @@
       "yesterday_close": 10.04,
       "sma200": 7.3997,
       "premarket_high": 10.0,
-      "last_price": 10.7104,
-      "last_bar_et": "13:35",
-      "high_of_day": 10.73,
+      "last_price": 10.67,
+      "last_bar_et": "14:06",
+      "high_of_day": 10.75,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -141,9 +154,35 @@
       "entry_price": 10.185,
       "hod_before_signal": 10.1795,
       "low_5m": 10.115,
-      "gap_pct": 6.37,
+      "gap_pct": 5.78,
       "catalyst": "BlackBerry heads into December earnings with QNX growth momentum, improving cybersecurity prospects and stronger retail optimism.",
-      "market_cap": 6263575552
+      "market_cap": 6234282496
+    },
+    {
+      "ticker": "RIOT",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 1.619,
+      "yesterday_high": 20.245,
+      "yesterday_close": 19.89,
+      "sma200": 19.5087,
+      "premarket_high": 19.66,
+      "last_price": 20.575,
+      "last_bar_et": "14:06",
+      "high_of_day": 20.64,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-02 12:00",
+      "entry_price": 20.625,
+      "hod_before_signal": 20.58,
+      "low_5m": 20.3214,
+      "gap_pct": 3.37,
+      "catalyst": "Riot Platforms has had a sharp run lately, and the jump in enthusiasm now puts a spotlight on a simple question.",
+      "market_cap": 7665008640
     },
     {
       "ticker": "OKTA",
@@ -154,11 +193,11 @@
       "yesterday_close": 206.28,
       "sma200": 135.2428,
       "premarket_high": 205.49,
-      "last_price": 215.75,
-      "last_bar_et": "13:35",
+      "last_price": 214.355,
+      "last_bar_et": "14:06",
       "high_of_day": 216.82,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
@@ -167,32 +206,9 @@
       "entry_price": 215.07,
       "hod_before_signal": 214.69,
       "low_5m": 213.26,
-      "gap_pct": 4.46,
+      "gap_pct": 4.08,
       "catalyst": "Yahoo Finance Executive Editor Brian Sozzi remembers Warren Buffett and the advice he gave the Amex CEO during the pandemic.",
-      "market_cap": 37680029696
-    },
-    {
-      "ticker": "ALM",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.7206,
-      "yesterday_high": 8.31,
-      "yesterday_close": 8.18,
-      "sma200": 15.3967,
-      "premarket_high": 8.3,
-      "last_price": 8.435,
-      "last_bar_et": "13:35",
-      "high_of_day": 8.715,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.24,
-      "catalyst": "Almonty Industries has added two independent directors to its board, Dr.",
-      "market_cap": 2412485632
+      "market_cap": 37631078400
     },
     {
       "ticker": "BKD",
@@ -203,19 +219,19 @@
       "yesterday_close": 9.07,
       "sma200": 12.8016,
       "premarket_high": 9.56,
-      "last_price": 9.545,
-      "last_bar_et": "13:34",
+      "last_price": 9.495,
+      "last_bar_et": "14:06",
       "high_of_day": 9.77,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.68,
+      "gap_pct": 4.96,
       "catalyst": "Shares of senior living provider Brookdale Senior Living (NYSE:BKD) fell 14.6% in the afternoon session after the company reported third-quarter 2026 financial results and lowered its full-year guidance for Adjusted…",
-      "market_cap": 2295041024
+      "market_cap": 2278312704
     },
     {
       "ticker": "CBRS",
@@ -223,9 +239,9 @@
       "signal": false,
       "reason": "Only 139 trading days of history (< 200 needed for SMA200)",
       "history_days": 139,
-      "gap_pct": 4.26,
+      "gap_pct": 5.48,
       "catalyst": "Nvidia’s AI partnership could bring Cerebras new customers, but its financial impact remains unclear.",
-      "market_cap": 29646409728
+      "market_cap": 29885767680
     },
     {
       "ticker": "CELH",
@@ -236,9 +252,9 @@
       "yesterday_close": 32.61,
       "sma200": 32.3876,
       "premarket_high": 33.32,
-      "last_price": 34.11,
-      "last_bar_et": "13:35",
-      "high_of_day": 34.22,
+      "last_price": 33.995,
+      "last_bar_et": "14:06",
+      "high_of_day": 34.265,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
@@ -246,9 +262,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 4.32,
+      "gap_pct": 4.2,
       "catalyst": "Celsius's Pepsi tie and rapid growth face off against Monster's steady profits, so which stock is the better fit for your portfolio?",
-      "market_cap": 8527683584
+      "market_cap": 8518914560
     },
     {
       "ticker": "GTLB",
@@ -259,8 +275,8 @@
       "yesterday_close": 47.57,
       "sma200": 35.4435,
       "premarket_high": 62.66,
-      "last_price": 52.0825,
-      "last_bar_et": "13:35",
+      "last_price": 52.1225,
+      "last_bar_et": "14:06",
       "high_of_day": 58.35,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -269,32 +285,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 9.4,
+      "gap_pct": 10.18,
       "catalyst": "Net ARR growth accelerated to 56% as more customers committed to Flex agreements.",
-      "market_cap": 8686473216
-    },
-    {
-      "ticker": "HLN",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.1535,
-      "yesterday_high": 9.43,
-      "yesterday_close": 9.26,
-      "sma200": 9.6159,
-      "premarket_high": 9.41,
-      "last_price": 9.565,
-      "last_bar_et": "13:35",
-      "high_of_day": 9.58,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.35,
-      "catalyst": "Haleon PLC (LSE:HLN, NYSE:HLN), the consumer healthcare group behind Sensodyne, could strengthen its exposure to India’s fast-growing nutritional supplements market through a reported acquisition of HealthKart,…",
-      "market_cap": 41852846080
+      "market_cap": 8713964544
     },
     {
       "ticker": "HUT",
@@ -305,19 +298,19 @@
       "yesterday_close": 64.92,
       "sma200": 82.3297,
       "premarket_high": 64.9,
-      "last_price": 67.04,
-      "last_bar_et": "13:35",
+      "last_price": 67.775,
+      "last_bar_et": "14:06",
       "high_of_day": 68.69,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.26,
+      "gap_pct": 4.19,
       "catalyst": "Scott Melker pays tribute to Warren Buffett, the man who called bitcoin \"rat poison squared,\" and makes the case that his patience, conviction, and buy-it-and-hold-it-forever discipline are exactly what bitcoiners need…",
-      "market_cap": 8118728192
+      "market_cap": 8125342208
     },
     {
       "ticker": "LFTO",
@@ -325,9 +318,9 @@
       "signal": false,
       "reason": "Only 125 trading days of history (< 200 needed for SMA200)",
       "history_days": 125,
-      "gap_pct": 10.74,
+      "gap_pct": 10.51,
       "catalyst": "On Friday, Nov.",
-      "market_cap": 4492814848
+      "market_cap": 4462314496
     },
     {
       "ticker": "MP",
@@ -338,8 +331,8 @@
       "yesterday_close": 39.23,
       "sma200": 52.3926,
       "premarket_high": 39.22,
-      "last_price": 40.86,
-      "last_bar_et": "13:35",
+      "last_price": 40.9,
+      "last_bar_et": "14:06",
       "high_of_day": 41.22,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -348,9 +341,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.86,
+      "gap_pct": 4.1,
       "catalyst": "Thailand previously moved to restrict certain chemical exports to Myanmar after arsenic pollution concerns tied to mining, which threatened Myanmar’s rare earth output and shifted attention toward U.S. producers such…",
-      "market_cap": 7275116032
+      "market_cap": 7271550464
     },
     {
       "ticker": "MRNA",
@@ -361,8 +354,8 @@
       "yesterday_close": 238.53,
       "sma200": 106.0327,
       "premarket_high": 241.5,
-      "last_price": 248.775,
-      "last_bar_et": "13:35",
+      "last_price": 247.62,
+      "last_bar_et": "14:05",
       "high_of_day": 259.73,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -371,10 +364,33 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 4.04,
-      "catalyst": "Moderna stock closed at about $239 on Tuesday, December 1, up from about $26 on November 28, 2025.",
-      "market_cap": 100524032000
+      "gap_pct": 3.76,
+      "catalyst": "The Dow Jones keeps rising on the stock market today, but the Nasdaq is down on tech earnings and lawmakers ripping Nvidia CEO Jensen Huang.",
+      "market_cap": 100337901568
+    },
+    {
+      "ticker": "QBTS",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.8361,
+      "yesterday_high": 8.93,
+      "yesterday_close": 8.8,
+      "sma200": 17.8131,
+      "premarket_high": 8.61,
+      "last_price": 9.1244,
+      "last_bar_et": "14:06",
+      "high_of_day": 9.14,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.41,
+      "catalyst": "D-Wave Quantum (NasdaqGS: QBTS) has formed a new partnership with life sciences company Sarborg to apply quantum computing to biological discovery.",
+      "market_cap": 3447171328
     }
   ],
-  "scan_time_et": "13:35"
+  "scan_time_et": "14:06"
 }
