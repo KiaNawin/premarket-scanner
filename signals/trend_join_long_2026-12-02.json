@@ -1,0 +1,103 @@
+{
+  "strategy": "Trend-join Long",
+  "scan_date": "2026-12-02",
+  "generated_at_et": "2026-12-02 08:35:00 EST",
+  "source_premarket_file": "premarket_scan_2026-12-02.json",
+  "criteria": [
+    "Price > yesterday's daily high",
+    "Yesterday's close > daily 200 SMA",
+    "Price > today's pre-market high",
+    "Price > current high of day (new HOD)",
+    "Signal only after 10:00 AM ET"
+  ],
+  "candidates": 6,
+  "valid_count": 0,
+  "valid_entries": [],
+  "evaluated": [
+    {
+      "ticker": "ARGX",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 27.995,
+      "yesterday_high": 1000.98,
+      "yesterday_close": 986.78,
+      "sma200": 867.4547,
+      "premarket_high": 1151.11,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 13.84,
+      "catalyst": "Empasiprubart showed greater improvements in grip strength, limb function, and the ability to perform daily activities across key secondary endpoints after 24 weeks.",
+      "market_cap": 62054719488
+    },
+    {
+      "ticker": "DNTH",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 5.4643,
+      "yesterday_high": 99.95,
+      "yesterday_close": 98.33,
+      "sma200": 89.2666,
+      "premarket_high": 109.0,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 5.26,
+      "catalyst": "Dianthus share price jumps 26% as encouraging clinical progress, upcoming data readouts and $1.2 billion in cash strengthen its pipeline outlook.",
+      "market_cap": 5537229312
+    },
+    {
+      "ticker": "GTLB",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 2.2481,
+      "yesterday_high": 47.83,
+      "yesterday_close": 47.57,
+      "sma200": 35.4435,
+      "premarket_high": 62.66,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 25.9,
+      "catalyst": "The market rally cleared a hurdle, with more to come.",
+      "market_cap": 7925875712
+    },
+    {
+      "ticker": "NWL",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 0.2236,
+      "yesterday_high": 5.99,
+      "yesterday_close": 5.86,
+      "sma200": 4.9791,
+      "premarket_high": 6.2897,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 5.99,
+      "catalyst": "Key TakeawaysA $300,000 portfolio split evenly across ONEOK, Hormel Foods and Newell Brands pays about $14,700 a year in dividends at today’s prices, or about $1,230 a month.",
+      "market_cap": 2496359936
+    },
+    {
+      "ticker": "PINS",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 1.0439,
+      "yesterday_high": 21.53,
+      "yesterday_close": 21.29,
+      "sma200": 20.3894,
+      "premarket_high": 22.28,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.1,
+      "catalyst": "On Dec.",
+      "market_cap": 12209982464
+    },
+    {
+      "ticker": "RKT",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 0.6101,
+      "yesterday_high": 15.12,
+      "yesterday_close": 15.07,
+      "sma200": 14.0398,
+      "premarket_high": 16.19,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 6.17,
+      "catalyst": "Space Stocks Rally on SpaceX AI Data Center News.",
+      "market_cap": 42767097856
+    }
+  ],
+  "scan_time_et": "08:35"
+}
