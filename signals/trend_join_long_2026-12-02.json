@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-02",
-  "generated_at_et": "2026-12-02 11:05:09 EST",
+  "generated_at_et": "2026-12-02 11:35:16 EST",
   "source_premarket_file": "premarket_scan_2026-12-02.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 18,
+  "candidates": 15,
   "valid_count": 3,
   "valid_entries": [
     {
       "ticker": "NWL",
       "signal_time_et": "2026-12-02 10:03",
       "entry_price": 6.8,
-      "last_price": 6.975,
-      "gap_pct": 19.54,
+      "last_price": 7.075,
+      "gap_pct": 20.26,
       "yesterday_high": 5.99,
       "yesterday_close": 5.86,
       "sma200": 4.9791,
@@ -30,27 +30,27 @@
       "ticker": "ARGX",
       "signal_time_et": "2026-12-02 10:11",
       "entry_price": 1164.165,
-      "last_price": 1166.21,
-      "gap_pct": 18.14,
+      "last_price": 1161.335,
+      "gap_pct": 17.66,
       "yesterday_high": 1000.98,
       "yesterday_close": 986.78,
       "sma200": 867.4547,
       "premarket_high": 1151.11,
       "hod_before_signal": 1160.755,
-      "catalyst": "The experimental drug met its main trial goal and beat standard treatment on key measures of muscle strength and daily functioning."
+      "catalyst": "Argenx scored a \"bull case\" for its neuropathy treatment Wednesday, sending the stock soaring into record-high territory."
     },
     {
       "ticker": "LLY",
       "signal_time_et": "2026-12-02 10:17",
       "entry_price": 1421.735,
-      "last_price": 1420.34,
-      "gap_pct": 3.02,
+      "last_price": 1419.718,
+      "gap_pct": 3.1,
       "yesterday_high": 1420.17,
       "yesterday_close": 1376.9399,
       "sma200": 1128.4353,
       "premarket_high": 1399.78,
       "hod_before_signal": 1420.989,
-      "catalyst": "Eli Lilly's obesity drugs are fueling growth at a pace Bristol Myers Squibb can't match, but the cheaper stock may hold the edge for patient investors."
+      "catalyst": "For questions about this article or underlying research, email help@trefis.com."
     }
   ],
   "evaluated": [
@@ -63,9 +63,9 @@
       "yesterday_close": 5.86,
       "sma200": 4.9791,
       "premarket_high": 6.45,
-      "last_price": 6.975,
-      "last_bar_et": "11:05",
-      "high_of_day": 7.03,
+      "last_price": 7.075,
+      "last_bar_et": "11:35",
+      "high_of_day": 7.17,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -76,9 +76,9 @@
       "entry_price": 6.8,
       "hod_before_signal": 6.76,
       "low_5m": 6.67,
-      "gap_pct": 19.54,
+      "gap_pct": 20.26,
       "catalyst": "Target downgraded, Amgen upgraded: Wall Street's top analyst calls.",
-      "market_cap": 2967090176
+      "market_cap": 3001169920
     },
     {
       "ticker": "ARGX",
@@ -89,9 +89,9 @@
       "yesterday_close": 986.78,
       "sma200": 867.4547,
       "premarket_high": 1151.11,
-      "last_price": 1166.21,
-      "last_bar_et": "11:05",
-      "high_of_day": 1171.99,
+      "last_price": 1161.335,
+      "last_bar_et": "11:35",
+      "high_of_day": 1173.63,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -102,9 +102,9 @@
       "entry_price": 1164.165,
       "hod_before_signal": 1160.755,
       "low_5m": 1151.75,
-      "gap_pct": 18.14,
-      "catalyst": "The experimental drug met its main trial goal and beat standard treatment on key measures of muscle strength and daily functioning.",
-      "market_cap": 73305661440
+      "gap_pct": 17.66,
+      "catalyst": "Argenx scored a \"bull case\" for its neuropathy treatment Wednesday, sending the stock soaring into record-high territory.",
+      "market_cap": 73010733056
     },
     {
       "ticker": "LLY",
@@ -115,11 +115,11 @@
       "yesterday_close": 1376.9399,
       "sma200": 1128.4353,
       "premarket_high": 1399.78,
-      "last_price": 1420.34,
-      "last_bar_et": "11:05",
+      "last_price": 1419.718,
+      "last_bar_et": "11:35",
       "high_of_day": 1423.5,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
@@ -128,9 +128,9 @@
       "entry_price": 1421.735,
       "hod_before_signal": 1420.989,
       "low_5m": 1412.8101,
-      "gap_pct": 3.02,
-      "catalyst": "Eli Lilly's obesity drugs are fueling growth at a pace Bristol Myers Squibb can't match, but the cheaper stock may hold the edge for patient investors.",
-      "market_cap": 1262924988416
+      "gap_pct": 3.1,
+      "catalyst": "For questions about this article or underlying research, email help@trefis.com.",
+      "market_cap": 1264336896000
     },
     {
       "ticker": "ALM",
@@ -141,8 +141,8 @@
       "yesterday_close": 8.18,
       "sma200": 15.3967,
       "premarket_high": 8.3,
-      "last_price": 8.485,
-      "last_bar_et": "11:04",
+      "last_price": 8.54,
+      "last_bar_et": "11:35",
       "high_of_day": 8.715,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -153,7 +153,7 @@
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
       "gap_pct": 3.42,
       "catalyst": "Almonty Industries has added two independent directors to its board, Dr.",
-      "market_cap": 2411057152
+      "market_cap": 2415342336
     },
     {
       "ticker": "BKD",
@@ -164,8 +164,8 @@
       "yesterday_close": 9.07,
       "sma200": 12.8016,
       "premarket_high": 9.56,
-      "last_price": 9.59,
-      "last_bar_et": "11:04",
+      "last_price": 9.57,
+      "last_bar_et": "11:35",
       "high_of_day": 9.77,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -174,9 +174,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.68,
+      "gap_pct": 5.4,
       "catalyst": "Shares of senior living provider Brookdale Senior Living (NYSE:BKD) fell 14.6% in the afternoon session after the company reported third-quarter 2026 financial results and lowered its full-year guidance for Adjusted…",
-      "market_cap": 2293844224
+      "market_cap": 2292647680
     },
     {
       "ticker": "CELH",
@@ -187,8 +187,8 @@
       "yesterday_close": 32.61,
       "sma200": 32.3876,
       "premarket_high": 33.32,
-      "last_price": 33.73,
-      "last_bar_et": "11:05",
+      "last_price": 33.69,
+      "last_bar_et": "11:35",
       "high_of_day": 33.89,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -197,9 +197,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.3,
+      "gap_pct": 3.77,
       "catalyst": "Celsius's Pepsi tie and rapid growth face off against Monster's steady profits, so which stock is the better fit for your portfolio?",
-      "market_cap": 8432472064
+      "market_cap": 8472561152
     },
     {
       "ticker": "FRVO",
@@ -207,9 +207,9 @@
       "signal": false,
       "reason": "Only 140 trading days of history (< 200 needed for SMA200)",
       "history_days": 140,
-      "gap_pct": 5.9,
+      "gap_pct": 3.43,
       "catalyst": "Fervo Energy Company (NASDAQ:FRVO) is one of the 10 Stocks Making Double-Digit Gains Look Easy.",
-      "market_cap": 3733488896
+      "market_cap": 3658258688
     },
     {
       "ticker": "GTLB",
@@ -220,8 +220,8 @@
       "yesterday_close": 47.57,
       "sma200": 35.4435,
       "premarket_high": 62.66,
-      "last_price": 52.835,
-      "last_bar_et": "11:05",
+      "last_price": 52.37,
+      "last_bar_et": "11:35",
       "high_of_day": 58.35,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -230,9 +230,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 10.71,
-      "catalyst": "GitLab's shares blew past a 52-week high the moment its numbers landed, yet past post-earnings rallies have a habit of fading.",
-      "market_cap": 8813934592
+      "gap_pct": 10.15,
+      "catalyst": "GitLab Inc (NASDAQ:GTLB) , the software development platform provider, saw its shares jump 11% to $52.88 after record bookings and accelerating customer growth helped drive a stronger-than-expected third-quarter…",
+      "market_cap": 8738123776
     },
     {
       "ticker": "HUT",
@@ -243,19 +243,19 @@
       "yesterday_close": 64.92,
       "sma200": 82.3297,
       "premarket_high": 64.9,
-      "last_price": 67.3,
-      "last_bar_et": "11:05",
-      "high_of_day": 67.72,
+      "last_price": 67.03,
+      "last_bar_et": "11:35",
+      "high_of_day": 67.88,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.03,
+      "gap_pct": 3.05,
       "catalyst": "HUT's $7.2 billion AI infrastructure lease marks a major expansion, boosting contracted revenue potential and annual NOI without issuing equity.",
-      "market_cap": 8021509120
+      "market_cap": 8030512640
     },
     {
       "ticker": "IBRX",
@@ -266,19 +266,19 @@
       "yesterday_close": 5.6,
       "sma200": 7.9548,
       "premarket_high": 5.6,
-      "last_price": 5.865,
-      "last_bar_et": "11:04",
+      "last_price": 5.83,
+      "last_bar_et": "11:34",
       "high_of_day": 5.97,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.8,
+      "gap_pct": 4.29,
       "catalyst": "IBRX seeks FDA approval for Anktiva as a first-line bladder cancer therapy, a potential label expansion that could broaden its eligible patient population.",
-      "market_cap": 6218062848
+      "market_cap": 6202105856
     },
     {
       "ticker": "LFTO",
@@ -286,9 +286,9 @@
       "signal": false,
       "reason": "Only 125 trading days of history (< 200 needed for SMA200)",
       "history_days": 125,
-      "gap_pct": 10.74,
+      "gap_pct": 11.76,
       "catalyst": "On Friday, Nov.",
-      "market_cap": 4481801216
+      "market_cap": 4539411968
     },
     {
       "ticker": "MP",
@@ -299,9 +299,9 @@
       "yesterday_close": 39.23,
       "sma200": 52.3926,
       "premarket_high": 39.22,
-      "last_price": 41.05,
-      "last_bar_et": "11:05",
-      "high_of_day": 41.21,
+      "last_price": 40.68,
+      "last_bar_et": "11:35",
+      "high_of_day": 41.22,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -309,9 +309,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.61,
-      "catalyst": "Critical minerals stocks are bouncing hard, yet every name in this group still trades below its January start.",
-      "market_cap": 7310769152
+      "gap_pct": 3.59,
+      "catalyst": "UUUU advances its heavy rare earth strategy with high-purity pilot gadolinium production and terbium oxide validation, setting the stage for commercial expansion.",
+      "market_cap": 7235896832
     },
     {
       "ticker": "MRNA",
@@ -322,8 +322,8 @@
       "yesterday_close": 238.53,
       "sma200": 106.0327,
       "premarket_high": 241.5,
-      "last_price": 255.54,
-      "last_bar_et": "11:05",
+      "last_price": 255.405,
+      "last_bar_et": "11:35",
       "high_of_day": 259.73,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -332,9 +332,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 7.42,
-      "catalyst": "Guess which stock ran ahead of the S&P 500 this year?",
-      "market_cap": 103477764096
+      "gap_pct": 7.07,
+      "catalyst": "Moderna stock closed at about $239 on Tuesday, December 1, up from about $26 on November 28, 2025.",
+      "market_cap": 103307829248
     },
     {
       "ticker": "RKT",
@@ -345,8 +345,8 @@
       "yesterday_close": 15.07,
       "sma200": 14.0398,
       "premarket_high": 16.19,
-      "last_price": 15.905,
-      "last_bar_et": "11:05",
+      "last_price": 15.675,
+      "last_bar_et": "11:35",
       "high_of_day": 16.03,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -355,32 +355,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 5.67,
+      "gap_pct": 4.28,
       "catalyst": "Rocket Companies stock rallied Wednesday on news that the mortgage giant will join the S&P 500 on Friday.",
-      "market_cap": 45136740352
-    },
-    {
-      "ticker": "SBSW",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.4357,
-      "yesterday_high": 8.31,
-      "yesterday_close": 8.25,
-      "sma200": 11.0725,
-      "premarket_high": 8.59,
-      "last_price": 8.495,
-      "last_bar_et": "11:05",
-      "high_of_day": 8.6,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.03,
-      "catalyst": "BHP agrees to sell its Kambalda Nickel Concentrator to Gold Fields as it restructures its Western Australia nickel business, with remaining asset decisions due by February 2027.",
-      "market_cap": 6148720128
+      "market_cap": 44611731456
     },
     {
       "ticker": "SMMT",
@@ -391,8 +368,8 @@
       "yesterday_close": 23.48,
       "sma200": 16.038,
       "premarket_high": 24.3883,
-      "last_price": 25.905,
-      "last_bar_et": "11:05",
+      "last_price": 26.48,
+      "last_bar_et": "11:35",
       "high_of_day": 26.73,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -401,56 +378,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 10.99,
+      "gap_pct": 12.54,
       "catalyst": "Target downgraded, Amgen upgraded: Wall Street's top analyst calls.",
-      "market_cap": 20937820160
-    },
-    {
-      "ticker": "USAR",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.7529,
-      "yesterday_high": 7.51,
-      "yesterday_close": 7.29,
-      "sma200": 17.3709,
-      "premarket_high": 7.26,
-      "last_price": 8.03,
-      "last_bar_et": "11:05",
-      "high_of_day": 8.245,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.33,
-      "catalyst": "Critical minerals stocks are bouncing hard, yet every name in this group still trades below its January start.",
-      "market_cap": 2995053056
-    },
-    {
-      "ticker": "VTRS",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 0.545,
-      "yesterday_high": 20.44,
-      "yesterday_close": 19.43,
-      "sma200": 16.5285,
-      "premarket_high": 19.6,
-      "last_price": 20.08,
-      "last_bar_et": "11:05",
-      "high_of_day": 20.085,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.06,
-      "catalyst": "Today's big story: Will The Nasdaq Jump Before Dec 31.",
-      "market_cap": 22934827008
+      "market_cap": 21153755136
     }
   ],
-  "scan_time_et": "11:05"
+  "scan_time_et": "11:35"
 }
