@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-02",
-  "generated_at_et": "2026-12-02 09:05:00 EST",
+  "generated_at_et": "2026-12-02 09:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-02.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,7 +10,7 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 11,
+  "candidates": 8,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
@@ -23,52 +23,65 @@
       "yesterday_close": 986.78,
       "sma200": 867.4547,
       "premarket_high": 1151.11,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 14.66,
-      "catalyst": "Empasiprubart showed greater improvements in grip strength, limb function, and the ability to perform daily activities across key secondary endpoints after 24 weeks.",
-      "market_cap": 62054719488
+      "last_price": 1150.115,
+      "last_bar_et": "09:34",
+      "high_of_day": 1150.115,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": true
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 14.54,
+      "catalyst": "Argenx scored a \"bull case\" for its neuropathy treatment Wednesday, sending the stock soaring into record-high territory.",
+      "market_cap": 71047430144
     },
     {
-      "ticker": "DNTH",
+      "ticker": "ASAN",
       "status": "WAITING",
       "signal": false,
-      "atr14": 5.4643,
-      "yesterday_high": 99.95,
-      "yesterday_close": 98.33,
-      "sma200": 89.2666,
-      "premarket_high": 109.0,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.73,
-      "catalyst": "Dianthus share price jumps 26% as encouraging clinical progress, upcoming data readouts and $1.2 billion in cash strengthen its pipeline outlook.",
-      "market_cap": 5537229312
+      "atr14": 0.5136,
+      "yesterday_high": 9.72,
+      "yesterday_close": 9.63,
+      "sma200": 8.1221,
+      "premarket_high": 10.4,
+      "last_price": 10.858,
+      "last_bar_et": "09:34",
+      "high_of_day": 11.1286,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 10.44,
+      "catalyst": "Asana (NYSE:ASAN) reported fiscal third-quarter revenue of $219.3 million, up 9% from a year earlier and above the high end of its guidance, as expansion among larger customers and adoption of artificial intelligence…",
+      "market_cap": 2410482944
     },
     {
-      "ticker": "EQX",
-      "status": "WAITING",
+      "ticker": "BKD",
+      "status": "FAIL",
       "signal": false,
-      "atr14": 0.5439,
-      "yesterday_high": 9.81,
-      "yesterday_close": 9.62,
-      "sma200": 12.2026,
-      "premarket_high": 9.9938,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.33,
-      "catalyst": "AuMEGA Metals Ltd (ASX:AAM, TSX-V:AUM, OTCQB:AUMMF) earlier this week announced its first porphyry discovery at the Cape Ray Project in Newfoundland, Canada, expanding exploration opportunities beyond its established…",
-      "market_cap": 11501585408
-    },
-    {
-      "ticker": "EXK",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 0.4871,
-      "yesterday_high": 7.03,
-      "yesterday_close": 6.89,
-      "sma200": 9.2169,
-      "premarket_high": 7.1838,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.34,
-      "catalyst": "Global central banks are lifting interest rates to tackle high energy costs and inflation, which makes expensive story stocks harder to justify and pushes attention back toward Canadian businesses with real earnings…",
-      "market_cap": 2041005824
+      "atr14": 0.3914,
+      "yesterday_high": 9.54,
+      "yesterday_close": 9.07,
+      "sma200": 12.8016,
+      "premarket_high": 9.63,
+      "last_price": 9.606,
+      "last_bar_et": "09:34",
+      "high_of_day": 9.69,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.23,
+      "catalyst": "Shares of senior living provider Brookdale Senior Living (NYSE:BKD) fell 14.6% in the afternoon session after the company reported third-quarter 2026 financial results and lowered its full-year guidance for Adjusted…",
+      "market_cap": 2290852864
     },
     {
       "ticker": "GTLB",
@@ -79,38 +92,29 @@
       "yesterday_close": 47.57,
       "sma200": 35.4435,
       "premarket_high": 62.66,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 25.58,
+      "last_price": 55.3395,
+      "last_bar_et": "09:34",
+      "high_of_day": 58.35,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 17.28,
       "catalyst": "Investing.com -- Whether investors should lock in profits on GitLab depends on their cost basis and investment horizon.",
-      "market_cap": 7925875712
+      "market_cap": 9330440192
     },
     {
-      "ticker": "HL",
-      "status": "WAITING",
+      "ticker": "LFTO",
+      "status": "SHORT_HISTORY",
       "signal": false,
-      "atr14": 0.7436,
-      "yesterday_high": 12.66,
-      "yesterday_close": 12.5,
-      "sma200": 17.3367,
-      "premarket_high": 12.99,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.12,
-      "catalyst": "Hecla Mining stock closed at $12.28 on Monday, November 30, up 1.3%.",
-      "market_cap": 8397216768
-    },
-    {
-      "ticker": "KGC",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 0.9421,
-      "yesterday_high": 19.94,
-      "yesterday_close": 19.48,
-      "sma200": 27.2828,
-      "premarket_high": 20.1,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.08,
-      "catalyst": "Higher ore grades starting in 2028 may provide a natural hedge against cost inflation, underpinning the company's multiyear growth plan.",
-      "market_cap": 22948182016
+      "reason": "Only 125 trading days of history (< 200 needed for SMA200)",
+      "history_days": 125,
+      "gap_pct": 3.25,
+      "catalyst": "On Friday, Nov.",
+      "market_cap": 4171718144
     },
     {
       "ticker": "NWL",
@@ -120,25 +124,20 @@
       "yesterday_high": 5.99,
       "yesterday_close": 5.86,
       "sma200": 4.9791,
-      "premarket_high": 6.36,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 8.18,
+      "premarket_high": 6.45,
+      "last_price": 6.4,
+      "last_bar_et": "09:34",
+      "high_of_day": 6.62,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 10.41,
       "catalyst": "Key TakeawaysA $300,000 portfolio split evenly across ONEOK, Hormel Foods and Newell Brands pays about $14,700 a year in dividends at today’s prices, or about $1,230 a month.",
-      "market_cap": 2496359936
-    },
-    {
-      "ticker": "PINS",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 1.0439,
-      "yesterday_high": 21.53,
-      "yesterday_close": 21.29,
-      "sma200": 20.3894,
-      "premarket_high": 22.28,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.38,
-      "catalyst": "On Dec.",
-      "market_cap": 12209982464
+      "market_cap": 2726400000
     },
     {
       "ticker": "RKT",
@@ -149,25 +148,43 @@
       "yesterday_close": 15.07,
       "sma200": 14.0398,
       "premarket_high": 16.19,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 6.7,
-      "catalyst": "Space Stocks Rally on SpaceX AI Data Center News.",
-      "market_cap": 42767097856
+      "last_price": 15.655,
+      "last_bar_et": "09:34",
+      "high_of_day": 16.03,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 5.37,
+      "catalyst": "For questions about this article or underlying research, email help@trefis.com.",
+      "market_cap": 45051604992
     },
     {
-      "ticker": "SBSW",
+      "ticker": "SMMT",
       "status": "WAITING",
       "signal": false,
-      "atr14": 0.4357,
-      "yesterday_high": 8.31,
-      "yesterday_close": 8.25,
-      "sma200": 11.0725,
-      "premarket_high": 8.59,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.64,
-      "catalyst": "BHP agrees to sell its Kambalda Nickel Concentrator to Gold Fields as it restructures its Western Australia nickel business, with remaining asset decisions due by February 2027.",
-      "market_cap": 5967804928
+      "atr14": 2.0053,
+      "yesterday_high": 23.81,
+      "yesterday_close": 23.48,
+      "sma200": 16.038,
+      "premarket_high": 24.3883,
+      "last_price": 25.82,
+      "last_bar_et": "09:34",
+      "high_of_day": 26.1,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 5.61,
+      "catalyst": "Summit Therapeutics Inc.",
+      "market_cap": 19506241536
     }
   ],
-  "scan_time_et": "09:05"
+  "scan_time_et": "09:35"
 }
