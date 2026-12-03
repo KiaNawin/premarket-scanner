@@ -1,16 +1,18 @@
 **Trend-join Long — 2026-12-03**
-4 valid entries out of 41 pre-market gappers (generated 2026-12-03 11:05:43 EST)
+4 valid entries out of 35 pre-market gappers (generated 2026-12-03 11:35:30 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| BIIB | 10:09 | $296.78 | +15.10% | Key TakeawaysBiogen shares jumped 15% after its lupus drug litifilimab met every goal of a Phase 3 skin lupus trial but missed two systemic lupus trials. |
-| FTNT | 10:38 | $166.22 | +12.96% | Key TakeawaysCloudflare shares jumped 13% after the NSA called for a faster move to post-quantum encryption, lifting CrowdStrike, Zscaler and Fortinet. |
-| CRWD | 10:39 | $273.87 | +13.67% | A new warning adds fuel to the red-hot cybersecurity trade. |
-| AMD | 10:54 | $482.36 | +6.07% | Key TakeawaysAMD shares jumped 8% on Tuesday after Waymo signed a multiyear deal to use AMD’s x86 embedded processors in its driverless vehicles. |
+| BIIB | 10:09 | $296.78 | +16.60% | The drug, known as litifilimab, missed in "systemic lupus erythematosus" but looked effective against the "cutaneous" form of the disease, which analysts still see as a sizable market. |
+| CRWD | 10:39 | $273.87 | +13.37% | A new warning adds fuel to the red-hot cybersecurity trade. |
+| AMD | 10:54 | $482.36 | +7.37% | Key TakeawaysFrench President Emmanuel Macron said anyone building data centers today needs Nvidia, and that the dependency on it is “very, very high. ”That supports Nvidia’s sovereign AI sales while its outlook… |
+| DELL | 11:11 | $382.99 | +7.47% | Dell Is Doubling Down on AI Servers. |
 
 Not triggered:
 - AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ADI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AEM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- AGI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AGLT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AKAM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -33,16 +35,8 @@ Not triggered:
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CSCO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DDOG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- DELL: NO_SIGNAL — Failing now: price_above_high_of_day
-- EQX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - EROC: SHORT_HISTORY — Only 122 trading days of history (< 200 needed for SMA200)
 - EXK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FFIV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FIVE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FLY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FRVO: SHORT_HISTORY — Only 141 trading days of history (< 200 needed for SMA200)
-- FSLY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- GEV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- GFS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- GLW: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FLUT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
