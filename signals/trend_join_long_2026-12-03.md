@@ -1,54 +1,51 @@
 **Trend-join Long — 2026-12-03**
-0 valid entries out of 48 pre-market gappers (generated 2026-12-03 09:05:02 EST)
+0 valid entries out of 45 pre-market gappers (generated 2026-12-03 09:35:03 EST)
 
 _No valid entries yet._
 
 Not triggered:
-- AG: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- AKAM: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- AEM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ANT: SHORT_HISTORY — Only 9 trading days of history (< 200 needed for SMA200)
-- AU: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- BB: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- BIIB: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- BTG: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- CDE: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- CRWD: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- CSCO: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- EGO: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- EQX: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- ARIS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- AU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BB: WAITING — Before 10:00 ET signal window
+- BIIB: WAITING — Before 10:00 ET signal window
+- CRWD: WAITING — Before 10:00 ET signal window
+- CSCO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- DDOG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- EGO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- EQX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - EROC: SHORT_HISTORY — Only 122 trading days of history (< 200 needed for SMA200)
-- EXK: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- FFIV: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- FIVE: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- FSLY: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- FTNT: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- GFI: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- GSK: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- HL: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- HMY: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- IAG: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- IBM: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- INFQ: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- IONQ: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- KGC: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- LSCC: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NEM: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NET: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NG: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NTSK: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- OKTA: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- PAAS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- PANW: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- QBTS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- EXK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FFIV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FIVE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FSLY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FTNT: WAITING — Before 10:00 ET signal window
+- GFI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- HL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- IAG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- IBM: WAITING — Before 10:00 ET signal window
+- INFQ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- IONQ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- LSCC: WAITING — Before 10:00 ET signal window
+- MU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- NEM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- NET: WAITING — Before 10:00 ET signal window
+- NG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- NTSK: WAITING — Before 10:00 ET signal window
+- OKTA: WAITING — Before 10:00 ET signal window
+- PANW: WAITING — Before 10:00 ET signal window
+- QBTS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - QNT: SHORT_HISTORY — Only 126 trading days of history (< 200 needed for SMA200)
-- RBRK: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- RGTI: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- RMBS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- S: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- SAIL: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- SBSW: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- SGHC: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- SNOW: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- TAC: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- TENB: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- ZS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- RBRK: WAITING — Before 10:00 ET signal window
+- RGTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- RMBS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- RSI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- S: WAITING — Before 10:00 ET signal window
+- SAIL: WAITING — Before 10:00 ET signal window
+- SGHC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- SKHY: SHORT_HISTORY — Only 102 trading days of history (< 200 needed for SMA200)
+- TAC: WAITING — Before 10:00 ET signal window
+- TENB: WAITING — Before 10:00 ET signal window
+- ZETA: WAITING — Before 10:00 ET signal window
+- ZS: WAITING — Before 10:00 ET signal window
