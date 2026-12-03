@@ -171,9 +171,32 @@ def add_gate(stage: int | None, acc: dict | None) -> dict:
     return {"allowed": False, "by": None, "reason": reason}
 
 
+def extension(px, ema21, atr, sma10w, cfg: dict) -> dict | None:
+    """Price stretched far above its supports: adding is still allowed, but the timing is poor (wait for a pullback).
+    Returns {"atr_above_ema21", "pct_above_sma10w", "text"} or None."""
+    ec = cfg.get("extended") or {}
+    try:
+        px = float(px)
+    except (TypeError, ValueError):
+        return None
+    k = (px - float(ema21)) / float(atr) if ema21 and atr else None
+    pct = (px / float(sma10w) - 1) * 100 if sma10w else None
+    hit = []
+    if k is not None and k > ec.get("max_atr_above_ema21", 2.0):
+        hit.append(f"เหนือ EMA21 {k:.1f}×ATR")
+    if pct is not None and pct > ec.get("max_pct_above_sma10w", 10.0):
+        hit.append(f"เหนือ SMA10w {pct:.0f}%")
+    if not hit:
+        return None
+    return {"atr_above_ema21": None if k is None else round(k, 2), "pct_above_sma10w": None if pct is None else round(pct, 1),
+            "text": "ราคายืด " + ", ".join(hit) + " — รอย่อ"}
+
+
 def daily_entry(r: dict, gate: dict) -> dict:
-    """The holding's daily buy-point signal, shown only when the weekly gate allows it."""
+    """The holding's daily buy-point signal, shown only when the weekly gate allows it and price isn't stretched."""
     sig = ("first_retest" if r.get("first_retest") else
            "base_tight" if (r.get("base_tight") or {}).get("ok") else None)
-    return {"signal": sig, "shown": bool(sig and gate["allowed"]),
-            "hidden_reason": gate["reason"] if sig and not gate["allowed"] else None}
+    ext = gate.get("extended")
+    shown = bool(sig and gate["allowed"] and not ext)
+    hidden = (gate["reason"] if sig and not gate["allowed"] else ext["text"] if sig and ext else None)
+    return {"signal": sig, "shown": shown, "hidden_reason": hidden}

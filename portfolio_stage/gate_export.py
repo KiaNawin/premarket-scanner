@@ -51,6 +51,8 @@ def build_payload(rows: dict, as_of: str, earnings_days: int = 7) -> dict:
                 "st": r.get("stage"),
                 "ok": 1 if g.get("allowed") else 0,
                 "why": _short(g.get("by") if g.get("allowed") else g.get("reason"))}
+        if g.get("allowed") and g.get("extended"):
+            item["ext"] = _short(g["extended"]["text"])
         if de.get("signal") and de.get("shown"):
             item["sig"] = de["signal"]
         ed = r.get("earnings_date")

@@ -155,6 +155,10 @@ books:                                # real-money swing trades kept apart from 
     trades: portfolio/trade_book/trades.csv
     meta: portfolio/trade_book/meta.csv
 
+extended:                             # "allowed to add, but wait for a pullback" when price has run too far
+  max_atr_above_ema21: 2.0            # close more than this many daily ATR above EMA21
+  max_pct_above_sma10w: 10.0          # ... or more than this % above the 10-week SMA
+
 accumulate:                           # buying a fallen stock in stages (weekly) — `accumulate` per ticker
   min_weeks: 60                       # weekly bars needed at all (EMA200w itself needs 200)
   min_drawdown_pct: 25                # it must have fallen at least this much from its 52-week high

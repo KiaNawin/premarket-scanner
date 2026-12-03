@@ -298,6 +298,8 @@ def cmd_run(args, cfg) -> int:
                 nr["ret_rank_top_pct"] = "needs ret_1m, ret_3m and ret_6m — " + (
                     sw_why.get("ret_6m") or sw_why.get("ret_3m") or sw_why.get("ret_1m") or "missing")
         r["add_gate"] = AC.add_gate(None if st["stage"] is None else int(st["stage"]), r["accumulate"])
+        if r["add_gate"]["allowed"]:                  # allowed, but stretched far above support -> wait for a pullback
+            r["add_gate"]["extended"] = AC.extension(px, r.get("ema21"), lv["atr"], st["sma10w"], cfg)
         r["daily_entry"] = AC.daily_entry(r, r["add_gate"])
         sup, res = lv["supports"], lv["resistances"]
         r["levels"] = {"S1": A.r2(sup[0]) if sup else None, "S2": A.r2(sup[1]) if len(sup) > 1 else None,

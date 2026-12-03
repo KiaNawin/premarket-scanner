@@ -435,7 +435,12 @@ def invest_line(ticker: str, gate: dict | None, today: dt.date | None = None) ->
         return f"   🏦 ลงทุนยาว: ไม่ได้ถืออยู่ในพอร์ต — นับเป็นเล่นรอบเท่านั้น ({src})"
     bits = [b for b in (f"tier {g['tier']}" if g.get("tier") else None,
                         f"Stage {g['st']}" if g.get("st") is not None else None) if b]
-    if g.get("ok"):
+    if g.get("ok") and g.get("ext"):
+        head = "⏳ เติมได้แต่รอย่อ"
+        if g.get("why"):
+            bits.append(_e(g["why"]))
+        bits.append(_e(g["ext"]))
+    elif g.get("ok"):
         head = "✅ เติมได้"
         if g.get("why"):
             bits.append(_e(g["why"]))
