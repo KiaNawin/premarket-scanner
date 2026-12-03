@@ -1,25 +1,23 @@
 **Trend-join Long — 2026-12-03**
-4 valid entries out of 38 pre-market gappers (generated 2026-12-03 13:36:15 EST)
+6 valid entries out of 44 pre-market gappers (generated 2026-12-03 14:06:02 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| BIIB | 10:09 | $296.78 | +16.15% | Incyte stock reversed premarket gains Thursday after its experimental skin disease treatment scored in a pair of Phase 3 studies. |
-| CRWD | 10:39 | $273.87 | +15.02% | Bitcoin is in free fall, Robinhood is getting drilled, and cybersecurity stocks are ripping after an NSA warning and a cryptic "do not ignore this" post from Cloudflare CEO Matthew Prince about AI's threat to encryption. |
-| AMD | 10:54 | $482.36 | +6.05% | By Avinash P and Shashwat Chauhan Dec 3 (Reuters) - The Nasdaq gained in volatile trading on Thursday with chip stocks among the biggest boosts as investors zeroed in on Nvidia CEO Jensen Huang's. |
-| DELL | 11:11 | $382.99 | +6.51% | It's a stock picker's market and investors are on the hunt for winners after U.S. government warnings about encryption risks. |
+| BIIB | 10:09 | $296.78 | +14.21% | Incyte stock reversed premarket gains Thursday after its experimental skin disease treatment scored in a pair of Phase 3 studies. |
+| FTNT | 10:38 | $166.22 | +12.59% | Nvidia CEO Jensen Huang testifies before Congress cybersecurity stocks soar on an encryption technology warning. |
+| CRWD | 10:39 | $273.87 | +15.31% | Bitcoin is in free fall, Robinhood is getting drilled, and cybersecurity stocks are ripping after an NSA warning and a cryptic "do not ignore this" post from Cloudflare CEO Matthew Prince about AI's threat to encryption. |
+| AMD | 10:54 | $482.36 | +5.29% | Following Nvidia (NVDA) CEO Jensen Huang's three-and-a-half-hour Senate Banking Committee hearing, the Yahoo Finance team hits the set to share their main takeaways. |
+| HPE | 11:08 | $47.98 | +3.50% | Hewlett Packard Enterprise (NYSE:HPE) announced a series of networking portfolio enhancements at its HPE Discover Barcelona 2026 event, introducing an agentic artificial intelligence framework, a new access switch with… |
+| DELL | 11:11 | $382.99 | +6.05% | Key TakeawaysMicron rose 5% after Goldman Sachs upgraded it to Buy and cut its price target to $1,100 from $1,250. |
 
 Not triggered:
-- AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ADI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AEM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AGI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AGLT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AKAM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AMAT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AMKR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ANT: SHORT_HISTORY — Only 9 trading days of history (< 200 needed for SMA200)
-- APLD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ARIS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ASML: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ASX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -43,3 +41,11 @@ Not triggered:
 - FLUT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FLY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FRVO: SHORT_HISTORY — Only 141 trading days of history (< 200 needed for SMA200)
+- FSLY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- GDS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- GEV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- GFS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- GLW: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- HL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- HMY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
