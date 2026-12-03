@@ -1,12 +1,12 @@
 **Trend-join Long — 2026-12-03**
-4 valid entries out of 37 pre-market gappers (generated 2026-12-03 13:06:05 EST)
+4 valid entries out of 38 pre-market gappers (generated 2026-12-03 13:36:15 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| BIIB | 10:09 | $296.78 | +16.61% | Incyte stock reversed premarket gains Thursday after its experimental skin disease treatment scored in a pair of Phase 3 studies. |
-| CRWD | 10:39 | $273.87 | +15.81% | Bitcoin is in free fall, Robinhood is getting drilled, and cybersecurity stocks are ripping after an NSA warning and a cryptic "do not ignore this" post from Cloudflare CEO Matthew Prince about AI's threat to encryption. |
-| AMD | 10:54 | $482.36 | +6.83% | By Avinash P and Shashwat Chauhan Dec 3 (Reuters) - The Nasdaq gained in volatile trading on Thursday with chip stocks among the biggest boosts as investors zeroed in on Nvidia CEO Jensen Huang's. |
-| DELL | 11:11 | $382.99 | +7.73% | Morgan Stanley expects AI spending growth to accelerate in 2027. |
+| BIIB | 10:09 | $296.78 | +16.15% | Incyte stock reversed premarket gains Thursday after its experimental skin disease treatment scored in a pair of Phase 3 studies. |
+| CRWD | 10:39 | $273.87 | +15.02% | Bitcoin is in free fall, Robinhood is getting drilled, and cybersecurity stocks are ripping after an NSA warning and a cryptic "do not ignore this" post from Cloudflare CEO Matthew Prince about AI's threat to encryption. |
+| AMD | 10:54 | $482.36 | +6.05% | By Avinash P and Shashwat Chauhan Dec 3 (Reuters) - The Nasdaq gained in volatile trading on Thursday with chip stocks among the biggest boosts as investors zeroed in on Nvidia CEO Jensen Huang's. |
+| DELL | 11:11 | $382.99 | +6.51% | It's a stock picker's market and investors are on the hunt for winners after U.S. government warnings about encryption risks. |
 
 Not triggered:
 - AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -21,9 +21,7 @@ Not triggered:
 - ANT: SHORT_HISTORY — Only 9 trading days of history (< 200 needed for SMA200)
 - APLD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ARIS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ARM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ASML: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ASTS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ASX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AXTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -42,3 +40,6 @@ Not triggered:
 - EXK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FFIV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FIVE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FLUT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FLY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
