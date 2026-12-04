@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-04",
-  "generated_at_et": "2026-12-04 09:05:00 EST",
+  "generated_at_et": "2026-12-04 09:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-04.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,10 +10,79 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 5,
+  "candidates": 10,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
+    {
+      "ticker": "AGLT",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.0536,
+      "yesterday_high": 9.24,
+      "yesterday_close": 8.77,
+      "sma200": 11.4787,
+      "premarket_high": 9.15,
+      "last_price": 9.008,
+      "last_bar_et": "09:34",
+      "high_of_day": 9.2,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.88,
+      "catalyst": "Agility Robotics Inc.",
+      "market_cap": 2186071552
+    },
+    {
+      "ticker": "AKAM",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 5.0664,
+      "yesterday_high": 104.25,
+      "yesterday_close": 101.44,
+      "sma200": 111.4589,
+      "premarket_high": 105.23,
+      "last_price": 105.915,
+      "last_bar_et": "09:34",
+      "high_of_day": 107.5777,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.51,
+      "catalyst": "Bitcoin’s sharp selloff, rising concern over quantum security, and a fresh push from the NSA and big tech toward post quantum cryptography have turned cloud and AI platform providers into the quiet center of the story.",
+      "market_cap": 15252234240
+    },
+    {
+      "ticker": "CPRT",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.1543,
+      "yesterday_high": 29.32,
+      "yesterday_close": 27.77,
+      "sma200": 31.4125,
+      "premarket_high": 29.14,
+      "last_price": 28.73,
+      "last_bar_et": "09:34",
+      "high_of_day": 28.878,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.79,
+      "catalyst": "Integration of ACV's dealer platform now gives Copart demand for every vehicle it sells, but whether margins recover is still unsettled.",
+      "market_cap": 26716741632
+    },
     {
       "ticker": "DOCU",
       "status": "WAITING",
@@ -22,11 +91,66 @@
       "yesterday_high": 79.59,
       "yesterday_close": 76.72,
       "sma200": 57.7539,
-      "premarket_high": 84.55,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 9.95,
-      "catalyst": "The Dow Jones rose while the Nasdaq tumbled as AI stocks sold off on an OpenAI revenue report.",
-      "market_cap": 14339155968
+      "premarket_high": 87.81,
+      "last_price": 90.935,
+      "last_bar_et": "09:34",
+      "high_of_day": 92.0,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 16.19,
+      "catalyst": "The Dow rose while the Nasdaq dived as AI stocks sold off on OpenAI and Nvidia reports.",
+      "market_cap": 16348357632
+    },
+    {
+      "ticker": "FTNT",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 7.7729,
+      "yesterday_high": 170.31,
+      "yesterday_close": 164.58,
+      "sma200": 134.2105,
+      "premarket_high": 171.31,
+      "last_price": 174.72,
+      "last_bar_et": "09:34",
+      "high_of_day": 175.04,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 4.62,
+      "catalyst": "Palo Alto Networks has soared this year, but its valuation leaves no room for a stumble, and a pricey acquisition makes one more likely.",
+      "market_cap": 125635371008
+    },
+    {
+      "ticker": "JBS",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.4569,
+      "yesterday_high": 12.71,
+      "yesterday_close": 12.64,
+      "sma200": 13.7205,
+      "premarket_high": 13.19,
+      "last_price": 13.11,
+      "last_bar_et": "09:34",
+      "high_of_day": 13.2,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.27,
+      "catalyst": "JBS has had a weaker run in 2026, and the slide in the share price puts a sharper spotlight on whether the current valuation is still supported by its earnings power.",
+      "market_cap": 14114605056
     },
     {
       "ticker": "RELX",
@@ -36,11 +160,20 @@
       "yesterday_high": 40.35,
       "yesterday_close": 40.32,
       "sma200": 35.1206,
-      "premarket_high": 41.78,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.47,
+      "premarket_high": 41.95,
+      "last_price": 42.08,
+      "last_bar_et": "09:34",
+      "high_of_day": 42.08,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": true
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 3.87,
       "catalyst": "Rising interest rates flagged by the Bank of England have pushed cash returns higher, yet that also puts pressure on companies that rely on cheap borrowing.",
-      "market_cap": 69869494272
+      "market_cap": 72642093056
     },
     {
       "ticker": "S",
@@ -51,39 +184,66 @@
       "yesterday_close": 26.58,
       "sma200": 18.7526,
       "premarket_high": 30.48,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 8.48,
-      "catalyst": "SentinelOne (NYSE:S) closed at $26.58 on December 3, 2026, up 3.71% in the regular session.",
-      "market_cap": 9251145728
+      "last_price": 31.205,
+      "last_bar_et": "09:34",
+      "high_of_day": 31.79,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 16.22,
+      "catalyst": "The Dow rose while the Nasdaq dived as AI stocks sold off on OpenAI and Nvidia reports.",
+      "market_cap": 10437958656
     },
     {
       "ticker": "TTD",
-      "status": "WAITING",
+      "status": "FAIL",
       "signal": false,
       "atr14": 0.8446,
       "yesterday_high": 14.86,
       "yesterday_close": 14.78,
       "sma200": 18.2364,
       "premarket_high": 17.37,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 16.2,
-      "catalyst": "Investing.com -- Trade Desk (NASDAQ: TTD) shares jumped 8% on Friday after reports that YouTube is considering allowing third-party advertising platforms to sell its inventory, a potential breakthrough for the…",
-      "market_cap": 6989281792
+      "last_price": 16.215,
+      "last_bar_et": "09:34",
+      "high_of_day": 16.28,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 7.16,
+      "catalyst": "Alphabet's (GOOG, GOOGL) YouTube is considering allowing advertisers to buy its ad inventory through.",
+      "market_cap": 7663147008
     },
     {
       "ticker": "VSXY",
-      "status": "WAITING",
+      "status": "FAIL",
       "signal": false,
       "atr14": 7.8406,
       "yesterday_high": 81.0,
       "yesterday_close": 69.26,
       "sma200": 74.3754,
-      "premarket_high": 73.41,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.4,
+      "premarket_high": 73.9257,
+      "last_price": 74.46,
+      "last_bar_et": "09:34",
+      "high_of_day": 75.95,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 8.42,
       "catalyst": "Victoria’s Secret & Co.",
-      "market_cap": 5531648512
+      "market_cap": 5980904960
     }
   ],
-  "scan_time_et": "09:05"
+  "scan_time_et": "09:35"
 }
