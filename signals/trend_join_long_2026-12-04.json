@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-04",
-  "generated_at_et": "2026-12-04 13:05:38 EST",
+  "generated_at_et": "2026-12-04 13:35:13 EST",
   "source_premarket_file": "premarket_scan_2026-12-04.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 17,
-  "valid_count": 4,
+  "candidates": 20,
+  "valid_count": 6,
   "valid_entries": [
     {
       "ticker": "RELX",
       "signal_time_et": "2026-12-04 10:00",
       "entry_price": 42.39,
-      "last_price": 42.01,
-      "gap_pct": 4.27,
+      "last_price": 41.93,
+      "gap_pct": 4.12,
       "yesterday_high": 40.35,
       "yesterday_close": 40.32,
       "sma200": 35.1206,
@@ -30,8 +30,8 @@
       "ticker": "MRNA",
       "signal_time_et": "2026-12-04 11:09",
       "entry_price": 258.89,
-      "last_price": 255.755,
-      "gap_pct": 4.13,
+      "last_price": 256.9,
+      "gap_pct": 4.88,
       "yesterday_high": 248.03,
       "yesterday_close": 245.96,
       "sma200": 108.0732,
@@ -43,8 +43,8 @@
       "ticker": "AMC",
       "signal_time_et": "2026-12-04 11:39",
       "entry_price": 3.242,
-      "last_price": 3.21,
-      "gap_pct": 5.21,
+      "last_price": 3.2171,
+      "gap_pct": 5.07,
       "yesterday_high": 3.08,
       "yesterday_close": 3.06,
       "sma200": 2.1727,
@@ -56,14 +56,40 @@
       "ticker": "SLS",
       "signal_time_et": "2026-12-04 11:51",
       "entry_price": 18.415,
-      "last_price": 18.23,
-      "gap_pct": 3.03,
+      "last_price": 18.2968,
+      "gap_pct": 3.68,
       "yesterday_high": 18.36,
       "yesterday_close": 17.66,
       "sma200": 9.4967,
       "premarket_high": 17.94,
       "hod_before_signal": 18.4,
       "catalyst": "The directors adopted their plans in May and June to cover taxes on stock awards that vested Dec.2."
+    },
+    {
+      "ticker": "IAG",
+      "signal_time_et": "2026-12-04 11:55",
+      "entry_price": 18.64,
+      "last_price": 18.625,
+      "gap_pct": 3.55,
+      "yesterday_high": 18.63,
+      "yesterday_close": 18.01,
+      "sma200": 17.9915,
+      "premarket_high": 18.4,
+      "hod_before_signal": 18.605,
+      "catalyst": "Investing.com -- A group of Canadian-listed companies, led by gold miners and an investment holding firm, are trading at less than 10 times trailing earnings, highlighting pockets of low valuations in a market where…"
+    },
+    {
+      "ticker": "IOT",
+      "signal_time_et": "2026-12-04 13:10",
+      "entry_price": 43.02,
+      "last_price": 43.2905,
+      "gap_pct": 3.98,
+      "yesterday_high": 42.84,
+      "yesterday_close": 41.82,
+      "sma200": 35.6127,
+      "premarket_high": 42.5,
+      "hod_before_signal": 42.82,
+      "catalyst": "Samsara (IOT) is expected to benefit from solid demand for its software and internet-connected opera."
     }
   ],
   "evaluated": [
@@ -76,22 +102,22 @@
       "yesterday_close": 40.32,
       "sma200": 35.1206,
       "premarket_high": 41.94,
-      "last_price": 42.01,
-      "last_bar_et": "13:05",
+      "last_price": 41.93,
+      "last_bar_et": "13:34",
       "high_of_day": 42.49,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "signal_time_et": "2026-12-04 10:00",
       "entry_price": 42.39,
       "hod_before_signal": 42.345,
       "low_5m": 42.295,
-      "gap_pct": 4.27,
+      "gap_pct": 4.12,
       "catalyst": "Rising interest rates flagged by the Bank of England have pushed cash returns higher, yet that also puts pressure on companies that rely on cheap borrowing.",
-      "market_cap": 72858697728
+      "market_cap": 72746065920
     },
     {
       "ticker": "MRNA",
@@ -102,8 +128,8 @@
       "yesterday_close": 245.96,
       "sma200": 108.0732,
       "premarket_high": 247.56,
-      "last_price": 255.755,
-      "last_bar_et": "13:05",
+      "last_price": 256.9,
+      "last_bar_et": "13:35",
       "high_of_day": 260.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -115,9 +141,9 @@
       "entry_price": 258.89,
       "hod_before_signal": 258.7,
       "low_5m": 256.12,
-      "gap_pct": 4.13,
+      "gap_pct": 4.88,
       "catalyst": "Moderna stock closed at about $246 on Thursday, December 3, 2026, up from about $24 a year earlier.",
-      "market_cap": 103845969920
+      "market_cap": 104392204288
     },
     {
       "ticker": "AMC",
@@ -128,8 +154,8 @@
       "yesterday_close": 3.06,
       "sma200": 2.1727,
       "premarket_high": 3.07,
-      "last_price": 3.21,
-      "last_bar_et": "13:05",
+      "last_price": 3.2171,
+      "last_bar_et": "13:35",
       "high_of_day": 3.27,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -141,9 +167,9 @@
       "entry_price": 3.242,
       "hod_before_signal": 3.24,
       "low_5m": 3.21,
-      "gap_pct": 5.21,
+      "gap_pct": 5.07,
       "catalyst": "AMC Entertainment (AMC) reported earnings 30 days ago.",
-      "market_cap": 2868206336
+      "market_cap": 2866956800
     },
     {
       "ticker": "SLS",
@@ -154,8 +180,8 @@
       "yesterday_close": 17.66,
       "sma200": 9.4967,
       "premarket_high": 17.94,
-      "last_price": 18.23,
-      "last_bar_et": "13:04",
+      "last_price": 18.2968,
+      "last_bar_et": "13:35",
       "high_of_day": 18.6066,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -167,32 +193,61 @@
       "entry_price": 18.415,
       "hod_before_signal": 18.4,
       "low_5m": 18.262,
-      "gap_pct": 3.03,
+      "gap_pct": 3.68,
       "catalyst": "The directors adopted their plans in May and June to cover taxes on stock awards that vested Dec.2.",
-      "market_cap": 3961138176
+      "market_cap": 3977792000
     },
     {
-      "ticker": "AGLT",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 1.0536,
-      "yesterday_high": 9.24,
-      "yesterday_close": 8.77,
-      "sma200": 11.4787,
-      "premarket_high": 9.15,
-      "last_price": 9.13,
-      "last_bar_et": "13:05",
-      "high_of_day": 9.35,
+      "ticker": "IAG",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.9507,
+      "yesterday_high": 18.63,
+      "yesterday_close": 18.01,
+      "sma200": 17.9915,
+      "premarket_high": 18.4,
+      "last_price": 18.625,
+      "last_bar_et": "13:35",
+      "high_of_day": 18.695,
       "checks_now": {
         "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.79,
-      "catalyst": "Agility Robotics Inc.",
-      "market_cap": 2224805888
+      "signal_time_et": "2026-12-04 11:55",
+      "entry_price": 18.64,
+      "hod_before_signal": 18.605,
+      "low_5m": 18.545,
+      "gap_pct": 3.55,
+      "catalyst": "Investing.com -- A group of Canadian-listed companies, led by gold miners and an investment holding firm, are trading at less than 10 times trailing earnings, highlighting pockets of low valuations in a market where…",
+      "market_cap": 10557621248
+    },
+    {
+      "ticker": "IOT",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 2.2015,
+      "yesterday_high": 42.84,
+      "yesterday_close": 41.82,
+      "sma200": 35.6127,
+      "premarket_high": 42.5,
+      "last_price": 43.2905,
+      "last_bar_et": "13:35",
+      "high_of_day": 43.58,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-04 13:10",
+      "entry_price": 43.02,
+      "hod_before_signal": 42.82,
+      "low_5m": 42.33,
+      "gap_pct": 3.98,
+      "catalyst": "Samsara (IOT) is expected to benefit from solid demand for its software and internet-connected opera.",
+      "market_cap": 25400625152
     },
     {
       "ticker": "AKAM",
@@ -203,9 +258,9 @@
       "yesterday_close": 101.44,
       "sma200": 111.4589,
       "premarket_high": 105.23,
-      "last_price": 106.505,
-      "last_bar_et": "13:05",
-      "high_of_day": 108.14,
+      "last_price": 108.1958,
+      "last_bar_et": "13:35",
+      "high_of_day": 108.26,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -213,9 +268,55 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.78,
+      "gap_pct": 6.36,
       "catalyst": "Akamai Technologies is upgraded to Buy from Hold at HSBC.",
-      "market_cap": 15321464832
+      "market_cap": 15553673216
+    },
+    {
+      "ticker": "CDE",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.8529,
+      "yesterday_high": 13.43,
+      "yesterday_close": 13.12,
+      "sma200": 17.8297,
+      "premarket_high": 13.2,
+      "last_price": 13.5299,
+      "last_bar_et": "13:35",
+      "high_of_day": 13.6399,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.21,
+      "catalyst": "Coeur Mining (CDE) reported earnings 30 days ago.",
+      "market_cap": 13834529792
+    },
+    {
+      "ticker": "CLF",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 0.7564,
+      "yesterday_high": 12.48,
+      "yesterday_close": 11.45,
+      "sma200": 11.2314,
+      "premarket_high": 11.53,
+      "last_price": 11.8399,
+      "last_bar_et": "13:35",
+      "high_of_day": 11.9199,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
+      "gap_pct": 3.45,
+      "catalyst": "Sluggishness in China and muted demand in certain key end markets dampen the Zacks Steel Producers industry prospects.",
+      "market_cap": 6747167232
     },
     {
       "ticker": "DOCU",
@@ -226,8 +327,8 @@
       "yesterday_close": 76.72,
       "sma200": 57.7539,
       "premarket_high": 87.81,
-      "last_price": 89.1499,
-      "last_bar_et": "13:05",
+      "last_price": 88.5367,
+      "last_bar_et": "13:35",
       "high_of_day": 93.34,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -236,9 +337,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 16.33,
-      "catalyst": "SentinelOne (S) reported strong fiscal Q3 results, driven by record net new annual recurring revenue.",
-      "market_cap": 16662353920
+      "gap_pct": 15.86,
+      "catalyst": "Credit-based subscription deals nearly tripled from the second quarter to the third, reflecting a shift in how customers buy.",
+      "market_cap": 16625907712
     },
     {
       "ticker": "F",
@@ -249,8 +350,8 @@
       "yesterday_close": 11.32,
       "sma200": 13.1368,
       "premarket_high": 11.5603,
-      "last_price": 11.801,
-      "last_bar_et": "13:05",
+      "last_price": 11.7901,
+      "last_bar_et": "13:35",
       "high_of_day": 11.87,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -259,9 +360,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.28,
+      "gap_pct": 4.24,
       "catalyst": "Europe is killing its own automotive industry with a “tsunami of regulation”, the French car giant Renault has warned.",
-      "market_cap": 47187451904
+      "market_cap": 47115972608
     },
     {
       "ticker": "FTNT",
@@ -272,8 +373,8 @@
       "yesterday_close": 164.58,
       "sma200": 134.2105,
       "premarket_high": 171.31,
-      "last_price": 172.46,
-      "last_bar_et": "13:05",
+      "last_price": 173.885,
+      "last_bar_et": "13:34",
       "high_of_day": 176.6,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -282,9 +383,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 4.97,
-      "catalyst": "The Dow slipped and the Nasdaq dived as AI stocks sold off on OpenAI and Nvidia reports.",
-      "market_cap": 127016624128
+      "gap_pct": 5.58,
+      "catalyst": "A federal warning about AI and encryption sent security stocks soaring.",
+      "market_cap": 127655821312
     },
     {
       "ticker": "HRL",
@@ -295,9 +396,9 @@
       "yesterday_close": 19.51,
       "sma200": 22.5821,
       "premarket_high": 19.85,
-      "last_price": 20.25,
-      "last_bar_et": "13:05",
-      "high_of_day": 20.305,
+      "last_price": 20.23,
+      "last_bar_et": "13:35",
+      "high_of_day": 20.325,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -305,9 +406,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.97,
+      "gap_pct": 3.36,
       "catalyst": "Hormel Foods is not counting on a broad recovery in consumer demand or relief from elevated fuel costs in 2027.",
-      "market_cap": 11153452032
+      "market_cap": 11103918080
     },
     {
       "ticker": "JBS",
@@ -318,8 +419,8 @@
       "yesterday_close": 12.64,
       "sma200": 13.7205,
       "premarket_high": 13.17,
-      "last_price": 13.125,
-      "last_bar_et": "13:05",
+      "last_price": 13.03,
+      "last_bar_et": "13:34",
       "high_of_day": 13.36,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -328,9 +429,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.56,
+      "gap_pct": 3.16,
       "catalyst": "JBS has had a weaker run in 2026, and the slide in the share price puts a sharper spotlight on whether the current valuation is still supported by its earnings power.",
-      "market_cap": 43074220032
+      "market_cap": 42909749248
     },
     {
       "ticker": "NEM",
@@ -341,8 +442,8 @@
       "yesterday_close": 110.84,
       "sma200": 111.2436,
       "premarket_high": 112.9,
-      "last_price": 114.11,
-      "last_bar_et": "13:05",
+      "last_price": 114.23,
+      "last_bar_et": "13:35",
       "high_of_day": 115.23,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -351,9 +452,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.04,
+      "gap_pct": 3.13,
       "catalyst": "You might like Newmont and still prefer to own it through a fund rather than as a single stock.",
-      "market_cap": 118727827456
+      "market_cap": 118769393664
     },
     {
       "ticker": "QNT",
@@ -361,9 +462,9 @@
       "signal": false,
       "reason": "Only 127 trading days of history (< 200 needed for SMA200)",
       "history_days": 127,
-      "gap_pct": 7.53,
+      "gap_pct": 6.17,
       "catalyst": "Quantinuum's stock soared over the past week following major developments for the industry, but its biggest catalyst is still a few years away.",
-      "market_cap": 16108479488
+      "market_cap": 15990605824
     },
     {
       "ticker": "S",
@@ -374,8 +475,8 @@
       "yesterday_close": 26.58,
       "sma200": 18.7526,
       "premarket_high": 30.48,
-      "last_price": 30.985,
-      "last_bar_et": "13:05",
+      "last_price": 31.4599,
+      "last_bar_et": "13:35",
       "high_of_day": 31.9,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -384,9 +485,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 16.7,
-      "catalyst": "Despite white-hot growth, Broadcom stock has not been able to attract buyers ahead of its quarterly earnings report.",
-      "market_cap": 10751237120
+      "gap_pct": 19.07,
+      "catalyst": "The Dow slipped and the Nasdaq dived as AI stocks sold off on OpenAI and Nvidia reports.",
+      "market_cap": 11020976128
     },
     {
       "ticker": "SNOW",
@@ -397,8 +498,8 @@
       "yesterday_close": 283.61,
       "sma200": 249.7974,
       "premarket_high": 280.03,
-      "last_price": 294.37,
-      "last_bar_et": "13:04",
+      "last_price": 292.28,
+      "last_bar_et": "13:35",
       "high_of_day": 301.15,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -407,9 +508,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.8,
+      "gap_pct": 3.31,
       "catalyst": "The stock market indexes rose for the week, but the S&P 500 and Nasdaq lost key levels Friday on OpenAI and Nvidia news.",
-      "market_cap": 103971921920
+      "market_cap": 103313948672
     },
     {
       "ticker": "TTD",
@@ -420,8 +521,8 @@
       "yesterday_close": 14.78,
       "sma200": 18.2364,
       "premarket_high": 17.37,
-      "last_price": 15.71,
-      "last_bar_et": "13:05",
+      "last_price": 15.485,
+      "last_bar_et": "13:35",
       "high_of_day": 16.28,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -430,9 +531,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.66,
+      "gap_pct": 5.14,
       "catalyst": "Shares of the Trade Desk gained Friday thanks to a report that it could benefit from changes to YouTube's ad-selling policy.",
-      "market_cap": 7464534016
+      "market_cap": 7353641984
     },
     {
       "ticker": "VSXY",
@@ -443,8 +544,8 @@
       "yesterday_close": 69.26,
       "sma200": 74.3754,
       "premarket_high": 73.9257,
-      "last_price": 76.21,
-      "last_bar_et": "13:05",
+      "last_price": 76.035,
+      "last_bar_et": "13:35",
       "high_of_day": 77.45,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -453,10 +554,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.88,
-      "catalyst": "The stock market indexes rose for the week, but the S&P 500 and Nasdaq lost key levels Friday on OpenAI and Nvidia news.",
-      "market_cap": 6090323968
+      "gap_pct": 10.03,
+      "catalyst": "The retailer beat its own sales forecast and raised its outlook, yet investors fled anyway.",
+      "market_cap": 6089125888
     }
   ],
-  "scan_time_et": "13:05"
+  "scan_time_et": "13:35"
 }
