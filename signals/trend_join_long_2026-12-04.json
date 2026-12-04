@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-04",
-  "generated_at_et": "2026-12-04 10:05:31 EST",
+  "generated_at_et": "2026-12-04 10:35:28 EST",
   "source_premarket_file": "premarket_scan_2026-12-04.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,28 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 17,
-  "valid_count": 2,
+  "candidates": 12,
+  "valid_count": 1,
   "valid_entries": [
-    {
-      "ticker": "RELX",
-      "signal_time_et": "2026-12-04 10:00",
-      "entry_price": 42.4,
-      "last_price": 42.3,
-      "gap_pct": 5.16,
-      "yesterday_high": 40.35,
-      "yesterday_close": 40.32,
-      "sma200": 35.1206,
-      "premarket_high": 41.94,
-      "hod_before_signal": 42.345,
-      "catalyst": "Rising interest rates flagged by the Bank of England have pushed cash returns higher, yet that also puts pressure on companies that rely on cheap borrowing."
-    },
     {
       "ticker": "MNST",
       "signal_time_et": "2026-12-04 10:01",
       "entry_price": 45.14,
-      "last_price": 45.21,
-      "gap_pct": 3.1,
+      "last_price": 45.4,
+      "gap_pct": 3.7,
       "yesterday_high": 43.89,
       "yesterday_close": 43.76,
       "sma200": 43.5726,
@@ -42,32 +29,6 @@
   ],
   "evaluated": [
     {
-      "ticker": "RELX",
-      "status": "VALID_ENTRY",
-      "signal": true,
-      "atr14": 0.7464,
-      "yesterday_high": 40.35,
-      "yesterday_close": 40.32,
-      "sma200": 35.1206,
-      "premarket_high": 41.94,
-      "last_price": 42.3,
-      "last_bar_et": "10:04",
-      "high_of_day": 42.43,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "signal_time_et": "2026-12-04 10:00",
-      "entry_price": 42.4,
-      "hod_before_signal": 42.345,
-      "low_5m": 42.258,
-      "gap_pct": 5.16,
-      "catalyst": "Rising interest rates flagged by the Bank of England have pushed cash returns higher, yet that also puts pressure on companies that rely on cheap borrowing.",
-      "market_cap": 73473875968
-    },
-    {
       "ticker": "MNST",
       "status": "VALID_ENTRY",
       "signal": true,
@@ -76,9 +37,9 @@
       "yesterday_close": 43.76,
       "sma200": 43.5726,
       "premarket_high": 44.54,
-      "last_price": 45.21,
-      "last_bar_et": "10:05",
-      "high_of_day": 45.23,
+      "last_price": 45.4,
+      "last_bar_et": "10:35",
+      "high_of_day": 45.485,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -89,32 +50,32 @@
       "entry_price": 45.14,
       "hod_before_signal": 45.07,
       "low_5m": 44.91,
-      "gap_pct": 3.1,
+      "gap_pct": 3.7,
       "catalyst": "The alcohol sector has seen a tough few years.",
-      "market_cap": 88205492224
+      "market_cap": 88822104064
     },
     {
-      "ticker": "ADBE",
+      "ticker": "AGLT",
       "status": "FAIL",
       "signal": false,
-      "atr14": 8.4986,
-      "yesterday_high": 219.03,
-      "yesterday_close": 217.81,
-      "sma200": 244.897,
-      "premarket_high": 219.0,
-      "last_price": 224.295,
-      "last_bar_et": "10:05",
-      "high_of_day": 225.8,
+      "atr14": 1.0536,
+      "yesterday_high": 9.24,
+      "yesterday_close": 8.77,
+      "sma200": 11.4787,
+      "premarket_high": 9.15,
+      "last_price": 8.95,
+      "last_bar_et": "10:35",
+      "high_of_day": 9.35,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.53,
-      "catalyst": "Beyond analysts' top-and-bottom-line estimates for Adobe (ADBE), evaluate projections for some of its key metrics to gain a better insight into how the business might have performed for the quarter ended November 2026.",
-      "market_cap": 87803518976
+      "gap_pct": 3.25,
+      "catalyst": "Agility Robotics Inc.",
+      "market_cap": 2196965632
     },
     {
       "ticker": "AKAM",
@@ -125,65 +86,19 @@
       "yesterday_close": 101.44,
       "sma200": 111.4589,
       "premarket_high": 105.23,
-      "last_price": 104.745,
-      "last_bar_et": "10:05",
+      "last_price": 106.38,
+      "last_bar_et": "10:35",
       "high_of_day": 108.14,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.43,
+      "gap_pct": 4.78,
       "catalyst": "Rivian and Ford upgraded, Coca-Cola downgraded: Wall Street's top analyst calls.",
-      "market_cap": 15268100096
-    },
-    {
-      "ticker": "AMC",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 0.2193,
-      "yesterday_high": 3.08,
-      "yesterday_close": 3.06,
-      "sma200": 2.1727,
-      "premarket_high": 3.07,
-      "last_price": 3.1713,
-      "last_bar_et": "10:05",
-      "high_of_day": 3.23,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 4.49,
-      "catalyst": "The largest U.S. movie theater chain, which previously pushed back on Robinhood’s tokenized listing of its stock without its consent, wants the SEC to require company approval.",
-      "market_cap": 2862136832
-    },
-    {
-      "ticker": "BSX",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 1.3186,
-      "yesterday_high": 44.41,
-      "yesterday_close": 44.1,
-      "sma200": 51.8426,
-      "premarket_high": 44.87,
-      "last_price": 45.34,
-      "last_bar_et": "10:05",
-      "high_of_day": 45.7,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.36,
-      "catalyst": "Key TakeawaysNine big funds bought Abbott Laboratories last quarter and eight sold, led by Castle Hook Partners’ new $97 million stake and Vestal Point Capital’s $127 million exit.",
-      "market_cap": 65929293824
+      "market_cap": 15333724160
     },
     {
       "ticker": "CPRT",
@@ -194,9 +109,9 @@
       "yesterday_close": 27.77,
       "sma200": 31.4125,
       "premarket_high": 29.14,
-      "last_price": 28.83,
-      "last_bar_et": "10:05",
-      "high_of_day": 28.91,
+      "last_price": 28.965,
+      "last_bar_et": "10:35",
+      "high_of_day": 29.105,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -204,32 +119,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.38,
+      "gap_pct": 4.65,
       "catalyst": "Integration of ACV's dealer platform now gives Copart demand for every vehicle it sells, but whether margins recover is still unsettled.",
-      "market_cap": 26587047936
-    },
-    {
-      "ticker": "CRM",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 9.525,
-      "yesterday_high": 183.14,
-      "yesterday_close": 182.88,
-      "sma200": 197.8917,
-      "premarket_high": 184.459,
-      "last_price": 187.835,
-      "last_bar_et": "10:05",
-      "high_of_day": 189.9,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.4,
-      "catalyst": "Key TakeawaysSnowflake’s product revenue grew 45% in the quarter to Oct.",
-      "market_cap": 150537519104
+      "market_cap": 26902018048
     },
     {
       "ticker": "DOCU",
@@ -240,8 +132,8 @@
       "yesterday_close": 76.72,
       "sma200": 57.7539,
       "premarket_high": 87.81,
-      "last_price": 90.115,
-      "last_bar_et": "10:05",
+      "last_price": 89.46,
+      "last_bar_et": "10:35",
       "high_of_day": 93.34,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -250,9 +142,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 19.02,
-      "catalyst": "The Dow rose while the Nasdaq dived as AI stocks sold off on OpenAI and Nvidia reports.",
-      "market_cap": 17108713472
+      "gap_pct": 17.13,
+      "catalyst": "AI agent adoption surged while margins expanded and buybacks continued.",
+      "market_cap": 16839910400
+    },
+    {
+      "ticker": "F",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.3893,
+      "yesterday_high": 11.42,
+      "yesterday_close": 11.32,
+      "sma200": 13.1368,
+      "premarket_high": 11.5603,
+      "last_price": 11.6801,
+      "last_bar_et": "10:35",
+      "high_of_day": 11.73,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.31,
+      "catalyst": "Elon Musk just sketched a Tesla where cars barely matter, but his own warning about building robots at scale hints at a rougher road.",
+      "market_cap": 46660747264
     },
     {
       "ticker": "FTNT",
@@ -263,8 +178,8 @@
       "yesterday_close": 164.58,
       "sma200": 134.2105,
       "premarket_high": 171.31,
-      "last_price": 171.905,
-      "last_bar_et": "10:05",
+      "last_price": 171.7,
+      "last_bar_et": "10:35",
       "high_of_day": 176.6,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -273,9 +188,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 4.89,
-      "catalyst": "Rivian and Ford upgraded, Coca-Cola downgraded: Wall Street's top analyst calls.",
-      "market_cap": 126832951296
+      "gap_pct": 4.62,
+      "catalyst": "Key TakeawaysSentinelOne shares jumped 14% on a third-quarter beat, a raised outlook and a $300 million buyback.",
+      "market_cap": 126384775168
     },
     {
       "ticker": "GIS",
@@ -286,9 +201,9 @@
       "yesterday_close": 33.33,
       "sma200": 36.1978,
       "premarket_high": 33.95,
-      "last_price": 34.32,
-      "last_bar_et": "10:05",
-      "high_of_day": 34.36,
+      "last_price": 34.41,
+      "last_bar_et": "10:34",
+      "high_of_day": 34.5386,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -296,9 +211,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.06,
+      "gap_pct": 3.41,
       "catalyst": "Cheerios business unit director Emilie Knox said the drinks “make it easier for everyone in the household to enjoy protein and balanced nutrition anytime, anywhere”.",
-      "market_cap": 18334423040
+      "market_cap": 18444032000
+    },
+    {
+      "ticker": "HRL",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.8621,
+      "yesterday_high": 20.0,
+      "yesterday_close": 19.51,
+      "sma200": 22.5821,
+      "premarket_high": 19.85,
+      "last_price": 20.26,
+      "last_bar_et": "10:35",
+      "high_of_day": 20.305,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.51,
+      "catalyst": "Hormel Foods is not counting on a broad recovery in consumer demand or relief from elevated fuel costs in 2027.",
+      "market_cap": 11109422080
     },
     {
       "ticker": "JBS",
@@ -309,9 +247,9 @@
       "yesterday_close": 12.64,
       "sma200": 13.7205,
       "premarket_high": 13.17,
-      "last_price": 13.28,
-      "last_bar_et": "10:05",
-      "high_of_day": 13.35,
+      "last_price": 13.25,
+      "last_bar_et": "10:35",
+      "high_of_day": 13.36,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -319,9 +257,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.38,
+      "gap_pct": 4.94,
       "catalyst": "JBS has had a weaker run in 2026, and the slide in the share price puts a sharper spotlight on whether the current valuation is still supported by its earnings power.",
-      "market_cap": 14264531968
+      "market_cap": 14189569024
     },
     {
       "ticker": "JMKE",
@@ -329,102 +267,33 @@
       "signal": false,
       "reason": "Only 89 trading days of history (< 200 needed for SMA200)",
       "history_days": 89,
-      "gap_pct": 3.9,
+      "gap_pct": 3.38,
       "catalyst": "Jersey Mike's Subs has seen its share price fall 17.5% year to date, which naturally puts the spotlight on whether the current valuation is still aligned with the cash the business can generate.",
-      "market_cap": 6332131328
+      "market_cap": 6298779648
     },
     {
-      "ticker": "RIVN",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.6188,
-      "yesterday_high": 12.35,
-      "yesterday_close": 12.21,
-      "sma200": 15.1196,
-      "premarket_high": 12.44,
-      "last_price": 12.525,
-      "last_bar_et": "10:04",
-      "high_of_day": 12.69,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.19,
-      "catalyst": "Rivian and Ford upgraded, Coca-Cola downgraded: Wall Street's top analyst calls.",
-      "market_cap": 18504062976
-    },
-    {
-      "ticker": "S",
+      "ticker": "MRNA",
       "status": "NO_SIGNAL",
       "signal": false,
-      "atr14": 1.4957,
-      "yesterday_high": 27.66,
-      "yesterday_close": 26.58,
-      "sma200": 18.7526,
-      "premarket_high": 30.48,
-      "last_price": 30.43,
-      "last_bar_et": "10:05",
-      "high_of_day": 31.9,
+      "atr14": 16.0579,
+      "yesterday_high": 248.03,
+      "yesterday_close": 245.96,
+      "sma200": 108.0732,
+      "premarket_high": 247.56,
+      "last_price": 252.035,
+      "last_bar_et": "10:35",
+      "high_of_day": 258.7,
       "checks_now": {
         "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 16.35,
-      "catalyst": "The Dow rose while the Nasdaq dived as AI stocks sold off on OpenAI and Nvidia reports.",
-      "market_cap": 10779080704
-    },
-    {
-      "ticker": "SNOW",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 17.1594,
-      "yesterday_high": 307.98,
-      "yesterday_close": 283.61,
-      "sma200": 249.7974,
-      "premarket_high": 280.03,
-      "last_price": 290.12,
-      "last_bar_et": "10:05",
-      "high_of_day": 297.5,
-      "checks_now": {
-        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.77,
-      "catalyst": "Key TakeawaysSnowflake’s product revenue grew 45% in the quarter to Oct.",
-      "market_cap": 104125399040
-    },
-    {
-      "ticker": "TTD",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.8446,
-      "yesterday_high": 14.86,
-      "yesterday_close": 14.78,
-      "sma200": 18.2364,
-      "premarket_high": 17.37,
-      "last_price": 15.815,
-      "last_bar_et": "10:05",
-      "high_of_day": 16.28,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.59,
-      "catalyst": "Alphabet's (GOOG, GOOGL) YouTube is considering allowing advertisers to buy its ad inventory through.",
-      "market_cap": 7594577920
+      "reason": "Failing now: price_above_high_of_day",
+      "gap_pct": 3.27,
+      "catalyst": "Moderna stock closed at about $246 on Thursday, December 3, 2026, up from about $24 a year earlier.",
+      "market_cap": 102300319744
     }
   ],
-  "scan_time_et": "10:05"
+  "scan_time_et": "10:35"
 }
