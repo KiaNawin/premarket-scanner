@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-04",
-  "generated_at_et": "2026-12-04 14:05:01 EST",
+  "generated_at_et": "2026-12-04 14:35:01 EST",
   "source_premarket_file": "premarket_scan_2026-12-04.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -11,13 +11,13 @@
     "Signal only after 10:00 AM ET"
   ],
   "candidates": 18,
-  "valid_count": 6,
+  "valid_count": 7,
   "valid_entries": [
     {
       "ticker": "RELX",
       "signal_time_et": "2026-12-04 10:00",
       "entry_price": 42.39,
-      "last_price": 41.9527,
+      "last_price": 41.84,
       "gap_pct": 3.93,
       "yesterday_high": 40.35,
       "yesterday_close": 40.32,
@@ -30,7 +30,7 @@
       "ticker": "MRNA",
       "signal_time_et": "2026-12-04 11:09",
       "entry_price": 258.89,
-      "last_price": 256.67,
+      "last_price": 257.1901,
       "gap_pct": 4.43,
       "yesterday_high": 248.03,
       "yesterday_close": 245.96,
@@ -43,7 +43,7 @@
       "ticker": "AMC",
       "signal_time_et": "2026-12-04 11:39",
       "entry_price": 3.242,
-      "last_price": 3.215,
+      "last_price": 3.23,
       "gap_pct": 5.23,
       "yesterday_high": 3.08,
       "yesterday_close": 3.06,
@@ -56,7 +56,7 @@
       "ticker": "SLS",
       "signal_time_et": "2026-12-04 11:51",
       "entry_price": 18.415,
-      "last_price": 18.435,
+      "last_price": 18.23,
       "gap_pct": 4.3,
       "yesterday_high": 18.36,
       "yesterday_close": 17.66,
@@ -69,7 +69,7 @@
       "ticker": "IAG",
       "signal_time_et": "2026-12-04 11:55",
       "entry_price": 18.64,
-      "last_price": 18.66,
+      "last_price": 18.51,
       "gap_pct": 3.36,
       "yesterday_high": 18.63,
       "yesterday_close": 18.01,
@@ -82,7 +82,7 @@
       "ticker": "S",
       "signal_time_et": "2026-12-04 13:50",
       "entry_price": 31.9056,
-      "last_price": 32.135,
+      "last_price": 32.1,
       "gap_pct": 20.47,
       "yesterday_high": 27.66,
       "yesterday_close": 26.58,
@@ -90,6 +90,19 @@
       "premarket_high": 30.48,
       "hod_before_signal": 31.9,
       "catalyst": "Emerging products now drive over half of ARR, but the share count added by convertible debt tests how much of that growth reaches shareholders."
+    },
+    {
+      "ticker": "FTNT",
+      "signal_time_et": "2026-12-04 14:25",
+      "entry_price": 176.95,
+      "last_price": 176.8,
+      "gap_pct": 6.9,
+      "yesterday_high": 170.31,
+      "yesterday_close": 164.58,
+      "sma200": 134.2105,
+      "premarket_high": 171.31,
+      "hod_before_signal": 176.6,
+      "catalyst": "A federal warning about AI and encryption sent security stocks soaring."
     }
   ],
   "evaluated": [
@@ -102,13 +115,13 @@
       "yesterday_close": 40.32,
       "sma200": 35.1206,
       "premarket_high": 41.94,
-      "last_price": 41.9527,
-      "last_bar_et": "14:04",
+      "last_price": 41.84,
+      "last_bar_et": "14:34",
       "high_of_day": 42.49,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "signal_time_et": "2026-12-04 10:00",
@@ -128,8 +141,8 @@
       "yesterday_close": 245.96,
       "sma200": 108.0732,
       "premarket_high": 247.56,
-      "last_price": 256.67,
-      "last_bar_et": "14:04",
+      "last_price": 257.1901,
+      "last_bar_et": "14:34",
       "high_of_day": 260.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -154,8 +167,8 @@
       "yesterday_close": 3.06,
       "sma200": 2.1727,
       "premarket_high": 3.07,
-      "last_price": 3.215,
-      "last_bar_et": "14:04",
+      "last_price": 3.23,
+      "last_bar_et": "14:34",
       "high_of_day": 3.27,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -180,11 +193,11 @@
       "yesterday_close": 17.66,
       "sma200": 9.4967,
       "premarket_high": 17.94,
-      "last_price": 18.435,
-      "last_bar_et": "14:04",
+      "last_price": 18.23,
+      "last_bar_et": "14:34",
       "high_of_day": 18.6066,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
@@ -206,11 +219,11 @@
       "yesterday_close": 18.01,
       "sma200": 17.9915,
       "premarket_high": 18.4,
-      "last_price": 18.66,
-      "last_bar_et": "14:04",
+      "last_price": 18.51,
+      "last_bar_et": "14:34",
       "high_of_day": 18.695,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
@@ -232,9 +245,9 @@
       "yesterday_close": 26.58,
       "sma200": 18.7526,
       "premarket_high": 30.48,
-      "last_price": 32.135,
-      "last_bar_et": "14:04",
-      "high_of_day": 32.2,
+      "last_price": 32.1,
+      "last_bar_et": "14:34",
+      "high_of_day": 32.23,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -250,6 +263,32 @@
       "market_cap": 11172376576
     },
     {
+      "ticker": "FTNT",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 7.7729,
+      "yesterday_high": 170.31,
+      "yesterday_close": 164.58,
+      "sma200": 134.2105,
+      "premarket_high": 171.31,
+      "last_price": 176.8,
+      "last_bar_et": "14:34",
+      "high_of_day": 177.065,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-04 14:25",
+      "entry_price": 176.95,
+      "hod_before_signal": 176.6,
+      "low_5m": 176.16,
+      "gap_pct": 6.9,
+      "catalyst": "A federal warning about AI and encryption sent security stocks soaring.",
+      "market_cap": 129000341504
+    },
+    {
       "ticker": "AKAM",
       "status": "FAIL",
       "signal": false,
@@ -258,9 +297,9 @@
       "yesterday_close": 101.44,
       "sma200": 111.4589,
       "premarket_high": 105.23,
-      "last_price": 109.11,
-      "last_bar_et": "14:04",
-      "high_of_day": 109.355,
+      "last_price": 109.1338,
+      "last_bar_et": "14:34",
+      "high_of_day": 109.92,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -281,8 +320,8 @@
       "yesterday_close": 76.72,
       "sma200": 57.7539,
       "premarket_high": 87.81,
-      "last_price": 88.93,
-      "last_bar_et": "14:04",
+      "last_price": 87.83,
+      "last_bar_et": "14:34",
       "high_of_day": 93.34,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -305,7 +344,7 @@
       "sma200": 13.1368,
       "premarket_high": 11.5603,
       "last_price": 11.765,
-      "last_bar_et": "14:04",
+      "last_bar_et": "14:34",
       "high_of_day": 11.87,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -319,29 +358,6 @@
       "market_cap": 46980206592
     },
     {
-      "ticker": "FTNT",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 7.7729,
-      "yesterday_high": 170.31,
-      "yesterday_close": 164.58,
-      "sma200": 134.2105,
-      "premarket_high": 171.31,
-      "last_price": 175.91,
-      "last_bar_et": "14:04",
-      "high_of_day": 176.6,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 6.9,
-      "catalyst": "A federal warning about AI and encryption sent security stocks soaring.",
-      "market_cap": 129000341504
-    },
-    {
       "ticker": "HRL",
       "status": "FAIL",
       "signal": false,
@@ -350,8 +366,8 @@
       "yesterday_close": 19.51,
       "sma200": 22.5821,
       "premarket_high": 19.85,
-      "last_price": 20.155,
-      "last_bar_et": "14:04",
+      "last_price": 20.165,
+      "last_bar_et": "14:34",
       "high_of_day": 20.325,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -383,8 +399,8 @@
       "yesterday_close": 110.84,
       "sma200": 111.2436,
       "premarket_high": 112.9,
-      "last_price": 114.4,
-      "last_bar_et": "14:04",
+      "last_price": 114.4885,
+      "last_bar_et": "14:34",
       "high_of_day": 115.23,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -416,8 +432,8 @@
       "yesterday_close": 283.61,
       "sma200": 249.7974,
       "premarket_high": 280.03,
-      "last_price": 293.62,
-      "last_bar_et": "14:04",
+      "last_price": 292.8099,
+      "last_bar_et": "14:34",
       "high_of_day": 301.15,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -439,8 +455,8 @@
       "yesterday_close": 14.78,
       "sma200": 18.2364,
       "premarket_high": 17.37,
-      "last_price": 15.299,
-      "last_bar_et": "14:04",
+      "last_price": 15.26,
+      "last_bar_et": "14:34",
       "high_of_day": 16.28,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -462,8 +478,8 @@
       "yesterday_close": 69.26,
       "sma200": 74.3754,
       "premarket_high": 73.9257,
-      "last_price": 76.11,
-      "last_bar_et": "14:04",
+      "last_price": 76.1,
+      "last_bar_et": "14:34",
       "high_of_day": 77.45,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -485,8 +501,8 @@
       "yesterday_close": 78.59,
       "sma200": 88.548,
       "premarket_high": 80.05,
-      "last_price": 81.38,
-      "last_bar_et": "14:04",
+      "last_price": 80.8,
+      "last_bar_et": "14:34",
       "high_of_day": 82.5,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -500,5 +516,5 @@
       "market_cap": 33015218176
     }
   ],
-  "scan_time_et": "14:05"
+  "scan_time_et": "14:35"
 }

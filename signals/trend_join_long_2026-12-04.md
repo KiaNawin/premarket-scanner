@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-04**
-6 valid entries out of 18 pre-market gappers (generated 2026-12-04 14:05:01 EST)
+7 valid entries out of 18 pre-market gappers (generated 2026-12-04 14:35:01 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
@@ -9,12 +9,12 @@
 | SLS | 11:51 | $18.41 | +4.30% | The directors adopted their plans in May and June to cover taxes on stock awards that vested Dec.2. |
 | IAG | 11:55 | $18.64 | +3.36% | Investing.com -- A group of Canadian-listed companies, led by gold miners and an investment holding firm, are trading at less than 10 times trailing earnings, highlighting pockets of low valuations in a market where… |
 | S | 13:50 | $31.91 | +20.47% | Emerging products now drive over half of ARR, but the share count added by convertible debt tests how much of that growth reaches shareholders. |
+| FTNT | 14:25 | $176.95 | +6.90% | A federal warning about AI and encryption sent security stocks soaring. |
 
 Not triggered:
 - AKAM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DOCU: NO_SIGNAL — Failing now: price_above_high_of_day
 - F: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FTNT: NO_SIGNAL — Failing now: price_above_high_of_day
 - HRL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - JMKE: SHORT_HISTORY — Only 89 trading days of history (< 200 needed for SMA200)
 - NEM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
