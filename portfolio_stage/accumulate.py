@@ -193,10 +193,19 @@ def extension(px, ema21, atr, sma10w, cfg: dict) -> dict | None:
 
 
 def daily_entry(r: dict, gate: dict) -> dict:
-    """The holding's daily buy-point signal, shown only when the weekly gate allows it and price isn't stretched."""
+    """The holding's buy-point signal, shown only when the weekly gate allows it and price isn't stretched.
+    Signals: daily first_retest / base_tight, or price at a WEEKLY support zone (weekly_support).
+    weekly_zone = True when price sits at a weekly support zone; with a shown signal that is the best add (grade ⭐):
+    the stop goes just under a level many weeks of buyers defended, so the loss if wrong is small."""
+    wk = r.get("weekly_levels") or {}
+    near_w = bool(wk.get("near"))
     sig = ("first_retest" if r.get("first_retest") else
-           "base_tight" if (r.get("base_tight") or {}).get("ok") else None)
+           "base_tight" if (r.get("base_tight") or {}).get("ok") else
+           "weekly_support" if near_w else None)
     ext = gate.get("extended")
     shown = bool(sig and gate["allowed"] and not ext)
     hidden = (gate["reason"] if sig and not gate["allowed"] else ext["text"] if sig and ext else None)
-    return {"signal": sig, "shown": shown, "hidden_reason": hidden}
+    out = {"signal": sig, "shown": shown, "hidden_reason": hidden, "weekly_zone": near_w}
+    if shown and near_w:
+        out["grade"] = "⭐"
+    return out

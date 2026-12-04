@@ -300,10 +300,22 @@ def cmd_run(args, cfg) -> int:
         r["add_gate"] = AC.add_gate(None if st["stage"] is None else int(st["stage"]), r["accumulate"])
         if r["add_gate"]["allowed"]:                  # allowed, but stretched far above support -> wait for a pullback
             r["add_gate"]["extended"] = AC.extension(px, r.get("ema21"), lv["atr"], st["sma10w"], cfg)
+        wl = A.weekly_levels(df, cfg)
+        r["weekly_levels"] = None if wl is None else {
+            "support": _zone(wl["support"]), "resistance": _zone(wl["resistance"]), "near": wl["near"],
+            "in_zone": wl["in_zone"], "dist_pct": A.r2(wl.get("dist_pct"), 1), "stop": A.r2(wl.get("stop"), 4),
+            "risk_pct": A.r2(wl.get("risk_pct"), 1), "atr_w": A.r2(wl["atr_w"], 4)}
+        if wl is None:
+            nr["weekly_levels"] = "weekly history too short"
         r["daily_entry"] = AC.daily_entry(r, r["add_gate"])
         sup, res = lv["supports"], lv["resistances"]
+        sz, rz = lv["support_zones"], lv["resistance_zones"]
         r["levels"] = {"S1": A.r2(sup[0]) if sup else None, "S2": A.r2(sup[1]) if len(sup) > 1 else None,
                        "R1": A.r2(res[0]) if res else None, "TP1": A.r2(lv["target"])}
+        r["level_zones"] = {**{k: _zone(z) for k, z in (("S1", sz[0] if sz else None),       # S1/S2/R1 above are
+                                                      ("S2", sz[1] if len(sz) > 1 else None),  # these zones' mids
+                                                      ("R1", rz[0] if rz else None))},
+                            "in_zone": lv["in_zone"]}
         for k, why in (("S1", "no support level below price"), ("S2", "only one support level below price"),
                        ("R1", "no resistance above price (at/near highs)"), ("TP1", lv["_reasons"].get("target"))):
             if r["levels"][k] is None:
@@ -592,6 +604,32 @@ def _px(x) -> str:
     return f"${x:,.2f}"
 
 
+def _zone(z: dict | None) -> dict | None:
+    """Zone for JSON: {lo, hi, n, src}."""
+    if not z:
+        return None
+    return {"lo": A.r2(z["lo"]), "hi": A.r2(z["hi"]), "n": z["n"], "src": list(z["src"])}
+
+
+def _zr(z: dict | None) -> str:
+    return f"${z['lo']:,.2f}–{z['hi']:,.2f}" if z else "—"
+
+
+def weekly_event(t: str, r: dict, old: dict) -> str | None:
+    """New since last run: price reached a weekly support zone while adding is allowed."""
+    wk, ow = r.get("weekly_levels") or {}, old.get("weekly_levels") or {}
+    de, g = r.get("daily_entry") or {}, r.get("add_gate") or {}
+    if not wk.get("near") or ow.get("near") or not g.get("allowed") or g.get("extended"):
+        return None
+    z = wk["support"]
+    src = " + ".join(z.get("src") or [])
+    where = "อยู่ในโซน" if wk.get("in_zone") else f"เหนือโซน {wk.get('dist_pct') or 0:.1f}%"
+    risk = (f" · ถ้าหลุดโซน stop ~{_px(wk['stop'])} ({-(wk['risk_pct'] or 0):.1f}%)"
+            if wk.get("stop") and wk.get("risk_pct") is not None else "")
+    star = " ⭐ + จังหวะรายวัน" if de.get("signal") in ("first_retest", "base_tight") and de.get("shown") else ""
+    return f"**{t}** ใกล้แนวรับรายสัปดาห์ {_zr(z)} ({src}{', ' + str(z['n']) + ' จุด' if z.get('n', 1) > 1 else ''}) — {where}{risk}{star}"
+
+
 def news_key(n: dict) -> str:
     import re
     return n.get("url") or re.sub(r"\W+", "", (n.get("title") or "").lower())[:60]
@@ -619,20 +657,25 @@ def level_events(r: dict, old: dict, cfg: dict) -> list[str]:
     k = cfg["levels"]["near_atr_mult"]
     p, a = r.get("p"), r.get("atr")
     lv, olv = r.get("levels") or {}, old.get("levels") or {}
+    lz, olz = r.get("level_zones") or {}, old.get("level_zones") or {}
     op, oa = old.get("p"), old.get("atr")
+
+    def edge(zones, lvls, key, side):                 # zone bottom/top; a plain level for older runs
+        z = zones.get(key)
+        return z[side] if z else lvls.get(key)
     if p is None:
         return []
     out, crossed = [], set()
     if op is not None:
-        s1, r1, tp = olv.get("S1"), olv.get("R1"), olv.get("TP1")
+        s1, r1, tp = edge(olz, olv, "S1", "lo"), edge(olz, olv, "R1", "hi"), olv.get("TP1")
         if s1 is not None and op >= s1 > p:
-            nxt = f" → แนวรับถัดไป S1 {_px(lv['S1'])}" if lv.get("S1") else " → ไม่มีแนวรับด้านล่าง"
-            out.append(f"หลุดแนวรับ S1 {_px(s1)} (ตอนนี้ {_px(p)}){nxt}")
+            nxt = f" → แนวรับถัดไป S1 {_zr(lz.get('S1')) if lz.get('S1') else _px(lv['S1'])}" if lv.get("S1") else " → ไม่มีแนวรับด้านล่าง"
+            out.append(f"หลุดโซนแนวรับ S1 {_zr(olz['S1']) if olz.get('S1') else _px(s1)} (ตอนนี้ {_px(p)}){nxt}")
             crossed.add("S1")
         if r1 is not None and op <= r1 < p:
             nxt = lv.get("R1") or lv.get("TP1")
             hit_tp = tp is not None and tp == r1
-            out.append(f"ทะลุแนวต้าน R1 {_px(r1)}{' = TP1' if hit_tp else ''} (ตอนนี้ {_px(p)})"
+            out.append(f"ทะลุโซนแนวต้าน R1 {_zr(olz['R1']) if olz.get('R1') else _px(r1)}{' = TP1' if hit_tp else ''} (ตอนนี้ {_px(p)})"
                        + (f" → ถัดไป {_px(nxt)}" if nxt else ""))
             crossed.add("R1")
             if hit_tp:
@@ -641,15 +684,21 @@ def level_events(r: dict, old: dict, cfg: dict) -> list[str]:
             out.append(f"ถึงเป้า TP1 {_px(tp)} (ตอนนี้ {_px(p)}) — พิจารณาขายทำกำไร / เลื่อน stop ขึ้น")
             crossed.add("TP1")
 
-    def near(px, lvl, atr):
-        return None not in (px, lvl, atr) and atr > 0 and abs(px - lvl) <= k * atr
+    def near(px, zones, lvls, key, atr):
+        z = zones.get(key)
+        lo, hi = (z["lo"], z["hi"]) if z else (lvls.get(key), lvls.get(key))
+        return None not in (px, lo, atr) and atr > 0 and lo - k * atr <= px <= hi + k * atr
 
     for key, word in (("S1", "แนวรับ"), ("R1", "แนวต้าน")):
-        lvl = lv.get(key)
-        if key in crossed or not near(p, lvl, a) or near(op, olv.get(key), oa):
+        if key in crossed or not near(p, lz, lv, key, a) or near(op, olz, olv, key, oa):
             continue
-        out.append(f"ใกล้{word} {key} {_px(lvl)} — ห่าง {abs(p - lvl) / p * 100:.1f}% "
-                   f"({abs(p - lvl) / a:.1f}×ATR)")
+        z = lz.get(key)
+        if z and z["lo"] <= p <= z["hi"]:
+            out.append(f"อยู่ในโซน{word} {key} {_zr(z)}")
+        else:
+            e = (z["hi"] if key == "S1" else z["lo"]) if z else lv.get(key)
+            out.append(f"ใกล้{word} {key} {_zr(z) if z else _px(e)} — ห่าง {abs(p - e) / p * 100:.1f}% "
+                       f"({abs(p - e) / a:.1f}×ATR)")
     return out
 
 
@@ -682,8 +731,11 @@ def build_alerts(rows, held, meta, missing, cfg, prev, as_of: dt.date | None = N
         acc_line = alert_text(t, r.get("accumulate") or {}, old.get("accumulate"))
         if acc_line:
             out.append(("Accumulation", acc_line))
+        wev = weekly_event(t, r, old)
+        if wev:
+            out.append(("Weekly support", wev))
         out += [("Support/resistance", f"**{t}** {x}") for x in level_events(r, old, cfg)
-                if not (stop_hit and x.startswith("หลุดแนวรับ"))]          # the stop line already says it
+                if not (stop_hit and x.startswith("หลุดโซนแนวรับ"))]          # the stop line already says it
         mkt = spy_gap or 0.0
         if r.get("gap_pct") is not None and abs(r["gap_pct"] - mkt) >= ac["gap_pct"]:
             if r.get("gap_basis") == "open":

@@ -46,8 +46,17 @@ levels:
   max_stop_atr_mult: 3.0              # ...but never more than 3 x ATR14 below the price
   recent_low_days: 20                 # the 20-day low counts as a support level too
   new_high_target_atr_mult: 3.0       # target at a new high = price + 3 x ATR14
-  near_atr_mult: 0.5                  # "approaching S1/R1" = within 0.5 x ATR14 of the level (scales with each
-                                      # stock's volatility); alerts fire only when something changed since last run
+  zone_atr_mult: 0.25                 # each level is a ZONE ±0.25 x ATR14 (like FluidTrades' box width 2.5);
+                                      # overlapping zones merge (never wider than 1 x ATR).
+                                      # S1 = zone price sits in / nearest below, R1 = next above
+                                      # stop = bottom of S1 zone - 1 x ATR · target = bottom of R1 zone
+  near_atr_mult: 0.25                 # "approaching S1/R1" = within 0.25 x ATR14 of the zone edge (or inside it);
+                                      # alerts fire only when something changed since last run
+  weekly:                             # weekly support zones: adding near one = a loss is hard to come by
+    pivot_weeks: 5                    # swing high/low = highest/lowest of 5 weeks each side (major turns only)
+    lookback_weeks: 156               # ~3 years of weekly bars (+ SMA30w as a level)
+    zone_atr_mult: 0.25               # zone = ±0.25 x weekly ATR14
+    near_atr_mult: 0.25               # "near" = inside the zone or ≤ 0.25 x weekly ATR above its top
 
 alerts:
   gap_pct: 5.0

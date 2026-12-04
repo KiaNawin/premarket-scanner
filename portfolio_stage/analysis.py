@@ -235,7 +235,77 @@ def swing_levels(df: pd.DataFrame, lookback: int, k: int) -> tuple[list[float], 
     return highs, lows
 
 
+def make_zones(cands: list[tuple[float, str]], half: float, max_width: float | None = None) -> list[dict]:
+    """Each level becomes a zone [x − half, x + half] (FluidTrades-style box); overlapping zones merge into one,
+    but a zone never grows wider than max_width (default 4 × half = 1 ATR) — otherwise levels a little apart
+    chain into one huge zone. Sorted low → high. {lo, hi, mid, n (levels merged), src [labels]}."""
+    max_width = 4 * half if max_width is None else max_width
+    zs: list[dict] = []
+    for x, src in sorted((c for c in cands if c[0] is not None), key=lambda c: c[0]):
+        lo, hi = x - half, x + half
+        if zs and lo <= zs[-1]["hi"] and hi - zs[-1]["lo"] <= max_width + 1e-9:
+            z = zs[-1]
+            z["hi"] = max(z["hi"], hi)
+            z["n"] += 1
+            if src not in z["src"]:
+                z["src"].append(src)
+        else:
+            zs.append({"lo": lo, "hi": hi, "n": 1, "src": [src]})
+    for z in zs:
+        z["mid"] = (z["lo"] + z["hi"]) / 2
+    return zs
+
+
+def split_zones(zs: list[dict], p: float) -> tuple[list[dict], list[dict]]:
+    """Supports = zones whose bottom is at/below price (the zone price sits in counts as support), nearest first;
+    resistances = zones entirely above price, nearest first."""
+    sup = sorted((z for z in zs if z["lo"] <= p), key=lambda z: -z["hi"])
+    res = sorted((z for z in zs if z["lo"] > p), key=lambda z: z["lo"])
+    return sup, res
+
+
+def weekly_ohlc(df: pd.DataFrame) -> pd.DataFrame:
+    return (df[["High", "Low", "Close"]].resample("W-FRI")
+            .agg({"High": "max", "Low": "min", "Close": "last"}).dropna())
+
+
+def weekly_levels(df: pd.DataFrame, cfg: dict) -> dict | None:
+    """Support/resistance zones from WEEKLY bars (swing points k weeks each side, last ~3 years, + SMA30w).
+    A weekly zone is where a lot of past buying sat; adding near it keeps the loss small if it fails.
+    near = price inside the nearest weekly support zone, or at most near_atr_mult × weekly ATR above its top."""
+    wc = (cfg.get("levels") or {}).get("weekly") or {}
+    k, look = wc.get("pivot_weeks", 5), wc.get("lookback_weeks", 156)
+    w = weekly_ohlc(df)
+    if len(w) < 2 * k + 10:
+        return None
+    watr = atr(w, 14)
+    if not watr:
+        return None
+    sh, sl = swing_levels(w, look, k)
+    cands = [(x, "swing high week") for x in sh] + [(x, "swing low week") for x in sl]
+    m30 = sma(w["Close"], cfg.get("stage", {}).get("sma_weeks", 30))
+    if m30:
+        cands.append((m30, "SMA30w"))
+    zs = make_zones(cands, wc.get("zone_atr_mult", 0.25) * watr)
+    p = float(df["Close"].dropna().iloc[-1])
+    sup, res = split_zones(zs, p)
+    s = sup[0] if sup else None
+    out = {"atr_w": _f(watr), "support": s, "resistance": res[0] if res else None, "near": False, "in_zone": False}
+    if s:
+        out["in_zone"] = s["lo"] <= p <= s["hi"]
+        out["near"] = p - s["hi"] <= wc.get("near_atr_mult", 0.25) * watr
+        out["dist_pct"] = _f(max(0.0, p / s["hi"] - 1) * 100)
+        a = atr(df, (cfg.get("levels") or {}).get("atr_period", 14))
+        if a:                                          # where an add here would be wrong: below the weekly zone
+            out["stop"] = _f(s["lo"] - (cfg.get("levels") or {}).get("stop_atr_mult", 1.0) * a)
+            out["risk_pct"] = _f((p / out["stop"] - 1) * 100) if out["stop"] and out["stop"] > 0 else None
+    return out
+
+
 def levels(df: pd.DataFrame, cfg: dict) -> dict:
+    """Daily support/resistance as ZONES: every swing point / SMA50 / SMA200 / 52w high-low / 20-day low becomes a box
+    ±zone_atr_mult×ATR, overlapping boxes merge. S1 = nearest zone at/below price (the one price sits in, if any),
+    R1 = nearest zone above. stop = bottom of S1 − stop_atr_mult×ATR (capped), target = bottom of R1."""
     lc = cfg["levels"]
     c = df["Close"].dropna()
     p = _f(c.iloc[-1])
@@ -245,27 +315,31 @@ def levels(df: pd.DataFrame, cfg: dict) -> dict:
     hi52, lo52 = _f(yr["High"].max()), _f(yr["Low"].min())
     sh, sl = swing_levels(df, lc["swing_lookback_days"], lc["pivot_bars"])
     recent_low = _f(df["Low"].iloc[-lc["recent_low_days"]:].min())      # a stock below every swing low still
-    cands = {x for x in sh + sl + [m50, m200, hi52, lo52, recent_low] if x is not None}   # has its recent low
-    below = [x for x in cands if x < p * (1 - 1e-6)]
-    above = [x for x in cands if x > p * (1 + 1e-6)]
-    supports = sorted(below, reverse=True)
-    resistances = sorted(above)
-    support = supports[0] if supports else None
-    resistance = resistances[0] if resistances else None
+    cands = ([(x, "swing high") for x in sh] + [(x, "swing low") for x in sl] +            # has its recent low
+             [(m50, "SMA50"), (m200, "SMA200"), (hi52, "high 52 สัปดาห์"), (lo52, "low 52 สัปดาห์"),
+              (recent_low, "low 20 วัน")])
+    half = lc.get("zone_atr_mult", 0.25) * a if a else 0.0
+    zs = make_zones(cands, half)
+    sup_z, res_z = split_zones(zs, p)
+    s1, r1 = (sup_z[0] if sup_z else None), (res_z[0] if res_z else None)
+    support = s1["mid"] if s1 else None
+    resistance = r1["mid"] if r1 else None
     reasons = {}
-    stop = support - lc["stop_atr_mult"] * a if support is not None and a is not None else None
-    stop_basis = f"support - {lc['stop_atr_mult']:g}xATR" if stop is not None else None
+    stop = s1["lo"] - lc["stop_atr_mult"] * a if s1 is not None and a is not None else None
+    stop_basis = f"S1 zone bottom - {lc['stop_atr_mult']:g}xATR" if stop is not None else None
     cap = lc["max_stop_atr_mult"]
     if a is not None and (stop is None or p - stop > cap * a):        # support too far away (or none):
         stop, stop_basis = p - cap * a, f"price - {cap:g}xATR (no support within {cap:g}xATR)"   # cap the risk
     if stop is None:
         reasons["stop"] = "ATR not available"
     at_high = hi52 is not None and p >= hi52 * (1 - 1e-3)
-    if (at_high or resistance is None) and a is not None:
+    if (at_high or r1 is None) and a is not None:
         target = p + lc["new_high_target_atr_mult"] * a
         target_basis = "new high: price + 3×ATR" if at_high else "no level above: price + 3×ATR"
+    elif r1 is not None:
+        target, target_basis = r1["lo"], "bottom of next resistance zone"
     else:
-        target, target_basis = resistance, "next resistance"
+        target, target_basis = None, None
     if target is None:
         reasons["target"] = "no resistance and no ATR"
     rr = (target - p) / (p - stop) if None not in (target, stop) and p > stop else None
@@ -274,7 +348,9 @@ def levels(df: pd.DataFrame, cfg: dict) -> dict:
     return {"p": p, "atr": a, "m50": m50, "m200": m200, "hi": hi52, "lo": lo52, "rsi": rsi(c, lc["rsi_period"]),
             "support": support, "resistance": resistance, "stop": stop, "stop_basis": stop_basis, "target": target,
             "target_basis": target_basis, "rr": _f(rr), "swing_highs": sh, "swing_lows": sl, "_reasons": reasons,
-            "supports": supports, "resistances": resistances}
+            "supports": [z["mid"] for z in sup_z], "resistances": [z["mid"] for z in res_z],
+            "support_zones": sup_z, "resistance_zones": res_z,
+            "in_zone": bool(s1 and s1["lo"] <= p <= s1["hi"])}
 
 
 # ============================================================================ RS score (1-99)

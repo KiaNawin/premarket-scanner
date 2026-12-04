@@ -465,14 +465,14 @@ class LevelAlerts(unittest.TestCase):
         old = {"p": 101, "atr": 2, "levels": {"S1": 100, "S2": 95, "R1": 110, "TP1": 110}}
         out = self.ev(98, {"S1": 95, "S2": 90, "R1": 100, "TP1": 100}, old)
         self.assertEqual(len(out), 1)
-        self.assertIn("หลุดแนวรับ S1 $100.00", out[0])
+        self.assertIn("หลุดโซนแนวรับ S1 $100.00", out[0])
         self.assertIn("แนวรับถัดไป S1 $95.00", out[0])
 
     def test_breakout_equal_to_tp1_is_one_alert(self):
         old = {"p": 108, "atr": 2, "levels": {"S1": 100, "S2": 95, "R1": 110, "TP1": 110}}
         out = self.ev(112, {"S1": 110, "S2": 100, "R1": 120, "TP1": 120}, old)
         self.assertEqual(len(out), 1)
-        self.assertIn("ทะลุแนวต้าน R1 $110.00 = TP1", out[0])
+        self.assertIn("ทะลุโซนแนวต้าน R1 $110.00 = TP1", out[0])
 
     def test_tp1_above_r1(self):
         old = {"p": 118, "atr": 2, "levels": {"S1": 110, "S2": 100, "R1": None, "TP1": 120}}

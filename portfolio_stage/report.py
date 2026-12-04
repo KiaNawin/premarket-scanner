@@ -18,14 +18,14 @@ import os
 
 from .analysis import round_px
 
-ALERT_ORDER = ["Stop broken", "Bond yield", "Credit spread", "Stage change", "Accumulation", "Gap", "Earnings this week", "Big news this week", "Weights",
+ALERT_ORDER = ["Stop broken", "Bond yield", "Credit spread", "Stage change", "Weekly support", "Accumulation", "Gap", "Earnings this week", "Big news this week", "Weights",
                "Support/resistance", "Missing data", "Portfolio data"]
-ALERT_ICONS = {"Bond yield": "🏛", "Credit spread": "💳", "Stop broken": "🔴", "Stage change": "🔄", "Accumulation": "🧺", "Gap": "⚡", "Earnings this week": "📅",
+ALERT_ICONS = {"Bond yield": "🏛", "Credit spread": "💳", "Stop broken": "🔴", "Weekly support": "🧱", "Stage change": "🔄", "Accumulation": "🧺", "Gap": "⚡", "Earnings this week": "📅",
                "Big news this week": "📰", "Weights": "⚖️", "Support/resistance": "📍",
                "Missing data": "❓", "Portfolio data": "📝"}
 
 
-ALERT_TH = {"Bond yield": "Bond yield สหรัฐ", "Credit spread": "Credit spread", "Stop broken": "หลุด stop", "Stage change": "เปลี่ยน Stage", "Accumulation": "ตัวช่วยสะสม", "Gap": "Gap",
+ALERT_TH = {"Bond yield": "Bond yield สหรัฐ", "Credit spread": "Credit spread", "Stop broken": "หลุด stop", "Weekly support": "แนวรับรายสัปดาห์ (จุดเติมดี)", "Stage change": "เปลี่ยน Stage", "Accumulation": "ตัวช่วยสะสม", "Gap": "Gap",
             "Earnings this week": "งบสัปดาห์นี้", "Big news this week": "ข่าวใหญ่สัปดาห์นี้", "Weights": "น้ำหนักพอร์ต",
             "Support/resistance": "แนวรับ/แนวต้าน", "Missing data": "ข้อมูลขาด", "Portfolio data": "ข้อมูลพอร์ต"}
 
@@ -44,7 +44,7 @@ LEVEL_KEYS = ["S1", "S2", "R1", "TP1"]
 SWING_KEYS = ["ema9", "ema21", "avwap", "prev_high", "prev_low2", "gaps_open", "base_tight", "first_retest",
               "ret_1m", "ret_3m", "ret_6m", "ret_rank_top_pct"]
 VALUE_KEYS = ["valuation", "pe", "forward_pe", "ps"]
-DETAIL_KEYS = ["accumulate", "add_gate", "daily_entry", "quality_pct", "profile", "margins", "insider", "financials"]
+DETAIL_KEYS = ["level_zones", "weekly_levels", "accumulate", "add_gate", "daily_entry", "quality_pct", "profile", "margins", "insider", "financials"]
 KEYS = SPEC_KEYS + SWING_KEYS + VALUE_KEYS + ["atr", "slope", "trend_label", "tt_score", "rs_mansfield", "ret3m_vs_spy", "support",
                     "resistance", "stop", "target", "rr", "earnings_date", "earnings_soon", "history_days", "mcap",
                     "rev_growth", "ni", "fcf", "shares_chg"] + DETAIL_KEYS

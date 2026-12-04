@@ -394,7 +394,7 @@ TRADE_TAG = "⚡ เล่นรอบ (แผนนี้ = บัญชีเ�
 GATE_ENV = "INVEST_GATE"
 GATE_MAX_AGE_DAYS = 4
 _TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
-_SIG_TH = {"first_retest": "retest ครั้งแรก", "base_tight": "ฐานแน่น"}
+_SIG_TH = {"first_retest": "retest ครั้งแรก", "base_tight": "ฐานแน่น", "weekly_support": "แนวรับรายสัปดาห์"}
 
 
 def load_invest_gate(raw: str | None = None) -> dict | None:
@@ -441,9 +441,11 @@ def invest_line(ticker: str, gate: dict | None, today: dt.date | None = None) ->
             bits.append(_e(g["why"]))
         bits.append(_e(g["ext"]))
     elif g.get("ok"):
-        head = "✅ เติมได้"
+        head = "⭐ เติมได้ — ใกล้แนวรับรายสัปดาห์" if g.get("wk") else "✅ เติมได้"
         if g.get("why"):
             bits.append(_e(g["why"]))
+        if g.get("wk"):
+            bits.append(f"โซน week ${_e(g['wk'])}")
         if g.get("sig"):
             bits.append("จังหวะรายวัน: " + _SIG_TH.get(g["sig"], _e(g["sig"])))
     else:
