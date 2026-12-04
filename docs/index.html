@@ -69,6 +69,18 @@ th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:p
 .chip{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--cb);color:var(--c)}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer p{margin:6px 0;max-width:80ch}
+.mac[hidden]{display:none}
+.mac{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mac span{font-size:13px;padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.mac span b{color:var(--ink);font-weight:500}.mac span.near{background:var(--weakbg);color:var(--weak)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;margin-top:16px}
+.fl{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fl .nm small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{position:relative;height:12px}.bar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--line)}
+.bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mute);border-radius:1px;text-decoration:none}
+.fl .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.fl{grid-template-columns:110px minmax(0,1fr) 84px}}
 .sample{display:inline-block;font-size:13px;color:var(--weak);margin-left:8px}
 @media(max-width:860px){.ygrid{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.fig{height:92vw;max-height:520px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.ctl{padding:12px}.seg button{padding:8px 10px}}
@@ -82,6 +94,7 @@ footer p{margin:6px 0;max-width:80ch}
       <h1 id="title">Sector rotation เทียบ SPY</h1>
       <p class="lead" id="finding">กำลังโหลดข้อมูล…</p>
       <div class="meta" id="meta"></div>
+      <div class="mac" id="mac" aria-label="ปฏิทินข่าวใหญ่"></div>
     </div>
     <div class="figs" id="figs"></div>
   </div>
@@ -136,6 +149,13 @@ footer p{margin:6px 0;max-width:80ch}
   <div class="meta">Stage แบบ Weinstein จากกราฟรายสัปดาห์ · ตัวเลขข้างชื่อ = จำนวนวันทำการใน stage นี้</div>
   <div class="fig cyc" id="cfig"><svg id="cyc" role="img" aria-label="วงจร stage ของแต่ละ sector"></svg></div>
   <div class="legend" id="clegend"></div>
+</section>
+
+<section class="band" id="flowsec" hidden>
+  <h2>แรงซื้อ / แรงขาย</h2>
+  <p class="ylead" id="flowlead"></p>
+  <div class="flow" id="flow"></div>
+  <div class="meta">Chaikin Money Flow 20 วัน · แถบ = ค่าวันนี้ (ขวา = ปิดใกล้ high บน volume = แรงซื้อ, ซ้าย = แรงขาย) · ขีดเทา = 5 วันก่อน · เกิน ±0.05 ถึงนับว่ามีน้ำหนัก</div>
 </section>
 
 <section class="band">
@@ -271,16 +291,17 @@ function list() {
 }
 
 function table() {
-  const cols = [["etf","ETF"],["q","กลุ่ม"],["1w","1 สัปดาห์"],["4w","4 สัปดาห์"],["13w","13 สัปดาห์"],["ytd","ตั้งแต่ต้นปี"],["stage","Stage"],["sma","เทียบ SMA30w"]];
-  const val = (r, k) => k === "etf" ? r.etf : k === "q" ? QORDER.indexOf(r.quadrant) : k === "stage" ? (r.stage ?? 9) * 1000 + (r.stage_days ?? 0) : k === "sma" ? r.vs_sma30w_pct : r.returns?.[k]?.ex;
+  const cols = [["etf","ETF"],["q","กลุ่ม"],["1w","1 สัปดาห์"],["4w","4 สัปดาห์"],["13w","13 สัปดาห์"],["ytd","ตั้งแต่ต้นปี"],["stage","Stage"],["sma","เทียบ SMA30w"],["cmf","CMF20"]];
+  const val = (r, k) => k === "etf" ? r.etf : k === "q" ? QORDER.indexOf(r.quadrant) : k === "stage" ? (r.stage ?? 9) * 1000 + (r.stage_days ?? 0) : k === "sma" ? r.vs_sma30w_pct : k === "cmf" ? r.cmf20 : r.returns?.[k]?.ex;
   const rows = [...D.rows].sort((a, b) => { const x = val(a, st.sort), y = val(b, st.sort); return (x == null) - (y == null) || (x > y ? 1 : x < y ? -1 : 0) * st.dir; });
   const cell = x => `<td class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${sgn(x)}</td>`;
+  const cellN = x => `<td class="${x > .05 ? "up" : x < -.05 ? "dn" : ""}">${sgn(x, 2)}</td>`;
   document.getElementById("tbl").innerHTML = `<thead><tr>${cols.map(([k, n]) => `<th><button data-k="${k}">${n}${st.sort === k ? (st.dir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}</tr></thead><tbody>` +
     rows.map(r => `<tr><td><b>${esc(r.etf)}</b> <span style="color:var(--mute)">${esc(r.name_th)}</span></td>` +
       `<td>${r.quadrant ? `<span class="chip" style="--c:${col(r.quadrant)};--cb:var(${Q[r.quadrant].b})">${Q[r.quadrant].th}</span>` : "—"}</td>` +
       ["1w", "4w", "13w", "ytd"].map(k => cell(r.returns?.[k]?.ex)).join("") +
       `<td>${r.stage ? `${r.stage} · ${esc(PH[r.phase] || "")} <span style="color:var(--mute)">${r.stage_days ?? ""} วัน</span>` : "—"}</td>` +
-      cell(r.vs_sma30w_pct).replace("</td>", r.vs_sma30w_pct != null ? "%</td>" : "</td>") + `</tr>`).join("") + "</tbody>";
+      cell(r.vs_sma30w_pct).replace("</td>", r.vs_sma30w_pct != null ? "%</td>" : "</td>") + cellN(r.cmf20) + `</tr>`).join("") + "</tbody>";
   document.querySelectorAll("#tbl th button").forEach(b => b.addEventListener("click", () => { st.dir = st.sort === b.dataset.k ? -st.dir : (b.dataset.k === "etf" || b.dataset.k === "q" ? 1 : -1); st.sort = b.dataset.k; table(); }));
 }
 
@@ -430,8 +451,38 @@ function drawQuality() {
   s.innerHTML = h;
 }
 
+function macro() {
+  const M = D.macro || [], el = document.getElementById("mac");
+  el.innerHTML = M.map(e => `<span class="${e.days_left <= 2 ? "near" : ""}"><b>${esc(e.label)}</b> ${esc(e.when_th)} · ${e.days_left <= 0 ? "คืนนี้" : e.days_left === 1 ? "พรุ่งนี้" : "อีก " + e.days_left + " วัน"}</span>`).join("");
+  el.hidden = !M.length;
+}
+
+function flow() {
+  const R = D.rows.filter(r => r.cmf20 != null), sec = document.getElementById("flowsec");
+  sec.hidden = !R.length; if (!R.length) return;
+  const rows = [...R].sort((a, b) => b.cmf20 - a.cmf20);
+  const m = Math.max(.25, ...rows.map(r => Math.max(Math.abs(r.cmf20), Math.abs(r.cmf20_5d_ago ?? 0)))) * 1.05;
+  const pos = x => 50 + 50 * x / m;
+  const lab = x => x > .05 ? "แรงซื้อ" : x < -.05 ? "แรงขาย" : "กลาง ๆ";
+  document.getElementById("flow").innerHTML = rows.map(r => {
+    const x = r.cmf20, c = x > .05 ? "var(--lead)" : x < -.05 ? "var(--lag)" : "var(--mute)";
+    const a = Math.min(50, pos(x)), w = Math.abs(pos(x) - 50);
+    const d = r.cmf20_5d_ago == null ? "" : x - r.cmf20_5d_ago > .03 ? " ↑" : x - r.cmf20_5d_ago < -.03 ? " ↓" : "";
+    return `<div class="fl"><div class="nm"><b>${esc(r.etf)}</b><small>${esc(r.name_th)}</small></div>` +
+      `<div class="bar" title="${lab(x)}"><i style="left:${a}%;width:${w}%;background:${c}"></i>` +
+      (r.cmf20_5d_ago != null ? `<u style="left:calc(${pos(r.cmf20_5d_ago)}% - 1px)"></u>` : "") + `</div>` +
+      `<div class="v" style="color:${c}">${sgn(x, 2)}${d}</div></div>`;
+  }).join("");
+  const buy = rows.filter(r => r.cmf20 > .05).map(r => r.etf), sell = rows.filter(r => r.cmf20 < -.05).map(r => r.etf);
+  const turn = rows.filter(r => r.cmf20_5d_ago != null && r.cmf20 > .05 && r.cmf20_5d_ago <= 0).map(r => r.etf);
+  document.getElementById("flowlead").textContent =
+    (buy.length ? `เงินไหลเข้า: ${buy.join(", ")}` : "ยังไม่มีกลุ่มที่แรงซื้อชัด") +
+    (sell.length ? ` · เงินไหลออก: ${sell.join(", ")}` : "") +
+    (turn.length ? ` · เพิ่งพลิกเป็นแรงซื้อใน 5 วัน: ${turn.join(", ")}` : "");
+}
+
 function select(etf) { st.sel = st.sel === etf ? null : etf; drawRRG(); drawCycle(); list(); }
-function all() { header(); drawRRG(); drawCycle(); list(); table(); rates(); credit(); }
+function all() { header(); macro(); drawRRG(); drawCycle(); list(); flow(); table(); rates(); credit(); }
 
 document.getElementById("v-rrg").onclick = () => { st.view = "rrg"; setPressed(["v-rrg", "v-ret"], "v-rrg"); drawRRG(); };
 document.getElementById("v-ret").onclick = () => { st.view = "ret"; setPressed(["v-rrg", "v-ret"], "v-ret"); drawRRG(); };

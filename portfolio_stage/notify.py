@@ -54,6 +54,13 @@ def build_message(meta: dict, alerts: list[tuple[str, str]], rows: dict, vres: d
         cl = []
     if cl:
         head += ([] if rl else [""]) + cl
+    try:
+        from .macro_calendar import summary_lines as macro_lines
+        ml = macro_lines()
+    except Exception:
+        ml = []
+    if ml:
+        head += ([] if (rl or cl) else [""]) + ml
     miss = meta.get("missing_tickers") or {}
     if miss:
         head.append(f"⚠️ ไม่มีข้อมูล {len(miss)} ตัว ({html.escape(', '.join(miss))}) — ยอดรวมและการวิเคราะห์ไม่ครบ")

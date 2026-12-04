@@ -58,6 +58,9 @@ def ret(s: pd.Series, n: int):
     return (float(s.iloc[-1]) / float(s.iloc[-1 - n]) - 1) * 100 if len(s) > n else None
 
 
+CMF_DAYS = 20
+
+
 def rotation_series(e: pd.Series, spy: pd.Series) -> pd.DataFrame:
     df = pd.concat([e, spy], axis=1, keys=["e", "s"], sort=True).dropna()
     rs = df["e"] / df["s"]
@@ -66,6 +69,18 @@ def rotation_series(e: pd.Series, spy: pd.Series) -> pd.DataFrame:
     ex3 = (df["e"].pct_change(63) - df["s"].pct_change(63)) * 100
     ex1 = (df["e"].pct_change(21) - df["s"].pct_change(21)) * 100
     return pd.DataFrame({"ratio": ratio, "mom": mom, "ex3": ex3, "ex1": ex1})
+
+
+def cmf(df: pd.DataFrame, n: int = CMF_DAYS) -> pd.Series | None:
+    """Chaikin Money Flow: volume-weighted close position inside the day's range, summed over n days.
+    +1 = every day closed at the high on volume (buying pressure), −1 = at the low (selling pressure)."""
+    if df is None or not {"High", "Low", "Close", "Volume"} <= set(df.columns):
+        return None
+    d = df[["High", "Low", "Close", "Volume"]].dropna()
+    rng = (d["High"] - d["Low"]).where(lambda x: x > 0)
+    mfm = (((d["Close"] - d["Low"]) - (d["High"] - d["Close"])) / rng).fillna(0)
+    vol = d["Volume"].rolling(n).sum()
+    return ((mfm * d["Volume"]).rolling(n).sum() / vol.where(vol > 0)).dropna()
 
 
 def phase(stage: dict, price: float, days: int | None) -> str | None:
@@ -136,6 +151,11 @@ def build(prices: dict[str, pd.DataFrame], etfs: dict[str, str], bench: str, cfg
         row["vs_sma30w_pct"] = r((float(c.iloc[-1]) / st["sma30w"] - 1) * 100, 1) if st.get("sma30w") else None
         row["sma30w_slope"] = r(st.get("slope"))
         row["phase"] = phase(st, float(c.iloc[-1]), days)
+        cm = cmf(df)
+        if cm is not None and len(cm):
+            row["cmf20"] = r(cm.iloc[-1], 3)
+            row["cmf20_5d_ago"] = r(cm.iloc[-6], 3) if len(cm) > 5 else None
+            row["cmf_path"] = [r(v, 3) for v in cm.iloc[-63:]]
         rows.append(row)
     order = {"Leading": 0, "Improving": 1, "Weakening": 2, "Lagging": 3, None: 4}
     rows.sort(key=lambda x: (order[x.get("quadrant")], -((x.get("returns") or {}).get("4w", {}).get("ex") or -99)))
@@ -144,7 +164,8 @@ def build(prices: dict[str, pd.DataFrame], etfs: dict[str, str], bench: str, cfg
             "week_ending": fri.isoformat(), "benchmark": bench, "benchmark_returns": spy_rets,
             "method": {"rs_ratio": f"100 × (ETF/SPY) / SMA{RATIO_DAYS} วัน", "rs_momentum": f"100 × rs_ratio / SMA{MOM_DAYS} วัน",
                        "stage": "Weinstein: SMA 30 สัปดาห์ + ความชัน 4 สัปดาห์, ยืนยัน 2 สัปดาห์",
-                       "ex": "ผลตอบแทน ETF ลบ SPY (จุด %)"},
+                       "ex": "ผลตอบแทน ETF ลบ SPY (จุด %)",
+                       "cmf": f"Chaikin Money Flow {CMF_DAYS} วัน: ตำแหน่งราคาปิดในกรอบวันนั้น ถ่วงด้วย volume"},
             "rows": rows}
 
 
@@ -175,6 +196,12 @@ def main() -> int:
             out["credit"] = CR.site_payload(cs, CR.analyze(cs, cfg, cerr, spy_close), spy_close)
         except Exception as e:
             out["credit"] = {"error": f"{type(e).__name__}: {e}"}
+    try:                                                     # FOMC / CPI dates (Bangkok time)
+        from portfolio_stage import macro_calendar as MC
+        out["macro"] = MC.site_payload()
+    except Exception as e:
+        out["macro"] = []
+        print(f"macro calendar: {e}", file=sys.stderr)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
