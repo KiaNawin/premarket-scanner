@@ -80,6 +80,22 @@ def main(folder, holdings=None):
                         b, t, px = (g or {}).get("bot"), (g or {}).get("top"), v.get("p")
                         if not (isnum(b) and isnum(t) and b < t and (not isnum(px) or t < px)):
                             fail(f"{k}: gap ผิดรูป {g} (ต้อง bot < top < ราคา {px})"); break
+            # ---- โซนแนวรับ/ต้าน (ตาม scanner-zone-overlap.md): lo > hi = ไม่ผ่าน, โซนซ้อนกัน = เตือน
+            lz, wl = v.get("level_zones") or {}, v.get("weekly_levels") or {}
+            zones = [(f"level_zones.{n}", lz.get(n)) for n in ("S2", "S1", "R1")] + \
+                    [(f"weekly_levels.{n}", wl.get(n)) for n in ("support", "resistance")]
+            for name, z in zones:
+                if z is None: continue
+                if not (isinstance(z, dict) and isnum(z.get("lo")) and isnum(z.get("hi"))):
+                    fail(f"{k}: {name} ต้องเป็น {{lo, hi, …}} ตัวเลข ได้ {z!r}")
+                elif z["lo"] > z["hi"]:
+                    fail(f"{k}: {name} lo {z['lo']} > hi {z['hi']}")
+            zr = lambda z: f"${z['lo']:,.2f}–{z['hi']:,.2f}"
+            for a_name, a, b_name, b in (("S2", lz.get("S2"), "S1", lz.get("S1")), ("S1", lz.get("S1"), "R1", lz.get("R1")),
+                                         ("แนวรับ week", wl.get("support"), "แนวต้าน week", wl.get("resistance"))):
+                if (isinstance(a, dict) and isinstance(b, dict) and isnum(a.get("hi")) and isnum(b.get("lo"))
+                        and isnum(a.get("lo")) and isnum(b.get("hi")) and a["hi"] > b["lo"] + 1e-6):
+                    warn(f"โซนซ้อน {k}: {a_name} {zr(a)} ทับ {b_name} {zr(b)} (ราคา {v.get('p')})")
     except FileNotFoundError:
         warn("ไม่มี portfolio_stage.json (หน้าคำนวณ Stage จาก ohlc.json เองได้)")
     except Exception as e:

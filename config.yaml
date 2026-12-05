@@ -47,7 +47,9 @@ levels:
   recent_low_days: 20                 # the 20-day low counts as a support level too
   new_high_target_atr_mult: 3.0       # target at a new high = price + 3 x ATR14
   zone_atr_mult: 0.25                 # each level is a ZONE ±0.25 x ATR14 (like FluidTrades' box width 2.5);
-                                      # overlapping zones merge (never wider than 1 x ATR).
+                                      # overlapping zones merge (never wider than 1 x ATR); zones that
+                                      # still overlap are split at the middle (note "split") so
+                                      # S2 <= S1 <= R1 never overlap.
                                       # S1 = zone price sits in / nearest below, R1 = next above
                                       # stop = bottom of S1 zone - 1 x ATR · target = bottom of R1 zone
   near_atr_mult: 0.25                 # "approaching S1/R1" = within 0.25 x ATR14 of the zone edge (or inside it);
@@ -57,6 +59,8 @@ levels:
     lookback_weeks: 156               # ~3 years of weekly bars (+ SMA30w as a level)
     zone_atr_mult: 0.25               # zone = ±0.25 x weekly ATR14
     near_atr_mult: 0.25               # "near" = inside the zone or ≤ 0.25 x weekly ATR above its top
+    min_room_r: 1.0                   # ⭐ only when the next weekly resistance is ≥ 1 x the risk away
+                                      # (price - weekly stop); 0 = always ⭐ at a weekly zone
 
 alerts:
   gap_pct: 5.0

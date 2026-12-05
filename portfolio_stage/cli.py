@@ -307,7 +307,9 @@ def cmd_run(args, cfg) -> int:
             "risk_pct": A.r2(wl.get("risk_pct"), 1), "atr_w": A.r2(wl["atr_w"], 4)}
         if wl is None:
             nr["weekly_levels"] = "weekly history too short"
-        r["daily_entry"] = AC.daily_entry(r, r["add_gate"])
+        r["p"] = px                                   # daily_entry needs it for the room to weekly resistance
+        r["daily_entry"] = AC.daily_entry(r, r["add_gate"],
+                                          (cfg["levels"].get("weekly") or {}).get("min_room_r", 1.0))
         sup, res = lv["supports"], lv["resistances"]
         sz, rz = lv["support_zones"], lv["resistance_zones"]
         r["levels"] = {"S1": A.r2(sup[0]) if sup else None, "S2": A.r2(sup[1]) if len(sup) > 1 else None,
@@ -605,10 +607,13 @@ def _px(x) -> str:
 
 
 def _zone(z: dict | None) -> dict | None:
-    """Zone for JSON: {lo, hi, n, src}."""
+    """Zone for JSON: {lo, hi, n, src} (+ note "split" when an edge was cut at the middle of an overlap)."""
     if not z:
         return None
-    return {"lo": A.r2(z["lo"]), "hi": A.r2(z["hi"]), "n": z["n"], "src": list(z["src"])}
+    out = {"lo": A.r2(z["lo"]), "hi": A.r2(z["hi"]), "n": z["n"], "src": list(z["src"])}
+    if z.get("note"):
+        out["note"] = z["note"]
+    return out
 
 
 def _zr(z: dict | None) -> str:
@@ -626,8 +631,11 @@ def weekly_event(t: str, r: dict, old: dict) -> str | None:
     where = "อยู่ในโซน" if wk.get("in_zone") else f"เหนือโซน {wk.get('dist_pct') or 0:.1f}%"
     risk = (f" · ถ้าหลุดโซน stop ~{_px(wk['stop'])} ({-(wk['risk_pct'] or 0):.1f}%)"
             if wk.get("stop") and wk.get("risk_pct") is not None else "")
-    star = " ⭐ + จังหวะรายวัน" if de.get("signal") in ("first_retest", "base_tight") and de.get("shown") else ""
-    return f"**{t}** ใกล้แนวรับรายสัปดาห์ {_zr(z)} ({src}{', ' + str(z['n']) + ' จุด' if z.get('n', 1) > 1 else ''}) — {where}{risk}{star}"
+    star = (" ⭐ + จังหวะรายวัน" if de.get("grade") == "⭐" and de.get("signal") in ("first_retest", "base_tight")
+            and de.get("shown") else "")
+    room = f" · ⚠️ {de['note']}" if de.get("note") else ""
+    return (f"**{t}** ใกล้แนวรับรายสัปดาห์ {_zr(z)} ({src}{', ' + str(z['n']) + ' จุด' if z.get('n', 1) > 1 else ''})"
+            f" — {where}{risk}{star}{room}")
 
 
 def news_key(n: dict) -> str:

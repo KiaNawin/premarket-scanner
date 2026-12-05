@@ -235,24 +235,50 @@ def swing_levels(df: pd.DataFrame, lookback: int, k: int) -> tuple[list[float], 
     return highs, lows
 
 
-def make_zones(cands: list[tuple[float, str]], half: float, max_width: float | None = None) -> list[dict]:
+def make_zones(cands: list[tuple[float, str]], half: float, max_width: float | None = None,
+               min_width: float | None = None, price: float | None = None) -> list[dict]:
     """Each level becomes a zone [x − half, x + half] (FluidTrades-style box); overlapping zones merge into one,
     but a zone never grows wider than max_width (default 4 × half = 1 ATR) — otherwise levels a little apart
-    chain into one huge zone. Sorted low → high. {lo, hi, mid, n (levels merged), src [labels]}."""
+    chain into one huge zone. Sorted low → high. {lo, hi, mid, n (levels merged), src [labels]}.
+
+    Zones never overlap: when a box overlaps the previous zone but merging would make it too wide, the overlap is
+    split at its middle (both zones get note "split"). Two cases merge anyway (wider than max_width):
+      - price sits inside the overlap → one support/resistance "flip" zone (note "flip"); the next zone up is R1.
+        Splitting there would put R1 right at the price (target = price, nothing to gain).
+      - a split would leave either zone narrower than min_width (default = half = 0.25 ATR).
+    So S2.hi ≤ S1.lo ≤ … ≤ R1.lo always holds."""
     max_width = 4 * half if max_width is None else max_width
+    min_width = half if min_width is None else min_width
     zs: list[dict] = []
     for x, src in sorted((c for c in cands if c[0] is not None), key=lambda c: c[0]):
         lo, hi = x - half, x + half
-        if zs and lo <= zs[-1]["hi"] and hi - zs[-1]["lo"] <= max_width + 1e-9:
-            z = zs[-1]
-            z["hi"] = max(z["hi"], hi)
-            z["n"] += 1
-            if src not in z["src"]:
-                z["src"].append(src)
+        prev = zs[-1] if zs else None
+        overlap = prev is not None and lo <= prev["hi"]
+        merge = overlap and hi - prev["lo"] <= max_width + 1e-9
+        if overlap and not merge:
+            cut = (prev["hi"] + lo) / 2
+            if price is not None and lo <= price <= prev["hi"]:
+                merge = True
+                prev["flip"] = True
+            elif cut - prev["lo"] < min_width - 1e-9 or hi - cut < min_width - 1e-9:
+                merge = True                          # a sliver would be left -> one (wider) zone instead
+            else:
+                prev["hi"], lo = cut, cut
+                prev["split"] = True
+        if merge:
+            prev["hi"] = max(prev["hi"], hi)
+            prev["n"] += 1
+            if src not in prev["src"]:
+                prev["src"].append(src)
         else:
-            zs.append({"lo": lo, "hi": hi, "n": 1, "src": [src]})
+            zs.append({"lo": lo, "hi": hi, "n": 1, "src": [src], "split": overlap})
     for z in zs:
         z["mid"] = (z["lo"] + z["hi"]) / 2
+        split, flip = z.pop("split", False), z.pop("flip", False)
+        if flip:
+            z["note"] = "flip"                        # price sat where two zones overlapped -> merged, support/resistance
+        elif split:
+            z["note"] = "split"                       # edge moved to the middle of an overlap with the next zone
     return zs
 
 
@@ -286,8 +312,8 @@ def weekly_levels(df: pd.DataFrame, cfg: dict) -> dict | None:
     m30 = sma(w["Close"], cfg.get("stage", {}).get("sma_weeks", 30))
     if m30:
         cands.append((m30, "SMA30w"))
-    zs = make_zones(cands, wc.get("zone_atr_mult", 0.25) * watr)
     p = float(df["Close"].dropna().iloc[-1])
+    zs = make_zones(cands, wc.get("zone_atr_mult", 0.25) * watr, price=p)
     sup, res = split_zones(zs, p)
     s = sup[0] if sup else None
     out = {"atr_w": _f(watr), "support": s, "resistance": res[0] if res else None, "near": False, "in_zone": False}
@@ -319,7 +345,7 @@ def levels(df: pd.DataFrame, cfg: dict) -> dict:
              [(m50, "SMA50"), (m200, "SMA200"), (hi52, "high 52 สัปดาห์"), (lo52, "low 52 สัปดาห์"),
               (recent_low, "low 20 วัน")])
     half = lc.get("zone_atr_mult", 0.25) * a if a else 0.0
-    zs = make_zones(cands, half)
+    zs = make_zones(cands, half, price=p)
     sup_z, res_z = split_zones(zs, p)
     s1, r1 = (sup_z[0] if sup_z else None), (res_z[0] if res_z else None)
     support = s1["mid"] if s1 else None

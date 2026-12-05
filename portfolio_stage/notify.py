@@ -72,10 +72,25 @@ def build_message(meta: dict, alerts: list[tuple[str, str]], rows: dict, vres: d
             lines.append(f"<b>{ALERT_ICONS.get(kind, '•')} {html.escape(ALERT_TH.get(kind, kind))}</b> ({len(items)})")
             lines += [f"• {_md_to_html(x)}" for x in items]
             lines.append("")
+    zl = zone_warning_line(vres)
+    if zl:
+        lines.append(html.escape(zl))
     if vres is not None and vres.get("ok"):
         lines.append("✅ validate_output.py ผ่าน — อัปโหลดได้")
     lines.append(f"<i>รายละเอียด: output/{meta['as_of']}/summary.md</i>")
     return "\n".join(lines).strip()
+
+
+def zone_warning_line(vres: dict | None) -> str | None:
+    """One line for the zone-overlap WARNs of validate_output.py, e.g. "⚠️ โซนซ้อน 2 ตัว: MSFT, ISRG"."""
+    seen: list[str] = []
+    for w in (vres or {}).get("warns") or []:
+        m = re.match(r"WARN\s+โซนซ้อน\s+([A-Z0-9.\-]+):", w)
+        if m and m.group(1) not in seen:
+            seen.append(m.group(1))
+    if not seen:
+        return None
+    return f"⚠️ โซนซ้อน {len(seen)} ตัว: {', '.join(seen)} — ดู validate.txt"
 
 
 def send(text: str, silent: bool = False) -> bool:

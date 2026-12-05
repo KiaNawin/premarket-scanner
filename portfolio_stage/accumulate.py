@@ -192,11 +192,12 @@ def extension(px, ema21, atr, sma10w, cfg: dict) -> dict | None:
             "text": "ราคายืด " + ", ".join(hit) + " — รอย่อ"}
 
 
-def daily_entry(r: dict, gate: dict) -> dict:
+def daily_entry(r: dict, gate: dict, min_room_r: float = 1.0) -> dict:
     """The holding's buy-point signal, shown only when the weekly gate allows it and price isn't stretched.
     Signals: daily first_retest / base_tight, or price at a WEEKLY support zone (weekly_support).
     weekly_zone = True when price sits at a weekly support zone; with a shown signal that is the best add (grade ⭐):
-    the stop goes just under a level many weeks of buyers defended, so the loss if wrong is small."""
+    the stop goes just under a level many weeks of buyers defended, so the loss if wrong is small —
+    but only if there is room to the next weekly resistance (≥ min_room_r × that risk); otherwise no ⭐ and a note."""
     wk = r.get("weekly_levels") or {}
     near_w = bool(wk.get("near"))
     sig = ("first_retest" if r.get("first_retest") else
@@ -207,5 +208,22 @@ def daily_entry(r: dict, gate: dict) -> dict:
     hidden = (gate["reason"] if sig and not gate["allowed"] else ext["text"] if sig and ext else None)
     out = {"signal": sig, "shown": shown, "hidden_reason": hidden, "weekly_zone": near_w}
     if shown and near_w:
-        out["grade"] = "⭐"
+        room = weekly_room(r)
+        if room is not None and room["room_r"] < min_room_r:
+            out["note"] = (f"ติดแนวต้านรายสัปดาห์ ${room['res_lo']:,.2f} (ห่าง {room['room_pct']:.1f}%) — "
+                           f"กำไรถึงแนวต้าน {room['room_r']:.1f}R น้อยกว่าที่เสี่ยง")
+        else:
+            out["grade"] = "⭐"
+        if room is not None:
+            out["room_r"] = round(room["room_r"], 2)
     return out
+
+
+def weekly_room(r: dict) -> dict | None:
+    """Distance from price to the bottom of the next weekly resistance zone, in units of the weekly-zone risk
+    (price − weekly stop). None when there is no resistance above, no stop or no price."""
+    wk = r.get("weekly_levels") or {}
+    res, stop, p = wk.get("resistance"), wk.get("stop"), r.get("p")
+    if not res or stop is None or p is None or p <= stop:
+        return None
+    return {"res_lo": res["lo"], "room_pct": (res["lo"] / p - 1) * 100, "room_r": (res["lo"] - p) / (p - stop)}

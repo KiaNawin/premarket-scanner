@@ -56,7 +56,7 @@ def build_payload(rows: dict, as_of: str, earnings_days: int = 7) -> dict:
         if de.get("signal") and de.get("shown"):
             item["sig"] = de["signal"]
         wk = r.get("weekly_levels") or {}
-        if g.get("allowed") and wk.get("near") and wk.get("support"):
+        if g.get("allowed") and wk.get("near") and wk.get("support") and de.get("grade") == "⭐":
             z = wk["support"]
             item["wk"] = f"{z['lo']:,.2f}–{z['hi']:,.2f}"
         ed = r.get("earnings_date")
