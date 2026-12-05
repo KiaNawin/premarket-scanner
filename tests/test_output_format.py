@@ -290,7 +290,8 @@ class SwingAndMomentum(unittest.TestCase):
             json.dump(doc, f)
         import subprocess, sys
         p = subprocess.run([sys.executable, self.t.script, out, self.t.cfg["validator"]["holdings_csv"]],
-                           capture_output=True, text=True, encoding="utf-8")
+                           capture_output=True, text=True, encoding="utf-8",
+                           env=dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1"))  # as validate.py does
         self.assertEqual(p.returncode, 1)
         for frag in ("prev_low2", "gap ผิดรูป", "ema9 ต้องเป็นตัวเลข"):
             self.assertIn(frag, p.stdout)
