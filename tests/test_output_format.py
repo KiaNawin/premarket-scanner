@@ -78,7 +78,7 @@ class OutputFormat(unittest.TestCase):
     def _run(self, script=PASS_SCRIPT, drop=(), fundamentals=False, universe=True, args_extra=None):
         if script is not None:
             os.makedirs(os.path.dirname(self.script), exist_ok=True)
-            with open(self.script, "w") as f:
+            with open(self.script, "w", encoding="utf-8") as f:     # Thai text: not cp1252 on Windows
                 f.write(script)
         prices = {k: v for k, v in self.prices.items() if k not in drop}
         missing = {k: "not found on Yahoo" for k in drop}

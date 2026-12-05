@@ -111,6 +111,6 @@ class TradeBook(unittest.TestCase):
                                                                 trades=cfg["paths"]["trades"]) or {}), \
                 mock.patch("portfolio_stage.slips.print_summary"):
             cli.main(["ingest", d, "--book", "trade"])
-            self.assertTrue(seen["trades"].endswith(os.path.join("trade_book", "trades.csv")))
+            self.assertTrue(os.path.normpath(seen["trades"]).endswith(os.path.join("trade_book", "trades.csv")))
             cli.main(["ingest", d])
-            self.assertTrue(seen["trades"].endswith("portfolio/trades.csv"))
+            self.assertTrue(os.path.normpath(seen["trades"]).endswith(os.path.join("portfolio", "trades.csv")))
