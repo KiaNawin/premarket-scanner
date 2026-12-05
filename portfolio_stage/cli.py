@@ -468,6 +468,14 @@ def cmd_run(args, cfg) -> int:
         import traceback
         traceback.print_exc()
         meta_out["summary"] = {"null_reasons": {"all": f"summary failed: {type(e).__name__}: {e}"}}
+    from . import accumulate as AC
+    sz_total = (meta_out.get("summary") or {}).get("total_usd") or total   # stocks + cash + gold
+    for t, r in rows.items():                             # how much to add at a shown buy point
+        sz = AC.position_size(r, sz_total, cfg)
+        if sz and r.get("daily_entry") is not None:
+            r["daily_entry"]["size"] = sz
+            alerts = [(k, x + f" · 📏 {sz['text']}") if k == "Weekly support" and x.startswith(f"**{t}**") else (k, x)
+                      for k, x in alerts]
     if cfg["sectors"]["enabled"]:                         # weekly sector rotation (price-based)
         try:
             etf_px = D.fetch_daily(list(cfg["sectors"]["etfs"]), cfg, as_of, refresh=args.refresh)[0]
@@ -783,8 +791,9 @@ def build_alerts(rows, held, meta, missing, cfg, prev, as_of: dt.date | None = N
             out.append(("Big news this week", f"**{t}** {mv:+.1f}% ใน 5 วัน — ไม่เจอข่าวที่เกี่ยวข้อง"))
         for e in ev.get("errors", []):
             out.append(("Missing data", f"**{t}** ดึงข่าว/งบไม่ได้: {e}"))
-        if r.get("weight_pct") and r["weight_pct"] > ac["max_weight_pct"]:
-            out.append(("Weights", f"**{t}** {r['weight_pct']:.1f}% (เกิน {ac['max_weight_pct']:g}%)"))
+        cap = ((cfg.get("sizing") or {}).get("tier_cap_pct") or {}).get(r.get("tier") or "", ac["max_weight_pct"])
+        if r.get("weight_pct") and r["weight_pct"] > cap:
+            out.append(("Weights", f"**{t}** {r['weight_pct']:.1f}% (เกิน {cap:g}%)"))
     c_total = sum(r.get("weight_pct") or 0 for r in rows.values() if r.get("tier") == "C")
     if c_total > ac["max_quality_c_pct"]:
         names = ", ".join(t for t, r in rows.items() if r.get("tier") == "C")

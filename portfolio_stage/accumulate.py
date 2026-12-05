@@ -227,3 +227,50 @@ def weekly_room(r: dict) -> dict | None:
     if not res or stop is None or p is None or p <= stop:
         return None
     return {"res_lo": res["lo"], "room_pct": (res["lo"] / p - 1) * 100, "room_r": (res["lo"] - p) / (p - stop)}
+
+
+def position_size(r: dict, total_usd: float | None, cfg: dict) -> dict | None:
+    """How much to add when a buy point is shown (daily_entry.shown), from three rules in config.yaml → sizing:
+      1. risk: if price falls to the stop, lose at most risk_pct of the whole portfolio (stocks + cash + gold)
+      2. half size ("ไม้เล็ก") when the room to the weekly resistance is under min_room_r (daily_entry.note)
+      3. cap: this stock's total value (held + add) stays under its tier's max % of the portfolio
+    Stop = the weekly-zone stop for a weekly_support signal, otherwise the daily stop.
+    Returns None when nothing is shown or the inputs are missing."""
+    sc = cfg.get("sizing") or {}
+    de, g = r.get("daily_entry") or {}, r.get("add_gate") or {}
+    p = r.get("p")
+    if not sc.get("enabled", True) or not de.get("shown") or not g.get("allowed") or g.get("extended"):
+        return None
+    if not total_usd or p is None or p <= 0:
+        return None
+    wk = r.get("weekly_levels") or {}
+    stop = wk.get("stop") if de.get("signal") == "weekly_support" and wk.get("stop") else r.get("stop")
+    if stop is None or stop >= p:
+        return None
+    rps = p - float(stop)
+    risk_usd = total_usd * float(sc.get("risk_pct", 0.25)) / 100
+    half = bool(de.get("note")) and float(sc.get("low_room_mult", 0.5)) < 1
+    usd = risk_usd / rps * p * (float(sc.get("low_room_mult", 0.5)) if half else 1.0)
+    caps = sc.get("tier_cap_pct") or {}
+    cap_pct = caps.get(r.get("tier") or "", sc.get("default_cap_pct", 5.0))
+    room_usd = total_usd * float(cap_pct) / 100 - (r.get("value") or 0)
+    limited = "risk"
+    if room_usd <= 0:
+        usd, limited = 0.0, "full"
+    elif usd > room_usd:
+        usd, limited = room_usd, "cap"
+    out = {"usd": round(usd, 2), "shares": round(usd / p, 2), "stop": round(float(stop), 2),
+           "risk_usd": round(usd / p * rps, 2), "risk_pct_px": round(rps / p * 100, 1),
+           "cap_pct": float(cap_pct), "limited_by": limited, "half": half}
+    out["text"] = size_text(out)
+    return out
+
+
+def size_text(sz: dict) -> str:
+    """One Thai line, e.g. "ไม้เล็ก ~$443 (0.98 หุ้น) · ถ้าหลุด stop $422.14 เสีย ~$27"."""
+    if sz["limited_by"] == "full":
+        return f"เต็มเพดาน {sz['cap_pct']:g}% ของพอร์ตแล้ว — ไม่เติม"
+    head = "ไม้เล็ก " if sz["half"] else ""
+    cap = f" (ชนเพดาน {sz['cap_pct']:g}%)" if sz["limited_by"] == "cap" else ""
+    return (f"{head}~${sz['usd']:,.0f} ({sz['shares']:g} หุ้น){cap} · "
+            f"ถ้าหลุด stop ${sz['stop']:,.2f} เสีย ~${sz['risk_usd']:,.0f}")

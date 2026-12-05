@@ -448,6 +448,8 @@ def invest_line(ticker: str, gate: dict | None, today: dt.date | None = None) ->
             bits.append(f"โซน week ${_e(g['wk'])}")
         if g.get("sig"):
             bits.append("จังหวะรายวัน: " + _SIG_TH.get(g["sig"], _e(g["sig"])))
+        if g.get("sz"):
+            bits.append("📏 " + _e(g["sz"]))
     else:
         head = "⛔ ยังไม่ให้เติม"
         if g.get("why"):

@@ -25,6 +25,8 @@ DEFAULTS = {
                "recent_low_days": 20, "max_stop_atr_mult": 3.0, "zone_atr_mult": 0.25,
                "weekly": {"pivot_weeks": 5, "lookback_weeks": 156, "zone_atr_mult": 0.25, "near_atr_mult": 0.25,
                           "min_room_r": 1.0}},
+    "sizing": {"enabled": True, "risk_pct": 0.25, "low_room_mult": 0.5, "default_cap_pct": 5.0,
+               "tier_cap_pct": {"A": 8.0, "B": 5.0, "C": 3.0}},
     "alerts": {"gap_pct": 5.0, "max_weight_pct": 5.0, "max_quality_c_pct": 7.0, "earnings_days": 5},
     "data": {"history_period": "5y", "retries": 3, "backoff_seconds": 2, "fundamentals_refresh_days": 7,
              "stale_days": 5, "stale_retries": 3, "stale_wait_seconds": 120},
