@@ -230,13 +230,16 @@ def weekly_room(r: dict) -> dict | None:
 
 
 def position_size(r: dict, total_usd: float | None, cfg: dict) -> dict | None:
-    """How much to add when a buy point is shown (daily_entry.shown), from three rules in config.yaml → sizing:
-      1. risk: if price falls to the stop, lose at most risk_pct of the whole portfolio (stocks + cash + gold)
-      2. half size ("ไม้เล็ก") when the room to the weekly resistance is under min_room_r (daily_entry.note)
-      3. cap: this stock's total value (held + add) stays under its tier's max % of the portfolio
+    """How much to add when a buy point is shown (daily_entry.shown). config.yaml → sizing.method:
+      "target_weight" (default, long-term portfolio): each stock has a target weight = its tier's % of the portfolio
+         (stocks + cash + gold). An add buys a tranche of the room left to that target: ⭐ 1/2, 🟢 1/3,
+         ไม้เล็ก (little room to the weekly resistance) 1/6. The stop is only a review point (จุดทบทวน), not a size input.
+      "risk": lose at most risk_pct of the portfolio if the stop hits (half size when ไม้เล็ก), capped by the tier %.
     Stop = the weekly-zone stop for a weekly_support signal, otherwise the daily stop.
     Returns None when nothing is shown or the inputs are missing."""
     sc = cfg.get("sizing") or {}
+    if sc.get("method", "target_weight") == "target_weight":
+        return _size_target_weight(r, total_usd, sc)
     de, g = r.get("daily_entry") or {}, r.get("add_gate") or {}
     p = r.get("p")
     if not sc.get("enabled", True) or not de.get("shown") or not g.get("allowed") or g.get("extended"):
@@ -266,8 +269,56 @@ def position_size(r: dict, total_usd: float | None, cfg: dict) -> dict | None:
     return out
 
 
+def _size_target_weight(r: dict, total_usd: float | None, sc: dict) -> dict | None:
+    de, g = r.get("daily_entry") or {}, r.get("add_gate") or {}
+    p = r.get("p")
+    if not sc.get("enabled", True) or not de.get("shown") or not g.get("allowed") or g.get("extended"):
+        return None
+    if not total_usd or p is None or p <= 0:
+        return None
+    caps = sc.get("tier_cap_pct") or {}
+    target = float(caps.get(r.get("tier") or "", sc.get("default_cap_pct", 5.0)))
+    held = float(r.get("value") or 0)
+    room = total_usd * target / 100 - held
+    tr = sc.get("tranche") or {}
+    star, small = de.get("grade") == "⭐", bool(de.get("note"))
+    kind = "star" if star else "small" if small else "normal"
+    frac = float(tr.get(kind, {"star": 0.5, "normal": 1 / 3, "small": 1 / 6}[kind]))
+    wk = r.get("weekly_levels") or {}
+    stop = wk.get("stop") if de.get("signal") == "weekly_support" and wk.get("stop") else r.get("stop")
+    stop = float(stop) if stop is not None and stop < p else None
+    min_usd = float(sc.get("min_usd", 20))
+    if room < min_usd:
+        usd, limited = 0.0, "full"
+    else:
+        usd = room * frac
+        limited = "tranche"
+        if usd < min_usd:                      # tiny tranche → just fill what's left
+            usd, limited = room, "fill"
+    out = {"method": "target_weight", "usd": round(usd, 2), "shares": round(usd / p, 2), "kind": kind,
+           "fraction": round(frac, 3), "target_pct": target, "cap_pct": target,
+           "weight_pct": round(held / total_usd * 100, 2), "room_usd": round(max(room, 0.0), 2),
+           "stop": round(stop, 2) if stop is not None else None,
+           "risk_pct_px": round((p - stop) / p * 100, 1) if stop is not None else None,
+           "risk_usd": round(usd / p * (p - stop), 2) if stop is not None else None,
+           "limited_by": limited, "half": kind == "small"}
+    out["text"] = size_text(out)
+    return out
+
+
+_FRAC_TH = {"star": "1/2", "normal": "1/3", "small": "1/6"}
+
+
 def size_text(sz: dict) -> str:
-    """One Thai line, e.g. "ไม้เล็ก ~$443 (0.98 หุ้น) · ถ้าหลุด stop $422.14 เสีย ~$27"."""
+    """One Thai line, e.g. "⭐ ไม้ 1/2 ~$443 (0.98 หุ้น) · น้ำหนัก 3.6% → เป้า 8% · จุดทบทวน $422.14 (−6.2%)"."""
+    if sz.get("method") == "target_weight":
+        if sz["limited_by"] == "full":
+            return f"ถึงน้ำหนักเป้า {sz['target_pct']:g}% ของพอร์ตแล้ว — ไม่เติม"
+        head = {"star": "⭐ ", "small": "ไม้เล็ก ", "normal": ""}[sz["kind"]]
+        part = "ไม้สุดท้าย" if sz["limited_by"] == "fill" else f"ไม้ {_FRAC_TH[sz['kind']]}"
+        rv = (f" · จุดทบทวน ${sz['stop']:,.2f} (−{sz['risk_pct_px']:g}%)" if sz.get("stop") is not None else "")
+        return (f"{head}{part} ~${sz['usd']:,.0f} ({sz['shares']:g} หุ้น) · "
+                f"น้ำหนัก {sz['weight_pct']:g}% → เป้า {sz['target_pct']:g}%{rv}")
     if sz["limited_by"] == "full":
         return f"เต็มเพดาน {sz['cap_pct']:g}% ของพอร์ตแล้ว — ไม่เติม"
     head = "ไม้เล็ก " if sz["half"] else ""

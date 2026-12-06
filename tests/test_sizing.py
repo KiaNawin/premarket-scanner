@@ -4,8 +4,11 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from portfolio_stage import accumulate as AC, gate_export as GX  # noqa: E402
-from portfolio_stage.config import DEFAULTS  # noqa: E402
+from portfolio_stage.config import DEFAULTS as BASE  # noqa: E402
 import telegram_notify as TN  # noqa: E402
+
+DEFAULTS = {**BASE, "sizing": {**BASE["sizing"], "method": "risk"}}     # the old risk-based rules
+TW = BASE                                                              # default: target weight
 
 
 def row(**kw):
@@ -15,6 +18,43 @@ def row(**kw):
          "daily_entry": {"signal": "weekly_support", "shown": True}}
     r.update(kw)
     return r
+
+
+class TestTargetWeight(unittest.TestCase):
+    # total $22,000, tier A target 8% = $1,760, held $800 → room $960
+    def test_normal_third(self):
+        sz = AC.position_size(row(daily_entry={"signal": "first_retest", "shown": True}), 22000, TW)
+        self.assertEqual((sz["kind"], sz["limited_by"]), ("normal", "tranche"))
+        self.assertAlmostEqual(sz["usd"], 320, delta=0.5)
+        self.assertIn("ไม้ 1/3", sz["text"])
+        self.assertIn("เป้า 8%", sz["text"])
+        self.assertIn("จุดทบทวน $426.00", sz["text"])
+
+    def test_star_half(self):
+        sz = AC.position_size(row(daily_entry={"signal": "weekly_support", "shown": True, "grade": "⭐"}), 22000, TW)
+        self.assertAlmostEqual(sz["usd"], 480, delta=0.5)
+        self.assertEqual(sz["stop"], 422.14)              # weekly stop for a weekly signal
+        self.assertTrue(sz["text"].startswith("⭐ ไม้ 1/2"))
+
+    def test_small_sixth(self):
+        sz = AC.position_size(row(daily_entry={"signal": "weekly_support", "shown": True, "note": "ติดแนวต้าน"}),
+                              22000, TW)
+        self.assertAlmostEqual(sz["usd"], 160, delta=0.5)
+        self.assertTrue(sz["text"].startswith("ไม้เล็ก ไม้ 1/6"))
+
+    def test_full_and_fill(self):
+        self.assertEqual(AC.position_size(row(value=1750.0), 22000, TW)["limited_by"], "full")   # $10 left < $20
+        sz = AC.position_size(row(value=1700.0), 22000, TW)                                      # $60 × 1/3 = $20? no: 20
+        self.assertIn(sz["limited_by"], ("tranche", "fill"))
+        self.assertLessEqual(sz["usd"], 60.01)
+
+    def test_stop_does_not_change_size(self):
+        a = AC.position_size(row(stop=449.0), 22000, TW)["usd"]
+        b = AC.position_size(row(stop=300.0), 22000, TW)["usd"]
+        self.assertEqual(a, b)
+
+    def test_none_when_extended(self):
+        self.assertIsNone(AC.position_size(row(add_gate={"allowed": True, "extended": {"text": "x"}}), 22000, TW))
 
 
 class TestSizing(unittest.TestCase):

@@ -62,11 +62,18 @@ levels:
     min_room_r: 1.0                   # ⭐ only when the next weekly resistance is ≥ 1 x the risk away
                                       # (price - weekly stop); 0 = always ⭐ at a weekly zone
 
-sizing:                               # how much to add when a buy point is shown (daily_entry.size)
+sizing:                               # how much to add when a buy point is shown (daily_entry.size) — long-term portfolio
   enabled: true
-  risk_pct: 0.25                      # lose at most 0.25% of the whole portfolio (stocks + cash + gold) if the stop hits
-  low_room_mult: 0.5                  # 🟢 with < min_room_r to the weekly resistance → half size, labelled ไม้เล็ก
-  tier_cap_pct: {A: 8.0, B: 5.0, C: 3.0}   # one stock (held + add) stays under this % of the portfolio
+  method: target_weight               # target_weight: build each stock toward its tier's target weight in tranches
+                                      #   (stop = review point only, not a size input) · risk: size from the stop
+  tranche:                            # share of the room left to the target weight bought per add
+    star: 0.5                         # ⭐ weekly support with ≥ 1R room
+    normal: 0.3333                    # 🟢
+    small: 0.1667                     # 🟢 with < min_room_r to the weekly resistance (ไม้เล็ก)
+  min_usd: 20                         # tranche smaller than this → buy the whole remaining room (ไม้สุดท้าย)
+  risk_pct: 0.25                      # method: risk only — lose at most 0.25% of the portfolio if the stop hits
+  low_room_mult: 0.5                  # method: risk only — ไม้เล็ก = half size
+  tier_cap_pct: {A: 8.0, B: 5.0, C: 3.0}   # target weight (target_weight) / cap (risk): held + add, % of the portfolio
   default_cap_pct: 5.0                # other tiers (ETFs EC/ET, blank)
 
 alerts:
