@@ -92,12 +92,26 @@ class Options(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             sig_dir, csv_path = os.path.join(tmp, "sig"), os.path.join(tmp, "opt.csv")
             row = [{"ticker": "XYZ", "signal_time_et": "2026-11-24 10:12", "plan": {"entry": 101.0}}]
-            self.assertEqual(len(O.record_alerts(DAY, row, "A", chain=chain, out_dir=sig_dir)), 1)
-            self.assertEqual(O.record_alerts(DAY, row, "A", chain=chain, out_dir=sig_dir), [])
+            self.assertEqual(len(O.record_alerts(DAY, row, "B", chain=chain, out_dir=sig_dir)), 1)
+            self.assertEqual(O.record_alerts(DAY, row, "B", chain=chain, out_dir=sig_dir), [])
             with open(os.path.join(sig_dir, "2026-11-24.jsonl"), "a") as f:      # an old duplicate already on disk
                 f.write(open(os.path.join(sig_dir, "2026-11-24.jsonl")).read())
-            out = O.score_day(DAY, {"A": []}, chain=chain, out_dir=sig_dir, trades_csv=csv_path)
+            out = O.score_day(DAY, {"B": []}, chain=chain, out_dir=sig_dir, trades_csv=csv_path)
             self.assertEqual(len(out), 1)
+
+    def test_only_trend_join_by_default(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            row = [{"ticker": "XYZ", "plan": {"entry": 101.0}}]
+            self.assertEqual(O.load_config()["kinds"], ["B"])
+            self.assertEqual(O.record_alerts(DAY, row, "A", chain=chain, out_dir=tmp), [])   # 🎯 not tested
+            self.assertFalse(os.path.exists(os.path.join(tmp, "2026-11-24.jsonl")))
+            self.assertEqual(len(O.record_alerts(DAY, row, "B", chain=chain, out_dir=tmp)), 1)
+
+    def test_expiry_oi_threshold_5000(self):
+        cfg = O.load_config()
+        wide = {"contractSymbol": "X", "strike": 100, "bid": 3.0, "ask": 6.0, "openInterest": 20}
+        self.assertEqual(O.quote_fields(wide, cfg, 1900, 50)["quality"], "thin")        # was bad_quote at 1000
+        self.assertEqual(O.quote_fields(wide, cfg, 24000, 900)["quality"], "bad_quote")
 
     def test_old_csv_header_upgraded(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -141,7 +155,7 @@ class Options(unittest.TestCase):
 
     def test_no_options(self):
         with tempfile.TemporaryDirectory() as tmp:
-            rec = O.record_alerts(DAY, [{"ticker": "NOP", "entry_price": 10}], "A",
+            rec = O.record_alerts(DAY, [{"ticker": "NOP", "entry_price": 10}], "B",
                                   chain=lambda t: ([], None), out_dir=tmp)
             self.assertEqual(rec[0]["note"], "หุ้นนี้ไม่มีออปชัน")
 

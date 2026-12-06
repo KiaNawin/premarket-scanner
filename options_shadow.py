@@ -13,6 +13,8 @@ Nothing is traded. For every new 🚨 (Scanner B) or 🎯 (ข้อ A) alert, r
                    (bid 0 or spread > max_spread_pct) — a data problem, not proof the option is illiquid
         thin       little open interest in the whole expiry -> really illiquid
     liquid = quality == "ok". One record per ticker, kind and day (repeat alerts are ignored).
+  * kinds (since 2026-12-07): only 🚨 ("B") by default — 🎯 (ข้อ A) momentum names had little option activity
+    (median expiry OI ~1,900 vs ~24,000) and fire right after the open when spreads are widest; 0 of 173 usable.
 At the end-of-day run, for each recorded call:
   * est   = Black-Scholes value at the stock plan's exit price and time, with the entry IV
             (sold at mid − half the entry spread). This is a model: it ignores IV changes.
@@ -36,7 +38,8 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 SIGNALS_DIR = os.path.join(BASE, "history", "options_signals")
 TRADES_CSV = os.path.join(BASE, "history", "options_trades.csv")
 DEFAULTS = {"enabled": True, "min_dte": 14, "max_dte": 60, "prefer_monthly": True, "max_spread_pct": 15.0,
-            "min_open_interest": 100, "min_expiry_oi": 1000, "rate": 0.04}
+            "min_open_interest": 100, "min_expiry_oi": 5000, "rate": 0.04,
+            "kinds": ["B"]}
 FIELDS = ["date", "ticker", "kind", "signal_time_et", "contract", "expiry", "strike", "dte", "stock_entry",
           "ask", "bid", "mid", "spread_pct", "iv", "open_interest", "liquid", "stock_exit", "stock_exit_time_et",
           "stock_exit_reason", "stock_r", "stock_pct", "est_value", "est_pct", "close_bid", "close_iv",
@@ -142,7 +145,7 @@ def record_alerts(day: dt.date, rows: list[dict], kind: str, chain=yahoo_chain, 
                   now: dt.datetime | None = None) -> list[dict]:
     """Pick and save one call per new alert. kind = "B" (🚨) or "A" (🎯)."""
     cfg = load_config()
-    if not cfg.get("enabled", True) or not rows:
+    if not cfg.get("enabled", True) or not rows or kind not in (cfg.get("kinds") or ["B", "A"]):
         return []
     now = now or dt.datetime.now(ET)
     seen = {(x["ticker"], x["kind"]) for x in _load(day, out_dir)}      # repeat alerts (two workflows) -> skip
