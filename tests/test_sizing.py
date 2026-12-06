@@ -102,5 +102,47 @@ class TestSizing(unittest.TestCase):
         self.assertIn("📏", line)
 
 
+class TestGroupAndEarnings(unittest.TestCase):
+    # total $22,000 · tier A room $960 · 🟢 1/3 = $320
+    def norm(self, **kw):
+        return row(daily_entry={"signal": "first_retest", "shown": True}, **kw)
+
+    def test_group_cap_limits(self):          # tech cap 18% = $3,960 · group holds $3,800 → $160 left
+        sz = AC.position_size(self.norm(group="tech"), 22000, TW, {"group_usd": {"tech": 3800.0}})
+        self.assertEqual(sz["limited_by"], "group")
+        self.assertAlmostEqual(sz["usd"], 160, delta=0.5)
+        self.assertIn("เพดานกลุ่ม tech 18%", sz["text"])
+
+    def test_group_full(self):                # health cap 15% = $3,300 · group holds $3,400
+        sz = AC.position_size(self.norm(group="health"), 22000, TW, {"group_usd": {"health": 3400.0}})
+        self.assertEqual((sz["limited_by"], sz["usd"]), ("group_full", 0.0))
+        self.assertIn("เต็มเพดาน", sz["text"])
+
+    def test_group_room_enough(self):
+        sz = AC.position_size(self.norm(group="tech"), 22000, TW, {"group_usd": {"tech": 1000.0}})
+        self.assertEqual(sz["limited_by"], "tranche")
+
+    def test_earnings_half_and_warning(self):  # Fri 2026-12-04 → Wed 12-09 = 3 trading days
+        sz = AC.position_size(self.norm(earnings_date="2026-12-09"), 22000, TW, {"as_of": "2026-12-04"})
+        self.assertAlmostEqual(sz["usd"], 160, delta=0.5)
+        self.assertEqual(sz["earnings"], "2026-12-09")
+        self.assertTrue(sz["text"].startswith("⚠️ งบออก 9/12 — ไม่ควรเติมก่อนงบ"))
+        self.assertIn("ครึ่งไม้", sz["text"])
+
+    def test_earnings_far_or_past(self):
+        for d in ("2026-12-20", "2026-12-01"):
+            sz = AC.position_size(self.norm(earnings_date=d), 22000, TW, {"as_of": "2026-12-04"})
+            self.assertNotIn("earnings", sz)
+            self.assertAlmostEqual(sz["usd"], 320, delta=0.5)
+
+
+class TestWeightAlerts(unittest.TestCase):
+    def test_base_total_vs_stocks(self):
+        from portfolio_stage import cli
+        rows = {"NVDA": {"tier": "A", "value": 1601.0, "weight_pct": 8.2}}
+        self.assertEqual(len(cli.weight_alerts(rows, TW)), 1)               # stocks only: 8.2% > 8%
+        self.assertEqual(cli.weight_alerts(rows, TW, 21970.0), [])          # whole portfolio: 7.3%
+
+
 if __name__ == "__main__":
     unittest.main()

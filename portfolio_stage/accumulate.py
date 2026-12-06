@@ -229,7 +229,7 @@ def weekly_room(r: dict) -> dict | None:
     return {"res_lo": res["lo"], "room_pct": (res["lo"] / p - 1) * 100, "room_r": (res["lo"] - p) / (p - stop)}
 
 
-def position_size(r: dict, total_usd: float | None, cfg: dict) -> dict | None:
+def position_size(r: dict, total_usd: float | None, cfg: dict, ctx: dict | None = None) -> dict | None:
     """How much to add when a buy point is shown (daily_entry.shown). config.yaml → sizing.method:
       "target_weight" (default, long-term portfolio): each stock has a target weight = its tier's % of the portfolio
          (stocks + cash + gold). An add buys a tranche of the room left to that target: ⭐ 1/2, 🟢 1/3,
@@ -239,7 +239,7 @@ def position_size(r: dict, total_usd: float | None, cfg: dict) -> dict | None:
     Returns None when nothing is shown or the inputs are missing."""
     sc = cfg.get("sizing") or {}
     if sc.get("method", "target_weight") == "target_weight":
-        return _size_target_weight(r, total_usd, sc)
+        return _size_target_weight(r, total_usd, sc, ctx or {})
     de, g = r.get("daily_entry") or {}, r.get("add_gate") or {}
     p = r.get("p")
     if not sc.get("enabled", True) or not de.get("shown") or not g.get("allowed") or g.get("extended"):
@@ -269,7 +269,15 @@ def position_size(r: dict, total_usd: float | None, cfg: dict) -> dict | None:
     return out
 
 
-def _size_target_weight(r: dict, total_usd: float | None, sc: dict) -> dict | None:
+def _biz_days(a, b) -> int:
+    """Weekdays from date a (excluded) to date b (included); negative when b is before a."""
+    import numpy as np
+    return int(np.busday_count(a, b)) + (1 if np.is_busday(b) else 0) if b >= a else -1
+
+
+def _size_target_weight(r: dict, total_usd: float | None, sc: dict, ctx: dict | None = None) -> dict | None:
+    """ctx: {"group_usd": {group: value held}, "as_of": "YYYY-MM-DD"} — for the group cap and the earnings rule."""
+    ctx = ctx or {}
     de, g = r.get("daily_entry") or {}, r.get("add_gate") or {}
     p = r.get("p")
     if not sc.get("enabled", True) or not de.get("shown") or not g.get("allowed") or g.get("extended"):
@@ -288,13 +296,35 @@ def _size_target_weight(r: dict, total_usd: float | None, sc: dict) -> dict | No
     stop = wk.get("stop") if de.get("signal") == "weekly_support" and wk.get("stop") else r.get("stop")
     stop = float(stop) if stop is not None and stop < p else None
     min_usd = float(sc.get("min_usd", 20))
+    earn = None                                # earnings within N trading days → warn + half size
+    ed, as_of = r.get("earnings_date"), ctx.get("as_of")
+    if ed and as_of:
+        try:
+            import datetime as _dt
+            d0, d1 = _dt.date.fromisoformat(str(as_of)[:10]), _dt.date.fromisoformat(str(ed)[:10])
+            n = _biz_days(d0, d1)
+            if 0 <= n <= int(sc.get("earnings_days", 5)):
+                earn = d1.isoformat()
+        except (TypeError, ValueError):
+            pass
     if room < min_usd:
         usd, limited = 0.0, "full"
     else:
         usd = room * frac
         limited = "tranche"
+        if earn:
+            usd *= float(sc.get("earnings_mult", 0.5))
         if usd < min_usd:                      # tiny tranche → just fill what's left
-            usd, limited = room, "fill"
+            usd, limited = (room, "fill") if not earn else (usd, "tranche")
+    gcaps, grp = sc.get("group_cap_pct") or {}, r.get("group")
+    gcap = gcaps.get(grp) if grp else None
+    groom = None
+    if gcap is not None and usd > 0:          # group cap: the whole business group stays under its % of the portfolio
+        groom = total_usd * float(gcap) / 100 - float((ctx.get("group_usd") or {}).get(grp, held))
+        if groom < min_usd:
+            usd, limited = 0.0, "group_full"
+        elif usd > groom:
+            usd, limited = groom, "group"
     out = {"method": "target_weight", "usd": round(usd, 2), "shares": round(usd / p, 2), "kind": kind,
            "fraction": round(frac, 3), "target_pct": target, "cap_pct": target,
            "weight_pct": round(held / total_usd * 100, 2), "room_usd": round(max(room, 0.0), 2),
@@ -302,6 +332,11 @@ def _size_target_weight(r: dict, total_usd: float | None, sc: dict) -> dict | No
            "risk_pct_px": round((p - stop) / p * 100, 1) if stop is not None else None,
            "risk_usd": round(usd / p * (p - stop), 2) if stop is not None else None,
            "limited_by": limited, "half": kind == "small"}
+    if earn:
+        out["earnings"] = earn
+    if gcap is not None:
+        out.update({"group": grp, "group_cap_pct": float(gcap),
+                    "group_room_usd": round(max(groom, 0.0), 2) if groom is not None else None})
     out["text"] = size_text(out)
     return out
 
@@ -314,10 +349,20 @@ def size_text(sz: dict) -> str:
     if sz.get("method") == "target_weight":
         if sz["limited_by"] == "full":
             return f"ถึงน้ำหนักเป้า {sz['target_pct']:g}% ของพอร์ตแล้ว — ไม่เติม"
+        if sz["limited_by"] == "group_full":
+            return f"กลุ่ม {sz.get('group')} เต็มเพดาน {sz.get('group_cap_pct', 0):g}% ของพอร์ตแล้ว — ไม่เติม"
         head = {"star": "⭐ ", "small": "ไม้เล็ก ", "normal": ""}[sz["kind"]]
         part = "ไม้สุดท้าย" if sz["limited_by"] == "fill" else f"ไม้ {_FRAC_TH[sz['kind']]}"
         rv = (f" · จุดทบทวน ${sz['stop']:,.2f} (−{sz['risk_pct_px']:g}%)" if sz.get("stop") is not None else "")
-        return (f"{head}{part} ~${sz['usd']:,.0f} ({sz['shares']:g} หุ้น) · "
+        if sz.get("earnings"):
+            part += " ครึ่งไม้"
+        if sz["limited_by"] == "group":
+            part += f" (ชนเพดานกลุ่ม {sz.get('group')} {sz.get('group_cap_pct', 0):g}%)"
+        warn = ""
+        if sz.get("earnings"):
+            d = sz["earnings"]
+            warn = f"⚠️ งบออก {int(d[8:10])}/{int(d[5:7])} — ไม่ควรเติมก่อนงบ ถ้าเติม: "
+        return (f"{warn}{head}{part} ~${sz['usd']:,.0f} ({sz['shares']:g} หุ้น) · "
                 f"น้ำหนัก {sz['weight_pct']:g}% → เป้า {sz['target_pct']:g}%{rv}")
     if sz["limited_by"] == "full":
         return f"เต็มเพดาน {sz['cap_pct']:g}% ของพอร์ตแล้ว — ไม่เติม"

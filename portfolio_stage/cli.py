@@ -470,8 +470,15 @@ def cmd_run(args, cfg) -> int:
         meta_out["summary"] = {"null_reasons": {"all": f"summary failed: {type(e).__name__}: {e}"}}
     from . import accumulate as AC
     sz_total = (meta_out.get("summary") or {}).get("total_usd") or total   # stocks + cash + gold
+    grp_usd = {}
+    for r in rows.values():
+        if r.get("group"):
+            grp_usd[r["group"]] = grp_usd.get(r["group"], 0.0) + float(r.get("value") or 0)
+    sz_ctx = {"group_usd": grp_usd, "as_of": as_of.isoformat()}
+    if sz_total != total:                                 # weight alerts on the same base as sizing (whole portfolio)
+        alerts = [a for a in alerts if a[0] != "Weights"] + weight_alerts(rows, cfg, sz_total)
     for t, r in rows.items():                             # how much to add at a shown buy point
-        sz = AC.position_size(r, sz_total, cfg)
+        sz = AC.position_size(r, sz_total, cfg, sz_ctx)
         if sz and r.get("daily_entry") is not None:
             r["daily_entry"]["size"] = sz
             alerts = [(k, x + f" · 📏 {sz['text']}") if k == "Weekly support" and x.startswith(f"**{t}**") else (k, x)
@@ -791,10 +798,19 @@ def build_alerts(rows, held, meta, missing, cfg, prev, as_of: dt.date | None = N
             out.append(("Big news this week", f"**{t}** {mv:+.1f}% ใน 5 วัน — ไม่เจอข่าวที่เกี่ยวข้อง"))
         for e in ev.get("errors", []):
             out.append(("Missing data", f"**{t}** ดึงข่าว/งบไม่ได้: {e}"))
+    return out + weight_alerts(rows, cfg)
+
+
+def weight_alerts(rows, cfg, total: float | None = None) -> list[tuple[str, str]]:
+    """Over-weight alerts: each stock vs its tier cap, tier C together vs max_quality_c_pct.
+    total = the portfolio the % is of (stocks + cash + gold, as sizing uses); None = weight_pct (stocks only)."""
+    ac, out = cfg["alerts"], []
+    w = (lambda r: (r.get("value") or 0) / total * 100) if total else (lambda r: r.get("weight_pct") or 0)
+    for t, r in rows.items():
         cap = ((cfg.get("sizing") or {}).get("tier_cap_pct") or {}).get(r.get("tier") or "", ac["max_weight_pct"])
-        if r.get("weight_pct") and r["weight_pct"] > cap:
-            out.append(("Weights", f"**{t}** {r['weight_pct']:.1f}% (เกิน {cap:g}%)"))
-    c_total = sum(r.get("weight_pct") or 0 for r in rows.values() if r.get("tier") == "C")
+        if w(r) > cap:
+            out.append(("Weights", f"**{t}** {w(r):.1f}% (เกิน {cap:g}%)"))
+    c_total = sum(w(r) for r in rows.values() if r.get("tier") == "C")
     if c_total > ac["max_quality_c_pct"]:
         names = ", ".join(t for t, r in rows.items() if r.get("tier") == "C")
         out.append(("Weights", f"Quality C รวม {c_total:.1f}% (เกิน {ac['max_quality_c_pct']:g}%): {names}"))

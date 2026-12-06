@@ -71,6 +71,17 @@ sizing:                               # how much to add when a buy point is show
     normal: 0.3333                    # 🟢
     small: 0.1667                     # 🟢 with < min_room_r to the weekly resistance (ไม้เล็ก)
   min_usd: 20                         # tranche smaller than this → buy the whole remaining room (ไม้สุดท้าย)
+  earnings_days: 5                    # earnings within 5 trading days → warn "ไม่ควรเติมก่อนงบ" + half the tranche
+  earnings_mult: 0.5
+  group_cap_pct:                      # business group (meta.csv) stays under this % of the portfolio (stocks + cash + gold)
+    semi: 26
+    tech: 18
+    cyber: 7
+    power: 8
+    space: 6
+    health: 15
+    fin: 10
+    def: 10
   risk_pct: 0.25                      # method: risk only — lose at most 0.25% of the portfolio if the stop hits
   low_room_mult: 0.5                  # method: risk only — ไม้เล็ก = half size
   tier_cap_pct: {A: 8.0, B: 5.0, C: 3.0}   # target weight (target_weight) / cap (risk): held + add, % of the portfolio
