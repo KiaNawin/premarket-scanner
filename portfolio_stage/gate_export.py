@@ -97,5 +97,5 @@ def push(payload: dict, cfg: dict, out_dir: str | None = None) -> tuple[bool, st
         err = (p.stderr or p.stdout or "").strip().splitlines()
         return False, f"⚠️ ป้ายลงทุนยาว: ส่งขึ้น GitHub ไม่สำเร็จ — {(err[-1] if err else 'gh error')[:150]}"
     ok = sorted(t for t, v in payload["t"].items() if v.get("ok"))
-    return True, (f"🏦 ป้ายลงทุนยาวส่งขึ้น GitHub แล้ว ({payload['as_of']}) · ผ่านเกต {len(ok)}/{len(payload['t'])} ตัว"
+    return True, (f"🏦 ป้ายลงทุนยาวส่งขึ้น GitHub แล้ว ({payload['as_of']}) · ผ่านเกณฑ์เติม {len(ok)}/{len(payload['t'])} ตัว"
                   + (f": {', '.join(ok)}" if ok else ""))
