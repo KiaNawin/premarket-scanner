@@ -18,15 +18,15 @@ import os
 
 from .analysis import round_px
 
-ALERT_ORDER = ["Stop broken", "Bond yield", "Credit spread", "Stage change", "Weekly support", "Accumulation", "Gap", "Earnings this week", "Big news this week", "Weights",
+ALERT_ORDER = ["Stop broken", "Bond yield", "Credit spread", "Stage change", "Weekly support", "Accumulation", "Gap", "Earnings this week", "Big news this week", "Take profit", "Weights",
                "Support/resistance", "Missing data", "Portfolio data"]
 ALERT_ICONS = {"Bond yield": "🏛", "Credit spread": "💳", "Stop broken": "🔴", "Weekly support": "🧱", "Stage change": "🔄", "Accumulation": "🧺", "Gap": "⚡", "Earnings this week": "📅",
-               "Big news this week": "📰", "Weights": "⚖️", "Support/resistance": "📍",
+               "Big news this week": "📰", "Weights": "⚖️", "Take profit": "💰", "Support/resistance": "📍",
                "Missing data": "❓", "Portfolio data": "📝"}
 
 
 ALERT_TH = {"Bond yield": "Bond yield สหรัฐ", "Credit spread": "Credit spread", "Stop broken": "หลุด stop", "Weekly support": "แนวรับรายสัปดาห์ (จุดเติมดี)", "Stage change": "เปลี่ยน Stage", "Accumulation": "ตัวช่วยสะสม", "Gap": "Gap",
-            "Earnings this week": "งบสัปดาห์นี้", "Big news this week": "ข่าวใหญ่สัปดาห์นี้", "Weights": "น้ำหนักพอร์ต",
+            "Earnings this week": "งบสัปดาห์นี้", "Big news this week": "ข่าวใหญ่สัปดาห์นี้", "Weights": "น้ำหนักพอร์ต", "Take profit": "ทำกำไร / แนวโน้มเสีย",
             "Support/resistance": "แนวรับ/แนวต้าน", "Missing data": "ข้อมูลขาด", "Portfolio data": "ข้อมูลพอร์ต"}
 
 

@@ -269,6 +269,16 @@ def position_size(r: dict, total_usd: float | None, cfg: dict, ctx: dict | None 
     return out
 
 
+def role_of(r: dict, any_roles: bool = True) -> str:
+    """core / div / out from the optional "role" column of portfolio/meta.csv (the rebalance page's ⭐ ตัวหลัก,
+    🛡 กระจายความเสี่ยง, ↘ นอกแผน). Kept out of config.yaml: the lists are personal and this repo is public.
+    No roles set anywhere (any_roles False) → every holding counts as core; a blank role → out of plan."""
+    if not any_roles:
+        return "core"
+    role = (r.get("role") or "").strip().lower()
+    return role if role in ("core", "div") else "out"
+
+
 def _biz_days(a, b) -> int:
     """Weekdays from date a (excluded) to date b (included); negative when b is before a."""
     import numpy as np
@@ -316,15 +326,22 @@ def _size_target_weight(r: dict, total_usd: float | None, sc: dict, ctx: dict | 
             usd *= float(sc.get("earnings_mult", 0.5))
         if usd < min_usd:                      # tiny tranche → just fill what's left
             usd, limited = (room, "fill") if not earn else (usd, "tranche")
+    role = role_of(r, bool(ctx.get("any_roles")))
+    if role == "out" and usd > 0:
+        usd, limited = 0.0, "out_of_plan"
     gcaps, grp = sc.get("group_cap_pct") or {}, r.get("group")
     gcap = gcaps.get(grp) if grp else None
     groom = None
     if gcap is not None and usd > 0:          # group cap: the whole business group stays under its % of the portfolio
-        groom = total_usd * float(gcap) / 100 - float((ctx.get("group_usd") or {}).get(grp, held))
+        base = ctx.get("group_plan_usd") if role != "out" and ctx.get("group_plan_usd") is not None else ctx.get("group_usd")
+        groom = total_usd * float(gcap) / 100 - float((base or {}).get(grp, held))
         if groom < min_usd:
             usd, limited = 0.0, "group_full"
         elif usd > groom:
             usd, limited = groom, "group"
+    swap = 0.0                                # core-first: room taken from out-of-plan holdings → sell those alongside
+    if gcap is not None and usd > 0 and role != "out" and ctx.get("group_plan_usd") is not None:
+        swap = float((ctx.get("group_usd") or {}).get(grp, held)) + usd - total_usd * float(gcap) / 100
     out = {"method": "target_weight", "usd": round(usd, 2), "shares": round(usd / p, 2), "kind": kind,
            "fraction": round(frac, 3), "target_pct": target, "cap_pct": target,
            "weight_pct": round(held / total_usd * 100, 2), "room_usd": round(max(room, 0.0), 2),
@@ -337,6 +354,8 @@ def _size_target_weight(r: dict, total_usd: float | None, sc: dict, ctx: dict | 
     if gcap is not None:
         out.update({"group": grp, "group_cap_pct": float(gcap),
                     "group_room_usd": round(max(groom, 0.0), 2) if groom is not None else None})
+    if swap >= min_usd:
+        out["swap_usd"] = round(min(swap, usd), 2)
     out["text"] = size_text(out)
     return out
 
@@ -349,6 +368,8 @@ def size_text(sz: dict) -> str:
     if sz.get("method") == "target_weight":
         if sz["limited_by"] == "full":
             return f"ถึงน้ำหนักเป้า {sz['target_pct']:g}% ของพอร์ตแล้ว — ไม่เติม"
+        if sz["limited_by"] == "out_of_plan":
+            return "นอกแผน — ไม่เติม (ขายตอนเด้งตามแผนพอร์ต)"
         if sz["limited_by"] == "group_full":
             return f"กลุ่ม {sz.get('group')} เต็มเพดาน {sz.get('group_cap_pct', 0):g}% ของพอร์ตแล้ว — ไม่เติม"
         head = {"star": "⭐ ", "small": "ไม้เล็ก ", "normal": ""}[sz["kind"]]
@@ -362,8 +383,10 @@ def size_text(sz: dict) -> str:
         if sz.get("earnings"):
             d = sz["earnings"]
             warn = f"⚠️ งบออก {int(d[8:10])}/{int(d[5:7])} — ไม่ควรเติมก่อนงบ ถ้าเติม: "
+        sw = (f" · กลุ่ม {sz.get('group')} เกินเพดาน: ขายตัวนอกแผนในกลุ่ม ~${sz['swap_usd']:,.0f} คู่กัน"
+              if sz.get("swap_usd") else "")
         return (f"{warn}{head}{part} ~${sz['usd']:,.0f} ({sz['shares']:g} หุ้น) · "
-                f"น้ำหนัก {sz['weight_pct']:g}% → เป้า {sz['target_pct']:g}%{rv}")
+                f"น้ำหนัก {sz['weight_pct']:g}% → เป้า {sz['target_pct']:g}%{rv}{sw}")
     if sz["limited_by"] == "full":
         return f"เต็มเพดาน {sz['cap_pct']:g}% ของพอร์ตแล้ว — ไม่เติม"
     head = "ไม้เล็ก " if sz["half"] else ""

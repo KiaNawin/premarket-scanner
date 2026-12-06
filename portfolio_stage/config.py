@@ -30,6 +30,7 @@ DEFAULTS = {
                "tier_cap_pct": {"A": 8.0, "B": 5.0, "C": 3.0}, "earnings_days": 5, "earnings_mult": 0.5,
                "group_cap_pct": {"semi": 26, "tech": 18, "cyber": 7, "power": 8, "space": 6, "health": 15,
                                  "fin": 10, "def": 10}},
+    "take_profit": {"extended_pct_above_sma10w": 25, "rsi_w_max": 80, "extended_trim": 0.25, "below_sma30w_weeks": 2},
     "alerts": {"gap_pct": 5.0, "max_weight_pct": 5.0, "max_quality_c_pct": 7.0, "earnings_days": 5},
     "data": {"history_period": "5y", "retries": 3, "backoff_seconds": 2, "fundamentals_refresh_days": 7,
              "stale_days": 5, "stale_retries": 3, "stale_wait_seconds": 120},

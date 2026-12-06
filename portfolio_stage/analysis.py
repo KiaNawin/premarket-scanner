@@ -104,6 +104,12 @@ def compute_stage(weekly: pd.Series, cfg: dict) -> dict:
         if count >= sc["confirm_weeks"]:
             confirmed, start, pending, count = pending, pending_start, None, 0
 
+    below = 0                                          # consecutive weekly closes under the SMA30w (latest first)
+    for c, m in zip(reversed(w.tolist()), reversed(sma.tolist())):
+        if m != m or c >= m:                           # NaN or back above
+            break
+        below += 1
+    out["below_sma30w_weeks"] = below
     out.update(stage=confirmed, stage_start=start, slope=_f(slope.iloc[-1]), sma30w=_f(sma.iloc[-1]),
                sma10w=_f(sma10.iloc[-1]), slopes=[_f(x) for x in slope.dropna().iloc[-6:]],
                since_data_start=(start == valid[0]), pending=pending, pending_weeks=count)

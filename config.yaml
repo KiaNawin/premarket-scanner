@@ -87,6 +87,13 @@ sizing:                               # how much to add when a buy point is show
   tier_cap_pct: {A: 8.0, B: 5.0, C: 3.0}   # target weight (target_weight) / cap (risk): held + add, % of the portfolio
   default_cap_pct: 5.0                # other tiers (ETFs EC/ET, blank)
 
+take_profit:                          # long-term exits (no fixed-R profit taking)
+  extended_pct_above_sma10w: 25       # ข price this far above the 10-week line, or
+  rsi_w_max: 80                       #    weekly RSI this high → trim
+  extended_trim: 0.25                 #    1/4, buy back on a pullback
+  below_sma30w_weeks: 2               # ค weekly closes under the 30-week line in a row → trend broken
+                                      # ก over the tier cap → sell the excess (Weights alert)
+
 alerts:
   gap_pct: 5.0
   max_weight_pct: 5.0                 # tiers listed in sizing.tier_cap_pct use that cap instead

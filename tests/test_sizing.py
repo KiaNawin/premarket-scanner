@@ -146,3 +146,57 @@ class TestWeightAlerts(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRolesAndTakeProfit(unittest.TestCase):
+    def _cfg(self):
+        from portfolio_stage.config import load_config
+        cfg = load_config(os.path.join(os.path.dirname(__file__), "..", "config.yaml"))
+        cfg["sizing"]["group_cap_pct"] = {"semi": 20}
+        return cfg
+
+    def _row(self, value, role="", **kw):
+        r = {"p": 100.0, "value": value, "tier": "A", "group": "semi", "stop": 90.0, "role": role,
+             "daily_entry": {"shown": True, "grade": "🟢", "signal": "ema21"}, "add_gate": {"allowed": True}}
+        r.update(kw)
+        return r
+
+    def test_role_of(self):
+        from portfolio_stage.accumulate import role_of
+        self.assertEqual(role_of({"role": "core"}), "core")
+        self.assertEqual(role_of({"role": "DIV"}), "div")
+        self.assertEqual(role_of({"role": ""}), "out")
+        self.assertEqual(role_of({}, any_roles=False), "core")
+
+    def test_out_of_plan_never_adds(self):
+        from portfolio_stage.accumulate import position_size
+        sz = position_size(self._row(100), 10000, self._cfg(), {"any_roles": True, "group_usd": {"semi": 500}})
+        self.assertEqual(sz["usd"], 0)
+        self.assertIn("นอกแผน", sz["text"])
+
+    def test_no_roles_means_old_behaviour(self):
+        from portfolio_stage.accumulate import position_size
+        sz = position_size(self._row(100), 10000, self._cfg(), {"group_usd": {"semi": 500}})
+        self.assertGreater(sz["usd"], 0)
+
+    def test_core_first_counts_only_plan_holdings(self):
+        from portfolio_stage.accumulate import position_size
+        ctx = {"any_roles": True, "group_usd": {"semi": 2100}, "group_plan_usd": {"semi": 300}}
+        sz = position_size(self._row(300, "core"), 10000, self._cfg(), ctx)
+        self.assertGreater(sz["usd"], 100)            # group over cap overall, core still gets its tranche
+        self.assertIn("ขายตัวนอกแผน", sz["text"])
+
+    def test_plan_alerts(self):
+        from portfolio_stage.cli import plan_alerts
+        cfg = self._cfg()
+        rows = {"AAA": self._row(1000, "core", sma10w=70.0),
+                "ZZZ": self._row(1500, sma10w=100.0, below_sma30w_weeks=2)}
+        out = plan_alerts(rows, cfg, 10000, {"ZZZ": {"below_sma30w_weeks": 1}})
+        kinds = [k for k, _ in out]
+        txt = " ".join(t for _, t in out)
+        self.assertIn("Weights", kinds)
+        self.assertIn("ZZZ 15.0%", txt)               # out-of-plan named for cutting
+        self.assertIn("ขาย 1/4", txt)                   # AAA +43% above the 10-week line
+        self.assertIn("30 สัปดาห์ 2 สัปดาห์ติด", txt)
+        again = plan_alerts(rows, cfg, 10000, rows)     # same state as last run → no repeat take-profit alerts
+        self.assertNotIn("Take profit", [k for k, _ in again])

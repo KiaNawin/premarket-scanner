@@ -238,7 +238,7 @@ def cmd_run(args, cfg) -> int:
         m = meta.get(t, {})
         tier = m.get("quality") or None                    # letter A/B/C/EC/ET from meta.csv
         r = {"shares": round(p.shares, 6), "avg_cost": A.r2(p.avg_cost, 4),
-             "cost_source": "dime" if t in cost_basis else "opening snapshot", "group": m.get("group") or None,
+             "cost_source": "dime" if t in cost_basis else "opening snapshot", "group": m.get("group") or None, "role": m.get("role") or None,
              "tier": tier, "levels": {k: None for k in R.LEVEL_KEYS},
              "quality": None, **{k: None for k in SW.FIELDS}, "ret_rank_top_pct": None,
              "valuation": None, "pe": None, "forward_pe": None, "ps": None,
@@ -326,6 +326,7 @@ def cmd_run(args, cfg) -> int:
             "p": px, "value": A.r2(p.shares * px), "hi": A.r2(lv["hi"], 4), "lo": A.r2(lv["lo"], 4),
             "m50": A.r2(lv["m50"], 4), "m200": A.r2(lv["m200"], 4), "rsi": A.r2(lv["rsi"], 1),
             "atr": A.r2(lv["atr"], 4), "stage": None if st["stage"] is None else int(st["stage"]),
+            "below_sma30w_weeks": st.get("below_sma30w_weeks"),
             "stage_days": days,
             "stage_since_data_start": st.get("since_data_start"), "stage_pending": st.get("pending"),
             "slope": A.r2(st["slope"]), "sma10w": A.r2(st["sma10w"], 4), "sma30w": A.r2(st["sma30w"], 4),
@@ -474,9 +475,16 @@ def cmd_run(args, cfg) -> int:
     for r in rows.values():
         if r.get("group"):
             grp_usd[r["group"]] = grp_usd.get(r["group"], 0.0) + float(r.get("value") or 0)
-    sz_ctx = {"group_usd": grp_usd, "as_of": as_of.isoformat()}
+    any_roles = any(r.get("role") for r in rows.values())  # meta.csv role column: core / div / blank = out of plan
+    plan_usd = {}                                         # core + diversifier holdings per group (core-first cap)
+    for t, r in rows.items():
+        if r.get("group") and AC.role_of(r, any_roles) != "out":
+            plan_usd[r["group"]] = plan_usd.get(r["group"], 0.0) + float(r.get("value") or 0)
+    sz_ctx = {"group_usd": grp_usd, "group_plan_usd": plan_usd if any_roles else None, "any_roles": any_roles,
+              "as_of": as_of.isoformat()}
     if sz_total != total:                                 # weight alerts on the same base as sizing (whole portfolio)
         alerts = [a for a in alerts if a[0] != "Weights"] + weight_alerts(rows, cfg, sz_total)
+    alerts += plan_alerts(rows, cfg, sz_total, (R.previous_run(cfg["paths"]["output"], as_of.isoformat())[1] or {}))
     for t, r in rows.items():                             # how much to add at a shown buy point
         sz = AC.position_size(r, sz_total, cfg, sz_ctx)
         if sz and r.get("daily_entry") is not None:
@@ -801,6 +809,58 @@ def build_alerts(rows, held, meta, missing, cfg, prev, as_of: dt.date | None = N
     return out + weight_alerts(rows, cfg)
 
 
+def plan_alerts(rows, cfg, total: float, prev_rows: dict) -> list[tuple[str, str]]:
+    """Long-term portfolio housekeeping (config.yaml → take_profit, sizing.group_cap_pct; meta.csv → role):
+      Weights:     a business group over its cap → name the out-of-plan holdings to cut first
+      Take profit: ข price stretched far above the 10-week line / weekly RSI hot → trim 1/4 (new since last run)
+                   ค weekly close under the 30-week line N weeks in a row → trend broken (new since last run)
+    (ก, a stock over its tier cap, is the Weights alert of weight_alerts.)"""
+    from . import accumulate as AC
+    out, tp = [], cfg.get("take_profit") or {}
+    if not total:
+        return out
+    any_roles = any(r.get("role") for r in rows.values())
+    gcaps = (cfg.get("sizing") or {}).get("group_cap_pct") or {}
+    groups: dict[str, list] = {}
+    for t, r in rows.items():
+        if r.get("group"):
+            groups.setdefault(r["group"], []).append((t, float(r.get("value") or 0)))
+    for g, items in groups.items():
+        cap = gcaps.get(g)
+        gv = sum(v for _, v in items)
+        if cap is None or gv / total * 100 <= cap:
+            continue
+        cut = sorted([(t, v) for t, v in items if AC.role_of(rows[t], any_roles) == "out"], key=lambda x: -x[1])
+        over = gv - total * cap / 100
+        names = ", ".join(f"{t} {v / total * 100:.1f}%" for t, v in cut[:6]) or ("ไม่มีตัวนอกแผน — ลดตัวที่ถือเกินเป้า" if any_roles
+                                                                    else "ใส่คอลัมน์ role ใน meta.csv เพื่อให้ระบุตัวที่ควรลด")
+        out.append(("Weights", f"กลุ่ม **{g}** {gv / total * 100:.1f}% เกินเพดาน {cap:g}% (~${over:,.0f}) — "
+                               f"ลดตัวนอกแผนก่อน (ขายตอนเด้ง): {names}"))
+    ext_pct, rsi_max = float(tp.get("extended_pct_above_sma10w", 25)), float(tp.get("rsi_w_max", 80))
+    trim, nb = float(tp.get("extended_trim", 0.25)), int(tp.get("below_sma30w_weeks", 2))
+
+    def hot(r):
+        p, m10 = r.get("p"), r.get("sma10w")
+        e = (p / m10 - 1) * 100 if p and m10 else None
+        rw = (r.get("accumulate") or {}).get("rsi_w")
+        return e, rw, (e is not None and e >= ext_pct) or (rw is not None and rw >= rsi_max)
+
+    for t, r in rows.items():
+        old = prev_rows.get(t) or {}
+        e, rw, now = hot(r)
+        if now and not hot(old)[2]:
+            why = " · ".join(x for x in (f"ห่างเส้น 10 สัปดาห์ +{e:.0f}%" if e is not None and e >= ext_pct else "",
+                                         f"RSI รายสัปดาห์ {rw:.0f}" if rw is not None and rw >= rsi_max else "") if x)
+            out.append(("Take profit", f"**{t}** ราคายืดมาก ({why}) — พิจารณาขาย 1/4 (~${(r.get('value') or 0) * trim:,.0f}) "
+                                       f"แล้วรอซื้อคืนตอนย่อ"))
+        b, ob = r.get("below_sma30w_weeks") or 0, old.get("below_sma30w_weeks") or 0
+        if b >= nb > ob:
+            role = AC.role_of(r, any_roles)
+            act = "ขายตอนเด้ง" if any_roles and role == "out" else "ทบทวนเหตุผลที่ถือ / ลดน้ำหนัก"
+            out.append(("Take profit", f"**{t}** ปิดต่ำกว่าเส้น 30 สัปดาห์ {b} สัปดาห์ติด — แนวโน้มรายสัปดาห์เสีย · {act}"))
+    return out
+
+
 def weight_alerts(rows, cfg, total: float | None = None) -> list[tuple[str, str]]:
     """Over-weight alerts: each stock vs its tier cap, tier C together vs max_quality_c_pct.
     total = the portfolio the % is of (stocks + cash + gold, as sizing uses); None = weight_pct (stocks only)."""
@@ -809,7 +869,8 @@ def weight_alerts(rows, cfg, total: float | None = None) -> list[tuple[str, str]
     for t, r in rows.items():
         cap = ((cfg.get("sizing") or {}).get("tier_cap_pct") or {}).get(r.get("tier") or "", ac["max_weight_pct"])
         if w(r) > cap:
-            out.append(("Weights", f"**{t}** {w(r):.1f}% (เกิน {cap:g}%)"))
+            ex = f" — ขายส่วนเกิน ~${(r.get('value') or 0) - total * cap / 100:,.0f}" if total else ""
+            out.append(("Weights", f"**{t}** {w(r):.1f}% (เกิน {cap:g}%){ex}"))
     c_total = sum(w(r) for r in rows.values() if r.get("tier") == "C")
     if c_total > ac["max_quality_c_pct"]:
         names = ", ".join(t for t, r in rows.items() if r.get("tier") == "C")
