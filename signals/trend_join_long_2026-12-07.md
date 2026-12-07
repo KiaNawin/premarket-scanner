@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-07**
-0 valid entries out of 10 pre-market gappers (generated 2026-12-07 12:35:00 EST)
+0 valid entries out of 10 pre-market gappers (generated 2026-12-07 13:05:00 EST)
 
 _No valid entries yet._
 
