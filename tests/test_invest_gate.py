@@ -60,13 +60,24 @@ class TestAlertLine(unittest.TestCase):
 
     def test_allowed_with_earnings(self):
         s = TG.invest_line("RBRK", self.gate, dt.date(2026, 11, 30))
-        self.assertIn("✅ เติมได้", s)
+        self.assertIn("🟢 ผ่านเกณฑ์เติม — มีจุดเติมรายวัน", s)
         self.assertIn("tier B", s)
         self.assertIn("retest ครั้งแรก", s)
         self.assertIn("งบออก 30 พ.ย.", s)
 
+    def test_allowed_without_daily_signal_waits(self):
+        # RBRK 7 ธ.ค.: Stage 2 but no daily entry, 12% above the weekly support → must not read like "buy now"
+        rows = {"RBRK": {"tier": "B", "stage": 2, "add_gate": {"allowed": True, "by": "Stage 2 รายสัปดาห์"},
+                         "daily_entry": {"signal": None, "shown": False},
+                         "weekly_levels": {"near": False, "support": {"lo": 99.22, "hi": 106.78}}}}
+        gate = TG.load_invest_gate(json.dumps(GX.build_payload(rows, "2026-12-07")))
+        s = TG.invest_line("RBRK", gate, dt.date(2026, 12, 7))
+        self.assertIn("🟡 ผ่านเกณฑ์เติม — ยังไม่มีจุดเติม รอย่อ", s)
+        self.assertIn("แนวรับรายสัปดาห์ $99.22–106.78", s)
+        self.assertNotIn("✅", s)
+
     def test_blocked_and_not_held(self):
-        self.assertIn("⛔ ยังไม่ให้เติม", TG.invest_line("NVDA", self.gate, dt.date(2026, 11, 30)))
+        self.assertIn("🔴 ยังไม่ผ่านเกณฑ์เติม", TG.invest_line("NVDA", self.gate, dt.date(2026, 11, 30)))
         self.assertIn("ไม่ได้ถืออยู่", TG.invest_line("AMAT", self.gate, dt.date(2026, 11, 30)))
 
     def test_stale_and_missing(self):
@@ -80,7 +91,7 @@ class TestAlertLine(unittest.TestCase):
         r = {"ticker": "RBRK", "entry_price": 110.0, "signal_time_et": "2026-11-30 10:55", "gap_pct": 1.0}
         msg = TG.build_alert([r], "10:55", gate=self.gate)
         self.assertIn(TG.TRADE_TAG, msg)
-        self.assertIn("🏦 ลงทุนยาว: ✅ เติมได้", msg)
+        self.assertIn("🏦 ลงทุนยาว: 🟢 ผ่านเกณฑ์เติม", msg)
         self.assertNotIn("🏦", TG.build_alert([r], "10:55"))          # no secret -> unchanged message
 
 

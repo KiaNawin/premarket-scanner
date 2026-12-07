@@ -204,6 +204,13 @@ extended:                             # "allowed to add, but wait for a pullback
   max_atr_above_ema21: 2.0            # close more than this many daily ATR above EMA21
   max_pct_above_sma10w: 10.0          # ... or more than this % above the 10-week SMA
 
+macd_w:                               # weekly MACD per ticker (`macd_w`) — INFORMATION ONLY (7 ธ.ค.):
+  enabled: true                       # shown in 🏦 lines / alerts, never changes add_gate or sizing.
+  fast: 12                            # Review ~ปลาย ม.ค. 2027 whether "weak" should shrink 🟢 to ไม้เล็ก.
+  slow: 26
+  signal: 9
+  min_weeks: 35
+
 accumulate:                           # buying a fallen stock in stages (weekly) — `accumulate` per ticker
   min_weeks: 60                       # weekly bars needed at all (EMA200w itself needs 200)
   min_drawdown_pct: 25                # it must have fallen at least this much from its 52-week high

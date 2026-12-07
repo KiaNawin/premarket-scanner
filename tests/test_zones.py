@@ -139,8 +139,10 @@ class TestValidatorZones(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             ohlc = {"as_of": "2026-12-04", "tickers": {t: [["2026-12-04"] + [r["p"]] * 4 + [1]] for t, r in
                                                        list(rows.items()) + [("SPY", {"p": 1})]}}
-            json.dump(ohlc, open(os.path.join(d, "ohlc.json"), "w"))
-            json.dump({"meta": {}, "tickers": rows}, open(os.path.join(d, "portfolio_stage.json"), "w"))
+            with open(os.path.join(d, "ohlc.json"), "w", encoding="utf-8") as f:
+                json.dump(ohlc, f)
+            with open(os.path.join(d, "portfolio_stage.json"), "w", encoding="utf-8") as f:
+                json.dump({"meta": {}, "tickers": rows}, f)
             p = subprocess.run([sys.executable, os.path.join(root, "tools", "validate_output.py"), d],
                                capture_output=True, text=True, encoding="utf-8",
                                env=dict(os.environ, PYTHONIOENCODING="utf-8"))
@@ -194,7 +196,7 @@ class TestEntry(unittest.TestCase):
     def test_invest_line_star(self):
         gate = {"as_of": "2026-12-03", "t": {"AMZN": {"ok": 1, "st": 2, "tier": "A", "why": "Stage 2", "wk": "240.00–245.00"}}}
         line = TN.invest_line("AMZN", gate, today=__import__("datetime").date(2026, 12, 4))
-        self.assertIn("⭐ เติมได้ — ใกล้แนวรับรายสัปดาห์", line)
+        self.assertIn("⭐ ผ่านเกณฑ์เติม — ใกล้แนวรับรายสัปดาห์", line)
         self.assertIn("โซน week $240.00–245.00", line)
 
 

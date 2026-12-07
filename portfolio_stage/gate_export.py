@@ -12,7 +12,9 @@ printed). Secrets are not readable from outside and GitHub masks them in workflo
 Payload (compact JSON):
     {"v": 1, "as_of": "2026-11-30",
      "t": {"RBRK": {"tier": "B", "st": 2, "ok": 1, "why": "weekly Stage 2", "sig": "first_retest",
-                    "earn": "2026-11-30"}, ...}}
+                    "ws": "99.22–106.78", "earn": "2026-11-30"}, ...}}
+    wk = weekly support zone when the stock is ⭐ there now · ws = weekly support zone to wait for otherwise
+    mw = weekly MACD note (information only, e.g. "📉 แรงส่งรายสัปดาห์อ่อน แต่กำลังฟื้น")
 """
 from __future__ import annotations
 
@@ -56,9 +58,16 @@ def build_payload(rows: dict, as_of: str, earnings_days: int = 7) -> dict:
         if de.get("signal") and de.get("shown"):
             item["sig"] = de["signal"]
         wk = r.get("weekly_levels") or {}
-        if g.get("allowed") and wk.get("near") and wk.get("support") and de.get("grade") == "⭐":
+        if g.get("allowed") and wk.get("support"):
             z = wk["support"]
-            item["wk"] = f"{z['lo']:,.2f}–{z['hi']:,.2f}"
+            zone = f"{z['lo']:,.2f}–{z['hi']:,.2f}"
+            if wk.get("near") and de.get("grade") == "⭐":
+                item["wk"] = zone                     # ⭐ at the weekly support now
+            else:
+                item["ws"] = zone                     # where a long-term add would be worth waiting for
+        mw = r.get("macd_w") or {}
+        if mw.get("state") in ("cross_up", "cross_down", "weak_rising", "weak"):
+            item["mw"] = mw.get("text")                   # weekly MACD — information only
         if de.get("shown") and (de.get("size") or {}).get("text"):
             item["sz"] = _short(de["size"]["text"], 80)
         ed = r.get("earnings_date")

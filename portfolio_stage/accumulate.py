@@ -50,6 +50,66 @@ def _rsi_series(close: pd.Series, n: int = 14) -> pd.Series:
     return 100 - 100 / (1 + up / dn)
 
 
+MACD_TEXT = {"cross_up": "📈 MACD รายสัปดาห์ตัดขึ้น",
+             "cross_down": "📉 MACD รายสัปดาห์ตัดลง",
+             "weak_rising": "📉 แรงส่งรายสัปดาห์อ่อน แต่กำลังฟื้น",
+             "weak": "📉 แรงส่งรายสัปดาห์อ่อนลง",
+             "fading": "แรงส่งรายสัปดาห์เริ่มแผ่ว",
+             "strong": "แรงส่งรายสัปดาห์ดี"}
+MACD_SHOW = ("cross_up", "cross_down", "weak_rising", "weak")     # states worth a word in messages
+
+
+def weekly_macd(df: pd.DataFrame, fri: dt.date, cfg: dict) -> tuple[dict | None, str | None]:
+    """Weekly MACD (12/26/9 on completed weeks through `fri`) — INFORMATION ONLY, never changes add_gate or sizing.
+    It says whether the weekly momentum inside the trend is turning: the histogram (MACD − signal) and its direction.
+    state: cross_up (histogram turned positive this week) · cross_down (turned negative) · weak_rising (negative but
+    less negative than last week) · weak (negative and falling) · fading (positive but shrinking) · strong."""
+    mc = cfg.get("macd_w") or {}
+    if not mc.get("enabled", True):
+        return None, "macd_w.enabled: false"
+    fast, slow, sig = mc.get("fast", 12), mc.get("slow", 26), mc.get("signal", 9)
+    w = weekly_ohlc(df, fri)
+    need = mc.get("min_weeks", slow + sig)
+    if len(w) < need:
+        return None, f"needs {need} weekly bars, have {len(w)}"
+    c = w["Close"]
+    macd = c.ewm(span=fast, adjust=False).mean() - c.ewm(span=slow, adjust=False).mean()
+    signal = macd.ewm(span=sig, adjust=False).mean()
+    hist = macd - signal
+    h, hp = float(hist.iloc[-1]), float(hist.iloc[-2])
+    if h > 0 >= hp:
+        state = "cross_up"
+    elif h < 0 <= hp:
+        state = "cross_down"
+    elif h < 0:
+        state = "weak_rising" if h > hp else "weak"
+    else:
+        state = "fading" if h < hp else "strong"
+    return {"week": w.index[-1].strftime("%Y-%m-%d"), "macd": A.r2(float(macd.iloc[-1]), 4),
+            "signal": A.r2(float(signal.iloc[-1]), 4), "hist": A.r2(h, 4), "hist_prev": A.r2(hp, 4),
+            "state": state, "text": MACD_TEXT[state]}, None
+
+
+def macd_alert_lines(rows: dict, prev_rows: dict | None) -> list[str]:
+    """One line per direction for weekly MACD crosses that are new since the previous run (none on the first run)."""
+    ups, downs = [], []
+    for t, r in sorted(rows.items()):
+        new = (r.get("macd_w") or {})
+        old = ((prev_rows or {}).get(t) or {}).get("macd_w") or {}
+        if not old or not new or new.get("week") == old.get("week"):
+            continue                                   # first run with the field, or the same week as before
+        if new.get("state") == "cross_up":
+            ups.append(t)
+        elif new.get("state") == "cross_down":
+            downs.append(t)
+    out = []
+    if ups:
+        out.append("📈 MACD รายสัปดาห์ตัดขึ้น: " + ", ".join(f"**{t}**" for t in ups) + " (ข้อมูลประกอบ ไม่เปลี่ยนเกณฑ์เติม)")
+    if downs:
+        out.append("📉 MACD รายสัปดาห์ตัดลง: " + ", ".join(f"**{t}**" for t in downs) + " (ข้อมูลประกอบ ไม่เปลี่ยนเกณฑ์เติม)")
+    return out
+
+
 def evaluate(df: pd.DataFrame, fri: dt.date, stage: int | None, cfg: dict) -> tuple[dict, str | None]:
     ac = cfg["accumulate"]
     w = weekly_ohlc(df, fri)

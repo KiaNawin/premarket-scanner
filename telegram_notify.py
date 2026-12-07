@@ -435,13 +435,17 @@ def invest_line(ticker: str, gate: dict | None, today: dt.date | None = None) ->
         return f"   🏦 ลงทุนยาว: ไม่ได้ถืออยู่ในพอร์ต — นับเป็นเล่นรอบเท่านั้น ({src})"
     bits = [b for b in (f"tier {g['tier']}" if g.get("tier") else None,
                         f"Stage {g['st']}" if g.get("st") is not None else None) if b]
+    # INV-07 labels: ⭐ / 🟢 / ⏳ / 🟡 / 🔴 — "ผ่านเกณฑ์เติม" (weekly) is not "add now"; the daily timing decides that.
+    wait = f"แนวรับรายสัปดาห์ ${_e(g['ws'])}" if g.get("ws") else None
     if g.get("ok") and g.get("ext"):
-        head = "⏳ เติมได้แต่รอย่อ"
+        head = "⏳ ผ่านเกณฑ์เติม แต่ราคายืด — รอย่อ"
         if g.get("why"):
             bits.append(_e(g["why"]))
         bits.append(_e(g["ext"]))
-    elif g.get("ok"):
-        head = "⭐ เติมได้ — ใกล้แนวรับรายสัปดาห์" if g.get("wk") else "✅ เติมได้"
+        if wait:
+            bits.append(wait)
+    elif g.get("ok") and (g.get("wk") or g.get("sig")):
+        head = "⭐ ผ่านเกณฑ์เติม — ใกล้แนวรับรายสัปดาห์" if g.get("wk") else "🟢 ผ่านเกณฑ์เติม — มีจุดเติมรายวัน"
         if g.get("why"):
             bits.append(_e(g["why"]))
         if g.get("wk"):
@@ -450,10 +454,18 @@ def invest_line(ticker: str, gate: dict | None, today: dt.date | None = None) ->
             bits.append("จังหวะรายวัน: " + _SIG_TH.get(g["sig"], _e(g["sig"])))
         if g.get("sz"):
             bits.append("📏 " + _e(g["sz"]))
-    else:
-        head = "⛔ ยังไม่ให้เติม"
+    elif g.get("ok"):
+        head = "🟡 ผ่านเกณฑ์เติม — ยังไม่มีจุดเติม รอย่อ"
         if g.get("why"):
             bits.append(_e(g["why"]))
+        if wait:
+            bits.append(wait)
+    else:
+        head = "🔴 ยังไม่ผ่านเกณฑ์เติม"
+        if g.get("why"):
+            bits.append(_e(g["why"]))
+    if g.get("mw"):
+        bits.append(_e(g["mw"]))                     # weekly MACD: information only, never changes the label
     line = f"   🏦 ลงทุนยาว: {head} — " + " · ".join(bits) + f" ({src})"
     if g.get("earn"):
         line += f"\n   📅 งบออก {_th_date(g['earn'])} — ถ้าจะถือข้ามคืน/เก็บยาว ระวังราคากระโดดหลังงบ"

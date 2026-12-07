@@ -33,14 +33,14 @@ class Extended(unittest.TestCase):
         self.assertIn("ext", p["t"]["NVDA"])
         self.assertNotIn("sig", p["t"]["NVDA"])
         line = TG.invest_line("NVDA", p, today=dt.date(2026, 12, 3))
-        self.assertIn("⏳ เติมได้แต่รอย่อ", line)
+        self.assertIn("⏳ ผ่านเกณฑ์เติม แต่ราคายืด — รอย่อ", line)
         self.assertNotIn("✅", line)
 
     def test_not_extended_unchanged(self):
         gate = AC.add_gate(2, None)
         gate["extended"] = None
         p = GE.build_payload({"X": {"stage": 2, "add_gate": gate, "daily_entry": AC.daily_entry({}, gate)}}, "2026-12-03")
-        self.assertIn("✅ เติมได้", TG.invest_line("X", p, today=dt.date(2026, 12, 3)))
+        self.assertIn("🟡 ผ่านเกณฑ์เติม — ยังไม่มีจุดเติม", TG.invest_line("X", p, today=dt.date(2026, 12, 3)))
 
 
 if __name__ == "__main__":
