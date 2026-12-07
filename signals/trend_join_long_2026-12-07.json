@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-07",
-  "generated_at_et": "2026-12-07 09:35:00 EST",
+  "generated_at_et": "2026-12-07 10:05:19 EST",
   "source_premarket_file": "premarket_scan_2026-12-07.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,10 +10,204 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 8,
-  "valid_count": 0,
-  "valid_entries": [],
+  "candidates": 18,
+  "valid_count": 2,
+  "valid_entries": [
+    {
+      "ticker": "S",
+      "signal_time_et": "2026-12-07 10:01",
+      "entry_price": 33.242,
+      "last_price": 33.355,
+      "gap_pct": 4.2,
+      "yesterday_high": 32.3,
+      "yesterday_close": 31.89,
+      "sma200": 18.8443,
+      "premarket_high": 33.1484,
+      "hod_before_signal": 33.22,
+      "catalyst": "Growing competition and sky-high valuations leave the industry’s biggest names little room for error."
+    },
+    {
+      "ticker": "CSCO",
+      "signal_time_et": "2026-12-07 10:02",
+      "entry_price": 113.0397,
+      "last_price": 113.385,
+      "gap_pct": 3.06,
+      "yesterday_high": 109.65,
+      "yesterday_close": 109.46,
+      "sma200": 103.548,
+      "premarket_high": 109.48,
+      "hod_before_signal": 112.89,
+      "catalyst": "If you own Nvidia, Friday was another hard day."
+    }
+  ],
   "evaluated": [
+    {
+      "ticker": "S",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 1.8025,
+      "yesterday_high": 32.3,
+      "yesterday_close": 31.89,
+      "sma200": 18.8443,
+      "premarket_high": 33.1484,
+      "last_price": 33.355,
+      "last_bar_et": "10:05",
+      "high_of_day": 33.355,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": true
+      },
+      "signal_time_et": "2026-12-07 10:01",
+      "entry_price": 33.242,
+      "hod_before_signal": 33.22,
+      "low_5m": 32.79,
+      "gap_pct": 4.2,
+      "catalyst": "Growing competition and sky-high valuations leave the industry’s biggest names little room for error.",
+      "market_cap": 11448248320
+    },
+    {
+      "ticker": "CSCO",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 3.9886,
+      "yesterday_high": 109.65,
+      "yesterday_close": 109.46,
+      "sma200": 103.548,
+      "premarket_high": 109.48,
+      "last_price": 113.385,
+      "last_bar_et": "10:05",
+      "high_of_day": 113.385,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": true
+      },
+      "signal_time_et": "2026-12-07 10:02",
+      "entry_price": 113.0397,
+      "hod_before_signal": 112.89,
+      "low_5m": 112.08,
+      "gap_pct": 3.06,
+      "catalyst": "If you own Nvidia, Friday was another hard day.",
+      "market_cap": 443860516864
+    },
+    {
+      "ticker": "ADBE",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 8.7093,
+      "yesterday_high": 225.8,
+      "yesterday_close": 218.6,
+      "sma200": 244.6939,
+      "premarket_high": 222.22,
+      "last_price": 224.2401,
+      "last_bar_et": "10:05",
+      "high_of_day": 227.29,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.43,
+      "catalyst": "Stock futures slipped as the major stock exchanges moved to 23-hour stock trading and investors geared up for a busy week, featuring chip earnings, a Fed decision, and more Nvidia (NVDA) intrigue.",
+      "market_cap": 87838547968
+    },
+    {
+      "ticker": "BIDU",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 2.905,
+      "yesterday_high": 64.26,
+      "yesterday_close": 62.47,
+      "sma200": 105.2206,
+      "premarket_high": 64.0,
+      "last_price": 64.28,
+      "last_bar_et": "10:05",
+      "high_of_day": 64.9,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.22,
+      "catalyst": "Quick Read Baidu CEO Robin Li says most companies investing heavily in AI have yet to see meaningful gains in sales or profits, raising questions about whether the technology’s boom can deliver lasting returns.",
+      "market_cap": 21916880896
+    },
+    {
+      "ticker": "COIN",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 7.8929,
+      "yesterday_high": 98.08,
+      "yesterday_close": 91.32,
+      "sma200": 169.8619,
+      "premarket_high": 94.1772,
+      "last_price": 95.58,
+      "last_bar_et": "10:05",
+      "high_of_day": 95.6388,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.3,
+      "catalyst": "A quantum computing demo from NVIDIA sent crypto into a tailspin, and Michael Burry and Michael Saylor now read the wreckage in opposite ways.",
+      "market_cap": 24926150656
+    },
+    {
+      "ticker": "CRCL",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 4.2502,
+      "yesterday_high": 46.25,
+      "yesterday_close": 44.7,
+      "sma200": 85.2621,
+      "premarket_high": 45.8,
+      "last_price": 47.38,
+      "last_bar_et": "10:05",
+      "high_of_day": 47.4,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.18,
+      "catalyst": "ARK piled into Coinbase, Circle and a bitcoin ETF while all three were already sliding, and the selling was nowhere near done.",
+      "market_cap": 11893801984
+    },
+    {
+      "ticker": "CRM",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 9.99,
+      "yesterday_high": 189.9,
+      "yesterday_close": 180.23,
+      "sma200": 197.8664,
+      "premarket_high": 183.29,
+      "last_price": 185.575,
+      "last_bar_et": "10:05",
+      "high_of_day": 186.41,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.3,
+      "catalyst": "Salesforce (CRM) has become technically an oversold stock now, which implies exhaustion of the heavy selling pressure on it.",
+      "market_cap": 148143554560
+    },
     {
       "ticker": "FIGR",
       "status": "FAIL",
@@ -23,9 +217,9 @@
       "yesterday_close": 26.34,
       "sma200": 31.1407,
       "premarket_high": 27.48,
-      "last_price": 27.61,
-      "last_bar_et": "09:34",
-      "high_of_day": 27.78,
+      "last_price": 27.905,
+      "last_bar_et": "10:05",
+      "high_of_day": 28.11,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -33,32 +227,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.33,
+      "gap_pct": 5.8,
       "catalyst": "Does an All-Time Low Make a Stock a Bargain?",
-      "market_cap": 6256435200
+      "market_cap": 6290265600
     },
     {
       "ticker": "INFY",
-      "status": "WAITING",
+      "status": "NO_SIGNAL",
       "signal": false,
       "atr14": 0.3736,
       "yesterday_high": 13.21,
       "yesterday_close": 12.95,
       "sma200": 12.2763,
       "premarket_high": 13.48,
-      "last_price": 13.545,
-      "last_bar_et": "09:34",
+      "last_price": 13.47,
+      "last_bar_et": "10:05",
       "high_of_day": 13.55,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 4.05,
+      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
+      "gap_pct": 4.02,
       "catalyst": "Amdocs (DOX) reported earnings 30 days ago.",
-      "market_cap": 54683910144
+      "market_cap": 54582644736
     },
     {
       "ticker": "JD",
@@ -69,9 +263,9 @@
       "yesterday_close": 25.14,
       "sma200": 28.3782,
       "premarket_high": 26.03,
-      "last_price": 26.13,
-      "last_bar_et": "09:34",
-      "high_of_day": 26.26,
+      "last_price": 26.125,
+      "last_bar_et": "10:05",
+      "high_of_day": 26.33,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -79,9 +273,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.6,
+      "gap_pct": 4.16,
       "catalyst": "Key TakeawaysCathie Wood’s ARK Invest cut its Alibaba stake 96% in the third quarter, while David Tepper’s Appaloosa and Ken Fisher’s Fisher Investments kept nearly all of theirs.",
-      "market_cap": 35072483328
+      "market_cap": 35383099392
+    },
+    {
+      "ticker": "META",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 25.3257,
+      "yesterday_high": 651.29,
+      "yesterday_close": 625.7,
+      "sma200": 627.1532,
+      "premarket_high": 644.8,
+      "last_price": 646.505,
+      "last_bar_et": "10:05",
+      "high_of_day": 659.115,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.75,
+      "catalyst": "Broadcom has beaten earnings nine quarters running, yet one of those beats still triggered a double-digit drop.",
+      "market_cap": 1655984226304
     },
     {
       "ticker": "MOD",
@@ -92,9 +309,9 @@
       "yesterday_close": 142.59,
       "sma200": 209.2042,
       "premarket_high": 225.45,
-      "last_price": 198.43,
-      "last_bar_et": "09:34",
-      "high_of_day": 207.54,
+      "last_price": 199.28,
+      "last_bar_et": "10:05",
+      "high_of_day": 209.51,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -102,78 +319,101 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 42.37,
+      "gap_pct": 39.56,
       "catalyst": "Samsung is spending big to bolster its internal data center capabilities.",
-      "market_cap": 11018145792
+      "market_cap": 10612253696
+    },
+    {
+      "ticker": "PDD",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 3.1064,
+      "yesterday_high": 85.2,
+      "yesterday_close": 83.94,
+      "sma200": 88.5431,
+      "premarket_high": 85.49,
+      "last_price": 86.56,
+      "last_bar_et": "10:05",
+      "high_of_day": 87.42,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.16,
+      "catalyst": "China's answer to Warren Buffett kept his biggest bets on American soil, and one of them quietly doubles his exposure to another.",
+      "market_cap": 123308834816
     },
     {
       "ticker": "RBLX",
-      "status": "WAITING",
+      "status": "NO_SIGNAL",
       "signal": false,
       "atr14": 3.5181,
       "yesterday_high": 59.91,
       "yesterday_close": 59.74,
       "sma200": 50.0045,
-      "premarket_high": 66.1,
-      "last_price": 66.49,
-      "last_bar_et": "09:34",
+      "premarket_high": 64.53,
+      "last_price": 63.931,
+      "last_bar_et": "10:05",
       "high_of_day": 67.25,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 11.23,
-      "catalyst": "BofA says Roblox’s AI coding tools have sharply reduced game development costs and timelines, positioning the platform for further industry leadership.",
-      "market_cap": 47183405056
-    },
-    {
-      "ticker": "S",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 1.8025,
-      "yesterday_high": 32.3,
-      "yesterday_close": 31.89,
-      "sma200": 18.8443,
-      "premarket_high": 33.1484,
-      "last_price": 32.55,
-      "last_bar_et": "09:34",
-      "high_of_day": 33.125,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 3.79,
-      "catalyst": "Growing competition and sky-high valuations leave the industry’s biggest names little room for error.",
-      "market_cap": 11371925504
+      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
+      "gap_pct": 7.53,
+      "catalyst": "Tesla downgraded, Roblox upgraded: Wall Street's top analyst calls.",
+      "market_cap": 45970272256
     },
     {
       "ticker": "SHOP",
-      "status": "WAITING",
+      "status": "NO_SIGNAL",
       "signal": false,
       "atr14": 8.2949,
       "yesterday_high": 144.22,
       "yesterday_close": 141.67,
       "sma200": 131.4866,
       "premarket_high": 150.5,
-      "last_price": 150.9525,
-      "last_bar_et": "09:34",
-      "high_of_day": 153.3474,
+      "last_price": 155.19,
+      "last_bar_et": "10:05",
+      "high_of_day": 156.24,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 7.51,
+      "reason": "Failing now: price_above_high_of_day",
+      "gap_pct": 9.83,
       "catalyst": "Key TakeawaysWalmart found that ChatGPT’s Instant Checkout converted at roughly a third of the rate of its own site, with smaller baskets.",
-      "market_cap": 194251964416
+      "market_cap": 200368979968
+    },
+    {
+      "ticker": "TAL",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.3257,
+      "yesterday_high": 9.35,
+      "yesterday_close": 9.11,
+      "sma200": 10.9107,
+      "premarket_high": 9.14,
+      "last_price": 9.49,
+      "last_bar_et": "10:05",
+      "high_of_day": 9.575,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.12,
+      "catalyst": "TAL Education Group has seen a mixed share price path in recent years, and that track record naturally raises a question about whether today's valuation is well supported by the earnings the business is generating.",
+      "market_cap": 5258567680
     },
     {
       "ticker": "TCOM",
@@ -184,9 +424,9 @@
       "yesterday_close": 39.76,
       "sma200": 45.7903,
       "premarket_high": 41.57,
-      "last_price": 42.14,
-      "last_bar_et": "09:34",
-      "high_of_day": 42.1897,
+      "last_price": 42.12,
+      "last_bar_et": "10:05",
+      "high_of_day": 42.3499,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -194,10 +434,33 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.46,
+      "gap_pct": 5.89,
       "catalyst": "The latest update on Trip.com Group includes a small trim to the Fair Value estimate, moving from US$58.52 to US$56.36 as analysts refresh their valuation work.",
-      "market_cap": 26088687616
+      "market_cap": 26579857408
+    },
+    {
+      "ticker": "TTD",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.906,
+      "yesterday_high": 16.28,
+      "yesterday_close": 14.97,
+      "sma200": 18.1851,
+      "premarket_high": 15.28,
+      "last_price": 15.46,
+      "last_bar_et": "10:05",
+      "high_of_day": 15.59,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.51,
+      "catalyst": "Trade Desk (TTD) is back in focus after reports that YouTube may let outside demand side platforms, including the company, access its ad inventory.",
+      "market_cap": 7310798336
     }
   ],
-  "scan_time_et": "09:35"
+  "scan_time_et": "10:05"
 }
