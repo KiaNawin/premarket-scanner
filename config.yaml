@@ -12,7 +12,7 @@ paths:
   cost_basis: portfolio/cost_basis.csv  # real average cost per share from Dime (ticker, avg_cost) — you edit this
   history: portfolio/history.csv      # one row per run: stocks, cash, total (for the value chart)
 
-groups: [semi, tech, cyber, power, space, health, fin, def]
+groups: [ai, software, internet, steady, health, power, space, semi, tech, cyber, fin, def]   # 7 Dec: factor groups (first 7); the rest kept for old rows
 qualities: [A, B, C, EC, ET]          # A=profitable B=fast growth C=bet EC=core ETF ET=theme ETF
 etf_qualities: [EC, ET]               # no earnings / fundamentals for these
 
@@ -73,15 +73,15 @@ sizing:                               # how much to add when a buy point is show
   min_usd: 20                         # tranche smaller than this → buy the whole remaining room (ไม้สุดท้าย)
   earnings_days: 5                    # earnings within 5 trading days → warn "ไม่ควรเติมก่อนงบ" + half the tranche
   earnings_mult: 0.5
-  group_cap_pct:                      # business group (meta.csv) stays under this % of the portfolio (stocks + cash + gold)
-    semi: 26
-    tech: 18
-    cyber: 7
-    power: 8
-    space: 6
+  group_cap_pct:                      # factor group (meta.csv) stays under this % of the portfolio (stocks + cash + gold)
+    ai: 35                            # AI infrastructure: chips, equipment, memory, networking, power gear for data centers
+    software: 22                      # enterprise software + cybersecurity (move together)
+    internet: 19                      # ads / e-commerce / consumer platforms
+    steady: 12                        # payments + defensive compounders
     health: 15
-    fin: 10
-    def: 10
+    power: 8                          # power generation
+    space: 6
+    # old business groups (before 7 Dec): semi 26 · tech 18 · cyber 7 · fin 10 · def 10 — defaults in config.py
   risk_pct: 0.25                      # method: risk only — lose at most 0.25% of the portfolio if the stop hits
   low_room_mult: 0.5                  # method: risk only — ไม้เล็ก = half size
   tier_cap_pct: {A: 8.0, B: 5.0, C: 3.0}   # target weight (target_weight) / cap (risk): held + add, % of the portfolio
