@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-07",
-  "generated_at_et": "2026-12-07 13:35:00 EST",
+  "generated_at_et": "2026-12-07 14:05:01 EST",
   "source_premarket_file": "premarket_scan_2026-12-07.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,10 +10,33 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 12,
+  "candidates": 11,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
+    {
+      "ticker": "CMCSA",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.665,
+      "yesterday_high": 25.75,
+      "yesterday_close": 24.45,
+      "sma200": 25.4565,
+      "premarket_high": 24.84,
+      "last_price": 25.235,
+      "last_bar_et": "14:04",
+      "high_of_day": 25.49,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.33,
+      "catalyst": "Comcast (NASDAQ:CMCSA) remains on track to separate NBCUniversal and Sky around the middle of 2027, while the cable business focuses on retaining broadband customers and expanding wireless and enterprise services,…",
+      "market_cap": 89680658432
+    },
     {
       "ticker": "COIN",
       "status": "FAIL",
@@ -23,42 +46,19 @@
       "yesterday_close": 91.32,
       "sma200": 169.8619,
       "premarket_high": 94.1772,
-      "last_price": 98.75,
-      "last_bar_et": "13:34",
+      "last_price": 97.81,
+      "last_bar_et": "14:04",
       "high_of_day": 99.35,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.11,
-      "catalyst": "Scott Melker discusses Trump Media's (DJT) bitcoin (BTC-USD)-backed loan — taken out to pay off a convertible note used to buy bitcoin — reportedly hit a margin call during the cryptocurrency's recent fall.",
-      "market_cap": 26145388544
-    },
-    {
-      "ticker": "CRCL",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 4.2502,
-      "yesterday_high": 46.25,
-      "yesterday_close": 44.7,
-      "sma200": 85.2621,
-      "premarket_high": 45.8,
-      "last_price": 46.325,
-      "last_bar_et": "13:34",
-      "high_of_day": 47.8,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.65,
-      "catalyst": "Scott Melker unpacks the biggest question in crypto: Is bitcoin (BTC-USD) bottoming?",
-      "market_cap": 11873276928
+      "gap_pct": 7.03,
+      "catalyst": "Cloudflare hit a record close while ARK kept unloading shares into the rally, and one price level could decide whether that selling looks brilliant or premature.",
+      "market_cap": 25884252160
     },
     {
       "ticker": "FIGR",
@@ -69,8 +69,8 @@
       "yesterday_close": 26.34,
       "sma200": 31.1407,
       "premarket_high": 27.48,
-      "last_price": 27.85,
-      "last_bar_et": "13:34",
+      "last_price": 27.64,
+      "last_bar_et": "14:04",
       "high_of_day": 28.37,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -79,32 +79,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.94,
+      "gap_pct": 4.78,
       "catalyst": "The consensus price target hints at a 69.4% upside potential for Figure Technology (FIGR).",
-      "market_cap": 6254179840
-    },
-    {
-      "ticker": "FRO",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 1.63,
-      "yesterday_high": 48.46,
-      "yesterday_close": 48.32,
-      "sma200": 41.4281,
-      "premarket_high": 49.56,
-      "last_price": 49.735,
-      "last_bar_et": "13:34",
-      "high_of_day": 49.99,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.05,
-      "catalyst": "Frontline has delivered very strong share gains in recent years, which puts a spotlight on a simple question for you as an investor.",
-      "market_cap": 11099977728
+      "market_cap": 6218093568
     },
     {
       "ticker": "JD",
@@ -115,8 +92,8 @@
       "yesterday_close": 25.14,
       "sma200": 28.3782,
       "premarket_high": 26.03,
-      "last_price": 26.115,
-      "last_bar_et": "13:34",
+      "last_price": 26.055,
+      "last_bar_et": "14:04",
       "high_of_day": 26.33,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -125,9 +102,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.74,
+      "gap_pct": 3.7,
       "catalyst": "Asian equities traded in the US as American depositary receipts opened the week lower Monday morning.",
-      "market_cap": 35221037056
+      "market_cap": 35194028032
     },
     {
       "ticker": "META",
@@ -138,8 +115,8 @@
       "yesterday_close": 625.7,
       "sma200": 627.1532,
       "premarket_high": 644.8,
-      "last_price": 654.35,
-      "last_bar_et": "13:34",
+      "last_price": 652.52,
+      "last_bar_et": "14:04",
       "high_of_day": 659.115,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -148,9 +125,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.45,
+      "gap_pct": 4.19,
       "catalyst": "Gavin Baker has spent more than two decades investing in technology, through major shifts in computing, semiconductors and the internet.",
-      "market_cap": 1670257442816
+      "market_cap": 1663767937024
     },
     {
       "ticker": "MOD",
@@ -161,8 +138,8 @@
       "yesterday_close": 142.59,
       "sma200": 209.2042,
       "premarket_high": 225.45,
-      "last_price": 194.89,
-      "last_bar_et": "13:34",
+      "last_price": 194.75,
+      "last_bar_et": "14:04",
       "high_of_day": 209.51,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -171,9 +148,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 36.07,
+      "gap_pct": 36.61,
       "catalyst": "AI chips made data center cooling hot.",
-      "market_cap": 10321798144
+      "market_cap": 10354780160
     },
     {
       "ticker": "PDD",
@@ -184,8 +161,8 @@
       "yesterday_close": 83.94,
       "sma200": 88.5431,
       "premarket_high": 85.49,
-      "last_price": 87.08,
-      "last_bar_et": "13:34",
+      "last_price": 86.96,
+      "last_bar_et": "14:04",
       "high_of_day": 87.8352,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -194,9 +171,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.71,
+      "gap_pct": 3.65,
       "catalyst": "China's answer to Warren Buffett kept his biggest bets on American soil, and one of them quietly doubles his exposure to another.",
-      "market_cap": 123899543552
+      "market_cap": 123693154304
     },
     {
       "ticker": "RBLX",
@@ -207,8 +184,8 @@
       "yesterday_close": 59.74,
       "sma200": 50.0045,
       "premarket_high": 64.53,
-      "last_price": 62.985,
-      "last_bar_et": "13:34",
+      "last_price": 63.78,
+      "last_bar_et": "14:04",
       "high_of_day": 67.25,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -217,9 +194,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 5.51,
-      "catalyst": "Roblox Corp (NYSE:RBLX) shares rose on Monday after BofA Global Research upgraded the video-game platform to 'buy' from 'neutral' and raised its price target, citing the potential for artificial intelligence (AI) to…",
-      "market_cap": 45118570496
+      "gap_pct": 6.22,
+      "catalyst": "Bank of America moves Roblox to Buy and lifts its target 67% to $80, saying GTA VI dented engagement less than feared.",
+      "market_cap": 45104254976
     },
     {
       "ticker": "SHOP",
@@ -230,8 +207,8 @@
       "yesterday_close": 141.67,
       "sma200": 131.4866,
       "premarket_high": 150.5,
-      "last_price": 149.33,
-      "last_bar_et": "13:34",
+      "last_price": 148.01,
+      "last_bar_et": "14:04",
       "high_of_day": 156.24,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -240,9 +217,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 5.33,
-      "catalyst": "Nvidia's mounting financial reporting concerns and Tesla's sharp decline sent technology stocks tumbling as investors braced for an upcoming Federal Reserve decision.",
-      "market_cap": 191537397760
+      "gap_pct": 4.57,
+      "catalyst": "Cloudflare hit a record close while ARK kept unloading shares into the rally, and one price level could decide whether that selling looks brilliant or premature.",
+      "market_cap": 190675435520
     },
     {
       "ticker": "TAL",
@@ -253,8 +230,8 @@
       "yesterday_close": 9.11,
       "sma200": 10.9107,
       "premarket_high": 9.14,
-      "last_price": 9.495,
-      "last_bar_et": "13:34",
+      "last_price": 9.475,
+      "last_bar_et": "14:03",
       "high_of_day": 9.575,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -263,9 +240,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.06,
+      "gap_pct": 4.01,
       "catalyst": "TAL Education Group has seen a mixed share price path in recent years, and that track record naturally raises a question about whether today's valuation is well supported by the earnings the business is generating.",
-      "market_cap": 5258567680
+      "market_cap": 5255794688
     },
     {
       "ticker": "TCOM",
@@ -276,8 +253,8 @@
       "yesterday_close": 39.76,
       "sma200": 45.7903,
       "premarket_high": 41.57,
-      "last_price": 42.24,
-      "last_bar_et": "13:34",
+      "last_price": 42.32,
+      "last_bar_et": "14:04",
       "high_of_day": 42.45,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -286,10 +263,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.2,
+      "gap_pct": 6.48,
       "catalyst": "The latest update on Trip.com Group includes a small trim to the Fair Value estimate, moving from US$58.52 to US$56.36 as analysts refresh their valuation work.",
-      "market_cap": 26592450560
+      "market_cap": 26605045760
     }
   ],
-  "scan_time_et": "13:35"
+  "scan_time_et": "14:05"
 }
