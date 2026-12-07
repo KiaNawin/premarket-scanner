@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-07",
-  "generated_at_et": "2026-12-07 11:05:00 EST",
+  "generated_at_et": "2026-12-07 11:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-07.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -11,9 +11,49 @@
     "Signal only after 10:00 AM ET"
   ],
   "candidates": 12,
-  "valid_count": 0,
-  "valid_entries": [],
+  "valid_count": 1,
+  "valid_entries": [
+    {
+      "ticker": "CSCO",
+      "signal_time_et": "2026-12-07 10:02",
+      "entry_price": 113.0397,
+      "last_price": 112.7267,
+      "gap_pct": 3.05,
+      "yesterday_high": 109.65,
+      "yesterday_close": 109.46,
+      "sma200": 103.548,
+      "premarket_high": 109.48,
+      "hod_before_signal": 112.89,
+      "catalyst": "Stock Market Today: The Dow slipped and the Nasdaq fell Monday after Elon Musk's Tesla and SpaceX ended merger talks."
+    }
+  ],
   "evaluated": [
+    {
+      "ticker": "CSCO",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 3.9886,
+      "yesterday_high": 109.65,
+      "yesterday_close": 109.46,
+      "sma200": 103.548,
+      "premarket_high": 109.48,
+      "last_price": 112.7267,
+      "last_bar_et": "11:34",
+      "high_of_day": 114.07,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-07 10:02",
+      "entry_price": 113.0397,
+      "hod_before_signal": 112.89,
+      "low_5m": 112.08,
+      "gap_pct": 3.05,
+      "catalyst": "Stock Market Today: The Dow slipped and the Nasdaq fell Monday after Elon Musk's Tesla and SpaceX ended merger talks.",
+      "market_cap": 444392767488
+    },
     {
       "ticker": "COIN",
       "status": "FAIL",
@@ -23,9 +63,9 @@
       "yesterday_close": 91.32,
       "sma200": 169.8619,
       "premarket_high": 94.1772,
-      "last_price": 97.27,
-      "last_bar_et": "11:04",
-      "high_of_day": 97.915,
+      "last_price": 97.56,
+      "last_bar_et": "11:34",
+      "high_of_day": 98.29,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -33,9 +73,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.82,
-      "catalyst": "After a turbulent week, crypto is bouncing back as Wall Street begins trading almost around the clock.",
-      "market_cap": 25854599168
+      "gap_pct": 6.84,
+      "catalyst": "The ether treasury company now holds 6,101,827 ETH, or 4.99% of supply, while the value of its total holdings slipped to $9.5 billion from $10.9 billion a week earlier.",
+      "market_cap": 25776044032
     },
     {
       "ticker": "CRCL",
@@ -46,19 +86,19 @@
       "yesterday_close": 44.7,
       "sma200": 85.2621,
       "premarket_high": 45.8,
-      "last_price": 46.865,
-      "last_bar_et": "11:04",
+      "last_price": 45.97,
+      "last_bar_et": "11:34",
       "high_of_day": 47.8,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.13,
-      "catalyst": "ARK piled into Coinbase, Circle and a bitcoin ETF while all three were already sliding, and the selling was nowhere near done.",
-      "market_cap": 12057970688
+      "gap_pct": 3.13,
+      "catalyst": "Key TakeawaysCoinbase rose 7% today, alongside Circle, as bitcoin climbed back above $48,000 on easing encryption fears.",
+      "market_cap": 11820684288
     },
     {
       "ticker": "FIGR",
@@ -69,8 +109,8 @@
       "yesterday_close": 26.34,
       "sma200": 31.1407,
       "premarket_high": 27.48,
-      "last_price": 28.07,
-      "last_bar_et": "11:04",
+      "last_price": 27.95,
+      "last_bar_et": "11:34",
       "high_of_day": 28.37,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -79,9 +119,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.89,
+      "gap_pct": 4.97,
       "catalyst": "The consensus price target hints at a 69.4% upside potential for Figure Technology (FIGR).",
-      "market_cap": 6337629184
+      "market_cap": 6256435200
     },
     {
       "ticker": "JD",
@@ -92,19 +132,19 @@
       "yesterday_close": 25.14,
       "sma200": 28.3782,
       "premarket_high": 26.03,
-      "last_price": 26.11,
-      "last_bar_et": "11:04",
+      "last_price": 26.015,
+      "last_bar_et": "11:34",
       "high_of_day": 26.33,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.88,
+      "gap_pct": 3.58,
       "catalyst": "Asian equities traded in the US as American depositary receipts opened the week lower Monday morning.",
-      "market_cap": 35268304896
+      "market_cap": 35173773312
     },
     {
       "ticker": "META",
@@ -115,8 +155,8 @@
       "yesterday_close": 625.7,
       "sma200": 627.1532,
       "premarket_high": 644.8,
-      "last_price": 653.9931,
-      "last_bar_et": "11:04",
+      "last_price": 653.23,
+      "last_bar_et": "11:34",
       "high_of_day": 659.115,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -125,9 +165,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.26,
-      "catalyst": "Key TakeawaysShopify stock jumped 9% today after Meta Platforms launched its Muse AI agent in the European Union.",
-      "market_cap": 1668151902208
+      "gap_pct": 4.36,
+      "catalyst": "Gamco Investors, a leading American asset management firm, released its third-quarter 2026 investor letter.",
+      "market_cap": 1669851774976
     },
     {
       "ticker": "MOD",
@@ -138,8 +178,8 @@
       "yesterday_close": 142.59,
       "sma200": 209.2042,
       "premarket_high": 225.45,
-      "last_price": 192.1,
-      "last_bar_et": "11:04",
+      "last_price": 195.42,
+      "last_bar_et": "11:34",
       "high_of_day": 209.51,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -148,9 +188,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 34.36,
+      "gap_pct": 36.41,
       "catalyst": "AI chips made data center cooling hot.",
-      "market_cap": 10187209728
+      "market_cap": 10328979456
     },
     {
       "ticker": "PDD",
@@ -161,8 +201,8 @@
       "yesterday_close": 83.94,
       "sma200": 88.5431,
       "premarket_high": 85.49,
-      "last_price": 87.46,
-      "last_bar_et": "11:04",
+      "last_price": 86.9,
+      "last_bar_et": "11:34",
       "high_of_day": 87.8352,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -171,32 +211,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.26,
+      "gap_pct": 3.65,
       "catalyst": "China's answer to Warren Buffett kept his biggest bets on American soil, and one of them quietly doubles his exposure to another.",
-      "market_cap": 124632588288
-    },
-    {
-      "ticker": "QBTS",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.9971,
-      "yesterday_high": 11.08,
-      "yesterday_close": 9.51,
-      "sma200": 17.6763,
-      "premarket_high": 10.28,
-      "last_price": 9.78,
-      "last_bar_et": "11:04",
-      "high_of_day": 10.19,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.68,
-      "catalyst": "IonQ's CEO says being a quarter late on quantum-safe security could be fatal, and the stock has sprinted ahead on a U.K. win and an encryption scare.",
-      "market_cap": 3747421184
+      "market_cap": 123764318208
     },
     {
       "ticker": "RBLX",
@@ -207,8 +224,8 @@
       "yesterday_close": 59.74,
       "sma200": 50.0045,
       "premarket_high": 64.53,
-      "last_price": 63.405,
-      "last_bar_et": "11:04",
+      "last_price": 63.425,
+      "last_bar_et": "11:34",
       "high_of_day": 67.25,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -217,9 +234,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 5.52,
-      "catalyst": "Bank of America upgrades Roblox to Buy, saying its new AI coding tools could make the company a major tech industry disruptor again.",
-      "market_cap": 45283184640
+      "gap_pct": 5.74,
+      "catalyst": "Roblox's (RBLX) AI coding tools have \"sharply compressed\" the cost and time required to create games.",
+      "market_cap": 45258133504
     },
     {
       "ticker": "SHOP",
@@ -230,8 +247,8 @@
       "yesterday_close": 141.67,
       "sma200": 131.4866,
       "premarket_high": 150.5,
-      "last_price": 155.1499,
-      "last_bar_et": "11:04",
+      "last_price": 151.67,
+      "last_bar_et": "11:34",
       "high_of_day": 156.24,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -240,9 +257,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 9.16,
+      "gap_pct": 7.56,
       "catalyst": "Key TakeawaysShopify stock jumped 9% today after Meta Platforms launched its Muse AI agent in the European Union.",
-      "market_cap": 199121436672
+      "market_cap": 196065935360
     },
     {
       "ticker": "TAL",
@@ -253,8 +270,8 @@
       "yesterday_close": 9.11,
       "sma200": 10.9107,
       "premarket_high": 9.14,
-      "last_price": 9.545,
-      "last_bar_et": "11:04",
+      "last_price": 9.455,
+      "last_bar_et": "11:34",
       "high_of_day": 9.575,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -263,9 +280,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.77,
+      "gap_pct": 3.79,
       "catalyst": "TAL Education Group has seen a mixed share price path in recent years, and that track record naturally raises a question about whether today's valuation is well supported by the earnings the business is generating.",
-      "market_cap": 5294623232
+      "market_cap": 5244700160
     },
     {
       "ticker": "TCOM",
@@ -276,8 +293,8 @@
       "yesterday_close": 39.76,
       "sma200": 45.7903,
       "premarket_high": 41.57,
-      "last_price": 42.32,
-      "last_bar_et": "11:04",
+      "last_price": 42.24,
+      "last_bar_et": "11:34",
       "high_of_day": 42.4,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -286,10 +303,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.41,
+      "gap_pct": 6.24,
       "catalyst": "The latest update on Trip.com Group includes a small trim to the Fair Value estimate, moving from US$58.52 to US$56.36 as analysts refresh their valuation work.",
-      "market_cap": 26642829312
+      "market_cap": 26592450560
     }
   ],
-  "scan_time_et": "11:05"
+  "scan_time_et": "11:35"
 }
