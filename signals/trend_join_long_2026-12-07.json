@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-07",
-  "generated_at_et": "2026-12-07 08:35:00 EST",
+  "generated_at_et": "2026-12-07 09:05:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-07.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,24 +10,10 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 7,
+  "candidates": 4,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
-    {
-      "ticker": "IONQ",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 3.0616,
-      "yesterday_high": 36.22,
-      "yesterday_close": 30.99,
-      "sma200": 40.6027,
-      "premarket_high": 33.69,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.74,
-      "catalyst": "Investing.com -- The cleanest fundamental ranking is IONQ first, QBTS second, RGTI third.",
-      "market_cap": 14344709120
-    },
     {
       "ticker": "MOD",
       "status": "WAITING",
@@ -38,23 +24,9 @@
       "sma200": 209.2042,
       "premarket_high": 225.45,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 48.26,
-      "catalyst": "Nvidia, Coherent, Marvell, and Sandisk slide as investors continue to fret about the AI slowdown in the run-up to the Fed decision on interest rates.",
+      "gap_pct": 46.57,
+      "catalyst": "This rough patch for tech stocks has seen few people willing to buy data center-exposed names—let alone a whole company.",
       "market_cap": 7585348608
-    },
-    {
-      "ticker": "QBTS",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 0.9971,
-      "yesterday_high": 11.08,
-      "yesterday_close": 9.51,
-      "sma200": 17.6763,
-      "premarket_high": 10.28,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.58,
-      "catalyst": "Investing.com -- The cleanest fundamental ranking is IONQ first, QBTS second, RGTI third.",
-      "market_cap": 3614399232
     },
     {
       "ticker": "RBLX",
@@ -66,23 +38,9 @@
       "sma200": 50.0045,
       "premarket_high": 64.53,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.96,
-      "catalyst": "Roblox (NYSE:RBLX) shares rose 6.",
+      "gap_pct": 6.63,
+      "catalyst": "BofA says Roblox’s AI coding tools have sharply reduced game development costs and timelines, positioning the platform for further industry leadership.",
       "market_cap": 42756714496
-    },
-    {
-      "ticker": "SAIL",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 1.6668,
-      "yesterday_high": 27.645,
-      "yesterday_close": 26.27,
-      "sma200": 16.7133,
-      "premarket_high": 27.8,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.39,
-      "catalyst": "AI is now helping both sides of the cyber fight.",
-      "market_cap": 14997848064
     },
     {
       "ticker": "SHOP",
@@ -94,7 +52,7 @@
       "sma200": 131.4866,
       "premarket_high": 150.5,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.59,
+      "gap_pct": 3.87,
       "catalyst": "Key TakeawaysWalmart found that ChatGPT’s Instant Checkout converted at roughly a third of the rate of its own site, with smaller baskets.",
       "market_cap": 182261563392
     },
@@ -106,12 +64,12 @@
       "yesterday_high": 40.11,
       "yesterday_close": 39.76,
       "sma200": 45.7903,
-      "premarket_high": 41.45,
+      "premarket_high": 41.5203,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.23,
+      "gap_pct": 4.38,
       "catalyst": "The latest update on Trip.com Group includes a small trim to the Fair Value estimate, moving from US$58.52 to US$56.36 as analysts refresh their valuation work.",
       "market_cap": 25037078528
     }
   ],
-  "scan_time_et": "08:35"
+  "scan_time_et": "09:05"
 }
