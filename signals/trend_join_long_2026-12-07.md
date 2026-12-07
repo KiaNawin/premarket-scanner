@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-07**
-0 valid entries out of 11 pre-market gappers (generated 2026-12-07 12:05:00 EST)
+0 valid entries out of 10 pre-market gappers (generated 2026-12-07 12:35:00 EST)
 
 _No valid entries yet._
 
@@ -10,8 +10,7 @@ Not triggered:
 - META: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - MOD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PDD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- QBTS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - RBLX: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
-- SHOP: NO_SIGNAL — Failing now: price_above_high_of_day
+- SHOP: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - TAL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - TCOM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
