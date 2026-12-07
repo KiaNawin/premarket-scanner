@@ -197,6 +197,6 @@ class TestRolesAndTakeProfit(unittest.TestCase):
         self.assertIn("Weights", kinds)
         self.assertIn("ZZZ 15.0%", txt)               # out-of-plan named for cutting
         self.assertIn("ขาย 1/4", txt)                   # AAA +43% above the 10-week line
-        self.assertIn("30 สัปดาห์ 2 สัปดาห์ติด", txt)
+        self.assertIn("นอกแผน → ขายตอนเด้ง: ZZZ 2", txt)
         again = plan_alerts(rows, cfg, 10000, rows)     # same state as last run → no repeat take-profit alerts
         self.assertNotIn("Take profit", [k for k, _ in again])

@@ -845,6 +845,7 @@ def plan_alerts(rows, cfg, total: float, prev_rows: dict) -> list[tuple[str, str
         rw = (r.get("accumulate") or {}).get("rsi_w")
         return e, rw, (e is not None and e >= ext_pct) or (rw is not None and rw >= rsi_max)
 
+    broke: dict[str, list[str]] = {"out": [], "div": [], "core": []}
     for t, r in rows.items():
         old = prev_rows.get(t) or {}
         e, rw, now = hot(r)
@@ -855,9 +856,12 @@ def plan_alerts(rows, cfg, total: float, prev_rows: dict) -> list[tuple[str, str
                                        f"แล้วรอซื้อคืนตอนย่อ"))
         b, ob = r.get("below_sma30w_weeks") or 0, old.get("below_sma30w_weeks") or 0
         if b >= nb > ob:
-            role = AC.role_of(r, any_roles)
-            act = "ขายตอนเด้ง" if any_roles and role == "out" else "ทบทวนเหตุผลที่ถือ / ลดน้ำหนัก"
-            out.append(("Take profit", f"**{t}** ปิดต่ำกว่าเส้น 30 สัปดาห์ {b} สัปดาห์ติด — แนวโน้มรายสัปดาห์เสีย · {act}"))
+            broke[AC.role_of(r, any_roles)].append(f"{t} {b}")
+    head = f"ปิดต่ำกว่าเส้น 30 สัปดาห์ ≥{nb} สัปดาห์ (ตัวเลข = จำนวนสัปดาห์)"
+    for role, act in (("out", "นอกแผน → ขายตอนเด้ง"), ("div", "กระจายความเสี่ยง → ลดครึ่งตอนเด้ง"),
+                      ("core", "ตัวหลัก → ไม่บังคับขาย ทบทวนงบ/เหตุผลที่ถือ")):
+        if broke[role]:
+            out.append(("Take profit", f"แนวโน้มรายสัปดาห์เสีย · {act}: {', '.join(broke[role])} — {head}"))
     return out
 
 
