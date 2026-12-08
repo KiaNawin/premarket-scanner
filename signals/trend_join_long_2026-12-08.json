@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-08",
-  "generated_at_et": "2026-12-08 10:05:01 EST",
+  "generated_at_et": "2026-12-08 10:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-08.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,32 +10,111 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 14,
-  "valid_count": 0,
-  "valid_entries": [],
+  "candidates": 13,
+  "valid_count": 2,
+  "valid_entries": [
+    {
+      "ticker": "NTSK",
+      "signal_time_et": "2026-12-08 10:18",
+      "entry_price": 36.93,
+      "last_price": 36.495,
+      "gap_pct": 4.55,
+      "yesterday_high": 36.87,
+      "yesterday_close": 34.96,
+      "sma200": 14.6701,
+      "premarket_high": 35.2764,
+      "hod_before_signal": 36.87,
+      "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels."
+    },
+    {
+      "ticker": "S",
+      "signal_time_et": "2026-12-08 10:20",
+      "entry_price": 34.16,
+      "last_price": 33.395,
+      "gap_pct": 4.51,
+      "yesterday_high": 33.57,
+      "yesterday_close": 32.22,
+      "sma200": 18.9405,
+      "premarket_high": 32.85,
+      "hod_before_signal": 34.1454,
+      "catalyst": "Ingram Micro (NYSE:INGM) has expanded its partnership with SentinelOne (NYSE:S), providing US channel partners, managed service providers (MSPs) and managed security service providers (MSSPs) with access to a broader…"
+    }
+  ],
   "evaluated": [
     {
-      "ticker": "AKAM",
+      "ticker": "NTSK",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 2.7922,
+      "yesterday_high": 36.87,
+      "yesterday_close": 34.96,
+      "sma200": 14.6701,
+      "premarket_high": 35.2764,
+      "last_price": 36.495,
+      "last_bar_et": "10:34",
+      "high_of_day": 36.98,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-08 10:18",
+      "entry_price": 36.93,
+      "hod_before_signal": 36.87,
+      "low_5m": 36.33,
+      "gap_pct": 4.55,
+      "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
+      "market_cap": 15369670656
+    },
+    {
+      "ticker": "S",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 1.8611,
+      "yesterday_high": 33.57,
+      "yesterday_close": 32.22,
+      "sma200": 18.9405,
+      "premarket_high": 32.85,
+      "last_price": 33.395,
+      "last_bar_et": "10:34",
+      "high_of_day": 34.19,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-08 10:20",
+      "entry_price": 34.16,
+      "hod_before_signal": 34.1454,
+      "low_5m": 33.575,
+      "gap_pct": 4.51,
+      "catalyst": "Ingram Micro (NYSE:INGM) has expanded its partnership with SentinelOne (NYSE:S), providing US channel partners, managed service providers (MSPs) and managed security service providers (MSSPs) with access to a broader…",
+      "market_cap": 11711903744
+    },
+    {
+      "ticker": "APP",
       "status": "FAIL",
       "signal": false,
-      "atr14": 5.4779,
-      "yesterday_high": 109.7,
-      "yesterday_close": 107.22,
-      "sma200": 111.5203,
-      "premarket_high": 108.6246,
-      "last_price": 110.16,
-      "last_bar_et": "10:04",
-      "high_of_day": 112.595,
+      "atr14": 26.5603,
+      "yesterday_high": 412.7,
+      "yesterday_close": 389.04,
+      "sma200": 403.5734,
+      "premarket_high": 396.42,
+      "last_price": 404.045,
+      "last_bar_et": "10:34",
+      "high_of_day": 406.0,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.53,
-      "catalyst": "Key TakeawaysMizuho kept its Outperform rating on Cloudflare and raised its price target to $415 from $375, naming it a direct beneficiary of the push to post-quantum encryption.",
-      "market_cap": 16022417408
+      "gap_pct": 3.44,
+      "catalyst": "There’s plenty of life left in the AI trade, according to Stifel analyst Cory Carpenter.",
+      "market_cap": 133232893952
     },
     {
       "ticker": "BB",
@@ -46,8 +125,8 @@
       "yesterday_close": 10.24,
       "sma200": 7.5431,
       "premarket_high": 10.386,
-      "last_price": 10.705,
-      "last_bar_et": "10:04",
+      "last_price": 10.85,
+      "last_bar_et": "10:33",
       "high_of_day": 10.89,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -56,9 +135,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 4.69,
+      "gap_pct": 5.76,
       "catalyst": "SailPoint, Inc.",
-      "market_cap": 6304726528
+      "market_cap": 6363253248
     },
     {
       "ticker": "CMCSA",
@@ -69,8 +148,8 @@
       "yesterday_close": 25.16,
       "sma200": 25.4256,
       "premarket_high": 26.22,
-      "last_price": 26.985,
-      "last_bar_et": "10:04",
+      "last_price": 26.925,
+      "last_bar_et": "10:34",
       "high_of_day": 27.18,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -79,9 +158,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.32,
+      "gap_pct": 6.62,
       "catalyst": "Comcast produced free cash flow over the past year equal to about 19% of its stock market value at Monday's close, against about 4% for the median S&P 500 company.",
-      "market_cap": 95823904768
+      "market_cap": 95273492480
     },
     {
       "ticker": "CRWD",
@@ -92,8 +171,8 @@
       "yesterday_close": 245.47,
       "sma200": 182.7392,
       "premarket_high": 250.15,
-      "last_price": 257.87,
-      "last_bar_et": "10:04",
+      "last_price": 257.915,
+      "last_bar_et": "10:34",
       "high_of_day": 262.9,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -102,9 +181,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 6.06,
-      "catalyst": "Jim Cramer's Club still calls CrowdStrike one of the two best companies in its industry, yet it just sold into a brutal slide.",
-      "market_cap": 267713019904
+      "gap_pct": 6.03,
+      "catalyst": "SailPoint matched earnings, but investors cared more about what AI agents mean for security.",
+      "market_cap": 268573458432
     },
     {
       "ticker": "CSCO",
@@ -115,8 +194,8 @@
       "yesterday_close": 110.64,
       "sma200": 103.7052,
       "premarket_high": 112.21,
-      "last_price": 114.85,
-      "last_bar_et": "10:04",
+      "last_price": 115.16,
+      "last_bar_et": "10:34",
       "high_of_day": 115.63,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -125,32 +204,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.96,
+      "gap_pct": 4.01,
       "catalyst": "For questions about this article or underlying research, email help@trefis.com.",
-      "market_cap": 453834899456
-    },
-    {
-      "ticker": "HPE",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 3.6577,
-      "yesterday_high": 44.78,
-      "yesterday_close": 43.97,
-      "sma200": 43.8189,
-      "premarket_high": 44.94,
-      "last_price": 45.46,
-      "last_bar_et": "10:04",
-      "high_of_day": 45.99,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.92,
-      "catalyst": "Super Micro Computer's modular AI racks and direct liquid cooling solutions drive rapid deployment and strong sales momentum.",
-      "market_cap": 60128038912
+      "market_cap": 453657493504
     },
     {
       "ticker": "INFY",
@@ -161,8 +217,8 @@
       "yesterday_close": 13.18,
       "sma200": 12.2689,
       "premarket_high": 13.5,
-      "last_price": 13.655,
-      "last_bar_et": "10:04",
+      "last_price": 13.61,
+      "last_bar_et": "10:34",
       "high_of_day": 13.77,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -171,55 +227,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.87,
+      "gap_pct": 3.28,
       "catalyst": "Infosys (NYSE:INFY) and TITAN Group (EU:TITC) announced a long-term collaboration on December 8, 2026, to support the digital transformation of TITAN’s global building materials operations.",
-      "market_cap": 55494041600
+      "market_cap": 55169990656
     },
     {
-      "ticker": "NOW",
+      "ticker": "MOD",
       "status": "FAIL",
       "signal": false,
-      "atr14": 4.595,
-      "yesterday_high": 86.54,
-      "yesterday_close": 83.49,
-      "sma200": 112.4866,
-      "premarket_high": 84.3,
-      "last_price": 86.605,
-      "last_bar_et": "10:04",
-      "high_of_day": 87.42,
+      "atr14": 14.1721,
+      "yesterday_high": 209.51,
+      "yesterday_close": 189.06,
+      "sma200": 209.0177,
+      "premarket_high": 198.78,
+      "last_price": 196.135,
+      "last_bar_et": "10:34",
+      "high_of_day": 196.86,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.31,
-      "catalyst": "The fair value estimate for ServiceNow has been trimmed to about US$153 from roughly US$157, reflecting a slightly more cautious stance on the stock.",
-      "market_cap": 90485604352
-    },
-    {
-      "ticker": "NTSK",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 2.7922,
-      "yesterday_high": 36.87,
-      "yesterday_close": 34.96,
-      "sma200": 14.6701,
-      "premarket_high": 35.2764,
-      "last_price": 36.04,
-      "last_bar_et": "10:04",
-      "high_of_day": 36.4599,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.35,
-      "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
-      "market_cap": 15084313600
+      "gap_pct": 3.07,
+      "catalyst": "Companies in The News Are: MOD, LCID, META, BE.",
+      "market_cap": 10358504448
     },
     {
       "ticker": "PANW",
@@ -230,8 +263,8 @@
       "yesterday_close": 455.14,
       "sma200": 293.4725,
       "premarket_high": 463.2,
-      "last_price": 466.7999,
-      "last_bar_et": "10:04",
+      "last_price": 468.89,
+      "last_bar_et": "10:34",
       "high_of_day": 478.6899,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -240,9 +273,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.1,
-      "catalyst": "Jim Cramer's Club still calls CrowdStrike one of the two best companies in its industry, yet it just sold into a brutal slide.",
-      "market_cap": 386362605568
+      "gap_pct": 3.78,
+      "catalyst": "Shares of Palo Alto Networks have more than doubled over the past year, and Monday's close left them only 2.5% below their highest close of that year.",
+      "market_cap": 388864835584
     },
     {
       "ticker": "PLTR",
@@ -253,8 +286,8 @@
       "yesterday_close": 177.56,
       "sma200": 155.8342,
       "premarket_high": 179.89,
-      "last_price": 183.985,
-      "last_bar_et": "10:04",
+      "last_price": 183.39,
+      "last_bar_et": "10:34",
       "high_of_day": 187.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -263,32 +296,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.86,
+      "gap_pct": 3.3,
       "catalyst": "Key TakeawaysPalantir chairman Peter Thiel bought 850,100 Palantir shares for about $122 million on Nov.",
-      "market_cap": 446166663168
-    },
-    {
-      "ticker": "S",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 1.8611,
-      "yesterday_high": 33.57,
-      "yesterday_close": 32.22,
-      "sma200": 18.9405,
-      "premarket_high": 32.85,
-      "last_price": 33.575,
-      "last_bar_et": "10:04",
-      "high_of_day": 34.1454,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 4.55,
-      "catalyst": "Growing competition and sky-high valuations leave the industry’s biggest names little room for error.",
-      "market_cap": 11753535488
+      "market_cap": 442721107968
     },
     {
       "ticker": "SAIL",
@@ -299,8 +309,8 @@
       "yesterday_close": 23.57,
       "sma200": 16.7602,
       "premarket_high": 26.45,
-      "last_price": 25.165,
-      "last_bar_et": "10:04",
+      "last_price": 25.8,
+      "last_bar_et": "10:34",
       "high_of_day": 26.59,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -309,9 +319,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 8.53,
-      "catalyst": "Investors weighed the upcoming Fed meeting along with jitters in the AI trade.",
-      "market_cap": 14758065152
+      "gap_pct": 10.2,
+      "catalyst": "SailPoint matched earnings, but investors cared more about what AI agents mean for security.",
+      "market_cap": 14906502144
     },
     {
       "ticker": "SNOW",
@@ -322,9 +332,9 @@
       "yesterday_close": 282.53,
       "sma200": 250.9175,
       "premarket_high": 287.56,
-      "last_price": 300.26,
-      "last_bar_et": "10:04",
-      "high_of_day": 307.33,
+      "last_price": 298.94,
+      "last_bar_et": "10:33",
+      "high_of_day": 307.36,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
@@ -332,10 +342,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 7.17,
-      "catalyst": "Key TakeawaysCanaccord Genuity reiterated its Buy rating and $450 target on Snowflake on Dec.",
-      "market_cap": 108906364928
+      "gap_pct": 5.8,
+      "catalyst": "Snowflake trades at a premium of 12.48X forward P/S despite margin pressures.",
+      "market_cap": 106674782208
     }
   ],
-  "scan_time_et": "10:05"
+  "scan_time_et": "10:35"
 }
