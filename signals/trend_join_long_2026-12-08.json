@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-08",
-  "generated_at_et": "2026-12-08 12:35:01 EST",
+  "generated_at_et": "2026-12-08 13:05:40 EST",
   "source_premarket_file": "premarket_scan_2026-12-08.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 19,
+  "candidates": 22,
   "valid_count": 6,
   "valid_entries": [
     {
       "ticker": "NTSK",
       "signal_time_et": "2026-12-08 10:18",
       "entry_price": 36.93,
-      "last_price": 36.48,
-      "gap_pct": 3.98,
+      "last_price": 36.62,
+      "gap_pct": 4.63,
       "yesterday_high": 36.87,
       "yesterday_close": 34.96,
       "sma200": 14.6701,
@@ -30,8 +30,8 @@
       "ticker": "S",
       "signal_time_et": "2026-12-08 10:20",
       "entry_price": 34.16,
-      "last_price": 33.52,
-      "gap_pct": 3.91,
+      "last_price": 33.435,
+      "gap_pct": 3.72,
       "yesterday_high": 33.57,
       "yesterday_close": 32.22,
       "sma200": 18.9405,
@@ -43,8 +43,8 @@
       "ticker": "BB",
       "signal_time_et": "2026-12-08 10:40",
       "entry_price": 10.95,
-      "last_price": 10.8101,
-      "gap_pct": 5.62,
+      "last_price": 10.905,
+      "gap_pct": 6.35,
       "yesterday_high": 10.93,
       "yesterday_close": 10.24,
       "sma200": 7.5431,
@@ -56,34 +56,34 @@
       "ticker": "CSCO",
       "signal_time_et": "2026-12-08 10:49",
       "entry_price": 115.67,
-      "last_price": 118.45,
-      "gap_pct": 6.83,
+      "last_price": 119.52,
+      "gap_pct": 7.86,
       "yesterday_high": 114.07,
       "yesterday_close": 110.64,
       "sma200": 103.7052,
       "premarket_high": 112.21,
       "hod_before_signal": 115.63,
-      "catalyst": "Tesla extended its steep sell-off Tuesday as Wall Street struggled to regain momentum ahead of the Federal Reserve's closely watched interest rate decision."
+      "catalyst": "Key TakeawaysOkta jumped 11% today after its closest identity-security rival reported more than $120 million of recurring revenue from AI products."
     },
     {
       "ticker": "PANW",
       "signal_time_et": "2026-12-08 11:54",
       "entry_price": 479.35,
-      "last_price": 479.085,
-      "gap_pct": 4.99,
+      "last_price": 479.93,
+      "gap_pct": 5.38,
       "yesterday_high": 476.0,
       "yesterday_close": 455.14,
       "sma200": 293.4725,
       "premarket_high": 463.2,
       "hod_before_signal": 478.6899,
-      "catalyst": "As AI-driven cyberattacks and quantum encryption risks accelerate, enterprise cybersecurity has shifted from a discretionary IT expense to a mission-critical priority."
+      "catalyst": "One identity security stock is just a part of a sector-wide rally, and a concentrated cybersecurity ETF caught the lift."
     },
     {
       "ticker": "HPE",
       "signal_time_et": "2026-12-08 11:55",
       "entry_price": 46.07,
-      "last_price": 46.71,
-      "gap_pct": 5.86,
+      "last_price": 46.89,
+      "gap_pct": 6.9,
       "yesterday_high": 44.78,
       "yesterday_close": 43.97,
       "sma200": 43.8189,
@@ -102,8 +102,8 @@
       "yesterday_close": 34.96,
       "sma200": 14.6701,
       "premarket_high": 35.2764,
-      "last_price": 36.48,
-      "last_bar_et": "12:34",
+      "last_price": 36.62,
+      "last_bar_et": "13:05",
       "high_of_day": 37.02,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -115,9 +115,9 @@
       "entry_price": 36.93,
       "hod_before_signal": 36.87,
       "low_5m": 36.33,
-      "gap_pct": 3.98,
+      "gap_pct": 4.63,
       "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
-      "market_cap": 15169713152
+      "market_cap": 15263442944
     },
     {
       "ticker": "S",
@@ -128,8 +128,8 @@
       "yesterday_close": 32.22,
       "sma200": 18.9405,
       "premarket_high": 32.85,
-      "last_price": 33.52,
-      "last_bar_et": "12:34",
+      "last_price": 33.435,
+      "last_bar_et": "13:05",
       "high_of_day": 34.19,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -141,9 +141,9 @@
       "entry_price": 34.16,
       "hod_before_signal": 34.1454,
       "low_5m": 33.575,
-      "gap_pct": 3.91,
+      "gap_pct": 3.72,
       "catalyst": "SentinelOne stock set its old high in November 2021, closing at $76.30.",
-      "market_cap": 11618237440
+      "market_cap": 11609564160
     },
     {
       "ticker": "BB",
@@ -154,8 +154,8 @@
       "yesterday_close": 10.24,
       "sma200": 7.5431,
       "premarket_high": 10.386,
-      "last_price": 10.8101,
-      "last_bar_et": "12:34",
+      "last_price": 10.905,
+      "last_bar_et": "13:05",
       "high_of_day": 11.065,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -167,9 +167,9 @@
       "entry_price": 10.95,
       "hod_before_signal": 10.925,
       "low_5m": 10.78,
-      "gap_pct": 5.62,
+      "gap_pct": 6.35,
       "catalyst": "SailPoint, Inc.",
-      "market_cap": 6351101952
+      "market_cap": 6410450944
     },
     {
       "ticker": "CSCO",
@@ -180,9 +180,9 @@
       "yesterday_close": 110.64,
       "sma200": 103.7052,
       "premarket_high": 112.21,
-      "last_price": 118.45,
-      "last_bar_et": "12:34",
-      "high_of_day": 119.06,
+      "last_price": 119.52,
+      "last_bar_et": "13:05",
+      "high_of_day": 119.615,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -193,9 +193,9 @@
       "entry_price": 115.67,
       "hod_before_signal": 115.63,
       "low_5m": 114.7701,
-      "gap_pct": 6.83,
-      "catalyst": "Tesla extended its steep sell-off Tuesday as Wall Street struggled to regain momentum ahead of the Federal Reserve's closely watched interest rate decision.",
-      "market_cap": 465907875840
+      "gap_pct": 7.86,
+      "catalyst": "Key TakeawaysOkta jumped 11% today after its closest identity-security rival reported more than $120 million of recurring revenue from AI products.",
+      "market_cap": 471043702784
     },
     {
       "ticker": "PANW",
@@ -206,9 +206,9 @@
       "yesterday_close": 455.14,
       "sma200": 293.4725,
       "premarket_high": 463.2,
-      "last_price": 479.085,
-      "last_bar_et": "12:34",
-      "high_of_day": 480.7501,
+      "last_price": 479.93,
+      "last_bar_et": "13:05",
+      "high_of_day": 481.24,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -219,9 +219,9 @@
       "entry_price": 479.35,
       "hod_before_signal": 478.6899,
       "low_5m": 475.81,
-      "gap_pct": 4.99,
-      "catalyst": "As AI-driven cyberattacks and quantum encryption risks accelerate, enterprise cybersecurity has shifted from a discretionary IT expense to a mission-critical priority.",
-      "market_cap": 392105492480
+      "gap_pct": 5.38,
+      "catalyst": "One identity security stock is just a part of a sector-wide rally, and a concentrated cybersecurity ETF caught the lift.",
+      "market_cap": 393887088640
     },
     {
       "ticker": "HPE",
@@ -232,22 +232,22 @@
       "yesterday_close": 43.97,
       "sma200": 43.8189,
       "premarket_high": 44.94,
-      "last_price": 46.71,
-      "last_bar_et": "12:34",
-      "high_of_day": 46.71,
+      "last_price": 46.89,
+      "last_bar_et": "13:05",
+      "high_of_day": 47.13,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
-        "price_above_high_of_day": true
+        "price_above_high_of_day": false
       },
       "signal_time_et": "2026-12-08 11:55",
       "entry_price": 46.07,
       "hod_before_signal": 46.0,
       "low_5m": 45.725,
-      "gap_pct": 5.86,
+      "gap_pct": 6.9,
       "catalyst": "Key TakeawaysSuper Micro fell 7% after Nvidia’s top lawyer testified that Nvidia blocked several of its deals.",
-      "market_cap": 61299281920
+      "market_cap": 61983596544
     },
     {
       "ticker": "AKAM",
@@ -258,9 +258,9 @@
       "yesterday_close": 107.22,
       "sma200": 111.5203,
       "premarket_high": 108.6246,
-      "last_price": 112.56,
-      "last_bar_et": "12:34",
-      "high_of_day": 112.6,
+      "last_price": 112.57,
+      "last_bar_et": "13:05",
+      "high_of_day": 113.0,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -268,9 +268,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.17,
+      "gap_pct": 5.18,
       "catalyst": "LYFT vs.",
-      "market_cap": 16118330368
+      "market_cap": 16289963008
     },
     {
       "ticker": "APP",
@@ -281,8 +281,8 @@
       "yesterday_close": 389.04,
       "sma200": 403.5734,
       "premarket_high": 396.42,
-      "last_price": 404.45,
-      "last_bar_et": "12:34",
+      "last_price": 407.0001,
+      "last_bar_et": "13:05",
       "high_of_day": 411.02,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -291,9 +291,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.73,
+      "gap_pct": 4.41,
       "catalyst": "Rising government borrowing costs through 2026 are forcing weaker businesses to scramble for funding, while companies with strong growth stories and committed insiders have a different kind of leverage.",
-      "market_cap": 133797298176
+      "market_cap": 134692364288
+    },
+    {
+      "ticker": "BILI",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.5919,
+      "yesterday_high": 12.16,
+      "yesterday_close": 11.91,
+      "sma200": 18.2764,
+      "premarket_high": 12.16,
+      "last_price": 12.295,
+      "last_bar_et": "13:05",
+      "high_of_day": 12.35,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.22,
+      "catalyst": "Asian equities traded in the US as American depositary receipts opened the week lower Monday morning.",
+      "market_cap": 4855420928
     },
     {
       "ticker": "BZ",
@@ -304,8 +327,8 @@
       "yesterday_close": 14.31,
       "sma200": 14.8195,
       "premarket_high": 14.2,
-      "last_price": 14.825,
-      "last_bar_et": "12:34",
+      "last_price": 14.815,
+      "last_bar_et": "13:05",
       "high_of_day": 14.865,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -314,7 +337,7 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.67,
+      "gap_pct": 3.56,
       "catalyst": "Companies In The News Are: AMBA, DE, LI, BZ.",
       "market_cap": 6490873344
     },
@@ -327,9 +350,9 @@
       "yesterday_close": 25.16,
       "sma200": 25.4256,
       "premarket_high": 26.22,
-      "last_price": 26.89,
-      "last_bar_et": "12:34",
-      "high_of_day": 27.18,
+      "last_price": 27.225,
+      "last_bar_et": "13:05",
+      "high_of_day": 27.28,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -337,9 +360,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.7,
-      "catalyst": "Key TakeawaysCharter jumped 13% today after AT&T’s CEO said its fourth-quarter broadband additions would be lighter, and Comcast rose too.",
-      "market_cap": 95309004800
+      "gap_pct": 8.41,
+      "catalyst": "Tesla extended its steep sell-off Tuesday as Wall Street struggled to regain momentum ahead of the Federal Reserve's closely watched interest rate decision.",
+      "market_cap": 96818184192
     },
     {
       "ticker": "CRWD",
@@ -350,8 +373,8 @@
       "yesterday_close": 245.47,
       "sma200": 182.7392,
       "premarket_high": 250.15,
-      "last_price": 262.29,
-      "last_bar_et": "12:34",
+      "last_price": 262.735,
+      "last_bar_et": "13:05",
       "high_of_day": 264.08,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -360,9 +383,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 6.55,
-      "catalyst": "Companies are budgeting for security before they deploy AI agents.",
-      "market_cap": 269843660800
+      "gap_pct": 7.05,
+      "catalyst": "The cybersecurity specialist got a lot of love from Wall Street.",
+      "market_cap": 271005663232
+    },
+    {
+      "ticker": "DELL",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 33.4129,
+      "yesterday_high": 336.52,
+      "yesterday_close": 334.14,
+      "sma200": 358.9526,
+      "premarket_high": 344.93,
+      "last_price": 343.67,
+      "last_bar_et": "13:05",
+      "high_of_day": 345.26,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.24,
+      "catalyst": "Key TakeawaysSuper Micro fell 7% after Nvidia’s top lawyer testified that Nvidia blocked several of its deals.",
+      "market_cap": 219399913472
     },
     {
       "ticker": "INFY",
@@ -373,8 +419,8 @@
       "yesterday_close": 13.18,
       "sma200": 12.2689,
       "premarket_high": 13.5,
-      "last_price": 13.675,
-      "last_bar_et": "12:34",
+      "last_price": 13.67,
+      "last_bar_et": "13:05",
       "high_of_day": 13.77,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -383,9 +429,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.68,
+      "gap_pct": 3.65,
       "catalyst": "Asian equities traded in the US as American depositary receipts were edging lower Tuesday morning, d.",
-      "market_cap": 55361994752
+      "market_cap": 55392776192
     },
     {
       "ticker": "MOD",
@@ -396,9 +442,9 @@
       "yesterday_close": 189.06,
       "sma200": 209.0177,
       "premarket_high": 198.78,
-      "last_price": 204.05,
-      "last_bar_et": "12:34",
-      "high_of_day": 204.56,
+      "last_price": 206.955,
+      "last_bar_et": "13:05",
+      "high_of_day": 207.7,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -406,9 +452,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.68,
+      "gap_pct": 9.08,
       "catalyst": "Traders pushed Modexus to a decade-best session, then sold into the close.",
-      "market_cap": 10711998464
+      "market_cap": 11025593344
     },
     {
       "ticker": "PLTR",
@@ -419,8 +465,8 @@
       "yesterday_close": 177.56,
       "sma200": 155.8342,
       "premarket_high": 179.89,
-      "last_price": 184.41,
-      "last_bar_et": "12:34",
+      "last_price": 184.835,
+      "last_bar_et": "13:05",
       "high_of_day": 187.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -429,9 +475,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.46,
-      "catalyst": "Palantir's net margin of about 50.3% stands in sharp contrast to DocuSign's 10.4%, and their valuations sit worlds apart.",
-      "market_cap": 442925875200
+      "gap_pct": 3.96,
+      "catalyst": "Palantir Gets a Major Boost From Poland as Analysts See Up to 48% Upside.",
+      "market_cap": 444937830400
     },
     {
       "ticker": "QNT",
@@ -439,9 +485,32 @@
       "signal": false,
       "reason": "Only 129 trading days of history (< 200 needed for SMA200)",
       "history_days": 129,
-      "gap_pct": 4.51,
+      "gap_pct": 5.64,
       "catalyst": "The U.K. government is awarding millions to 11 quantum computing companies under its ProQure initiative, underscoring how rapidly intensifying state backing validates the sector.",
-      "market_cap": 14126062592
+      "market_cap": 14265367552
+    },
+    {
+      "ticker": "RKLB",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 4.6836,
+      "yesterday_high": 56.815,
+      "yesterday_close": 54.49,
+      "sma200": 76.8166,
+      "premarket_high": 56.16,
+      "last_price": 57.21,
+      "last_bar_et": "13:05",
+      "high_of_day": 57.4,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.61,
+      "catalyst": "SpaceX and Rocket Lab have sold off sharply, but both are still growing fast.",
+      "market_cap": 38379601920
     },
     {
       "ticker": "SAIL",
@@ -452,8 +521,8 @@
       "yesterday_close": 23.57,
       "sma200": 16.7602,
       "premarket_high": 26.45,
-      "last_price": 26.5961,
-      "last_bar_et": "12:34",
+      "last_price": 26.465,
+      "last_bar_et": "13:05",
       "high_of_day": 26.93,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -462,9 +531,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 12.22,
+      "gap_pct": 12.54,
       "catalyst": "SailPoint matched earnings, but investors cared more about what AI agents mean for security.",
-      "market_cap": 15103466496
+      "market_cap": 15165924352
     },
     {
       "ticker": "SNOW",
@@ -475,8 +544,8 @@
       "yesterday_close": 282.53,
       "sma200": 250.9175,
       "premarket_high": 287.56,
-      "last_price": 300.205,
-      "last_bar_et": "12:34",
+      "last_price": 299.365,
+      "last_bar_et": "13:05",
       "high_of_day": 307.36,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -485,9 +554,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 6.09,
+      "gap_pct": 6.15,
       "catalyst": "Key TakeawaysMicrosoft is 19% below its Nov.",
-      "market_cap": 106731773952
+      "market_cap": 107095097344
     },
     {
       "ticker": "SPCX",
@@ -495,9 +564,9 @@
       "signal": false,
       "reason": "Only 123 trading days of history (< 200 needed for SMA200)",
       "history_days": 123,
-      "gap_pct": 3.17,
-      "catalyst": "SpaceX (NASDAQ:SPCX) may have done its shareholders a favor by walking away from merger talks with Tesla (NASDAQ:TSLA), according to Deutsche Bank.",
-      "market_cap": 1793854930944
+      "gap_pct": 4.05,
+      "catalyst": "Gautam Mukunda, Yale School of Management Executive Fellow and “Picking Presidents” author, joins Yahoo Finance Executive Editor Brian Sozzi to discuss why a potential merger between SpaceX (SPCX) and Tesla (TSLA) fell…",
+      "market_cap": 1813616656384
     },
     {
       "ticker": "TTD",
@@ -508,9 +577,9 @@
       "yesterday_close": 14.19,
       "sma200": 18.1305,
       "premarket_high": 14.32,
-      "last_price": 14.78,
-      "last_bar_et": "12:34",
-      "high_of_day": 14.795,
+      "last_price": 14.8388,
+      "last_bar_et": "13:05",
+      "high_of_day": 14.875,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -518,10 +587,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.84,
+      "gap_pct": 4.65,
       "catalyst": "Trade Desk stock has lost about 64% of its value over the past year, yet the business still produces a lot of cash for what the stock costs.",
-      "market_cap": 6968001536
+      "market_cap": 7012925952
     }
   ],
-  "scan_time_et": "12:35"
+  "scan_time_et": "13:05"
 }
