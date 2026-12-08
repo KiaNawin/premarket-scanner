@@ -40,7 +40,7 @@ class TestTargetWeight(unittest.TestCase):
         sz = AC.position_size(row(daily_entry={"signal": "weekly_support", "shown": True, "note": "ติดแนวต้าน"}),
                               22000, TW)
         self.assertAlmostEqual(sz["usd"], 160, delta=0.5)
-        self.assertTrue(sz["text"].startswith("ไม้เล็ก ไม้ 1/6"))
+        self.assertTrue(sz["text"].startswith("ไม้เล็ก 1/6 ~$"))
 
     def test_full_and_fill(self):
         self.assertEqual(AC.position_size(row(value=1750.0), 22000, TW)["limited_by"], "full")   # $10 left < $20

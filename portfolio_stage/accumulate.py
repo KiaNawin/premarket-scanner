@@ -432,8 +432,9 @@ def size_text(sz: dict) -> str:
             return "นอกแผน — ไม่เติม (ขายตอนเด้งตามแผนพอร์ต)"
         if sz["limited_by"] == "group_full":
             return f"กลุ่ม {sz.get('group')} เต็มเพดาน {sz.get('group_cap_pct', 0):g}% ของพอร์ตแล้ว — ไม่เติม"
-        head = {"star": "⭐ ", "small": "ไม้เล็ก ", "normal": ""}[sz["kind"]]
-        part = "ไม้สุดท้าย" if sz["limited_by"] == "fill" else f"ไม้ {_FRAC_TH[sz['kind']]}"
+        head = {"star": "⭐ ", "small": "", "normal": ""}[sz["kind"]]
+        word = "ไม้เล็ก" if sz["kind"] == "small" else "ไม้"          # "ไม้เล็ก 1/6", not "ไม้เล็ก ไม้ 1/6"
+        part = "ไม้สุดท้าย" if sz["limited_by"] == "fill" else f"{word} {_FRAC_TH[sz['kind']]}"
         rv = (f" · จุดทบทวน ${sz['stop']:,.2f} (−{sz['risk_pct_px']:g}%)" if sz.get("stop") is not None else "")
         if sz.get("earnings"):
             part += " ครึ่งไม้"
