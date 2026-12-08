@@ -1,0 +1,99 @@
+{
+  "strategy": "Trend-join Long",
+  "scan_date": "2026-12-08",
+  "generated_at_et": "2026-12-08 08:35:00 EST",
+  "source_premarket_file": "premarket_scan_2026-12-08.json",
+  "criteria": [
+    "Price > yesterday's daily high",
+    "Yesterday's close > daily 200 SMA",
+    "Price > today's pre-market high",
+    "Price > current high of day (new HOD)",
+    "Signal only after 10:00 AM ET"
+  ],
+  "candidates": 6,
+  "valid_count": 0,
+  "valid_entries": [],
+  "evaluated": [
+    {
+      "ticker": "CMCSA",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 0.6993,
+      "yesterday_high": 25.49,
+      "yesterday_close": 25.16,
+      "sma200": 25.4256,
+      "premarket_high": 25.917,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.01,
+      "catalyst": "Management laid out a mid-2027 split of NBCUniversal and Sky, with investors now watching restructuring progress, today, Dec.",
+      "market_cap": 89343311872
+    },
+    {
+      "ticker": "GLXY",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 1.3775,
+      "yesterday_high": 10.5,
+      "yesterday_close": 9.91,
+      "sma200": 22.6361,
+      "premarket_high": 10.5786,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 4.64,
+      "catalyst": "Key TakeawaysBloomberg Intelligence cut its 2027-2030 forecast for neocloud spending about 40%, to $754.",
+      "market_cap": 3822653184
+    },
+    {
+      "ticker": "MOD",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 14.1721,
+      "yesterday_high": 209.51,
+      "yesterday_close": 189.06,
+      "sma200": 209.0177,
+      "premarket_high": 198.78,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.44,
+      "catalyst": "↘️ Nvidia (NVDA): The AI bellwether slid 5.7% as investors fret about the health of the company's accounts.",
+      "market_cap": 10057409536
+    },
+    {
+      "ticker": "SAIL",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 1.8925,
+      "yesterday_high": 27.35,
+      "yesterday_close": 23.57,
+      "sma200": 16.7602,
+      "premarket_high": 26.45,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 5.01,
+      "catalyst": "Investors weighed the upcoming Fed meeting along with jitters in the AI trade.",
+      "market_cap": 13456387072
+    },
+    {
+      "ticker": "SKHY",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 105 trading days of history (< 200 needed for SMA200)",
+      "history_days": 105,
+      "gap_pct": 3.55,
+      "catalyst": "Micron Technology Inc.",
+      "market_cap": 879139553280
+    },
+    {
+      "ticker": "UEC",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 0.395,
+      "yesterday_high": 6.0,
+      "yesterday_close": 5.91,
+      "sma200": 11.1813,
+      "premarket_high": 6.1764,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 4.06,
+      "catalyst": "UUUU targets 1 million pounds of uranium concentrate at White Mesa Mill as it ramps up production to meet utility contracts and expand future capacity.",
+      "market_cap": 2928905216
+    }
+  ],
+  "scan_time_et": "08:35"
+}
