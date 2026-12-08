@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-08",
-  "generated_at_et": "2026-12-08 09:05:00 EST",
+  "generated_at_et": "2026-12-08 09:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-08.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -15,46 +15,73 @@
   "valid_entries": [],
   "evaluated": [
     {
-      "ticker": "CMCSA",
+      "ticker": "AKAM",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 5.4779,
+      "yesterday_high": 109.7,
+      "yesterday_close": 107.22,
+      "sma200": 111.5203,
+      "premarket_high": 108.6246,
+      "last_price": 109.8809,
+      "last_bar_et": "09:33",
+      "high_of_day": 110.65,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.01,
+      "catalyst": "Key TakeawaysMizuho kept its Outperform rating on Cloudflare and raised its price target to $415 from $375, naming it a direct beneficiary of the push to post-quantum encryption.",
+      "market_cap": 15821939712
+    },
+    {
+      "ticker": "BB",
       "status": "WAITING",
+      "signal": false,
+      "atr14": 0.6386,
+      "yesterday_high": 10.93,
+      "yesterday_close": 10.24,
+      "sma200": 7.5431,
+      "premarket_high": 10.39,
+      "last_price": 10.45,
+      "last_bar_et": "09:34",
+      "high_of_day": 10.65,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 3.21,
+      "catalyst": "SailPoint, Inc.",
+      "market_cap": 6187319808
+    },
+    {
+      "ticker": "CMCSA",
+      "status": "FAIL",
       "signal": false,
       "atr14": 0.6993,
       "yesterday_high": 25.49,
       "yesterday_close": 25.16,
       "sma200": 25.4256,
-      "premarket_high": 26.14,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.02,
+      "premarket_high": 26.22,
+      "last_price": 26.65,
+      "last_bar_et": "09:33",
+      "high_of_day": 26.65,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": true
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.75,
       "catalyst": "Comcast produced free cash flow over the past year equal to about 19% of its stock market value at Monday's close, against about 4% for the median S&P 500 company.",
-      "market_cap": 89343311872
-    },
-    {
-      "ticker": "GLXY",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 1.3775,
-      "yesterday_high": 10.5,
-      "yesterday_close": 9.91,
-      "sma200": 22.6361,
-      "premarket_high": 10.5786,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.44,
-      "catalyst": "Key TakeawaysBloomberg Intelligence cut its 2027-2030 forecast for neocloud spending about 40%, to $754.",
-      "market_cap": 3822653184
-    },
-    {
-      "ticker": "MOD",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 14.1721,
-      "yesterday_high": 209.51,
-      "yesterday_close": 189.06,
-      "sma200": 209.0177,
-      "premarket_high": 198.78,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.14,
-      "catalyst": "↘️ Nvidia (NVDA): The AI bellwether slid 5.7% as investors fret about the health of the company's accounts.",
-      "market_cap": 10057409536
+      "market_cap": 92871598080
     },
     {
       "ticker": "SAIL",
@@ -65,25 +92,43 @@
       "yesterday_close": 23.57,
       "sma200": 16.7602,
       "premarket_high": 26.45,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.84,
-      "catalyst": "Investors weighed the upcoming Fed meeting along with jitters in the AI trade.",
-      "market_cap": 13456387072
+      "last_price": 25.19,
+      "last_bar_et": "09:34",
+      "high_of_day": 26.14,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 7.0,
+      "catalyst": "SailPoint (Nasdaq: SAIL), the enterprise identity security software company, reported third-quarter revenue of $329 million, up 17% from a year earlier and slightly ahead of market expectations, while adjusted earnings…",
+      "market_cap": 14666719232
     },
     {
-      "ticker": "UEC",
+      "ticker": "U",
       "status": "WAITING",
       "signal": false,
-      "atr14": 0.395,
-      "yesterday_high": 6.0,
-      "yesterday_close": 5.91,
-      "sma200": 11.1813,
-      "premarket_high": 6.1764,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.01,
-      "catalyst": "UUUU targets 1 million pounds of uranium concentrate at White Mesa Mill as it ramps up production to meet utility contracts and expand future capacity.",
-      "market_cap": 2928905216
+      "atr14": 2.9827,
+      "yesterday_high": 50.679,
+      "yesterday_close": 50.45,
+      "sma200": 33.9462,
+      "premarket_high": 52.01,
+      "last_price": 50.9,
+      "last_bar_et": "09:34",
+      "high_of_day": 52.22,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 3.29,
+      "catalyst": "Key TakeawaysRoblox stock rose 14% in the past week after Bank of America upgraded it to Buy with an $80 target, while the Nasdaq 100 fell 2%.",
+      "market_cap": 23141228544
     }
   ],
-  "scan_time_et": "09:05"
+  "scan_time_et": "09:35"
 }
