@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-08",
-  "generated_at_et": "2026-12-08 14:05:17 EST",
+  "generated_at_et": "2026-12-08 14:35:01 EST",
   "source_premarket_file": "premarket_scan_2026-12-08.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -11,13 +11,13 @@
     "Signal only after 10:00 AM ET"
   ],
   "candidates": 21,
-  "valid_count": 5,
+  "valid_count": 6,
   "valid_entries": [
     {
       "ticker": "NTSK",
       "signal_time_et": "2026-12-08 10:18",
       "entry_price": 36.93,
-      "last_price": 36.23,
+      "last_price": 36.53,
       "gap_pct": 3.7,
       "yesterday_high": 36.87,
       "yesterday_close": 34.96,
@@ -30,7 +30,7 @@
       "ticker": "NDAQ",
       "signal_time_et": "2026-12-08 10:26",
       "entry_price": 113.69,
-      "last_price": 116.73,
+      "last_price": 116.455,
       "gap_pct": 3.62,
       "yesterday_high": 113.67,
       "yesterday_close": 112.36,
@@ -43,7 +43,7 @@
       "ticker": "BB",
       "signal_time_et": "2026-12-08 10:40",
       "entry_price": 10.95,
-      "last_price": 10.9031,
+      "last_price": 10.965,
       "gap_pct": 6.36,
       "yesterday_high": 10.93,
       "yesterday_close": 10.24,
@@ -56,7 +56,7 @@
       "ticker": "CSCO",
       "signal_time_et": "2026-12-08 10:49",
       "entry_price": 115.67,
-      "last_price": 116.66,
+      "last_price": 116.94,
       "gap_pct": 5.37,
       "yesterday_high": 114.07,
       "yesterday_close": 110.64,
@@ -69,7 +69,7 @@
       "ticker": "HPE",
       "signal_time_et": "2026-12-08 11:55",
       "entry_price": 46.07,
-      "last_price": 47.14,
+      "last_price": 47.185,
       "gap_pct": 7.28,
       "yesterday_high": 44.78,
       "yesterday_close": 43.97,
@@ -77,6 +77,19 @@
       "premarket_high": 44.94,
       "hod_before_signal": 46.0,
       "catalyst": "Key TakeawaysSuper Micro fell 7% after Nvidia’s top lawyer testified that Nvidia blocked several of its deals."
+    },
+    {
+      "ticker": "MSFT",
+      "signal_time_et": "2026-12-08 14:19",
+      "entry_price": 475.3,
+      "last_price": 475.385,
+      "gap_pct": 3.18,
+      "yesterday_high": 460.17,
+      "yesterday_close": 458.57,
+      "sma200": 447.4254,
+      "premarket_high": 463.0,
+      "hod_before_signal": 475.08,
+      "catalyst": "The 8:30 hosts, Julie Hyman, Pras Subramanian, and Jake Conley, discuss Meta (META) ending its practice of using NDAs for data center contracts."
     }
   ],
   "evaluated": [
@@ -89,8 +102,8 @@
       "yesterday_close": 34.96,
       "sma200": 14.6701,
       "premarket_high": 35.2764,
-      "last_price": 36.23,
-      "last_bar_et": "14:05",
+      "last_price": 36.53,
+      "last_bar_et": "14:34",
       "high_of_day": 37.02,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -115,8 +128,8 @@
       "yesterday_close": 112.36,
       "sma200": 92.8295,
       "premarket_high": 113.13,
-      "last_price": 116.73,
-      "last_bar_et": "14:05",
+      "last_price": 116.455,
+      "last_bar_et": "14:34",
       "high_of_day": 117.125,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -141,11 +154,11 @@
       "yesterday_close": 10.24,
       "sma200": 7.5431,
       "premarket_high": 10.386,
-      "last_price": 10.9031,
-      "last_bar_et": "14:05",
+      "last_price": 10.965,
+      "last_bar_et": "14:34",
       "high_of_day": 11.065,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
@@ -167,8 +180,8 @@
       "yesterday_close": 110.64,
       "sma200": 103.7052,
       "premarket_high": 112.21,
-      "last_price": 116.66,
-      "last_bar_et": "14:05",
+      "last_price": 116.94,
+      "last_bar_et": "14:34",
       "high_of_day": 119.615,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -193,9 +206,9 @@
       "yesterday_close": 43.97,
       "sma200": 43.8189,
       "premarket_high": 44.94,
-      "last_price": 47.14,
-      "last_bar_et": "14:05",
-      "high_of_day": 47.29,
+      "last_price": 47.185,
+      "last_bar_et": "14:34",
+      "high_of_day": 47.51,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -211,6 +224,32 @@
       "market_cap": 62036238336
     },
     {
+      "ticker": "MSFT",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 16.2871,
+      "yesterday_high": 460.17,
+      "yesterday_close": 458.57,
+      "sma200": 447.4254,
+      "premarket_high": 463.0,
+      "last_price": 475.385,
+      "last_bar_et": "14:34",
+      "high_of_day": 476.1,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-08 14:19",
+      "entry_price": 475.3,
+      "hod_before_signal": 475.08,
+      "low_5m": 473.385,
+      "gap_pct": 3.18,
+      "catalyst": "The 8:30 hosts, Julie Hyman, Pras Subramanian, and Jake Conley, discuss Meta (META) ending its practice of using NDAs for data center contracts.",
+      "market_cap": 3513332531200
+    },
+    {
       "ticker": "AKAM",
       "status": "FAIL",
       "signal": false,
@@ -219,8 +258,8 @@
       "yesterday_close": 107.22,
       "sma200": 111.5203,
       "premarket_high": 108.6246,
-      "last_price": 110.535,
-      "last_bar_et": "14:05",
+      "last_price": 110.87,
+      "last_bar_et": "14:34",
       "high_of_day": 113.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -242,9 +281,9 @@
       "yesterday_close": 389.04,
       "sma200": 403.5734,
       "premarket_high": 396.42,
-      "last_price": 416.64,
-      "last_bar_et": "14:05",
-      "high_of_day": 416.84,
+      "last_price": 421.17,
+      "last_bar_et": "14:34",
+      "high_of_day": 421.175,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -265,8 +304,8 @@
       "yesterday_close": 11.91,
       "sma200": 18.2764,
       "premarket_high": 12.16,
-      "last_price": 12.315,
-      "last_bar_et": "14:04",
+      "last_price": 12.285,
+      "last_bar_et": "14:34",
       "high_of_day": 12.35,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -288,8 +327,8 @@
       "yesterday_close": 14.31,
       "sma200": 14.8195,
       "premarket_high": 14.2,
-      "last_price": 14.79,
-      "last_bar_et": "14:04",
+      "last_price": 14.765,
+      "last_bar_et": "14:34",
       "high_of_day": 14.865,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -311,8 +350,8 @@
       "yesterday_close": 25.16,
       "sma200": 25.4256,
       "premarket_high": 26.22,
-      "last_price": 27.185,
-      "last_bar_et": "14:05",
+      "last_price": 27.1238,
+      "last_bar_et": "14:34",
       "high_of_day": 27.28,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -334,8 +373,8 @@
       "yesterday_close": 245.47,
       "sma200": 182.7392,
       "premarket_high": 250.15,
-      "last_price": 254.68,
-      "last_bar_et": "14:04",
+      "last_price": 255.065,
+      "last_bar_et": "14:34",
       "high_of_day": 264.08,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -357,8 +396,8 @@
       "yesterday_close": 13.18,
       "sma200": 12.2689,
       "premarket_high": 13.5,
-      "last_price": 13.63,
-      "last_bar_et": "14:05",
+      "last_price": 13.645,
+      "last_bar_et": "14:34",
       "high_of_day": 13.77,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -380,8 +419,8 @@
       "yesterday_close": 189.06,
       "sma200": 209.0177,
       "premarket_high": 198.78,
-      "last_price": 206.25,
-      "last_bar_et": "14:05",
+      "last_price": 204.2449,
+      "last_bar_et": "14:34",
       "high_of_day": 207.7,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -395,29 +434,6 @@
       "market_cap": 10973460480
     },
     {
-      "ticker": "MSFT",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 16.2871,
-      "yesterday_high": 460.17,
-      "yesterday_close": 458.57,
-      "sma200": 447.4254,
-      "premarket_high": 463.0,
-      "last_price": 473.645,
-      "last_bar_et": "14:05",
-      "high_of_day": 475.08,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.18,
-      "catalyst": "The 8:30 hosts, Julie Hyman, Pras Subramanian, and Jake Conley, discuss Meta (META) ending its practice of using NDAs for data center contracts.",
-      "market_cap": 3513332531200
-    },
-    {
       "ticker": "PLTR",
       "status": "NO_SIGNAL",
       "signal": false,
@@ -426,8 +442,8 @@
       "yesterday_close": 177.56,
       "sma200": 155.8342,
       "premarket_high": 179.89,
-      "last_price": 183.63,
-      "last_bar_et": "14:05",
+      "last_price": 183.945,
+      "last_bar_et": "14:34",
       "high_of_day": 187.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -459,11 +475,11 @@
       "yesterday_close": 54.49,
       "sma200": 76.8166,
       "premarket_high": 56.16,
-      "last_price": 57.06,
-      "last_bar_et": "14:05",
+      "last_price": 56.61,
+      "last_bar_et": "14:34",
       "high_of_day": 57.45,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
@@ -482,8 +498,8 @@
       "yesterday_close": 23.57,
       "sma200": 16.7602,
       "premarket_high": 26.45,
-      "last_price": 26.1725,
-      "last_bar_et": "14:05",
+      "last_price": 26.12,
+      "last_bar_et": "14:34",
       "high_of_day": 26.93,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -515,8 +531,8 @@
       "yesterday_close": 282.53,
       "sma200": 250.9175,
       "premarket_high": 287.56,
-      "last_price": 298.055,
-      "last_bar_et": "14:05",
+      "last_price": 297.995,
+      "last_bar_et": "14:34",
       "high_of_day": 307.36,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -540,5 +556,5 @@
       "market_cap": 1815245094912
     }
   ],
-  "scan_time_et": "14:05"
+  "scan_time_et": "14:35"
 }
