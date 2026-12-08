@@ -62,6 +62,16 @@ levels:
     min_room_r: 1.0                   # ⭐ only when the next weekly resistance is ≥ 1 x the risk away
                                       # (price - weekly stop); 0 = always ⭐ at a weekly zone
 
+rdcf:                                 # Reverse DCF: the growth the current price already pays for (portfolio_stage/rdcf.py)
+  enabled: true
+  discount_rate_pct: {A: 9.0, B: 10.0, C: 11.0}   # required return by tier — riskier tier, higher rate
+  default_rate_pct: 10.0              # other company tiers (ETFs are skipped)
+  terminal_growth_pct: 3.0            # growth after the forecast years, forever (≈ nominal economy)
+  years: 10                           # fast-growth years before the terminal rate
+  fallback_fcf_margin_pct: 15.0       # FCF − SBC ≤ 0 → revenue TTM × this margin, solve for revenue growth instead
+  require_sbc: true                   # no SBC line in the statements → no result (don't pretend SBC is zero)
+  verdict_gap_pts: 5.0                # implied vs revenue growth achieved: ≤ −5 pts cheap · ±5 fair · ≥ +5 rich
+
 sizing:                               # how much to add when a buy point is shown (daily_entry.size) — long-term portfolio
   enabled: true
   method: target_weight               # target_weight: build each stock toward its tier's target weight in tranches

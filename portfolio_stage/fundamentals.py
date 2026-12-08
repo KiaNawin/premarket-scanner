@@ -98,6 +98,7 @@ def fundamentals(ticker: str, cfg: dict, ticker_obj=None) -> dict:
 
     info = safe(lambda: t.info or {}, "info") or {}
     out["name"] = info.get("shortName") or info.get("longName")
+    out["currency"], out["financial_currency"] = info.get("currency"), info.get("financialCurrency")
     fi = safe(lambda: t.fast_info, "fast_info")
     mcap = info.get("marketCap") or (safe(lambda: fi["market_cap"], "mcap") if fi is not None else None)
     out["mcap"] = float(mcap) if mcap else None

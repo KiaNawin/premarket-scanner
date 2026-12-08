@@ -232,6 +232,7 @@ def cmd_run(args, cfg) -> int:
 
     rows, rel_ret, sector_by_ticker = {}, {}, {}
     from . import details as DT
+    from . import rdcf as RD
     from . import sectors as SC
     for t, p in held.items():
         yt = D.to_yahoo(t)
@@ -364,6 +365,7 @@ def cmd_run(args, cfg) -> int:
         elif tier in etf_q:
             for k in fkeys + ("quality",) + vkeys:
                 nr[k] = f"ETF (tier {tier}) — no company fundamentals"
+            nr["rdcf"] = f"ETF (tier {tier}) — no company cash flows"
         else:
             e = F.earnings(yt, cfg, as_of)
             r.update(earnings_date=e["earnings_date"], earnings_soon=e["earnings_soon"])
@@ -401,6 +403,11 @@ def cmd_run(args, cfg) -> int:
                      insider=det["insider"])
             if det.get("errors"):
                 nr["details"] = "; ".join(f"{k}: {v}" for k, v in det["errors"].items())[:300]
+            pc, fc = (fu or {}).get("currency") or "USD", (fu or {}).get("financial_currency") or "USD"
+            r["rdcf"], why = RD.reverse_dcf(det["financials"], px, r.get("mcap"), tier, cfg, r.get("rev_growth_q_yoy"),
+                                            fx=RD.fx_rate(pc, fc), fin_ccy=fc)
+            if why:
+                nr["rdcf"] = why
             sector_by_ticker[t] = SC.sector_of(det["profile"], tier, cfg)
         # ---- this week's earnings & big news
         r["events"] = {"earnings": [], "news": [], "move_1w": None, "errors": []}
@@ -428,7 +435,7 @@ def cmd_run(args, cfg) -> int:
         nr = r["null_reasons"]
         for k in R.KEYS:                          # any remaining null gets a reason
             if k in ("levels", "quality", "earnings_soon", "gaps_open", "first_retest", "valuation", "profile", "margins",
-                     "insider", "financials", "accumulate", "add_gate", "daily_entry", "macd_w") or "all" in nr:
+                     "insider", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf") or "all" in nr:
                 continue
             if r.get(k) is None and k not in nr:
                 n = r.get("history_days") or 0
