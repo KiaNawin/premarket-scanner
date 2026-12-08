@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-08",
-  "generated_at_et": "2026-12-08 13:35:43 EST",
+  "generated_at_et": "2026-12-08 14:05:17 EST",
   "source_premarket_file": "premarket_scan_2026-12-08.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -11,14 +11,14 @@
     "Signal only after 10:00 AM ET"
   ],
   "candidates": 21,
-  "valid_count": 7,
+  "valid_count": 5,
   "valid_entries": [
     {
       "ticker": "NTSK",
       "signal_time_et": "2026-12-08 10:18",
       "entry_price": 36.93,
-      "last_price": 36.6,
-      "gap_pct": 4.78,
+      "last_price": 36.23,
+      "gap_pct": 3.7,
       "yesterday_high": 36.87,
       "yesterday_close": 34.96,
       "sma200": 14.6701,
@@ -27,24 +27,11 @@
       "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels."
     },
     {
-      "ticker": "S",
-      "signal_time_et": "2026-12-08 10:20",
-      "entry_price": 34.16,
-      "last_price": 33.555,
-      "gap_pct": 4.16,
-      "yesterday_high": 33.57,
-      "yesterday_close": 32.22,
-      "sma200": 18.9405,
-      "premarket_high": 32.85,
-      "hod_before_signal": 34.1454,
-      "catalyst": "SentinelOne stock set its old high in November 2021, closing at $76.30."
-    },
-    {
       "ticker": "NDAQ",
       "signal_time_et": "2026-12-08 10:26",
       "entry_price": 113.69,
-      "last_price": 116.88,
-      "gap_pct": 3.86,
+      "last_price": 116.73,
+      "gap_pct": 3.62,
       "yesterday_high": 113.67,
       "yesterday_close": 112.36,
       "sma200": 92.8295,
@@ -56,8 +43,8 @@
       "ticker": "BB",
       "signal_time_et": "2026-12-08 10:40",
       "entry_price": 10.95,
-      "last_price": 10.915,
-      "gap_pct": 6.84,
+      "last_price": 10.9031,
+      "gap_pct": 6.36,
       "yesterday_high": 10.93,
       "yesterday_close": 10.24,
       "sma200": 7.5431,
@@ -69,8 +56,8 @@
       "ticker": "CSCO",
       "signal_time_et": "2026-12-08 10:49",
       "entry_price": 115.67,
-      "last_price": 117.66,
-      "gap_pct": 6.95,
+      "last_price": 116.66,
+      "gap_pct": 5.37,
       "yesterday_high": 114.07,
       "yesterday_close": 110.64,
       "sma200": 103.7052,
@@ -79,24 +66,11 @@
       "catalyst": "Dow Jones networking giant Cisco Systems, along with CrowdStrike stock, Lionsgate and Toast, are among the stocks to watch."
     },
     {
-      "ticker": "PANW",
-      "signal_time_et": "2026-12-08 11:54",
-      "entry_price": 479.35,
-      "last_price": 474.64,
-      "gap_pct": 4.78,
-      "yesterday_high": 476.0,
-      "yesterday_close": 455.14,
-      "sma200": 293.4725,
-      "premarket_high": 463.2,
-      "hod_before_signal": 478.6899,
-      "catalyst": "One identity security stock is just a part of a sector-wide rally, and a concentrated cybersecurity ETF caught the lift."
-    },
-    {
       "ticker": "HPE",
       "signal_time_et": "2026-12-08 11:55",
       "entry_price": 46.07,
-      "last_price": 46.78,
-      "gap_pct": 6.44,
+      "last_price": 47.14,
+      "gap_pct": 7.28,
       "yesterday_high": 44.78,
       "yesterday_close": 43.97,
       "sma200": 43.8189,
@@ -115,8 +89,8 @@
       "yesterday_close": 34.96,
       "sma200": 14.6701,
       "premarket_high": 35.2764,
-      "last_price": 36.6,
-      "last_bar_et": "13:35",
+      "last_price": 36.23,
+      "last_bar_et": "14:05",
       "high_of_day": 37.02,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -128,35 +102,9 @@
       "entry_price": 36.93,
       "hod_before_signal": 36.87,
       "low_5m": 36.33,
-      "gap_pct": 4.78,
+      "gap_pct": 3.7,
       "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
-      "market_cap": 15238449152
-    },
-    {
-      "ticker": "S",
-      "status": "VALID_ENTRY",
-      "signal": true,
-      "atr14": 1.8611,
-      "yesterday_high": 33.57,
-      "yesterday_close": 32.22,
-      "sma200": 18.9405,
-      "premarket_high": 32.85,
-      "last_price": 33.555,
-      "last_bar_et": "13:35",
-      "high_of_day": 34.19,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "signal_time_et": "2026-12-08 10:20",
-      "entry_price": 34.16,
-      "hod_before_signal": 34.1454,
-      "low_5m": 33.575,
-      "gap_pct": 4.16,
-      "catalyst": "SentinelOne stock set its old high in November 2021, closing at $76.30.",
-      "market_cap": 11633848320
+      "market_cap": 15117640704
     },
     {
       "ticker": "NDAQ",
@@ -167,9 +115,9 @@
       "yesterday_close": 112.36,
       "sma200": 92.8295,
       "premarket_high": 113.13,
-      "last_price": 116.88,
-      "last_bar_et": "13:35",
-      "high_of_day": 117.02,
+      "last_price": 116.73,
+      "last_bar_et": "14:05",
+      "high_of_day": 117.125,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -180,9 +128,9 @@
       "entry_price": 113.69,
       "hod_before_signal": 113.62,
       "low_5m": 113.4815,
-      "gap_pct": 3.86,
+      "gap_pct": 3.62,
       "catalyst": "Nasdaq and other exchanges launched 23-hour, five-day trading on Dec.",
-      "market_cap": 64803000320
+      "market_cap": 64628187136
     },
     {
       "ticker": "BB",
@@ -193,8 +141,8 @@
       "yesterday_close": 10.24,
       "sma200": 7.5431,
       "premarket_high": 10.386,
-      "last_price": 10.915,
-      "last_bar_et": "13:35",
+      "last_price": 10.9031,
+      "last_bar_et": "14:05",
       "high_of_day": 11.065,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -206,9 +154,9 @@
       "entry_price": 10.95,
       "hod_before_signal": 10.925,
       "low_5m": 10.78,
-      "gap_pct": 6.84,
+      "gap_pct": 6.36,
       "catalyst": "SailPoint, Inc.",
-      "market_cap": 6415616512
+      "market_cap": 6392781312
     },
     {
       "ticker": "CSCO",
@@ -219,8 +167,8 @@
       "yesterday_close": 110.64,
       "sma200": 103.7052,
       "premarket_high": 112.21,
-      "last_price": 117.66,
-      "last_bar_et": "13:35",
+      "last_price": 116.66,
+      "last_bar_et": "14:05",
       "high_of_day": 119.615,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -232,35 +180,9 @@
       "entry_price": 115.67,
       "hod_before_signal": 115.63,
       "low_5m": 114.7701,
-      "gap_pct": 6.95,
+      "gap_pct": 5.37,
       "catalyst": "Dow Jones networking giant Cisco Systems, along with CrowdStrike stock, Lionsgate and Toast, are among the stocks to watch.",
-      "market_cap": 465997365248
-    },
-    {
-      "ticker": "PANW",
-      "status": "VALID_ENTRY",
-      "signal": true,
-      "atr14": 28.0371,
-      "yesterday_high": 476.0,
-      "yesterday_close": 455.14,
-      "sma200": 293.4725,
-      "premarket_high": 463.2,
-      "last_price": 474.64,
-      "last_bar_et": "13:34",
-      "high_of_day": 481.24,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "signal_time_et": "2026-12-08 11:54",
-      "entry_price": 479.35,
-      "hod_before_signal": 478.6899,
-      "low_5m": 475.81,
-      "gap_pct": 4.78,
-      "catalyst": "One identity security stock is just a part of a sector-wide rally, and a concentrated cybersecurity ETF caught the lift.",
-      "market_cap": 391411761152
+      "market_cap": 460793315328
     },
     {
       "ticker": "HPE",
@@ -271,9 +193,9 @@
       "yesterday_close": 43.97,
       "sma200": 43.8189,
       "premarket_high": 44.94,
-      "last_price": 46.78,
-      "last_bar_et": "13:35",
-      "high_of_day": 47.13,
+      "last_price": 47.14,
+      "last_bar_et": "14:05",
+      "high_of_day": 47.29,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -284,9 +206,9 @@
       "entry_price": 46.07,
       "hod_before_signal": 46.0,
       "low_5m": 45.725,
-      "gap_pct": 6.44,
+      "gap_pct": 7.28,
       "catalyst": "Key TakeawaysSuper Micro fell 7% after Nvidia’s top lawyer testified that Nvidia blocked several of its deals.",
-      "market_cap": 61549322240
+      "market_cap": 62036238336
     },
     {
       "ticker": "AKAM",
@@ -297,8 +219,8 @@
       "yesterday_close": 107.22,
       "sma200": 111.5203,
       "premarket_high": 108.6246,
-      "last_price": 111.12,
-      "last_bar_et": "13:35",
+      "last_price": 110.535,
+      "last_bar_et": "14:05",
       "high_of_day": 113.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -307,9 +229,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.09,
+      "gap_pct": 3.25,
       "catalyst": "LYFT vs.",
-      "market_cap": 16088764416
+      "market_cap": 15969053696
+    },
+    {
+      "ticker": "APP",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 26.5603,
+      "yesterday_high": 412.7,
+      "yesterday_close": 389.04,
+      "sma200": 403.5734,
+      "premarket_high": 396.42,
+      "last_price": 416.64,
+      "last_bar_et": "14:05",
+      "high_of_day": 416.84,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 5.9,
+      "catalyst": "AppLovin turned about $7.6 billion of revenue into about $5.0 billion of GAAP net income, while Pinterest carries very little debt.",
+      "market_cap": 136501379072
     },
     {
       "ticker": "BILI",
@@ -320,8 +265,8 @@
       "yesterday_close": 11.91,
       "sma200": 18.2764,
       "premarket_high": 12.16,
-      "last_price": 12.295,
-      "last_bar_et": "13:35",
+      "last_price": 12.315,
+      "last_bar_et": "14:04",
       "high_of_day": 12.35,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -330,9 +275,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.26,
+      "gap_pct": 3.23,
       "catalyst": "Asian equities traded in the US as American depositary receipts opened the week lower Monday morning.",
-      "market_cap": 4857277440
+      "market_cap": 4855816192
     },
     {
       "ticker": "BZ",
@@ -343,8 +288,8 @@
       "yesterday_close": 14.31,
       "sma200": 14.8195,
       "premarket_high": 14.2,
-      "last_price": 14.775,
-      "last_bar_et": "13:35",
+      "last_price": 14.79,
+      "last_bar_et": "14:04",
       "high_of_day": 14.865,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -353,9 +298,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.21,
+      "gap_pct": 3.35,
       "catalyst": "Companies In The News Are: AMBA, DE, LI, BZ.",
-      "market_cap": 6464620544
+      "market_cap": 6471096320
     },
     {
       "ticker": "CMCSA",
@@ -366,8 +311,8 @@
       "yesterday_close": 25.16,
       "sma200": 25.4256,
       "premarket_high": 26.22,
-      "last_price": 27.1087,
-      "last_bar_et": "13:35",
+      "last_price": 27.185,
+      "last_bar_et": "14:05",
       "high_of_day": 27.28,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -376,9 +321,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.35,
+      "gap_pct": 7.89,
       "catalyst": "One telecom giant sends bigger checks today, while its rival keeps increasing them.",
-      "market_cap": 96764567552
+      "market_cap": 96392069120
     },
     {
       "ticker": "CRWD",
@@ -389,8 +334,8 @@
       "yesterday_close": 245.47,
       "sma200": 182.7392,
       "premarket_high": 250.15,
-      "last_price": 258.745,
-      "last_bar_et": "13:35",
+      "last_price": 254.68,
+      "last_bar_et": "14:04",
       "high_of_day": 264.08,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -399,9 +344,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 6.13,
+      "gap_pct": 3.82,
       "catalyst": "Dow Jones networking giant Cisco Systems, along with CrowdStrike stock, Lionsgate and Toast, are among the stocks to watch.",
-      "market_cap": 268020137984
+      "market_cap": 262667632640
     },
     {
       "ticker": "INFY",
@@ -412,8 +357,8 @@
       "yesterday_close": 13.18,
       "sma200": 12.2689,
       "premarket_high": 13.5,
-      "last_price": 13.655,
-      "last_bar_et": "13:35",
+      "last_price": 13.63,
+      "last_bar_et": "14:05",
       "high_of_day": 13.77,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -422,9 +367,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.66,
+      "gap_pct": 3.41,
       "catalyst": "Asian equities traded in the US as American depositary receipts were edging lower Tuesday morning, d.",
-      "market_cap": 55352270848
+      "market_cap": 55190245376
     },
     {
       "ticker": "MOD",
@@ -435,8 +380,8 @@
       "yesterday_close": 189.06,
       "sma200": 209.0177,
       "premarket_high": 198.78,
-      "last_price": 205.02,
-      "last_bar_et": "13:35",
+      "last_price": 206.25,
+      "last_bar_et": "14:05",
       "high_of_day": 207.7,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -445,9 +390,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.18,
+      "gap_pct": 9.11,
       "catalyst": "Traders pushed Modexus to a decade-best session, then sold into the close.",
-      "market_cap": 10856958976
+      "market_cap": 10973460480
     },
     {
       "ticker": "MSFT",
@@ -458,8 +403,8 @@
       "yesterday_close": 458.57,
       "sma200": 447.4254,
       "premarket_high": 463.0,
-      "last_price": 473.15,
-      "last_bar_et": "13:35",
+      "last_price": 473.645,
+      "last_bar_et": "14:05",
       "high_of_day": 475.08,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -468,9 +413,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.27,
+      "gap_pct": 3.18,
       "catalyst": "The 8:30 hosts, Julie Hyman, Pras Subramanian, and Jake Conley, discuss Meta (META) ending its practice of using NDAs for data center contracts.",
-      "market_cap": 3515040399360
+      "market_cap": 3513332531200
     },
     {
       "ticker": "PLTR",
@@ -481,8 +426,8 @@
       "yesterday_close": 177.56,
       "sma200": 155.8342,
       "premarket_high": 179.89,
-      "last_price": 183.66,
-      "last_bar_et": "13:35",
+      "last_price": 183.63,
+      "last_bar_et": "14:05",
       "high_of_day": 187.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -491,9 +436,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.61,
+      "gap_pct": 3.17,
       "catalyst": "A third straight decline left Palantir below its 50-day average while ARK sold across two ETFs for the third time in roughly ten days.",
-      "market_cap": 442749517824
+      "market_cap": 441480216576
     },
     {
       "ticker": "QNT",
@@ -501,9 +446,9 @@
       "signal": false,
       "reason": "Only 129 trading days of history (< 200 needed for SMA200)",
       "history_days": 129,
-      "gap_pct": 4.79,
+      "gap_pct": 3.98,
       "catalyst": "The U.K. government is awarding millions to 11 quantum computing companies under its ProQure initiative, underscoring how rapidly intensifying state backing validates the sector.",
-      "market_cap": 14168925184
+      "market_cap": 14009528320
     },
     {
       "ticker": "RKLB",
@@ -514,19 +459,19 @@
       "yesterday_close": 54.49,
       "sma200": 76.8166,
       "premarket_high": 56.16,
-      "last_price": 56.715,
-      "last_bar_et": "13:35",
+      "last_price": 57.06,
+      "last_bar_et": "14:05",
       "high_of_day": 57.45,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.73,
+      "gap_pct": 4.44,
       "catalyst": "Analysts on both Team Rule Breakers and Team Hidden Gems have backed Rocket Lab through a wild ride.",
-      "market_cap": 38386331648
+      "market_cap": 38184439808
     },
     {
       "ticker": "SAIL",
@@ -537,8 +482,8 @@
       "yesterday_close": 23.57,
       "sma200": 16.7602,
       "premarket_high": 26.45,
-      "last_price": 26.36,
-      "last_bar_et": "13:35",
+      "last_price": 26.1725,
+      "last_bar_et": "14:05",
       "high_of_day": 26.93,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -547,9 +492,19 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 12.42,
+      "gap_pct": 10.96,
       "catalyst": "SailPoint matched earnings, but investors cared more about what AI agents mean for security.",
-      "market_cap": 15134867456
+      "market_cap": 14917919744
+    },
+    {
+      "ticker": "SKHY",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 105 trading days of history (< 200 needed for SMA200)",
+      "history_days": 105,
+      "gap_pct": 3.08,
+      "catalyst": "Micron Technology Inc.",
+      "market_cap": 907487543296
     },
     {
       "ticker": "SNOW",
@@ -560,8 +515,8 @@
       "yesterday_close": 282.53,
       "sma200": 250.9175,
       "premarket_high": 287.56,
-      "last_price": 296.67,
-      "last_bar_et": "13:35",
+      "last_price": 298.055,
+      "last_bar_et": "14:05",
       "high_of_day": 307.36,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -570,9 +525,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 5.37,
+      "gap_pct": 5.36,
       "catalyst": "Key TakeawaysMicrosoft is 19% below its Nov.",
-      "market_cap": 106065666048
+      "market_cap": 105880453120
     },
     {
       "ticker": "SPCX",
@@ -580,10 +535,10 @@
       "signal": false,
       "reason": "Only 123 trading days of history (< 200 needed for SMA200)",
       "history_days": 123,
-      "gap_pct": 4.02,
+      "gap_pct": 4.46,
       "catalyst": "Gautam Mukunda, Yale School of Management Executive Fellow and “Picking Presidents” author, joins Yahoo Finance Executive Editor Brian Sozzi to discuss why a potential merger between SpaceX (SPCX) and Tesla (TSLA) fell…",
-      "market_cap": 1812053491712
+      "market_cap": 1815245094912
     }
   ],
-  "scan_time_et": "13:35"
+  "scan_time_et": "14:05"
 }
