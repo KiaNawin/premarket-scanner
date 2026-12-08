@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-08",
-  "generated_at_et": "2026-12-08 10:35:00 EST",
+  "generated_at_et": "2026-12-08 11:05:01 EST",
   "source_premarket_file": "premarket_scan_2026-12-08.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 13,
-  "valid_count": 2,
+  "candidates": 15,
+  "valid_count": 4,
   "valid_entries": [
     {
       "ticker": "NTSK",
       "signal_time_et": "2026-12-08 10:18",
       "entry_price": 36.93,
-      "last_price": 36.495,
-      "gap_pct": 4.55,
+      "last_price": 36.6399,
+      "gap_pct": 4.73,
       "yesterday_high": 36.87,
       "yesterday_close": 34.96,
       "sma200": 14.6701,
@@ -30,14 +30,40 @@
       "ticker": "S",
       "signal_time_et": "2026-12-08 10:20",
       "entry_price": 34.16,
-      "last_price": 33.395,
-      "gap_pct": 4.51,
+      "last_price": 33.655,
+      "gap_pct": 4.72,
       "yesterday_high": 33.57,
       "yesterday_close": 32.22,
       "sma200": 18.9405,
       "premarket_high": 32.85,
       "hod_before_signal": 34.1454,
       "catalyst": "Ingram Micro (NYSE:INGM) has expanded its partnership with SentinelOne (NYSE:S), providing US channel partners, managed service providers (MSPs) and managed security service providers (MSSPs) with access to a broader…"
+    },
+    {
+      "ticker": "BB",
+      "signal_time_et": "2026-12-08 10:40",
+      "entry_price": 10.95,
+      "last_price": 10.8611,
+      "gap_pct": 6.49,
+      "yesterday_high": 10.93,
+      "yesterday_close": 10.24,
+      "sma200": 7.5431,
+      "premarket_high": 10.386,
+      "hod_before_signal": 10.925,
+      "catalyst": "SailPoint, Inc."
+    },
+    {
+      "ticker": "CSCO",
+      "signal_time_et": "2026-12-08 10:49",
+      "entry_price": 115.67,
+      "last_price": 117.01,
+      "gap_pct": 5.51,
+      "yesterday_high": 114.07,
+      "yesterday_close": 110.64,
+      "sma200": 103.7052,
+      "premarket_high": 112.21,
+      "hod_before_signal": 115.63,
+      "catalyst": "For questions about this article or underlying research, email help@trefis.com."
     }
   ],
   "evaluated": [
@@ -50,9 +76,9 @@
       "yesterday_close": 34.96,
       "sma200": 14.6701,
       "premarket_high": 35.2764,
-      "last_price": 36.495,
-      "last_bar_et": "10:34",
-      "high_of_day": 36.98,
+      "last_price": 36.6399,
+      "last_bar_et": "11:04",
+      "high_of_day": 37.02,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
@@ -63,9 +89,9 @@
       "entry_price": 36.93,
       "hod_before_signal": 36.87,
       "low_5m": 36.33,
-      "gap_pct": 4.55,
+      "gap_pct": 4.73,
       "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
-      "market_cap": 15369670656
+      "market_cap": 15275939840
     },
     {
       "ticker": "S",
@@ -76,11 +102,11 @@
       "yesterday_close": 32.22,
       "sma200": 18.9405,
       "premarket_high": 32.85,
-      "last_price": 33.395,
-      "last_bar_et": "10:34",
+      "last_price": 33.655,
+      "last_bar_et": "11:04",
       "high_of_day": 34.19,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
@@ -89,9 +115,84 @@
       "entry_price": 34.16,
       "hod_before_signal": 34.1454,
       "low_5m": 33.575,
-      "gap_pct": 4.51,
+      "gap_pct": 4.72,
       "catalyst": "Ingram Micro (NYSE:INGM) has expanded its partnership with SentinelOne (NYSE:S), providing US channel partners, managed service providers (MSPs) and managed security service providers (MSSPs) with access to a broader…",
-      "market_cap": 11711903744
+      "market_cap": 11678948352
+    },
+    {
+      "ticker": "BB",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.6386,
+      "yesterday_high": 10.93,
+      "yesterday_close": 10.24,
+      "sma200": 7.5431,
+      "premarket_high": 10.386,
+      "last_price": 10.8611,
+      "last_bar_et": "11:03",
+      "high_of_day": 11.065,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-08 10:40",
+      "entry_price": 10.95,
+      "hod_before_signal": 10.925,
+      "low_5m": 10.78,
+      "gap_pct": 6.49,
+      "catalyst": "SailPoint, Inc.",
+      "market_cap": 6407457280
+    },
+    {
+      "ticker": "CSCO",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 4.2129,
+      "yesterday_high": 114.07,
+      "yesterday_close": 110.64,
+      "sma200": 103.7052,
+      "premarket_high": 112.21,
+      "last_price": 117.01,
+      "last_bar_et": "11:04",
+      "high_of_day": 117.04,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-08 10:49",
+      "entry_price": 115.67,
+      "hod_before_signal": 115.63,
+      "low_5m": 114.7701,
+      "gap_pct": 5.51,
+      "catalyst": "For questions about this article or underlying research, email help@trefis.com.",
+      "market_cap": 460083691520
+    },
+    {
+      "ticker": "AKAM",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 5.4779,
+      "yesterday_high": 109.7,
+      "yesterday_close": 107.22,
+      "sma200": 111.5203,
+      "premarket_high": 108.6246,
+      "last_price": 110.64,
+      "last_bar_et": "11:04",
+      "high_of_day": 112.595,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.76,
+      "catalyst": "Key TakeawaysMizuho kept its Outperform rating on Cloudflare and raised its price target to $415 from $375, naming it a direct beneficiary of the push to post-quantum encryption.",
+      "market_cap": 16039005184
     },
     {
       "ticker": "APP",
@@ -102,9 +203,9 @@
       "yesterday_close": 389.04,
       "sma200": 403.5734,
       "premarket_high": 396.42,
-      "last_price": 404.045,
-      "last_bar_et": "10:34",
-      "high_of_day": 406.0,
+      "last_price": 405.86,
+      "last_bar_et": "11:03",
+      "high_of_day": 406.47,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -112,32 +213,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.44,
+      "gap_pct": 4.11,
       "catalyst": "There’s plenty of life left in the AI trade, according to Stifel analyst Cory Carpenter.",
-      "market_cap": 133232893952
+      "market_cap": 134397493248
     },
     {
-      "ticker": "BB",
-      "status": "NO_SIGNAL",
+      "ticker": "BZ",
+      "status": "FAIL",
       "signal": false,
-      "atr14": 0.6386,
-      "yesterday_high": 10.93,
-      "yesterday_close": 10.24,
-      "sma200": 7.5431,
-      "premarket_high": 10.386,
-      "last_price": 10.85,
-      "last_bar_et": "10:33",
-      "high_of_day": 10.89,
+      "atr14": 0.695,
+      "yesterday_high": 14.67,
+      "yesterday_close": 14.31,
+      "sma200": 14.8195,
+      "premarket_high": 14.2,
+      "last_price": 14.775,
+      "last_bar_et": "11:04",
+      "high_of_day": 14.805,
       "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 5.76,
-      "catalyst": "SailPoint, Inc.",
-      "market_cap": 6363253248
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.35,
+      "catalyst": "Companies In The News Are: AMBA, DE, LI, BZ.",
+      "market_cap": 6473371648
     },
     {
       "ticker": "CMCSA",
@@ -148,8 +249,8 @@
       "yesterday_close": 25.16,
       "sma200": 25.4256,
       "premarket_high": 26.22,
-      "last_price": 26.925,
-      "last_bar_et": "10:34",
+      "last_price": 26.855,
+      "last_bar_et": "11:04",
       "high_of_day": 27.18,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -158,9 +259,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.62,
-      "catalyst": "Comcast produced free cash flow over the past year equal to about 19% of its stock market value at Monday's close, against about 4% for the median S&P 500 company.",
-      "market_cap": 95273492480
+      "gap_pct": 6.92,
+      "catalyst": "Investors in telecom stocks should keep an eye out for more industry consolidation, says AT&T Chief Executive John Stankey.",
+      "market_cap": 95504310272
     },
     {
       "ticker": "CRWD",
@@ -171,8 +272,8 @@
       "yesterday_close": 245.47,
       "sma200": 182.7392,
       "premarket_high": 250.15,
-      "last_price": 257.915,
-      "last_bar_et": "10:34",
+      "last_price": 261.19,
+      "last_bar_et": "11:04",
       "high_of_day": 262.9,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -181,32 +282,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 6.03,
+      "gap_pct": 6.86,
       "catalyst": "SailPoint matched earnings, but investors cared more about what AI agents mean for security.",
-      "market_cap": 268573458432
-    },
-    {
-      "ticker": "CSCO",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 4.2129,
-      "yesterday_high": 114.07,
-      "yesterday_close": 110.64,
-      "sma200": 103.7052,
-      "premarket_high": 112.21,
-      "last_price": 115.16,
-      "last_bar_et": "10:34",
-      "high_of_day": 115.63,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 4.01,
-      "catalyst": "For questions about this article or underlying research, email help@trefis.com.",
-      "market_cap": 453657493504
+      "market_cap": 270021459968
     },
     {
       "ticker": "INFY",
@@ -217,8 +295,8 @@
       "yesterday_close": 13.18,
       "sma200": 12.2689,
       "premarket_high": 13.5,
-      "last_price": 13.61,
-      "last_bar_et": "10:34",
+      "last_price": 13.635,
+      "last_bar_et": "11:04",
       "high_of_day": 13.77,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -227,32 +305,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.28,
-      "catalyst": "Infosys (NYSE:INFY) and TITAN Group (EU:TITC) announced a long-term collaboration on December 8, 2026, to support the digital transformation of TITAN’s global building materials operations.",
-      "market_cap": 55169990656
-    },
-    {
-      "ticker": "MOD",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 14.1721,
-      "yesterday_high": 209.51,
-      "yesterday_close": 189.06,
-      "sma200": 209.0177,
-      "premarket_high": 198.78,
-      "last_price": 196.135,
-      "last_bar_et": "10:34",
-      "high_of_day": 196.86,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.07,
-      "catalyst": "Companies in The News Are: MOD, LCID, META, BE.",
-      "market_cap": 10358504448
+      "gap_pct": 3.41,
+      "catalyst": "Asian equities traded in the US as American depositary receipts were edging lower Tuesday morning, d.",
+      "market_cap": 55230750720
     },
     {
       "ticker": "PANW",
@@ -263,8 +318,8 @@
       "yesterday_close": 455.14,
       "sma200": 293.4725,
       "premarket_high": 463.2,
-      "last_price": 468.89,
-      "last_bar_et": "10:34",
+      "last_price": 474.915,
+      "last_bar_et": "11:04",
       "high_of_day": 478.6899,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -273,9 +328,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.78,
+      "gap_pct": 4.47,
       "catalyst": "Shares of Palo Alto Networks have more than doubled over the past year, and Monday's close left them only 2.5% below their highest close of that year.",
-      "market_cap": 388864835584
+      "market_cap": 390935576576
     },
     {
       "ticker": "PLTR",
@@ -286,8 +341,8 @@
       "yesterday_close": 177.56,
       "sma200": 155.8342,
       "premarket_high": 179.89,
-      "last_price": 183.39,
-      "last_bar_et": "10:34",
+      "last_price": 183.02,
+      "last_bar_et": "11:03",
       "high_of_day": 187.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -296,9 +351,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.3,
+      "gap_pct": 3.17,
       "catalyst": "Key TakeawaysPalantir chairman Peter Thiel bought 850,100 Palantir shares for about $122 million on Nov.",
-      "market_cap": 442721107968
+      "market_cap": 442154876928
     },
     {
       "ticker": "SAIL",
@@ -309,9 +364,9 @@
       "yesterday_close": 23.57,
       "sma200": 16.7602,
       "premarket_high": 26.45,
-      "last_price": 25.8,
-      "last_bar_et": "10:34",
-      "high_of_day": 26.59,
+      "last_price": 26.28,
+      "last_bar_et": "11:03",
+      "high_of_day": 26.93,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
@@ -319,9 +374,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 10.2,
+      "gap_pct": 10.97,
       "catalyst": "SailPoint matched earnings, but investors cared more about what AI agents mean for security.",
-      "market_cap": 14906502144
+      "market_cap": 14969302016
     },
     {
       "ticker": "SNOW",
@@ -332,8 +387,8 @@
       "yesterday_close": 282.53,
       "sma200": 250.9175,
       "premarket_high": 287.56,
-      "last_price": 298.94,
-      "last_bar_et": "10:33",
+      "last_price": 294.98,
+      "last_bar_et": "11:04",
       "high_of_day": 307.36,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -342,10 +397,33 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 5.8,
+      "gap_pct": 4.86,
       "catalyst": "Snowflake trades at a premium of 12.48X forward P/S despite margin pressures.",
-      "market_cap": 106674782208
+      "market_cap": 105672073216
+    },
+    {
+      "ticker": "TTD",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.9439,
+      "yesterday_high": 15.59,
+      "yesterday_close": 14.19,
+      "sma200": 18.1305,
+      "premarket_high": 14.32,
+      "last_price": 14.745,
+      "last_bar_et": "11:04",
+      "high_of_day": 14.79,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.05,
+      "catalyst": "Trade Desk stock has lost about 64% of its value over the past year, yet the business still produces a lot of cash for what the stock costs.",
+      "market_cap": 6975095296
     }
   ],
-  "scan_time_et": "10:35"
+  "scan_time_et": "11:05"
 }
