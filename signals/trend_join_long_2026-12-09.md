@@ -1,17 +1,14 @@
 **Trend-join Long — 2026-12-09**
-4 valid entries out of 33 pre-market gappers (generated 2026-12-09 13:35:45 EST)
+4 valid entries out of 34 pre-market gappers (generated 2026-12-09 14:07:28 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| CMG | 10:10 | $40.05 | +5.62% | Quick Read Chipotle CEO Scott Boatwright says the average chicken burrito in the U.S. still costs less than $10—and customers can get an extra scoop of rice for free simply by asking. |
-| MBX | 10:12 | $76.27 | +56.52% | MBX Biosciences Inc (NASDAQ:MBX) shares jumped nearly 59% on Wednesday after early-stage trial results for its experimental obesity drug MBX 4291 showed substantial weight loss alongside an encouraging tolerability… |
-| IOVA | 10:15 | $7.14 | +3.44% | JNJ's 2027 outlook points to accelerating growth, with drug sales projected to top $100 billion by 2032. |
-| AMC | 10:19 | $3.44 | +3.80% | Quarterly dividends clash with monthly bills, and retirees often sell shares in weak markets to bridge the gap. |
+| CMG | 10:10 | $40.05 | +5.83% | Quick Read Chipotle CEO Scott Boatwright says the average chicken burrito in the U.S. still costs less than $10—and customers can get an extra scoop of rice for free simply by asking. |
+| MBX | 10:12 | $76.27 | +58.75% | Healthcare stocks declined Wednesday afternoon, with the NYSE Healthcare Index down 0.6% and the Sta. |
+| IOVA | 10:15 | $7.14 | +3.97% | JNJ's 2027 outlook points to accelerating growth, with drug sales projected to top $100 billion by 2032. |
+| AMC | 10:19 | $3.44 | +3.04% | Quarterly dividends clash with monthly bills, and retirees often sell shares in weak markets to bridge the gap. |
 
 Not triggered:
-- AAL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- AMD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AVAV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BMNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BULL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -36,5 +33,9 @@ Not triggered:
 - NAVN: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - NBIS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - NU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- OKLO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- PURR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- QNT: SHORT_HISTORY — Only 130 trading days of history (< 200 needed for SMA200)
+- QXO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- RIG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- RIOT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
