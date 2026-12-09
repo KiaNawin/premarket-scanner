@@ -1,42 +1,41 @@
 **Trend-join Long — 2026-12-09**
-0 valid entries out of 36 pre-market gappers (generated 2026-12-09 09:35:02 EST)
+0 valid entries out of 35 pre-market gappers (generated 2026-12-09 10:05:48 EST)
 
 _No valid entries yet._
 
 Not triggered:
-- ACHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ARXS: SHORT_HISTORY — Only 164 trading days of history (< 200 needed for SMA200)
 - AVAV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BMNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BULL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CHWY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CIFR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- CMG: WAITING — Before 10:00 ET signal window
+- CMG: NO_SIGNAL — Failing now: price_above_high_of_day
 - COIN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRCL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DNTH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- GFI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GLXY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - HMY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - HOOD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- INFQ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- IOVA: NO_SIGNAL — Failing now: price_above_high_of_day
 - IREN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - LUMN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MBX: WAITING — Before 10:00 ET signal window
+- MARA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- MBX: NO_SIGNAL — Failing now: price_above_high_of_day
+- MCHP: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - MOD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - MP: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- MRNA: NO_SIGNAL — Failing now: price_above_high_of_day
 - MSTR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- NAVN: WAITING — Before 10:00 ET signal window
+- MU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- NAVN: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - NBIS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - NU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - OKLO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ONDS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PURR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- QBTS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- RIG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- RIOT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- RKLB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- SMCI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- SMDS: SHORT_HISTORY — Only 2 trading days of history (< 200 needed for SMA200)
-- SNPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- USAR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- WULF: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
