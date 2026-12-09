@@ -1,17 +1,16 @@
 **Trend-join Long — 2026-12-09**
-5 valid entries out of 33 pre-market gappers (generated 2026-12-09 12:05:22 EST)
+3 valid entries out of 32 pre-market gappers (generated 2026-12-09 12:35:48 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| CMG | 10:10 | $40.05 | +5.81% | Quick Read Chipotle CEO Scott Boatwright says the average chicken burrito in the U.S. still costs less than $10—and customers can get an extra scoop of rice for free simply by asking. |
-| SLS | 10:11 | $17.94 | +6.56% | Sellas aims to file for FDA approval in the first half of 2027 and could launch in the U.S. by late 2027 if approved. |
-| MBX | 10:12 | $76.27 | +58.71% | Patients achieved an average weight loss of 10.6% after 12 weeks, compared with 0.3% in the placebo group. |
-| IOVA | 10:15 | $7.14 | +3.97% | JNJ's 2027 outlook points to accelerating growth, with drug sales projected to top $100 billion by 2032. |
-| AMC | 10:19 | $3.44 | +3.50% | Quarterly dividends clash with monthly bills, and retirees often sell shares in weak markets to bridge the gap. |
+| CMG | 10:10 | $40.05 | +5.90% | Quick Read Chipotle CEO Scott Boatwright says the average chicken burrito in the U.S. still costs less than $10—and customers can get an extra scoop of rice for free simply by asking. |
+| SLS | 10:11 | $17.94 | +4.25% | Sellas aims to file for FDA approval in the first half of 2027 and could launch in the U.S. by late 2027 if approved. |
+| MBX | 10:12 | $76.27 | +58.77% | Key TakeawaysMBX Biosciences jumped 59% after its once-monthly obesity shot drove up to 10. |
 
 Not triggered:
 - AMD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AVAV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- AXTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BMNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BULL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CBRS: SHORT_HISTORY — Only 144 trading days of history (< 200 needed for SMA200)
@@ -23,7 +22,6 @@ Not triggered:
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DNTH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GLXY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- HOOD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - IREN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - LUMN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - MARA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -33,8 +31,9 @@ Not triggered:
 - NAVN: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - NBIS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - NU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ONDS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PURR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - QXO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - RIG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- SMCI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- SMDS: SHORT_HISTORY — Only 2 trading days of history (< 200 needed for SMA200)
