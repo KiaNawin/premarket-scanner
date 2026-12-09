@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-09",
-  "generated_at_et": "2026-12-09 12:35:48 EST",
+  "generated_at_et": "2026-12-09 13:05:47 EST",
   "source_premarket_file": "premarket_scan_2026-12-09.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -17,8 +17,8 @@
       "ticker": "CMG",
       "signal_time_et": "2026-12-09 10:10",
       "entry_price": 40.055,
-      "last_price": 40.375,
-      "gap_pct": 5.9,
+      "last_price": 40.335,
+      "gap_pct": 5.69,
       "yesterday_high": 38.46,
       "yesterday_close": 38.15,
       "sma200": 33.7388,
@@ -30,8 +30,8 @@
       "ticker": "SLS",
       "signal_time_et": "2026-12-09 10:11",
       "entry_price": 17.94,
-      "last_price": 17.4,
-      "gap_pct": 4.25,
+      "last_price": 17.245,
+      "gap_pct": 3.5,
       "yesterday_high": 17.29,
       "yesterday_close": 16.7,
       "sma200": 9.6935,
@@ -43,14 +43,14 @@
       "ticker": "MBX",
       "signal_time_et": "2026-12-09 10:12",
       "entry_price": 76.265,
-      "last_price": 77.89,
-      "gap_pct": 58.77,
+      "last_price": 74.88,
+      "gap_pct": 55.69,
       "yesterday_high": 58.5,
       "yesterday_close": 48.99,
       "sma200": 47.8391,
       "premarket_high": 73.0,
       "hod_before_signal": 76.22,
-      "catalyst": "Key TakeawaysMBX Biosciences jumped 59% after its once-monthly obesity shot drove up to 10."
+      "catalyst": "MBX Biosciences Inc (NASDAQ:MBX) shares jumped nearly 59% on Wednesday after early-stage trial results for its experimental obesity drug MBX 4291 showed substantial weight loss alongside an encouraging tolerability…"
     }
   ],
   "evaluated": [
@@ -63,8 +63,8 @@
       "yesterday_close": 38.15,
       "sma200": 33.7388,
       "premarket_high": 39.14,
-      "last_price": 40.375,
-      "last_bar_et": "12:35",
+      "last_price": 40.335,
+      "last_bar_et": "13:05",
       "high_of_day": 40.535,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -76,9 +76,9 @@
       "entry_price": 40.055,
       "hod_before_signal": 40.05,
       "low_5m": 39.75,
-      "gap_pct": 5.9,
+      "gap_pct": 5.69,
       "catalyst": "Quick Read Chipotle CEO Scott Boatwright says the average chicken burrito in the U.S. still costs less than $10—and customers can get an extra scoop of rice for free simply by asking.",
-      "market_cap": 51111313408
+      "market_cap": 50997465088
     },
     {
       "ticker": "SLS",
@@ -89,11 +89,11 @@
       "yesterday_close": 16.7,
       "sma200": 9.6935,
       "premarket_high": 16.75,
-      "last_price": 17.4,
-      "last_bar_et": "12:35",
+      "last_price": 17.245,
+      "last_bar_et": "13:05",
       "high_of_day": 18.32,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
@@ -102,9 +102,9 @@
       "entry_price": 17.94,
       "hod_before_signal": 17.9,
       "low_5m": 17.64,
-      "gap_pct": 4.25,
+      "gap_pct": 3.5,
       "catalyst": "Sellas aims to file for FDA approval in the first half of 2027 and could launch in the U.S. by late 2027 if approved.",
-      "market_cap": 3783461888
+      "market_cap": 3754149888
     },
     {
       "ticker": "MBX",
@@ -115,8 +115,8 @@
       "yesterday_close": 48.99,
       "sma200": 47.8391,
       "premarket_high": 73.0,
-      "last_price": 77.89,
-      "last_bar_et": "12:35",
+      "last_price": 74.88,
+      "last_bar_et": "13:05",
       "high_of_day": 80.06,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -128,9 +128,9 @@
       "entry_price": 76.265,
       "hod_before_signal": 76.22,
       "low_5m": 73.22,
-      "gap_pct": 58.77,
-      "catalyst": "Key TakeawaysMBX Biosciences jumped 59% after its once-monthly obesity shot drove up to 10.",
-      "market_cap": 3864995328
+      "gap_pct": 55.69,
+      "catalyst": "MBX Biosciences Inc (NASDAQ:MBX) shares jumped nearly 59% on Wednesday after early-stage trial results for its experimental obesity drug MBX 4291 showed substantial weight loss alongside an encouraging tolerability…",
+      "market_cap": 3795725056
     },
     {
       "ticker": "AMD",
@@ -141,19 +141,19 @@
       "yesterday_close": 418.96,
       "sma200": 442.624,
       "premarket_high": 419.7,
-      "last_price": 432.79,
-      "last_bar_et": "12:35",
+      "last_price": 434.0081,
+      "last_bar_et": "13:05",
       "high_of_day": 438.2,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.48,
-      "catalyst": "Wall Street could be overlooking an important competitive shift.",
-      "market_cap": 717264060416
+      "gap_pct": 3.41,
+      "catalyst": "The chipmaking giant sees trouble beyond its own business.",
+      "market_cap": 717022953472
     },
     {
       "ticker": "AVAV",
@@ -164,8 +164,8 @@
       "yesterday_close": 104.64,
       "sma200": 162.1192,
       "premarket_high": 124.75,
-      "last_price": 134.685,
-      "last_bar_et": "12:35",
+      "last_price": 134.21,
+      "last_bar_et": "13:05",
       "high_of_day": 138.1,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -174,32 +174,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 29.75,
-      "catalyst": "A record backlog sent AeroVironment sharply higher in a single session, yet the stock still sits deep in the red for the year.",
-      "market_cap": 6896872448
-    },
-    {
-      "ticker": "AXTI",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 4.8793,
-      "yesterday_high": 34.8,
-      "yesterday_close": 33.36,
-      "sma200": 67.0681,
-      "premarket_high": 33.73,
-      "last_price": 34.28,
-      "last_bar_et": "12:35",
-      "high_of_day": 34.95,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.1,
-      "catalyst": "Gross margins are expanding as AXT shifts its product mix toward higher-value wafers.",
-      "market_cap": 2260191744
+      "gap_pct": 27.97,
+      "catalyst": "Nvidia rises ahead of the company’s deadline to file its 10-Q.",
+      "market_cap": 6798077440
     },
     {
       "ticker": "BMNR",
@@ -210,19 +187,19 @@
       "yesterday_close": 11.65,
       "sma200": 19.9029,
       "premarket_high": 12.18,
-      "last_price": 12.055,
-      "last_bar_et": "12:35",
+      "last_price": 12.215,
+      "last_bar_et": "13:05",
       "high_of_day": 12.71,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.86,
+      "gap_pct": 4.48,
       "catalyst": "Bitmine shares were struggling to hold above the $11 on Tuesday, hitting their lowest level since the company began buying Ethereum in mid-2025.",
-      "market_cap": 7580057600
+      "market_cap": 7620776448
     },
     {
       "ticker": "BULL",
@@ -233,9 +210,9 @@
       "yesterday_close": 3.68,
       "sma200": 6.5395,
       "premarket_high": 3.75,
-      "last_price": 3.915,
-      "last_bar_et": "12:35",
-      "high_of_day": 3.95,
+      "last_price": 4.0401,
+      "last_bar_et": "13:05",
+      "high_of_day": 4.07,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -243,9 +220,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.39,
+      "gap_pct": 9.1,
       "catalyst": "Near round the clock trading on US exchanges now keeps prices moving almost constantly, which can punish slower reactions and reward investors who already know where to look.",
-      "market_cap": 2114187776
+      "market_cap": 2173499392
     },
     {
       "ticker": "CBRS",
@@ -253,9 +230,9 @@
       "signal": false,
       "reason": "Only 144 trading days of history (< 200 needed for SMA200)",
       "history_days": 144,
-      "gap_pct": 6.33,
+      "gap_pct": 6.15,
       "catalyst": "Canaccord initiated coverage on eight AI infrastructure stocks, with ‘Buy’ ratings on seven and a ‘Hold’ on Cerebras Systems.",
-      "market_cap": 24849938432
+      "market_cap": 24808212480
     },
     {
       "ticker": "CHWY",
@@ -266,9 +243,9 @@
       "yesterday_close": 20.57,
       "sma200": 22.3266,
       "premarket_high": 24.75,
-      "last_price": 26.9,
-      "last_bar_et": "12:35",
-      "high_of_day": 27.05,
+      "last_price": 27.0,
+      "last_bar_et": "13:05",
+      "high_of_day": 27.25,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -276,9 +253,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 30.14,
-      "catalyst": "On this episode of Stock Movers: - Chewy (CHWY) shares are rising after the online pet food company's third-quarter results topped expectations across major metrics and management boosted the annual net sales guidance.…",
-      "market_cap": 10735678464
+      "gap_pct": 31.43,
+      "catalyst": "Amazon towers over this 23-stock fund, yet it wasn't the name steering Wednesday's move.",
+      "market_cap": 10868113408
     },
     {
       "ticker": "CIFR",
@@ -289,8 +266,8 @@
       "yesterday_close": 6.58,
       "sma200": 16.4596,
       "premarket_high": 6.66,
-      "last_price": 6.945,
-      "last_bar_et": "12:35",
+      "last_price": 7.0,
+      "last_bar_et": "13:05",
       "high_of_day": 7.14,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -299,9 +276,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.85,
+      "gap_pct": 6.0,
       "catalyst": "Cipher Digital (NasdaqGS:CIFR) faces a changing sector backdrop after CoreWeave secured a large new financing package in 2026.",
-      "market_cap": 3176301312
+      "market_cap": 3183146752
     },
     {
       "ticker": "COHR",
@@ -312,8 +289,8 @@
       "yesterday_close": 230.5,
       "sma200": 296.8201,
       "premarket_high": 229.924,
-      "last_price": 236.95,
-      "last_bar_et": "12:35",
+      "last_price": 238.16,
+      "last_bar_et": "13:05",
       "high_of_day": 244.07,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -322,9 +299,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.23,
+      "gap_pct": 3.38,
       "catalyst": "Marvell's CEO went on Mad Money to sell a blockbuster acquisition after a brutal post-earnings slide.",
-      "market_cap": 46810181632
+      "market_cap": 46895861760
     },
     {
       "ticker": "COIN",
@@ -335,8 +312,8 @@
       "yesterday_close": 98.67,
       "sma200": 169.19,
       "premarket_high": 103.88,
-      "last_price": 106.725,
-      "last_bar_et": "12:35",
+      "last_price": 107.485,
+      "last_bar_et": "13:05",
       "high_of_day": 111.72,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -345,7 +322,7 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.58,
+      "gap_pct": 8.63,
       "catalyst": "If you own bitcoin, here's how far away the quantum threat really is.",
       "market_cap": 28377344000
     },
@@ -358,19 +335,19 @@
       "yesterday_close": 46.42,
       "sma200": 85.1011,
       "premarket_high": 48.92,
-      "last_price": 48.88,
-      "last_bar_et": "12:35",
+      "last_price": 48.98,
+      "last_bar_et": "13:05",
       "high_of_day": 51.84,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.71,
-      "catalyst": "Crypto stocks are bouncing with bitcoin, but they're still deep in the hole for the year.",
-      "market_cap": 12571564032
+      "gap_pct": 5.37,
+      "catalyst": "Key TakeawaysCircle shares jumped 6% this morning as bitcoin climbed back toward $50,000.",
+      "market_cap": 12541597696
     },
     {
       "ticker": "CRWV",
@@ -381,19 +358,19 @@
       "yesterday_close": 44.87,
       "sma200": 85.4458,
       "premarket_high": 45.2,
-      "last_price": 46.24,
-      "last_bar_et": "12:35",
+      "last_price": 46.4769,
+      "last_bar_et": "13:05",
       "high_of_day": 47.47,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.55,
-      "catalyst": "Key TakeawaysNebius fell 7% in the past week as an OpenAI report and a Bloomberg Intelligence forecast cut hit CoreWeave and IREN too.",
-      "market_cap": 25826476032
+      "gap_pct": 3.54,
+      "catalyst": "Fresh coverage from Canaccord Genuity lifts Nebius Group (NASDAQ:NBIS) after a bruising stretch for AI stocks.",
+      "market_cap": 25820915712
     },
     {
       "ticker": "DNTH",
@@ -404,8 +381,8 @@
       "yesterday_close": 81.09,
       "sma200": 90.1668,
       "premarket_high": 112.0,
-      "last_price": 92.9375,
-      "last_bar_et": "12:33",
+      "last_price": 94.74,
+      "last_bar_et": "13:05",
       "high_of_day": 96.98,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -414,9 +391,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 14.77,
+      "gap_pct": 16.88,
       "catalyst": "Dianthus Therapeutics stock skyrocketed Wednesday, reversing a seven-day losing spree, on promising results in neuropathy.",
-      "market_cap": 5240460800
+      "market_cap": 5339008000
     },
     {
       "ticker": "GLXY",
@@ -427,8 +404,8 @@
       "yesterday_close": 9.9,
       "sma200": 22.5839,
       "premarket_high": 10.38,
-      "last_price": 10.485,
-      "last_bar_et": "12:35",
+      "last_price": 10.57,
+      "last_bar_et": "13:04",
       "high_of_day": 11.0137,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -437,9 +414,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.31,
-      "catalyst": "Bitcoin is lagging its smaller rivals in the crypto world.",
-      "market_cap": 4054558208
+      "gap_pct": 6.41,
+      "catalyst": "The Electric Reliability Council of Texas (ERCOT) is preparing to resume energization approvals for nine large loads representing nearly 5 GW of combined peak electricity demand following the conclusion of…",
+      "market_cap": 4057953024
+    },
+    {
+      "ticker": "HOOD",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 4.5584,
+      "yesterday_high": 70.163,
+      "yesterday_close": 69.38,
+      "sma200": 90.5255,
+      "premarket_high": 71.744,
+      "last_price": 71.66,
+      "last_bar_et": "13:05",
+      "high_of_day": 73.52,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.15,
+      "catalyst": "Not even a pure stock investor can easily dodge the impact of crypto’s sharp moves, in either direction.",
+      "market_cap": 64380624896
     },
     {
       "ticker": "IREN",
@@ -450,8 +450,8 @@
       "yesterday_close": 13.35,
       "sma200": 40.1971,
       "premarket_high": 13.43,
-      "last_price": 13.7901,
-      "last_bar_et": "12:34",
+      "last_price": 13.7737,
+      "last_bar_et": "13:05",
       "high_of_day": 14.15,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -460,9 +460,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.71,
-      "catalyst": "Key TakeawaysNebius fell 7% in the past week as an OpenAI report and a Bloomberg Intelligence forecast cut hit CoreWeave and IREN too.",
-      "market_cap": 5870984192
+      "gap_pct": 3.18,
+      "catalyst": "Key TakeawaysRiot Platforms fell 11% in a week as bitcoin slid and AI spending doubts spread.",
+      "market_cap": 5837035520
     },
     {
       "ticker": "LUMN",
@@ -473,9 +473,9 @@
       "yesterday_close": 4.27,
       "sma200": 6.729,
       "premarket_high": 4.36,
-      "last_price": 4.495,
-      "last_bar_et": "12:35",
-      "high_of_day": 4.57,
+      "last_price": 4.6,
+      "last_bar_et": "13:05",
+      "high_of_day": 4.615,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -483,9 +483,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.39,
+      "gap_pct": 7.85,
       "catalyst": "Lumen Technologies stock jumped 13.3% on Tuesday, December 8.",
-      "market_cap": 4640104448
+      "market_cap": 4727330816
     },
     {
       "ticker": "MARA",
@@ -496,8 +496,8 @@
       "yesterday_close": 4.74,
       "sma200": 10.4331,
       "premarket_high": 4.89,
-      "last_price": 5.365,
-      "last_bar_et": "12:35",
+      "last_price": 5.3701,
+      "last_bar_et": "13:05",
       "high_of_day": 5.59,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -506,9 +506,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 13.82,
-      "catalyst": "NEW YORK (AP) — prices for the Nasdaq composite, NYSE and NYSE American listed most active stocks.",
-      "market_cap": 2092769408
+      "gap_pct": 13.08,
+      "catalyst": "Key TakeawaysRiot Platforms fell 11% in a week as bitcoin slid and AI spending doubts spread.",
+      "market_cap": 2078435200
     },
     {
       "ticker": "MOD",
@@ -519,8 +519,8 @@
       "yesterday_close": 204.57,
       "sma200": 208.928,
       "premarket_high": 254.0,
-      "last_price": 252.105,
-      "last_bar_et": "12:35",
+      "last_price": 252.15,
+      "last_bar_et": "13:05",
       "high_of_day": 253.25,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -529,9 +529,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 23.23,
+      "gap_pct": 23.26,
       "catalyst": "AI chips made data center cooling hot.",
-      "market_cap": 13412006912
+      "market_cap": 13415198720
     },
     {
       "ticker": "MSTR",
@@ -542,8 +542,8 @@
       "yesterday_close": 64.4,
       "sma200": 128.8083,
       "premarket_high": 68.3263,
-      "last_price": 69.16,
-      "last_bar_et": "12:35",
+      "last_price": 69.77,
+      "last_bar_et": "13:05",
       "high_of_day": 71.1,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -552,9 +552,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.87,
+      "gap_pct": 8.17,
       "catalyst": "Crypto stocks are bouncing with bitcoin, but they're still deep in the hole for the year.",
-      "market_cap": 29910775808
+      "market_cap": 29925269504
     },
     {
       "ticker": "MU",
@@ -565,8 +565,8 @@
       "yesterday_close": 665.15,
       "sma200": 787.963,
       "premarket_high": 671.71,
-      "last_price": 729.55,
-      "last_bar_et": "12:35",
+      "last_price": 730.9125,
+      "last_bar_et": "13:04",
       "high_of_day": 739.65,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -575,9 +575,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.89,
+      "gap_pct": 9.97,
       "catalyst": "Micron stock jumped Wednesday on the expiration of a lockup period for company stock repurchases.",
-      "market_cap": 828666609664
+      "market_cap": 829364568064
     },
     {
       "ticker": "NAVN",
@@ -588,8 +588,8 @@
       "yesterday_close": 28.75,
       "sma200": 21.3967,
       "premarket_high": 34.75,
-      "last_price": 34.11,
-      "last_bar_et": "12:35",
+      "last_price": 34.41,
+      "last_bar_et": "13:05",
       "high_of_day": 34.93,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -598,9 +598,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 18.43,
+      "gap_pct": 19.79,
       "catalyst": "Key TakeawaysNavan shares jumped 18% after revenue rose 40% to $273 million, beating the $254 million consensus, and it posted its first GAAP operating profit.",
-      "market_cap": 8882601984
+      "market_cap": 8968537088
     },
     {
       "ticker": "NBIS",
@@ -611,8 +611,8 @@
       "yesterday_close": 92.535,
       "sma200": 179.8026,
       "premarket_high": 93.3,
-      "last_price": 95.5,
-      "last_bar_et": "12:35",
+      "last_price": 95.495,
+      "last_bar_et": "13:05",
       "high_of_day": 98.4,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -621,9 +621,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.64,
-      "catalyst": "Key TakeawaysNebius fell 7% in the past week as an OpenAI report and a Bloomberg Intelligence forecast cut hit CoreWeave and IREN too.",
-      "market_cap": 28102520832
+      "gap_pct": 3.58,
+      "catalyst": "Fresh coverage from Canaccord Genuity lifts Nebius Group (NASDAQ:NBIS) after a bruising stretch for AI stocks.",
+      "market_cap": 28040982528
     },
     {
       "ticker": "NU",
@@ -634,9 +634,9 @@
       "yesterday_close": 12.01,
       "sma200": 13.7696,
       "premarket_high": 12.5599,
-      "last_price": 12.99,
-      "last_bar_et": "12:35",
-      "high_of_day": 13.04,
+      "last_price": 13.005,
+      "last_bar_et": "13:05",
+      "high_of_day": 13.06,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -644,9 +644,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.45,
+      "gap_pct": 8.37,
       "catalyst": "Key TakeawaysNu Holdings jumped 7% after its board approved a buyback of up to $2 billion through 2027, twice the program it just finished.",
-      "market_cap": 62997233664
+      "market_cap": 62997716992
     },
     {
       "ticker": "PL",
@@ -657,8 +657,8 @@
       "yesterday_close": 10.8,
       "sma200": 25.122,
       "premarket_high": 11.0175,
-      "last_price": 11.28,
-      "last_bar_et": "12:35",
+      "last_price": 11.24,
+      "last_bar_et": "13:05",
       "high_of_day": 11.85,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -667,9 +667,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.95,
-      "catalyst": "Planet Labs stock lost 56% from March 13 to December 8, while the S&P 500 gained about 10%.",
-      "market_cap": 4127855616
+      "gap_pct": 3.94,
+      "catalyst": "A shortage of rocket seats is turning into a selling point for one small-launch specialist.",
+      "market_cap": 4076916736
     },
     {
       "ticker": "PURR",
@@ -680,8 +680,8 @@
       "yesterday_close": 7.12,
       "sma200": 8.1807,
       "premarket_high": 7.73,
-      "last_price": 7.855,
-      "last_bar_et": "12:35",
+      "last_price": 7.8669,
+      "last_bar_et": "13:05",
       "high_of_day": 8.11,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -690,9 +690,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 10.38,
+      "gap_pct": 10.04,
       "catalyst": "Bitcoin Crash Sends Strategy, Coinbase and Circle Shares Tumbling as Crypto Panic Spreads.",
-      "market_cap": 2181443584
+      "market_cap": 2168978176
     },
     {
       "ticker": "QXO",
@@ -703,8 +703,8 @@
       "yesterday_close": 11.4,
       "sma200": 15.6997,
       "premarket_high": 11.45,
-      "last_price": 11.945,
-      "last_bar_et": "12:35",
+      "last_price": 12.02,
+      "last_bar_et": "13:04",
       "high_of_day": 12.2099,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -713,9 +713,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.0,
+      "gap_pct": 5.31,
       "catalyst": "We just published the list of the 10 Stocks That Will Make You Rich in 2027 and QXO Inc.",
-      "market_cap": 12432705536
+      "market_cap": 12469103616
     },
     {
       "ticker": "RIG",
@@ -726,8 +726,8 @@
       "yesterday_close": 4.73,
       "sma200": 5.8342,
       "premarket_high": 4.8,
-      "last_price": 5.015,
-      "last_bar_et": "12:35",
+      "last_price": 5.02,
+      "last_bar_et": "13:05",
       "high_of_day": 5.16,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -736,9 +736,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.81,
+      "gap_pct": 6.24,
       "catalyst": "If you own Transocean and are waiting for the stock to come back, the oil price is only part of the answer.",
-      "market_cap": 10885484544
+      "market_cap": 10907233280
     },
     {
       "ticker": "SMCI",
@@ -749,8 +749,8 @@
       "yesterday_close": 22.34,
       "sma200": 31.9497,
       "premarket_high": 22.8,
-      "last_price": 23.4699,
-      "last_bar_et": "12:35",
+      "last_price": 23.43,
+      "last_bar_et": "13:05",
       "high_of_day": 24.06,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -759,20 +759,33 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.26,
+      "gap_pct": 5.03,
       "catalyst": "Nvidia is far from out of the woods.",
-      "market_cap": 15521509376
+      "market_cap": 15452290048
     },
     {
-      "ticker": "SMDS",
-      "status": "SHORT_HISTORY",
+      "ticker": "SNPS",
+      "status": "FAIL",
       "signal": false,
-      "reason": "Only 2 trading days of history (< 200 needed for SMA200)",
-      "history_days": 2,
-      "gap_pct": 4.32,
-      "catalyst": "International Paper completed the spin off of DS Smith (LSE:SMDS) on 7 December 2026, creating a separately traded packaging group.",
-      "market_cap": 2669981440
+      "atr14": 20.0271,
+      "yesterday_high": 420.88,
+      "yesterday_close": 419.81,
+      "sma200": 440.1238,
+      "premarket_high": 457.04,
+      "last_price": 447.455,
+      "last_bar_et": "13:05",
+      "high_of_day": 467.27,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.83,
+      "catalyst": "The firm reiterated its ‘Buy’ rating and $610 price target on Synopsys, which implies a potential upside of around 45% from Tuesday’s closing price of roughly $420.",
+      "market_cap": 85697986560
     }
   ],
-  "scan_time_et": "12:35"
+  "scan_time_et": "13:05"
 }
