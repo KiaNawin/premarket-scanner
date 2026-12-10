@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-10",
-  "generated_at_et": "2026-12-10 13:05:00 EST",
+  "generated_at_et": "2026-12-10 13:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-10.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 7,
+  "candidates": 6,
   "valid_count": 2,
   "valid_entries": [
     {
       "ticker": "AMC",
       "signal_time_et": "2026-12-10 10:34",
       "entry_price": 3.71,
-      "last_price": 3.675,
-      "gap_pct": 3.08,
+      "last_price": 3.6821,
+      "gap_pct": 3.22,
       "yesterday_high": 3.63,
       "yesterday_close": 3.57,
       "sma200": 2.216,
@@ -30,8 +30,8 @@
       "ticker": "VKTX",
       "signal_time_et": "2026-12-10 11:34",
       "entry_price": 35.48,
-      "last_price": 39.615,
-      "gap_pct": 12.6,
+      "last_price": 39.336,
+      "gap_pct": 13.53,
       "yesterday_high": 34.97,
       "yesterday_close": 34.95,
       "sma200": 32.2083,
@@ -50,8 +50,8 @@
       "yesterday_close": 3.57,
       "sma200": 2.216,
       "premarket_high": 3.56,
-      "last_price": 3.675,
-      "last_bar_et": "13:04",
+      "last_price": 3.6821,
+      "last_bar_et": "13:34",
       "high_of_day": 3.7762,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -63,9 +63,9 @@
       "entry_price": 3.71,
       "hod_before_signal": 3.69,
       "low_5m": 3.65,
-      "gap_pct": 3.08,
+      "gap_pct": 3.22,
       "catalyst": "AMC Entertainment shares rose 8.5% on Wednesday, December 9, a day the S&P 500 ended flat.",
-      "market_cap": 3284695552
+      "market_cap": 3289248000
     },
     {
       "ticker": "VKTX",
@@ -76,9 +76,9 @@
       "yesterday_close": 34.95,
       "sma200": 32.2083,
       "premarket_high": 35.1575,
-      "last_price": 39.615,
-      "last_bar_et": "13:04",
-      "high_of_day": 39.75,
+      "last_price": 39.336,
+      "last_bar_et": "13:34",
+      "high_of_day": 41.33,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -89,32 +89,9 @@
       "entry_price": 35.48,
       "hod_before_signal": 35.27,
       "low_5m": 34.87,
-      "gap_pct": 12.6,
+      "gap_pct": 13.53,
       "catalyst": "Next year may be an important one for Viking.",
-      "market_cap": 5011621888
-    },
-    {
-      "ticker": "NTSK",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 2.8666,
-      "yesterday_high": 36.31,
-      "yesterday_close": 34.33,
-      "sma200": 14.9318,
-      "premarket_high": 35.07,
-      "last_price": 35.35,
-      "last_bar_et": "13:04",
-      "high_of_day": 36.2,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.26,
-      "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
-      "market_cap": 14772338688
+      "market_cap": 5066456576
     },
     {
       "ticker": "PINS",
@@ -125,9 +102,9 @@
       "yesterday_close": 20.16,
       "sma200": 20.511,
       "premarket_high": 19.87,
-      "last_price": 20.81,
-      "last_bar_et": "13:04",
-      "high_of_day": 20.935,
+      "last_price": 20.97,
+      "last_bar_et": "13:34",
+      "high_of_day": 21.06,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -135,9 +112,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.42,
+      "gap_pct": 3.52,
       "catalyst": "Target downgraded, Five Below upgraded: Wall Street's top analyst calls.",
-      "market_cap": 11963373568
+      "market_cap": 11974843392
     },
     {
       "ticker": "PL",
@@ -148,8 +125,8 @@
       "yesterday_close": 11.82,
       "sma200": 25.0575,
       "premarket_high": 12.1,
-      "last_price": 12.75,
-      "last_bar_et": "13:04",
+      "last_price": 12.575,
+      "last_bar_et": "13:34",
       "high_of_day": 13.03,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -158,9 +135,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.95,
+      "gap_pct": 6.94,
       "catalyst": "Investors await updates on AI infrastructure demand, retail profitability and satellite technology growth.",
-      "market_cap": 4646339072
+      "market_cap": 4599038976
     },
     {
       "ticker": "SMDS",
@@ -168,9 +145,9 @@
       "signal": false,
       "reason": "Only 3 trading days of history (< 200 needed for SMA200)",
       "history_days": 3,
-      "gap_pct": 5.9,
+      "gap_pct": 5.23,
       "catalyst": "Find insight on Rio Tinto, DS Smith, Genesis Minerals and more in the latest Market Talks covering Basic Materials.",
-      "market_cap": 2449656064
+      "market_cap": 2440152064
     },
     {
       "ticker": "XPEV",
@@ -181,8 +158,8 @@
       "yesterday_close": 7.97,
       "sma200": 13.234,
       "premarket_high": 8.45,
-      "last_price": 8.56,
-      "last_bar_et": "13:04",
+      "last_price": 8.51,
+      "last_bar_et": "13:34",
       "high_of_day": 8.64,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -191,10 +168,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.65,
+      "gap_pct": 6.64,
       "catalyst": "Key TakeawaysNIO grew third-quarter revenue 55.",
-      "market_cap": 8219343872
+      "market_cap": 8145676288
     }
   ],
-  "scan_time_et": "13:05"
+  "scan_time_et": "13:35"
 }
