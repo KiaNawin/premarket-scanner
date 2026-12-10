@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-10",
-  "generated_at_et": "2026-12-10 09:35:00 EST",
+  "generated_at_et": "2026-12-10 10:05:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-10.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,10 +10,60 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 4,
-  "valid_count": 0,
-  "valid_entries": [],
+  "candidates": 14,
+  "valid_count": 1,
+  "valid_entries": [
+    {
+      "ticker": "APP",
+      "signal_time_et": "2026-12-10 10:00",
+      "entry_price": 453.26,
+      "last_price": 449.98,
+      "gap_pct": 3.86,
+      "yesterday_high": 444.53,
+      "yesterday_close": 437.0,
+      "sma200": 404.0561,
+      "premarket_high": 437.765,
+      "hod_before_signal": 451.0,
+      "catalyst": "A short seller says nearly two thirds of the merchants fueling AppLovin's e-commerce push look like scams."
+    }
+  ],
   "evaluated": [
+    {
+      "ticker": "APP",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 28.1259,
+      "yesterday_high": 444.53,
+      "yesterday_close": 437.0,
+      "sma200": 404.0561,
+      "premarket_high": 437.765,
+      "last_price": 449.98,
+      "last_bar_et": "10:04",
+      "high_of_day": 454.7999,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-10 10:00",
+      "entry_price": 453.26,
+      "hod_before_signal": 451.0,
+      "low_5m": 446.335,
+      "gap_pct": 3.86,
+      "catalyst": "A short seller says nearly two thirds of the merchants fueling AppLovin's e-commerce push look like scams.",
+      "market_cap": 149943123968
+    },
+    {
+      "ticker": "ANT",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 14 trading days of history (< 200 needed for SMA200)",
+      "history_days": 14,
+      "gap_pct": 3.78,
+      "catalyst": "Anthropic (ANT) CEO Dario Amodei doesn’t take a HIIT workout class to unwind from one of the most stressful jobs right now in all of tech.",
+      "market_cap": 1647438725120
+    },
     {
       "ticker": "AVGO",
       "status": "FAIL",
@@ -23,9 +73,9 @@
       "yesterday_close": 316.37,
       "sma200": 366.9643,
       "premarket_high": 326.5,
-      "last_price": 331.62,
-      "last_bar_et": "09:34",
-      "high_of_day": 333.55,
+      "last_price": 337.0261,
+      "last_bar_et": "10:04",
+      "high_of_day": 345.7,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -33,9 +83,78 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.84,
-      "catalyst": "Chip stocks and neocloud equities were mixed on Thursday, with the overall market on pace to decline as it priced in a hawkish Fed.",
-      "market_cap": 1565800267776
+      "gap_pct": 7.57,
+      "catalyst": "Broadcom stock (AVGO) surges even higher following the semiconductor designer's fiscal fourth quarter earnings results.",
+      "market_cap": 1626295500800
+    },
+    {
+      "ticker": "CIFR",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.8653,
+      "yesterday_high": 7.58,
+      "yesterday_close": 7.55,
+      "sma200": 16.4117,
+      "premarket_high": 7.5411,
+      "last_price": 7.826,
+      "last_bar_et": "10:04",
+      "high_of_day": 8.07,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 5.17,
+      "catalyst": "If you own Cipher Digital stock, you have watched it slide to about 74% below its highest close of the past year.",
+      "market_cap": 3628102656
+    },
+    {
+      "ticker": "CLS",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 20.4971,
+      "yesterday_high": 204.41,
+      "yesterday_close": 202.85,
+      "sma200": 321.8322,
+      "premarket_high": 205.75,
+      "last_price": 213.19,
+      "last_bar_et": "10:04",
+      "high_of_day": 218.725,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.23,
+      "catalyst": "Celestica Inc. builds the networking and computing gear that big cloud companies and AI labs put in their data centers.",
+      "market_cap": 27240781824
+    },
+    {
+      "ticker": "INFQ",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.8814,
+      "yesterday_high": 9.33,
+      "yesterday_close": 9.07,
+      "sma200": 11.7058,
+      "premarket_high": 9.13,
+      "last_price": 9.235,
+      "last_bar_et": "10:04",
+      "high_of_day": 9.455,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.12,
+      "catalyst": "Infleqtion (NYSE: INFQ) has secured a £14 million UK contract to build a 1,000 qubit quantum computer under the ProQure programme.",
+      "market_cap": 2118802560
     },
     {
       "ticker": "MNSO",
@@ -46,9 +165,9 @@
       "yesterday_close": 9.48,
       "sma200": 12.4715,
       "premarket_high": 9.75,
-      "last_price": 9.9,
-      "last_bar_et": "09:34",
-      "high_of_day": 9.94,
+      "last_price": 9.805,
+      "last_bar_et": "10:04",
+      "high_of_day": 9.95,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -56,9 +175,101 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.48,
+      "gap_pct": 3.38,
       "catalyst": "MINISO Group Holding Limited (MNSO) has been one of the stocks most watched by Zacks.com users lately.",
-      "market_cap": 2847564288
+      "market_cap": 2850466816
+    },
+    {
+      "ticker": "MU",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 69.0979,
+      "yesterday_high": 739.76,
+      "yesterday_close": 739.08,
+      "sma200": 789.5684,
+      "premarket_high": 736.0,
+      "last_price": 760.62,
+      "last_bar_et": "10:04",
+      "high_of_day": 776.73,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.09,
+      "catalyst": "The Dow Jones index sells off Thursday on the CPI inflation report.",
+      "market_cap": 874523721728
+    },
+    {
+      "ticker": "NTSK",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 2.8666,
+      "yesterday_high": 36.31,
+      "yesterday_close": 34.33,
+      "sma200": 14.9318,
+      "premarket_high": 35.07,
+      "last_price": 35.3,
+      "last_bar_et": "10:04",
+      "high_of_day": 35.77,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
+      "gap_pct": 3.38,
+      "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
+      "market_cap": 14741761024
+    },
+    {
+      "ticker": "PL",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.9068,
+      "yesterday_high": 12.015,
+      "yesterday_close": 11.82,
+      "sma200": 25.0575,
+      "premarket_high": 12.1,
+      "last_price": 12.475,
+      "last_bar_et": "10:04",
+      "high_of_day": 12.8,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.68,
+      "catalyst": "Investors await updates on AI infrastructure demand, retail profitability and satellite technology growth.",
+      "market_cap": 4602604544
+    },
+    {
+      "ticker": "RIVN",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.6956,
+      "yesterday_high": 12.21,
+      "yesterday_close": 10.81,
+      "sma200": 15.0489,
+      "premarket_high": 11.13,
+      "last_price": 11.115,
+      "last_bar_et": "10:04",
+      "high_of_day": 11.38,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.98,
+      "catalyst": "You can own Uber Technologies directly, or you can hold it inside a fund and spread the company specific swings across other holdings.",
+      "market_cap": 16401825792
     },
     {
       "ticker": "SMDS",
@@ -66,9 +277,19 @@
       "signal": false,
       "reason": "Only 3 trading days of history (< 200 needed for SMA200)",
       "history_days": 3,
-      "gap_pct": 7.69,
+      "gap_pct": 5.9,
       "catalyst": "The separation reflects growing recognition that regional market differences, customer requirements, operating costs and supply-chain complexities can outweigh the benefits of global scale.",
-      "market_cap": 2494657536
+      "market_cap": 2457971968
+    },
+    {
+      "ticker": "SPCX",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 125 trading days of history (< 200 needed for SMA200)",
+      "history_days": 125,
+      "gap_pct": 3.52,
+      "catalyst": "Quick Read SpaceX CFO Bret Johnsen accused AT&T, Verizon and T-Mobile of working together to slow Starlink Mobile’s expansion, saying the wireless giants are \"pretty freaked out\" by Elon Musk’s push into cellular…",
+      "market_cap": 1941820538880
     },
     {
       "ticker": "XPEV",
@@ -78,21 +299,21 @@
       "yesterday_high": 8.05,
       "yesterday_close": 7.97,
       "sma200": 13.234,
-      "premarket_high": 8.46,
-      "last_price": 8.5429,
-      "last_bar_et": "09:34",
-      "high_of_day": 8.55,
+      "premarket_high": 8.45,
+      "last_price": 8.52,
+      "last_bar_et": "10:04",
+      "high_of_day": 8.63,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
-        "price_above_high_of_day": true
+        "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.4,
+      "gap_pct": 7.15,
       "catalyst": "Key TakeawaysElon Musk called Chinese carmakers “super good” on Nov.",
-      "market_cap": 8114062848
+      "market_cap": 8171540992
     }
   ],
-  "scan_time_et": "09:35"
+  "scan_time_et": "10:05"
 }
