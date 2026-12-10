@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-10",
-  "generated_at_et": "2026-12-10 12:35:00 EST",
+  "generated_at_et": "2026-12-10 13:05:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-10.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -11,14 +11,27 @@
     "Signal only after 10:00 AM ET"
   ],
   "candidates": 7,
-  "valid_count": 1,
+  "valid_count": 2,
   "valid_entries": [
+    {
+      "ticker": "AMC",
+      "signal_time_et": "2026-12-10 10:34",
+      "entry_price": 3.71,
+      "last_price": 3.675,
+      "gap_pct": 3.08,
+      "yesterday_high": 3.63,
+      "yesterday_close": 3.57,
+      "sma200": 2.216,
+      "premarket_high": 3.56,
+      "hod_before_signal": 3.69,
+      "catalyst": "AMC Entertainment shares rose 8.5% on Wednesday, December 9, a day the S&P 500 ended flat."
+    },
     {
       "ticker": "VKTX",
       "signal_time_et": "2026-12-10 11:34",
       "entry_price": 35.48,
-      "last_price": 36.36,
-      "gap_pct": 4.01,
+      "last_price": 39.615,
+      "gap_pct": 12.6,
       "yesterday_high": 34.97,
       "yesterday_close": 34.95,
       "sma200": 32.2083,
@@ -29,6 +42,32 @@
   ],
   "evaluated": [
     {
+      "ticker": "AMC",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.2279,
+      "yesterday_high": 3.63,
+      "yesterday_close": 3.57,
+      "sma200": 2.216,
+      "premarket_high": 3.56,
+      "last_price": 3.675,
+      "last_bar_et": "13:04",
+      "high_of_day": 3.7762,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-10 10:34",
+      "entry_price": 3.71,
+      "hod_before_signal": 3.69,
+      "low_5m": 3.65,
+      "gap_pct": 3.08,
+      "catalyst": "AMC Entertainment shares rose 8.5% on Wednesday, December 9, a day the S&P 500 ended flat.",
+      "market_cap": 3284695552
+    },
+    {
       "ticker": "VKTX",
       "status": "VALID_ENTRY",
       "signal": true,
@@ -37,9 +76,9 @@
       "yesterday_close": 34.95,
       "sma200": 32.2083,
       "premarket_high": 35.1575,
-      "last_price": 36.36,
-      "last_bar_et": "12:34",
-      "high_of_day": 36.85,
+      "last_price": 39.615,
+      "last_bar_et": "13:04",
+      "high_of_day": 39.75,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -50,55 +89,9 @@
       "entry_price": 35.48,
       "hod_before_signal": 35.27,
       "low_5m": 34.87,
-      "gap_pct": 4.01,
+      "gap_pct": 12.6,
       "catalyst": "Next year may be an important one for Viking.",
-      "market_cap": 4636706816
-    },
-    {
-      "ticker": "INFQ",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.8814,
-      "yesterday_high": 9.33,
-      "yesterday_close": 9.07,
-      "sma200": 11.7058,
-      "premarket_high": 9.13,
-      "last_price": 9.385,
-      "last_bar_et": "12:34",
-      "high_of_day": 9.47,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.58,
-      "catalyst": "If you own Infleqtion, you may wonder whether the company will have to sell a pile of new stock to pay for its quantum research.",
-      "market_cap": 2124481280
-    },
-    {
-      "ticker": "MNSO",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.4346,
-      "yesterday_high": 9.665,
-      "yesterday_close": 9.48,
-      "sma200": 12.4715,
-      "premarket_high": 9.75,
-      "last_price": 9.785,
-      "last_bar_et": "12:32",
-      "high_of_day": 9.95,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.22,
-      "catalyst": "MINISO Group Holding Limited (MNSO) has been one of the stocks most watched by Zacks.com users lately.",
-      "market_cap": 2840307456
+      "market_cap": 5011621888
     },
     {
       "ticker": "NTSK",
@@ -109,8 +102,8 @@
       "yesterday_close": 34.33,
       "sma200": 14.9318,
       "premarket_high": 35.07,
-      "last_price": 35.76,
-      "last_bar_et": "12:34",
+      "last_price": 35.35,
+      "last_bar_et": "13:04",
       "high_of_day": 36.2,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -119,9 +112,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 4.34,
+      "gap_pct": 3.26,
       "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
-      "market_cap": 14926015488
+      "market_cap": 14772338688
+    },
+    {
+      "ticker": "PINS",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.2625,
+      "yesterday_high": 20.425,
+      "yesterday_close": 20.16,
+      "sma200": 20.511,
+      "premarket_high": 19.87,
+      "last_price": 20.81,
+      "last_bar_et": "13:04",
+      "high_of_day": 20.935,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.42,
+      "catalyst": "Target downgraded, Five Below upgraded: Wall Street's top analyst calls.",
+      "market_cap": 11963373568
     },
     {
       "ticker": "PL",
@@ -132,8 +148,8 @@
       "yesterday_close": 11.82,
       "sma200": 25.0575,
       "premarket_high": 12.1,
-      "last_price": 12.7,
-      "last_bar_et": "12:34",
+      "last_price": 12.75,
+      "last_bar_et": "13:04",
       "high_of_day": 13.03,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -142,9 +158,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.61,
+      "gap_pct": 7.95,
       "catalyst": "Investors await updates on AI infrastructure demand, retail profitability and satellite technology growth.",
-      "market_cap": 4624507904
+      "market_cap": 4646339072
     },
     {
       "ticker": "SMDS",
@@ -152,9 +168,9 @@
       "signal": false,
       "reason": "Only 3 trading days of history (< 200 needed for SMA200)",
       "history_days": 3,
-      "gap_pct": 4.46,
-      "catalyst": "The separation reflects growing recognition that regional market differences, customer requirements, operating costs and supply-chain complexities can outweigh the benefits of global scale.",
-      "market_cap": 2419956224
+      "gap_pct": 5.9,
+      "catalyst": "Find insight on Rio Tinto, DS Smith, Genesis Minerals and more in the latest Market Talks covering Basic Materials.",
+      "market_cap": 2449656064
     },
     {
       "ticker": "XPEV",
@@ -165,8 +181,8 @@
       "yesterday_close": 7.97,
       "sma200": 13.234,
       "premarket_high": 8.45,
-      "last_price": 8.5885,
-      "last_bar_et": "12:34",
+      "last_price": 8.56,
+      "last_bar_et": "13:04",
       "high_of_day": 8.64,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -175,10 +191,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.9,
+      "gap_pct": 7.65,
       "catalyst": "Key TakeawaysNIO grew third-quarter revenue 55.",
-      "market_cap": 8229020160
+      "market_cap": 8219343872
     }
   ],
-  "scan_time_et": "12:35"
+  "scan_time_et": "13:05"
 }
