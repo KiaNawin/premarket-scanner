@@ -1,0 +1,52 @@
+{
+  "scan_date": "2026-12-10",
+  "generated_at_et": "2026-12-10 08:31:38 EST",
+  "scan_time_et": "08:31",
+  "criteria": {
+    "min_gap_pct": 3.0,
+    "min_price": 3.0,
+    "min_premarket_volume": 50000,
+    "min_market_cap": 2000000000.0
+  },
+  "funnel": {
+    "universe": 7036,
+    "prefilter": 450,
+    "with_data": 431,
+    "gap": 50,
+    "gap_price": 47,
+    "mcap": 9,
+    "passed": 2,
+    "volume_source": "nasdaq",
+    "mode": "fast"
+  },
+  "symbols_scanned": 7036,
+  "count": 2,
+  "results": [
+    {
+      "ticker": "SMDS",
+      "price": 10.35,
+      "gap_pct": 6.15,
+      "catalyst": "The separation reflects growing recognition that regional market differences, customer requirements, operating costs and supply-chain complexities can outweigh the benefits of global scale.",
+      "prev_close": 9.75,
+      "premarket_volume": 740137,
+      "market_cap": 2316600064,
+      "session": "pre-market",
+      "catalyst_source": "Packaging Gateway",
+      "catalyst_headline": "Why International Paper split from DS Smith less than two years after its acquisition",
+      "catalyst_url": "https://www.packaging-gateway.com/features/why-international-paper-split-from-ds-smith-less-than-two-years-after-its-acquisition/"
+    },
+    {
+      "ticker": "XPEV",
+      "price": 8.45,
+      "gap_pct": 6.02,
+      "catalyst": "Key TakeawaysElon Musk called Chinese carmakers “super good” on Nov.",
+      "prev_close": 7.97,
+      "premarket_volume": 925804,
+      "market_cap": 7635074048,
+      "session": "pre-market",
+      "catalyst_source": "TIKR",
+      "catalyst_headline": "Musk Calls Chinese Carmakers “Super Good.” BYD Is the Proof in Tesla’s Own Market",
+      "catalyst_url": "https://www.tikr.com/blog/musk-calls-chinese-carmakers-super-good-byd-is-the-proof-in-teslas-own-market?ref=yahoofinance&tlnk=yf-261209-3hhx79qq"
+    }
+  ]
+}

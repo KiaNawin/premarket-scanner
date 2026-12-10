@@ -1,0 +1,43 @@
+{
+  "strategy": "Trend-join Long",
+  "scan_date": "2026-12-10",
+  "generated_at_et": "2026-12-10 08:35:00 EST",
+  "source_premarket_file": "premarket_scan_2026-12-10.json",
+  "criteria": [
+    "Price > yesterday's daily high",
+    "Yesterday's close > daily 200 SMA",
+    "Price > today's pre-market high",
+    "Price > current high of day (new HOD)",
+    "Signal only after 10:00 AM ET"
+  ],
+  "candidates": 2,
+  "valid_count": 0,
+  "valid_entries": [],
+  "evaluated": [
+    {
+      "ticker": "SMDS",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 3 trading days of history (< 200 needed for SMA200)",
+      "history_days": 3,
+      "gap_pct": 6.15,
+      "catalyst": "The separation reflects growing recognition that regional market differences, customer requirements, operating costs and supply-chain complexities can outweigh the benefits of global scale.",
+      "market_cap": 2316600064
+    },
+    {
+      "ticker": "XPEV",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 0.4582,
+      "yesterday_high": 8.05,
+      "yesterday_close": 7.97,
+      "sma200": 13.234,
+      "premarket_high": 8.45,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 6.02,
+      "catalyst": "Key TakeawaysElon Musk called Chinese carmakers “super good” on Nov.",
+      "market_cap": 7635074048
+    }
+  ],
+  "scan_time_et": "08:35"
+}
