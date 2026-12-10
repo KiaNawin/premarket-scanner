@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-10",
-  "generated_at_et": "2026-12-10 09:05:00 EST",
+  "generated_at_et": "2026-12-10 09:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-10.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,34 +10,89 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 2,
+  "candidates": 4,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
+    {
+      "ticker": "AVGO",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 18.9929,
+      "yesterday_high": 318.05,
+      "yesterday_close": 316.37,
+      "sma200": 366.9643,
+      "premarket_high": 326.5,
+      "last_price": 331.62,
+      "last_bar_et": "09:34",
+      "high_of_day": 333.55,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.84,
+      "catalyst": "Chip stocks and neocloud equities were mixed on Thursday, with the overall market on pace to decline as it priced in a hawkish Fed.",
+      "market_cap": 1565800267776
+    },
+    {
+      "ticker": "MNSO",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.4346,
+      "yesterday_high": 9.665,
+      "yesterday_close": 9.48,
+      "sma200": 12.4715,
+      "premarket_high": 9.75,
+      "last_price": 9.9,
+      "last_bar_et": "09:34",
+      "high_of_day": 9.94,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.48,
+      "catalyst": "MINISO Group Holding Limited (MNSO) has been one of the stocks most watched by Zacks.com users lately.",
+      "market_cap": 2847564288
+    },
     {
       "ticker": "SMDS",
       "status": "SHORT_HISTORY",
       "signal": false,
       "reason": "Only 3 trading days of history (< 200 needed for SMA200)",
       "history_days": 3,
-      "gap_pct": 7.49,
+      "gap_pct": 7.69,
       "catalyst": "The separation reflects growing recognition that regional market differences, customer requirements, operating costs and supply-chain complexities can outweigh the benefits of global scale.",
-      "market_cap": 2316600064
+      "market_cap": 2494657536
     },
     {
       "ticker": "XPEV",
-      "status": "WAITING",
+      "status": "FAIL",
       "signal": false,
       "atr14": 0.4582,
       "yesterday_high": 8.05,
       "yesterday_close": 7.97,
       "sma200": 13.234,
-      "premarket_high": 8.45,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.77,
+      "premarket_high": 8.46,
+      "last_price": 8.5429,
+      "last_bar_et": "09:34",
+      "high_of_day": 8.55,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": true
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.4,
       "catalyst": "Key TakeawaysElon Musk called Chinese carmakers “super good” on Nov.",
-      "market_cap": 7635074048
+      "market_cap": 8114062848
     }
   ],
-  "scan_time_et": "09:05"
+  "scan_time_et": "09:35"
 }
