@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-10",
-  "generated_at_et": "2026-12-10 11:05:00 EST",
+  "generated_at_et": "2026-12-10 11:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-10.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -17,8 +17,8 @@
       "ticker": "AMC",
       "signal_time_et": "2026-12-10 10:34",
       "entry_price": 3.71,
-      "last_price": 3.765,
-      "gap_pct": 5.32,
+      "last_price": 3.72,
+      "gap_pct": 4.41,
       "yesterday_high": 3.63,
       "yesterday_close": 3.57,
       "sma200": 2.216,
@@ -37,8 +37,8 @@
       "yesterday_close": 3.57,
       "sma200": 2.216,
       "premarket_high": 3.56,
-      "last_price": 3.765,
-      "last_bar_et": "11:04",
+      "last_price": 3.72,
+      "last_bar_et": "11:34",
       "high_of_day": 3.77,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -50,9 +50,9 @@
       "entry_price": 3.71,
       "hod_before_signal": 3.69,
       "low_5m": 3.65,
-      "gap_pct": 5.32,
+      "gap_pct": 4.41,
       "catalyst": "AMC Entertainment shares rose 8.5% on Wednesday, December 9, a day the S&P 500 ended flat.",
-      "market_cap": 3347267328
+      "market_cap": 3320489216
     },
     {
       "ticker": "AVGO",
@@ -63,8 +63,8 @@
       "yesterday_close": 316.37,
       "sma200": 366.9643,
       "premarket_high": 326.5,
-      "last_price": 326.885,
-      "last_bar_et": "11:04",
+      "last_price": 328.62,
+      "last_bar_et": "11:34",
       "high_of_day": 345.7,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -73,32 +73,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.39,
+      "gap_pct": 4.15,
       "catalyst": "Bank of America analyst Vivek Arya cut his price target on Broadcom (AVGO) to $425 from $460 on Thursday, writing that he was taking \"a more conservative stance than before\" on fiscal 2028 amid concerns that growth in…",
-      "market_cap": 1558423142400
+      "market_cap": 1572529242112
     },
     {
-      "ticker": "CLS",
-      "status": "FAIL",
+      "ticker": "NTSK",
+      "status": "NO_SIGNAL",
       "signal": false,
-      "atr14": 20.4971,
-      "yesterday_high": 204.41,
-      "yesterday_close": 202.85,
-      "sma200": 321.8322,
-      "premarket_high": 205.75,
-      "last_price": 207.4307,
-      "last_bar_et": "11:04",
-      "high_of_day": 218.725,
+      "atr14": 2.8666,
+      "yesterday_high": 36.31,
+      "yesterday_close": 34.33,
+      "sma200": 14.9318,
+      "premarket_high": 35.07,
+      "last_price": 35.92,
+      "last_bar_et": "11:34",
+      "high_of_day": 35.92,
       "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
-        "price_above_high_of_day": false
+        "price_above_high_of_day": true
       },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.3,
-      "catalyst": "Key TakeawaysBroadcom stock jumped 5% today after guiding first-quarter revenue to about $38.",
-      "market_cap": 26315763712
+      "reason": "Failing now: price_above_yesterday_high",
+      "gap_pct": 3.79,
+      "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
+      "market_cap": 14813538304
     },
     {
       "ticker": "PL",
@@ -109,8 +109,8 @@
       "yesterday_close": 11.82,
       "sma200": 25.0575,
       "premarket_high": 12.1,
-      "last_price": 12.565,
-      "last_bar_et": "11:04",
+      "last_price": 12.64,
+      "last_bar_et": "11:34",
       "high_of_day": 13.03,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -119,9 +119,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.94,
+      "gap_pct": 6.3,
       "catalyst": "Investors await updates on AI infrastructure demand, retail profitability and satellite technology growth.",
-      "market_cap": 4584484864
+      "market_cap": 4582665728
     },
     {
       "ticker": "SMDS",
@@ -129,9 +129,9 @@
       "signal": false,
       "reason": "Only 3 trading days of history (< 200 needed for SMA200)",
       "history_days": 3,
-      "gap_pct": 6.46,
+      "gap_pct": 4.82,
       "catalyst": "The separation reflects growing recognition that regional market differences, customer requirements, operating costs and supply-chain complexities can outweigh the benefits of global scale.",
-      "market_cap": 2476053248
+      "market_cap": 2421143808
     },
     {
       "ticker": "XPEV",
@@ -142,8 +142,8 @@
       "yesterday_close": 7.97,
       "sma200": 13.234,
       "premarket_high": 8.45,
-      "last_price": 8.485,
-      "last_bar_et": "11:04",
+      "last_price": 8.525,
+      "last_bar_et": "11:34",
       "high_of_day": 8.64,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -154,8 +154,8 @@
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
       "gap_pct": 6.71,
       "catalyst": "Key TakeawaysNIO grew third-quarter revenue 55.",
-      "market_cap": 8138012160
+      "market_cap": 8147592192
     }
   ],
-  "scan_time_et": "11:05"
+  "scan_time_et": "11:35"
 }
