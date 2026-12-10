@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-10",
-  "generated_at_et": "2026-12-10 12:05:00 EST",
+  "generated_at_et": "2026-12-10 12:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-10.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,28 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 10,
-  "valid_count": 2,
+  "candidates": 7,
+  "valid_count": 1,
   "valid_entries": [
-    {
-      "ticker": "AMC",
-      "signal_time_et": "2026-12-10 10:34",
-      "entry_price": 3.71,
-      "last_price": 3.745,
-      "gap_pct": 5.35,
-      "yesterday_high": 3.63,
-      "yesterday_close": 3.57,
-      "sma200": 2.216,
-      "premarket_high": 3.56,
-      "hod_before_signal": 3.69,
-      "catalyst": "AMC Entertainment shares rose 8.5% on Wednesday, December 9, a day the S&P 500 ended flat."
-    },
     {
       "ticker": "VKTX",
       "signal_time_et": "2026-12-10 11:34",
       "entry_price": 35.48,
-      "last_price": 36.08,
-      "gap_pct": 4.15,
+      "last_price": 36.36,
+      "gap_pct": 4.01,
       "yesterday_high": 34.97,
       "yesterday_close": 34.95,
       "sma200": 32.2083,
@@ -42,32 +29,6 @@
   ],
   "evaluated": [
     {
-      "ticker": "AMC",
-      "status": "VALID_ENTRY",
-      "signal": true,
-      "atr14": 0.2279,
-      "yesterday_high": 3.63,
-      "yesterday_close": 3.57,
-      "sma200": 2.216,
-      "premarket_high": 3.56,
-      "last_price": 3.745,
-      "last_bar_et": "12:04",
-      "high_of_day": 3.7762,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "signal_time_et": "2026-12-10 10:34",
-      "entry_price": 3.71,
-      "hod_before_signal": 3.69,
-      "low_5m": 3.65,
-      "gap_pct": 5.35,
-      "catalyst": "AMC Entertainment shares rose 8.5% on Wednesday, December 9, a day the S&P 500 ended flat.",
-      "market_cap": 3356193280
-    },
-    {
       "ticker": "VKTX",
       "status": "VALID_ENTRY",
       "signal": true,
@@ -76,9 +37,9 @@
       "yesterday_close": 34.95,
       "sma200": 32.2083,
       "premarket_high": 35.1575,
-      "last_price": 36.08,
-      "last_bar_et": "12:04",
-      "high_of_day": 36.49,
+      "last_price": 36.36,
+      "last_bar_et": "12:34",
+      "high_of_day": 36.85,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -89,32 +50,9 @@
       "entry_price": 35.48,
       "hod_before_signal": 35.27,
       "low_5m": 34.87,
-      "gap_pct": 4.15,
+      "gap_pct": 4.01,
       "catalyst": "Next year may be an important one for Viking.",
-      "market_cap": 4635431424
-    },
-    {
-      "ticker": "AVGO",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 18.9929,
-      "yesterday_high": 318.05,
-      "yesterday_close": 316.37,
-      "sma200": 366.9643,
-      "premarket_high": 326.5,
-      "last_price": 327.11,
-      "last_bar_et": "12:04",
-      "high_of_day": 345.7,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.27,
-      "catalyst": "Bank of America analyst Vivek Arya cut his price target on Broadcom (AVGO) to $425 from $460 on Thursday, writing that he was taking \"a more conservative stance than before\" on fiscal 2028 amid concerns that growth in…",
-      "market_cap": 1560022220800
+      "market_cap": 4636706816
     },
     {
       "ticker": "INFQ",
@@ -125,8 +63,8 @@
       "yesterday_close": 9.07,
       "sma200": 11.7058,
       "premarket_high": 9.13,
-      "last_price": 9.383,
-      "last_bar_et": "12:04",
+      "last_price": 9.385,
+      "last_bar_et": "12:34",
       "high_of_day": 9.47,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -135,9 +73,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.37,
-      "catalyst": "Big Blue is targeting a nearly $5 billion quantum computing book of business by 2030 as competition to commercialize the technology intensifies.",
-      "market_cap": 2138033536
+      "gap_pct": 3.58,
+      "catalyst": "If you own Infleqtion, you may wonder whether the company will have to sell a pile of new stock to pay for its quantum research.",
+      "market_cap": 2124481280
     },
     {
       "ticker": "MNSO",
@@ -148,8 +86,8 @@
       "yesterday_close": 9.48,
       "sma200": 12.4715,
       "premarket_high": 9.75,
-      "last_price": 9.82,
-      "last_bar_et": "12:04",
+      "last_price": 9.785,
+      "last_bar_et": "12:32",
       "high_of_day": 9.95,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -158,9 +96,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.53,
+      "gap_pct": 3.22,
       "catalyst": "MINISO Group Holding Limited (MNSO) has been one of the stocks most watched by Zacks.com users lately.",
-      "market_cap": 2849015552
+      "market_cap": 2840307456
     },
     {
       "ticker": "NTSK",
@@ -171,8 +109,8 @@
       "yesterday_close": 34.33,
       "sma200": 14.9318,
       "premarket_high": 35.07,
-      "last_price": 35.595,
-      "last_bar_et": "12:04",
+      "last_price": 35.76,
+      "last_bar_et": "12:34",
       "high_of_day": 36.2,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -181,9 +119,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 4.02,
+      "gap_pct": 4.34,
       "catalyst": "Netskope stock jumped 30% after strong earnings and an NSA quantum-security warning boosted cybersecurity peers, but analyst price targets suggest limited upside from current levels.",
-      "market_cap": 14905143296
+      "market_cap": 14926015488
     },
     {
       "ticker": "PL",
@@ -194,8 +132,8 @@
       "yesterday_close": 11.82,
       "sma200": 25.0575,
       "premarket_high": 12.1,
-      "last_price": 12.805,
-      "last_bar_et": "12:04",
+      "last_price": 12.7,
+      "last_bar_et": "12:34",
       "high_of_day": 13.03,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -204,9 +142,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.88,
+      "gap_pct": 7.61,
       "catalyst": "Investors await updates on AI infrastructure demand, retail profitability and satellite technology growth.",
-      "market_cap": 4668169728
+      "market_cap": 4624507904
     },
     {
       "ticker": "SMDS",
@@ -214,9 +152,9 @@
       "signal": false,
       "reason": "Only 3 trading days of history (< 200 needed for SMA200)",
       "history_days": 3,
-      "gap_pct": 4.41,
+      "gap_pct": 4.46,
       "catalyst": "The separation reflects growing recognition that regional market differences, customer requirements, operating costs and supply-chain complexities can outweigh the benefits of global scale.",
-      "market_cap": 2409264128
+      "market_cap": 2419956224
     },
     {
       "ticker": "XPEV",
@@ -227,8 +165,8 @@
       "yesterday_close": 7.97,
       "sma200": 13.234,
       "premarket_high": 8.45,
-      "last_price": 8.62,
-      "last_bar_et": "12:04",
+      "last_price": 8.5885,
+      "last_bar_et": "12:34",
       "high_of_day": 8.64,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -237,33 +175,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.16,
+      "gap_pct": 7.9,
       "catalyst": "Key TakeawaysNIO grew third-quarter revenue 55.",
-      "market_cap": 8243388928
-    },
-    {
-      "ticker": "ZTO",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.4866,
-      "yesterday_high": 20.43,
-      "yesterday_close": 20.34,
-      "sma200": 22.4479,
-      "premarket_high": 20.98,
-      "last_price": 20.9812,
-      "last_bar_et": "12:04",
-      "high_of_day": 21.0,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.17,
-      "catalyst": "Warren Buffett’s death has put a spotlight back on what really drives long term wealth creation: owners who think in decades, not quarters.",
-      "market_cap": 15652858880
+      "market_cap": 8229020160
     }
   ],
-  "scan_time_et": "12:05"
+  "scan_time_et": "12:35"
 }
