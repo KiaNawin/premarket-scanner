@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-10",
-  "generated_at_et": "2026-12-10 10:35:00 EST",
+  "generated_at_et": "2026-12-10 11:05:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-10.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -11,9 +11,49 @@
     "Signal only after 10:00 AM ET"
   ],
   "candidates": 6,
-  "valid_count": 0,
-  "valid_entries": [],
+  "valid_count": 1,
+  "valid_entries": [
+    {
+      "ticker": "AMC",
+      "signal_time_et": "2026-12-10 10:34",
+      "entry_price": 3.71,
+      "last_price": 3.765,
+      "gap_pct": 5.32,
+      "yesterday_high": 3.63,
+      "yesterday_close": 3.57,
+      "sma200": 2.216,
+      "premarket_high": 3.56,
+      "hod_before_signal": 3.69,
+      "catalyst": "AMC Entertainment shares rose 8.5% on Wednesday, December 9, a day the S&P 500 ended flat."
+    }
+  ],
   "evaluated": [
+    {
+      "ticker": "AMC",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.2279,
+      "yesterday_high": 3.63,
+      "yesterday_close": 3.57,
+      "sma200": 2.216,
+      "premarket_high": 3.56,
+      "last_price": 3.765,
+      "last_bar_et": "11:04",
+      "high_of_day": 3.77,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-10 10:34",
+      "entry_price": 3.71,
+      "hod_before_signal": 3.69,
+      "low_5m": 3.65,
+      "gap_pct": 5.32,
+      "catalyst": "AMC Entertainment shares rose 8.5% on Wednesday, December 9, a day the S&P 500 ended flat.",
+      "market_cap": 3347267328
+    },
     {
       "ticker": "AVGO",
       "status": "FAIL",
@@ -23,8 +63,8 @@
       "yesterday_close": 316.37,
       "sma200": 366.9643,
       "premarket_high": 326.5,
-      "last_price": 327.505,
-      "last_bar_et": "10:34",
+      "last_price": 326.885,
+      "last_bar_et": "11:04",
       "high_of_day": 345.7,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -33,9 +73,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.96,
-      "catalyst": "Chip stocks and neocloud equities were mostly lower on Thursday, with the overall market on pace to decline as it priced in a hawkish Fed.",
-      "market_cap": 1570246492160
+      "gap_pct": 3.39,
+      "catalyst": "Bank of America analyst Vivek Arya cut his price target on Broadcom (AVGO) to $425 from $460 on Thursday, writing that he was taking \"a more conservative stance than before\" on fiscal 2028 amid concerns that growth in…",
+      "market_cap": 1558423142400
     },
     {
       "ticker": "CLS",
@@ -46,8 +86,8 @@
       "yesterday_close": 202.85,
       "sma200": 321.8322,
       "premarket_high": 205.75,
-      "last_price": 209.41,
-      "last_bar_et": "10:34",
+      "last_price": 207.4307,
+      "last_bar_et": "11:04",
       "high_of_day": 218.725,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -56,32 +96,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.73,
+      "gap_pct": 3.3,
       "catalyst": "Key TakeawaysBroadcom stock jumped 5% today after guiding first-quarter revenue to about $38.",
-      "market_cap": 26589413376
-    },
-    {
-      "ticker": "MNSO",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.4346,
-      "yesterday_high": 9.665,
-      "yesterday_close": 9.48,
-      "sma200": 12.4715,
-      "premarket_high": 9.75,
-      "last_price": 9.795,
-      "last_bar_et": "10:34",
-      "high_of_day": 9.95,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.11,
-      "catalyst": "MINISO Group Holding Limited (MNSO) has been one of the stocks most watched by Zacks.com users lately.",
-      "market_cap": 2841758720
+      "market_cap": 26315763712
     },
     {
       "ticker": "PL",
@@ -92,9 +109,9 @@
       "yesterday_close": 11.82,
       "sma200": 25.0575,
       "premarket_high": 12.1,
-      "last_price": 12.6314,
-      "last_bar_et": "10:34",
-      "high_of_day": 12.975,
+      "last_price": 12.565,
+      "last_bar_et": "11:04",
+      "high_of_day": 13.03,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -102,9 +119,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.61,
+      "gap_pct": 6.94,
       "catalyst": "Investors await updates on AI infrastructure demand, retail profitability and satellite technology growth.",
-      "market_cap": 4642663936
+      "market_cap": 4584484864
     },
     {
       "ticker": "SMDS",
@@ -112,9 +129,9 @@
       "signal": false,
       "reason": "Only 3 trading days of history (< 200 needed for SMA200)",
       "history_days": 3,
-      "gap_pct": 5.95,
+      "gap_pct": 6.46,
       "catalyst": "The separation reflects growing recognition that regional market differences, customer requirements, operating costs and supply-chain complexities can outweigh the benefits of global scale.",
-      "market_cap": 2452032000
+      "market_cap": 2476053248
     },
     {
       "ticker": "XPEV",
@@ -125,8 +142,8 @@
       "yesterday_close": 7.97,
       "sma200": 13.234,
       "premarket_high": 8.45,
-      "last_price": 8.465,
-      "last_bar_et": "10:34",
+      "last_price": 8.485,
+      "last_bar_et": "11:04",
       "high_of_day": 8.64,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -135,10 +152,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.52,
-      "catalyst": "Key TakeawaysElon Musk called Chinese carmakers “super good” on Nov.",
-      "market_cap": 8147592192
+      "gap_pct": 6.71,
+      "catalyst": "Key TakeawaysNIO grew third-quarter revenue 55.",
+      "market_cap": 8138012160
     }
   ],
-  "scan_time_et": "10:35"
+  "scan_time_et": "11:05"
 }
