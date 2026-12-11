@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-11",
-  "generated_at_et": "2026-12-11 11:35:56 EST",
+  "generated_at_et": "2026-12-11 12:06:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-11.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 25,
+  "candidates": 23,
   "valid_count": 3,
   "valid_entries": [
     {
       "ticker": "DAL",
       "signal_time_et": "2026-12-11 10:18",
       "entry_price": 84.95,
-      "last_price": 86.11,
-      "gap_pct": 7.48,
+      "last_price": 86.6816,
+      "gap_pct": 7.92,
       "yesterday_high": 82.82,
       "yesterday_close": 80.16,
       "sma200": 78.8246,
@@ -30,8 +30,8 @@
       "ticker": "BEKE",
       "signal_time_et": "2026-12-11 11:00",
       "entry_price": 19.4,
-      "last_price": 19.41,
-      "gap_pct": 3.16,
+      "last_price": 19.3801,
+      "gap_pct": 3.14,
       "yesterday_high": 19.18,
       "yesterday_close": 18.8,
       "sma200": 16.9044,
@@ -42,15 +42,15 @@
     {
       "ticker": "CHWY",
       "signal_time_et": "2026-12-11 11:34",
-      "entry_price": 26.8935,
-      "last_price": 26.9274,
-      "gap_pct": 4.0,
+      "entry_price": 26.89,
+      "last_price": 27.08,
+      "gap_pct": 4.87,
       "yesterday_high": 26.88,
       "yesterday_close": 25.78,
       "sma200": 22.3277,
       "premarket_high": 25.315,
       "hod_before_signal": 26.865,
-      "catalyst": "Investing.com -- Chewy shares pared their decline to around 3% on Friday after the online pet retailer announced a $200 million buyback of its shares from largest shareholder BC Partners, softening the impact of a…"
+      "catalyst": "Chewy's move reflects a shift from advertisers buying clicks at the top of the funnel to winning high-intent recommendations in AI search and inside agents."
     }
   ],
   "evaluated": [
@@ -63,9 +63,9 @@
       "yesterday_close": 80.16,
       "sma200": 78.8246,
       "premarket_high": 83.6222,
-      "last_price": 86.11,
-      "last_bar_et": "11:35",
-      "high_of_day": 86.48,
+      "last_price": 86.6816,
+      "last_bar_et": "12:05",
+      "high_of_day": 86.85,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -76,9 +76,9 @@
       "entry_price": 84.95,
       "hod_before_signal": 84.83,
       "low_5m": 84.42,
-      "gap_pct": 7.48,
+      "gap_pct": 7.92,
       "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
-      "market_cap": 56665993216
+      "market_cap": 56948895744
     },
     {
       "ticker": "BEKE",
@@ -89,8 +89,8 @@
       "yesterday_close": 18.8,
       "sma200": 16.9044,
       "premarket_high": 19.25,
-      "last_price": 19.41,
-      "last_bar_et": "11:35",
+      "last_price": 19.3801,
+      "last_bar_et": "12:05",
       "high_of_day": 19.435,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -102,9 +102,9 @@
       "entry_price": 19.4,
       "hod_before_signal": 19.39,
       "low_5m": 19.35,
-      "gap_pct": 3.16,
+      "gap_pct": 3.14,
       "catalyst": "BEKE vs.",
-      "market_cap": 21235582976
+      "market_cap": 21241057280
     },
     {
       "ticker": "CHWY",
@@ -115,22 +115,22 @@
       "yesterday_close": 25.78,
       "sma200": 22.3277,
       "premarket_high": 25.315,
-      "last_price": 26.9274,
-      "last_bar_et": "11:35",
-      "high_of_day": 26.9274,
+      "last_price": 27.08,
+      "last_bar_et": "12:05",
+      "high_of_day": 27.21,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
-        "price_above_high_of_day": true
+        "price_above_high_of_day": false
       },
       "signal_time_et": "2026-12-11 11:34",
-      "entry_price": 26.8935,
+      "entry_price": 26.89,
       "hod_before_signal": 26.865,
       "low_5m": 26.66,
-      "gap_pct": 4.0,
-      "catalyst": "Investing.com -- Chewy shares pared their decline to around 3% on Friday after the online pet retailer announced a $200 million buyback of its shares from largest shareholder BC Partners, softening the impact of a…",
-      "market_cap": 10527813632
+      "gap_pct": 4.87,
+      "catalyst": "Chewy's move reflects a shift from advertisers buying clicks at the top of the funnel to winning high-intent recommendations in AI search and inside agents.",
+      "market_cap": 10629948416
     },
     {
       "ticker": "AAL",
@@ -141,8 +141,8 @@
       "yesterday_close": 11.82,
       "sma200": 13.3324,
       "premarket_high": 12.6,
-      "last_price": 12.925,
-      "last_bar_et": "11:35",
+      "last_price": 12.9816,
+      "last_bar_et": "12:05",
       "high_of_day": 13.02,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -151,55 +151,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.39,
+      "gap_pct": 9.81,
       "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
-      "market_cap": 8560964096
-    },
-    {
-      "ticker": "AAOI",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 4.5468,
-      "yesterday_high": 38.125,
-      "yesterday_close": 34.46,
-      "sma200": 114.3208,
-      "premarket_high": 35.3,
-      "last_price": 35.56,
-      "last_bar_et": "11:35",
-      "high_of_day": 35.67,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.19,
-      "catalyst": "Key TakeawaysRosenblatt kept its Buy rating and $115 price target on Applied Optoelectronics on Dec.",
-      "market_cap": 3227834880
-    },
-    {
-      "ticker": "ADI",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 23.8293,
-      "yesterday_high": 342.97,
-      "yesterday_close": 327.89,
-      "sma200": 378.5123,
-      "premarket_high": 332.8175,
-      "last_price": 337.465,
-      "last_bar_et": "11:35",
-      "high_of_day": 339.02,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.13,
-      "catalyst": "PBR, APA and ADI made it to the Zacks Rank #1 (Strong Buy) income stocks list on December 11th, 2026.",
-      "market_cap": 163217031168
+      "market_cap": 8600920064
     },
     {
       "ticker": "AFRM",
@@ -210,9 +164,9 @@
       "yesterday_close": 61.64,
       "sma200": 67.0817,
       "premarket_high": 63.93,
-      "last_price": 65.97,
-      "last_bar_et": "11:35",
-      "high_of_day": 65.97,
+      "last_price": 66.93,
+      "last_bar_et": "12:05",
+      "high_of_day": 66.94,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -220,9 +174,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.78,
-      "catalyst": "Netflix downgraded, Roblox upgraded: Wall Street's top analyst calls.",
-      "market_cap": 22324068352
+      "gap_pct": 8.18,
+      "catalyst": "Affirm Holdings (NasdaqGS: AFRM) received FDIC approval to establish Affirm Bank, a Nevada-chartered industrial loan company.",
+      "market_cap": 22632572928
     },
     {
       "ticker": "AKAM",
@@ -233,8 +187,8 @@
       "yesterday_close": 107.94,
       "sma200": 111.7024,
       "premarket_high": 109.96,
-      "last_price": 112.435,
-      "last_bar_et": "11:35",
+      "last_price": 111.47,
+      "last_bar_et": "12:05",
       "high_of_day": 112.86,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -243,9 +197,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.05,
+      "gap_pct": 3.38,
       "catalyst": "Cloudflare (NET) and Akamai Technologies (AKAM) could gradually benefit from broader adoption of the.",
-      "market_cap": 16187560960
+      "market_cap": 16095254528
     },
     {
       "ticker": "ALAB",
@@ -256,8 +210,8 @@
       "yesterday_close": 179.5,
       "sma200": 262.7406,
       "premarket_high": 185.0,
-      "last_price": 186.67,
-      "last_bar_et": "11:35",
+      "last_price": 186.419,
+      "last_bar_et": "12:05",
       "high_of_day": 188.19,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -266,9 +220,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.54,
-      "catalyst": "Key TakeawaysAWS CEO Matt Garman said Amazon is landing 2 million Nvidia chips over the next two years, even though demand for its own Trainium 3 chip is outrunning supply.",
-      "market_cap": 32816209920
+      "gap_pct": 3.6,
+      "catalyst": "Bill Gates now expects AI driven cyberattacks to hit businesses weekly, which shines a bright light on the plumbing that keeps data secure and online.",
+      "market_cap": 32553955328
     },
     {
       "ticker": "AMAT",
@@ -279,8 +233,8 @@
       "yesterday_close": 296.9,
       "sma200": 445.1706,
       "premarket_high": 303.6603,
-      "last_price": 310.98,
-      "last_bar_et": "11:35",
+      "last_price": 308.855,
+      "last_bar_et": "12:05",
       "high_of_day": 312.48,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -289,9 +243,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.07,
+      "gap_pct": 3.97,
       "catalyst": "Applied Materials sells the tools that make chips, while Broadcom pairs networking hardware with a large enterprise software business.",
-      "market_cap": 247404003328
+      "market_cap": 245209694208
     },
     {
       "ticker": "AMD",
@@ -302,8 +256,8 @@
       "yesterday_close": 407.45,
       "sma200": 444.727,
       "premarket_high": 416.99,
-      "last_price": 421.4314,
-      "last_bar_et": "11:35",
+      "last_price": 420.68,
+      "last_bar_et": "12:05",
       "high_of_day": 424.4,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -312,32 +266,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.75,
-      "catalyst": "Every hyperscaler can design its own AI chip, but only one bottleneck decides who actually ships.",
-      "market_cap": 700216901632
-    },
-    {
-      "ticker": "APP",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 28.0325,
-      "yesterday_high": 454.8,
-      "yesterday_close": 438.37,
-      "sma200": 404.1398,
-      "premarket_high": 460.51,
-      "last_price": 452.36,
-      "last_bar_et": "11:35",
-      "high_of_day": 455.9,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 3.19,
-      "catalyst": "AppLovin stock climbed Friday after an upgrade to a buy rating from JPMorgan.",
-      "market_cap": 150029533184
+      "gap_pct": 3.03,
+      "catalyst": "Wall Street's biggest technology bet continues to defy skeptics.",
+      "market_cap": 696459853824
     },
     {
       "ticker": "ASML",
@@ -348,8 +279,8 @@
       "yesterday_close": 1247.01,
       "sma200": 1593.4399,
       "premarket_high": 1272.13,
-      "last_price": 1309.075,
-      "last_bar_et": "11:35",
+      "last_price": 1307.895,
+      "last_bar_et": "12:05",
       "high_of_day": 1314.025,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -358,9 +289,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.17,
+      "gap_pct": 4.88,
       "catalyst": "Key TakeawaysMicron’s CFO said new memory nodes are “generating less bit growth,” and its CEO expects supply growth in the low 20s% in both 2027 and 2028.",
-      "market_cap": 505211322368
+      "market_cap": 504272846848
     },
     {
       "ticker": "AVGO",
@@ -371,8 +302,8 @@
       "yesterday_close": 322.66,
       "sma200": 366.916,
       "premarket_high": 330.9295,
-      "last_price": 345.255,
-      "last_bar_et": "11:35",
+      "last_price": 344.67,
+      "last_bar_et": "12:05",
       "high_of_day": 347.5,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -381,32 +312,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.83,
+      "gap_pct": 6.62,
       "catalyst": "Chip stocks attempted to rebound on Friday as Nvidia shares showed signs of stabilization.",
-      "market_cap": 1645780664320
-    },
-    {
-      "ticker": "AXTI",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 4.6657,
-      "yesterday_high": 35.9,
-      "yesterday_close": 32.67,
-      "sma200": 67.0243,
-      "premarket_high": 33.7547,
-      "last_price": 33.673,
-      "last_bar_et": "11:35",
-      "high_of_day": 33.925,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.65,
-      "catalyst": "AXTI's vertically integrated supply chain could strengthen its competitive edge as AI infrastructure investments drive rising demand for InP substrates.",
-      "market_cap": 2225687552
+      "market_cap": 1642940334080
     },
     {
       "ticker": "BABA",
@@ -417,9 +325,9 @@
       "yesterday_close": 85.29,
       "sma200": 116.2394,
       "premarket_high": 87.02,
-      "last_price": 88.305,
-      "last_bar_et": "11:35",
-      "high_of_day": 88.31,
+      "last_price": 88.14,
+      "last_bar_et": "12:05",
+      "high_of_day": 88.33,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -427,9 +335,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.38,
+      "gap_pct": 3.34,
       "catalyst": "Key TakeawaysGeneral Atlantic’s Martín Escobari said open-source models went from 10% to 80% of the tokens used across his firm’s portfolio over the last 12 months, at 90% lower prices.",
-      "market_cap": 219500986368
+      "market_cap": 219422064640
     },
     {
       "ticker": "BIDU",
@@ -440,9 +348,9 @@
       "yesterday_close": 61.57,
       "sma200": 103.801,
       "premarket_high": 64.52,
-      "last_price": 66.5,
-      "last_bar_et": "11:35",
-      "high_of_day": 66.565,
+      "last_price": 66.5705,
+      "last_bar_et": "12:05",
+      "high_of_day": 66.74,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -450,9 +358,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.89,
+      "gap_pct": 8.17,
       "catalyst": "Quick Read Baidu CEO Robin Li says most companies investing heavily in AI have yet to see meaningful gains in sales or profits, raising questions about whether the technology’s boom can deliver lasting returns.",
-      "market_cap": 22573809664
+      "market_cap": 22650271744
     },
     {
       "ticker": "BILI",
@@ -463,8 +371,8 @@
       "yesterday_close": 12.35,
       "sma200": 18.0176,
       "premarket_high": 12.75,
-      "last_price": 12.945,
-      "last_bar_et": "11:35",
+      "last_price": 12.975,
+      "last_bar_et": "12:05",
       "high_of_day": 13.0901,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -473,9 +381,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.66,
+      "gap_pct": 5.1,
       "catalyst": "Asian equities traded in the US as American depositary receipts opened the week lower Monday morning.",
-      "market_cap": 5105760768
+      "market_cap": 5125512192
     },
     {
       "ticker": "BIRK",
@@ -486,8 +394,8 @@
       "yesterday_close": 25.01,
       "sma200": 37.5776,
       "premarket_high": 25.02,
-      "last_price": 26.095,
-      "last_bar_et": "11:35",
+      "last_price": 26.13,
+      "last_bar_et": "12:05",
       "high_of_day": 26.36,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -496,9 +404,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.38,
+      "gap_pct": 4.02,
       "catalyst": "In the financial year ended 30 September 2026, group revenue rose 12% to €2.35bn, representing 15% growth on a constant-currency basis.",
-      "market_cap": 4313096704
+      "market_cap": 4301537792
     },
     {
       "ticker": "CBRS",
@@ -506,9 +414,9 @@
       "signal": false,
       "reason": "Only 146 trading days of history (< 200 needed for SMA200)",
       "history_days": 146,
-      "gap_pct": 5.05,
+      "gap_pct": 4.1,
       "catalyst": "Canaccord Genuity extended its artificial intelligence (AI) coverage to include chip stocks Nvidia (NVDA), Astera Labs (ALAB), and Cerebras (CBRS), neoclouds that rent these chips, including CoreWeave (CRWV) and Nebius…",
-      "market_cap": 25661155328
+      "market_cap": 25522812928
     },
     {
       "ticker": "CCL",
@@ -519,8 +427,8 @@
       "yesterday_close": 29.11,
       "sma200": 26.8218,
       "premarket_high": 30.28,
-      "last_price": 30.23,
-      "last_bar_et": "11:35",
+      "last_price": 30.16,
+      "last_bar_et": "12:05",
       "high_of_day": 30.515,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -529,9 +437,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 3.9,
+      "gap_pct": 3.49,
       "catalyst": "Oil prices fall to August lows on Israel's Prime Minister switch, Congress' Iran war powers moves.",
-      "market_cap": 40654290944
+      "market_cap": 40566890496
     },
     {
       "ticker": "COHR",
@@ -542,9 +450,9 @@
       "yesterday_close": 239.19,
       "sma200": 296.606,
       "premarket_high": 244.71,
-      "last_price": 257.93,
-      "last_bar_et": "11:35",
-      "high_of_day": 259.41,
+      "last_price": 254.48,
+      "last_bar_et": "12:05",
+      "high_of_day": 259.58,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -552,9 +460,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.23,
+      "gap_pct": 6.4,
       "catalyst": "Ciena has beaten earnings estimates four times in a row, and four times the stock has sold off hard.",
-      "market_cap": 50950254592
+      "market_cap": 50352484352
     },
     {
       "ticker": "CORT",
@@ -565,8 +473,8 @@
       "yesterday_close": 69.05,
       "sma200": 79.2291,
       "premarket_high": 95.0,
-      "last_price": 75.375,
-      "last_bar_et": "11:35",
+      "last_price": 74.7591,
+      "last_bar_et": "12:04",
       "high_of_day": 79.5,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -575,9 +483,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.05,
-      "catalyst": "Corcept stock surged Friday on seemingly bad news.",
-      "market_cap": 8259671552
+      "gap_pct": 7.78,
+      "catalyst": "Corcept Therapeutics stock advances as the biotech stock receives a shot in the arm from the FDA.",
+      "market_cap": 8163361280
     },
     {
       "ticker": "CRDO",
@@ -588,8 +496,8 @@
       "yesterday_close": 86.78,
       "sma200": 179.8669,
       "premarket_high": 89.2,
-      "last_price": 90.365,
-      "last_bar_et": "11:35",
+      "last_price": 89.7388,
+      "last_bar_et": "12:05",
       "high_of_day": 91.1699,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -598,33 +506,79 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.82,
+      "gap_pct": 3.28,
       "catalyst": "Key TakeawaysRosenblatt kept its Buy rating and $115 price target on Applied Optoelectronics on Dec.",
-      "market_cap": 17207369728
+      "market_cap": 16969112576
     },
     {
-      "ticker": "EBAY",
-      "status": "FAIL",
+      "ticker": "CSCO",
+      "status": "NO_SIGNAL",
       "signal": false,
-      "atr14": 3.9457,
-      "yesterday_high": 107.01,
-      "yesterday_close": 101.42,
-      "sma200": 107.7598,
-      "premarket_high": 104.49,
-      "last_price": 105.06,
-      "last_bar_et": "11:35",
-      "high_of_day": 105.7,
+      "atr14": 4.7021,
+      "yesterday_high": 121.24,
+      "yesterday_close": 116.08,
+      "sma200": 104.2985,
+      "premarket_high": 116.94,
+      "last_price": 119.96,
+      "last_bar_et": "12:05",
+      "high_of_day": 120.085,
       "checks_now": {
         "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
+      "gap_pct": 3.09,
+      "catalyst": "CIEN's Q4 adjusted gross margin fell to 41.5% after an inventory charge.",
+      "market_cap": 472187011072
+    },
+    {
+      "ticker": "EGO",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.6886,
+      "yesterday_high": 30.99,
+      "yesterday_close": 29.34,
+      "sma200": 34.9744,
+      "premarket_high": 30.51,
+      "last_price": 30.28,
+      "last_bar_et": "12:05",
+      "high_of_day": 30.36,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.03,
+      "catalyst": "Eldorado Gold shares lost more than a quarter of their value over the past three months, while the company spends heavily to finish two new mines, Skouries in Greece and McIlvenna Bay.",
+      "market_cap": 7902320128
+    },
+    {
+      "ticker": "F",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.4257,
+      "yesterday_high": 11.56,
+      "yesterday_close": 11.41,
+      "sma200": 13.0805,
+      "premarket_high": 11.51,
+      "last_price": 11.8701,
+      "last_bar_et": "12:05",
+      "high_of_day": 11.88,
+      "checks_now": {
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.17,
-      "catalyst": "Needham raised its GameStop price target to $35 from $33 and maintained a ‘Buy’ rating following the company’s third-quarter results, according to The Fly.",
-      "market_cap": 45989642240
+      "gap_pct": 3.88,
+      "catalyst": "Elon Musk spent huge sums on GOP campaigns that failed.",
+      "market_cap": 47419457536
     }
   ],
-  "scan_time_et": "11:35"
+  "scan_time_et": "12:06"
 }
