@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-11",
-  "generated_at_et": "2026-12-11 10:35:38 EST",
+  "generated_at_et": "2026-12-11 11:05:28 EST",
   "source_premarket_file": "premarket_scan_2026-12-11.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,21 +10,47 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 19,
-  "valid_count": 1,
+  "candidates": 20,
+  "valid_count": 3,
   "valid_entries": [
     {
       "ticker": "DAL",
       "signal_time_et": "2026-12-11 10:18",
       "entry_price": 84.95,
-      "last_price": 86.28,
-      "gap_pct": 7.47,
+      "last_price": 85.73,
+      "gap_pct": 7.17,
       "yesterday_high": 82.82,
       "yesterday_close": 80.16,
       "sma200": 78.8246,
       "premarket_high": 83.6222,
       "hod_before_signal": 84.83,
       "catalyst": "Quick Read Bernstein estimates the FAA’s Nov."
+    },
+    {
+      "ticker": "CPNG",
+      "signal_time_et": "2026-12-11 10:30",
+      "entry_price": 17.6498,
+      "last_price": 17.755,
+      "gap_pct": 3.99,
+      "yesterday_high": 17.53,
+      "yesterday_close": 17.15,
+      "sma200": 16.817,
+      "premarket_high": 17.1,
+      "hod_before_signal": 17.615,
+      "catalyst": "Key TakeawaysStanley Druckenmiller’s Duquesne and 46 other big funds reported third-quarter positions in Alibaba, Sea, MercadoLibre, Coupang and Alphabet, and most of their moves were buys."
+    },
+    {
+      "ticker": "BEKE",
+      "signal_time_et": "2026-12-11 11:00",
+      "entry_price": 19.405,
+      "last_price": 19.399,
+      "gap_pct": 3.22,
+      "yesterday_high": 19.18,
+      "yesterday_close": 18.8,
+      "sma200": 16.9044,
+      "premarket_high": 19.25,
+      "hod_before_signal": 19.39,
+      "catalyst": "BEKE vs."
     }
   ],
   "evaluated": [
@@ -37,8 +63,8 @@
       "yesterday_close": 80.16,
       "sma200": 78.8246,
       "premarket_high": 83.6222,
-      "last_price": 86.28,
-      "last_bar_et": "10:35",
+      "last_price": 85.73,
+      "last_bar_et": "11:05",
       "high_of_day": 86.48,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -50,9 +76,61 @@
       "entry_price": 84.95,
       "hod_before_signal": 84.83,
       "low_5m": 84.42,
-      "gap_pct": 7.47,
+      "gap_pct": 7.17,
       "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
-      "market_cap": 56623230976
+      "market_cap": 56494940160
+    },
+    {
+      "ticker": "CPNG",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.7154,
+      "yesterday_high": 17.53,
+      "yesterday_close": 17.15,
+      "sma200": 16.817,
+      "premarket_high": 17.1,
+      "last_price": 17.755,
+      "last_bar_et": "11:05",
+      "high_of_day": 17.855,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-11 10:30",
+      "entry_price": 17.6498,
+      "hod_before_signal": 17.615,
+      "low_5m": 17.545,
+      "gap_pct": 3.99,
+      "catalyst": "Key TakeawaysStanley Druckenmiller’s Duquesne and 46 other big funds reported third-quarter positions in Alibaba, Sea, MercadoLibre, Coupang and Alphabet, and most of their moves were buys.",
+      "market_cap": 31983550464
+    },
+    {
+      "ticker": "BEKE",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.4289,
+      "yesterday_high": 19.18,
+      "yesterday_close": 18.8,
+      "sma200": 16.9044,
+      "premarket_high": 19.25,
+      "last_price": 19.399,
+      "last_bar_et": "11:05",
+      "high_of_day": 19.415,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-11 11:00",
+      "entry_price": 19.405,
+      "hod_before_signal": 19.39,
+      "low_5m": 19.35,
+      "gap_pct": 3.22,
+      "catalyst": "BEKE vs.",
+      "market_cap": 21246531584
     },
     {
       "ticker": "AAL",
@@ -63,9 +141,9 @@
       "yesterday_close": 11.82,
       "sma200": 13.3324,
       "premarket_high": 12.6,
-      "last_price": 12.985,
-      "last_bar_et": "10:35",
-      "high_of_day": 13.01,
+      "last_price": 12.9439,
+      "last_bar_et": "11:05",
+      "high_of_day": 13.02,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -73,9 +151,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.65,
+      "gap_pct": 9.9,
       "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
-      "market_cap": 8574282240
+      "market_cap": 8607413248
     },
     {
       "ticker": "AFRM",
@@ -86,9 +164,9 @@
       "yesterday_close": 61.64,
       "sma200": 67.0817,
       "premarket_high": 63.93,
-      "last_price": 64.72,
-      "last_bar_et": "10:35",
-      "high_of_day": 64.77,
+      "last_price": 65.25,
+      "last_bar_et": "11:05",
+      "high_of_day": 65.47,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -96,19 +174,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.71,
+      "gap_pct": 5.86,
       "catalyst": "Netflix downgraded, Roblox upgraded: Wall Street's top analyst calls.",
-      "market_cap": 21871484928
+      "market_cap": 22149476352
     },
     {
-      "ticker": "ANT",
-      "status": "SHORT_HISTORY",
+      "ticker": "AKAM",
+      "status": "FAIL",
       "signal": false,
-      "reason": "Only 15 trading days of history (< 200 needed for SMA200)",
-      "history_days": 15,
-      "gap_pct": 3.43,
-      "catalyst": "Nearly every S&P 500 stock is falling as inflation and turmoil at Nvidia weigh on Wall Street.",
-      "market_cap": 1602522841088
+      "atr14": 5.4607,
+      "yesterday_high": 113.62,
+      "yesterday_close": 107.94,
+      "sma200": 111.7024,
+      "premarket_high": 109.96,
+      "last_price": 112.555,
+      "last_bar_et": "11:05",
+      "high_of_day": 112.76,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.24,
+      "catalyst": "Cloudflare (NET) and Akamai Technologies (AKAM) could gradually benefit from broader adoption of the.",
+      "market_cap": 16241646592
     },
     {
       "ticker": "ASML",
@@ -119,19 +210,19 @@
       "yesterday_close": 1247.01,
       "sma200": 1593.4399,
       "premarket_high": 1272.13,
-      "last_price": 1292.23,
-      "last_bar_et": "10:35",
-      "high_of_day": 1296.02,
+      "last_price": 1297.76,
+      "last_bar_et": "11:05",
+      "high_of_day": 1297.76,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
-        "price_above_high_of_day": false
+        "price_above_high_of_day": true
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.59,
+      "gap_pct": 3.89,
       "catalyst": "Key TakeawaysSteve Weiss expects data center overcapacity and says Micron is cheap only at 15x earnings, not its current 4.",
-      "market_cap": 497847926784
+      "market_cap": 499990855680
     },
     {
       "ticker": "AVGO",
@@ -142,9 +233,9 @@
       "yesterday_close": 322.66,
       "sma200": 366.916,
       "premarket_high": 330.9295,
-      "last_price": 337.41,
-      "last_bar_et": "10:35",
-      "high_of_day": 339.9,
+      "last_price": 343.6601,
+      "last_bar_et": "11:05",
+      "high_of_day": 345.99,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -152,9 +243,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.31,
-      "catalyst": "It's Broadcom (AVGO) versus Nvidia (NVDA) as Yahoo Finance Executive Editor Brian Sozzi provides his patented analysis of these two titans in the AI chip space.",
-      "market_cap": 1609452748800
+      "gap_pct": 6.94,
+      "catalyst": "Chip stocks attempted to rebound on Friday as Nvidia shares showed signs of stabilization.",
+      "market_cap": 1646902378496
+    },
+    {
+      "ticker": "BABA",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 2.96,
+      "yesterday_high": 88.08,
+      "yesterday_close": 85.29,
+      "sma200": 116.2394,
+      "premarket_high": 87.02,
+      "last_price": 87.905,
+      "last_bar_et": "11:05",
+      "high_of_day": 88.23,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.28,
+      "catalyst": "Key TakeawaysGeneral Atlantic’s Martín Escobari said open-source models went from 10% to 80% of the tokens used across his firm’s portfolio over the last 12 months, at 90% lower prices.",
+      "market_cap": 219476099072
     },
     {
       "ticker": "BIDU",
@@ -165,9 +279,9 @@
       "yesterday_close": 61.57,
       "sma200": 103.801,
       "premarket_high": 64.52,
-      "last_price": 65.91,
-      "last_bar_et": "10:35",
-      "high_of_day": 65.97,
+      "last_price": 65.935,
+      "last_bar_et": "11:05",
+      "high_of_day": 66.33,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -175,9 +289,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.88,
+      "gap_pct": 7.34,
       "catalyst": "Quick Read Baidu CEO Robin Li says most companies investing heavily in AI have yet to see meaningful gains in sales or profits, raising questions about whether the technology’s boom can deliver lasting returns.",
-      "market_cap": 22363107328
+      "market_cap": 22499043328
     },
     {
       "ticker": "BILI",
@@ -188,8 +302,8 @@
       "yesterday_close": 12.35,
       "sma200": 18.0176,
       "premarket_high": 12.75,
-      "last_price": 12.89,
-      "last_bar_et": "10:35",
+      "last_price": 12.8989,
+      "last_bar_et": "11:05",
       "high_of_day": 13.0901,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -198,9 +312,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.28,
+      "gap_pct": 4.61,
       "catalyst": "Asian equities traded in the US as American depositary receipts opened the week lower Monday morning.",
-      "market_cap": 5084033536
+      "market_cap": 5109710848
     },
     {
       "ticker": "BIRK",
@@ -211,9 +325,9 @@
       "yesterday_close": 25.01,
       "sma200": 37.5776,
       "premarket_high": 25.02,
-      "last_price": 26.3,
-      "last_bar_et": "10:35",
-      "high_of_day": 26.34,
+      "last_price": 26.15,
+      "last_bar_et": "11:05",
+      "high_of_day": 26.36,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -221,9 +335,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.63,
+      "gap_pct": 4.86,
       "catalyst": "In the financial year ended 30 September 2026, group revenue rose 12% to €2.35bn, representing 15% growth on a constant-currency basis.",
-      "market_cap": 4307316736
+      "market_cap": 4331260416
     },
     {
       "ticker": "CBRS",
@@ -231,9 +345,9 @@
       "signal": false,
       "reason": "Only 146 trading days of history (< 200 needed for SMA200)",
       "history_days": 146,
-      "gap_pct": 5.13,
+      "gap_pct": 3.49,
       "catalyst": "Canaccord Genuity extended its artificial intelligence (AI) coverage to include chip stocks Nvidia (NVDA), Astera Labs (ALAB), and Cerebras (CBRS), neoclouds that rent these chips, including CoreWeave (CRWV) and Nebius…",
-      "market_cap": 25505632256
+      "market_cap": 25348896768
     },
     {
       "ticker": "CCL",
@@ -244,8 +358,8 @@
       "yesterday_close": 29.11,
       "sma200": 26.8218,
       "premarket_high": 30.28,
-      "last_price": 30.265,
-      "last_bar_et": "10:35",
+      "last_price": 30.075,
+      "last_bar_et": "11:05",
       "high_of_day": 30.515,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -254,9 +368,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 3.88,
-      "catalyst": "Consumer stocks were advancing pre-bell Friday, with the State Street Consumer Staples Select Sector.",
-      "market_cap": 40701349888
+      "gap_pct": 3.52,
+      "catalyst": "Oil prices fall to August lows on Israel's Prime Minister switch, Congress' Iran war powers moves.",
+      "market_cap": 40539996160
     },
     {
       "ticker": "COHR",
@@ -267,8 +381,8 @@
       "yesterday_close": 239.19,
       "sma200": 296.606,
       "premarket_high": 244.71,
-      "last_price": 249.95,
-      "last_bar_et": "10:35",
+      "last_price": 251.8,
+      "last_bar_et": "11:05",
       "high_of_day": 252.1667,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -277,9 +391,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.86,
+      "gap_pct": 4.61,
       "catalyst": "Ciena has beaten earnings estimates four times in a row, and four times the stock has sold off hard.",
-      "market_cap": 49326329856
+      "market_cap": 49399205888
     },
     {
       "ticker": "CORT",
@@ -290,8 +404,8 @@
       "yesterday_close": 69.05,
       "sma200": 79.2291,
       "premarket_high": 95.0,
-      "last_price": 75.26,
-      "last_bar_et": "10:35",
+      "last_price": 75.75,
+      "last_bar_et": "11:04",
       "high_of_day": 79.5,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -300,9 +414,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.73,
+      "gap_pct": 9.95,
       "catalyst": "Corcept stock surged Friday on seemingly bad news.",
-      "market_cap": 8116301824
+      "market_cap": 8308920832
     },
     {
       "ticker": "CRDO",
@@ -313,42 +427,42 @@
       "yesterday_close": 86.78,
       "sma200": 179.8669,
       "premarket_high": 89.2,
-      "last_price": 90.1201,
-      "last_bar_et": "10:34",
-      "high_of_day": 90.97,
+      "last_price": 88.845,
+      "last_bar_et": "11:05",
+      "high_of_day": 91.06,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.94,
-      "catalyst": "Today's big story: Why Love The Yo-Yo Economy.",
-      "market_cap": 17057986560
+      "gap_pct": 3.1,
+      "catalyst": "Key TakeawaysRosenblatt kept its Buy rating and $115 price target on Applied Optoelectronics on Dec.",
+      "market_cap": 16947367936
     },
     {
-      "ticker": "F",
+      "ticker": "EBAY",
       "status": "FAIL",
       "signal": false,
-      "atr14": 0.4257,
-      "yesterday_high": 11.56,
-      "yesterday_close": 11.41,
-      "sma200": 13.0805,
-      "premarket_high": 11.51,
-      "last_price": 11.823,
-      "last_bar_et": "10:35",
-      "high_of_day": 11.85,
+      "atr14": 3.9457,
+      "yesterday_high": 107.01,
+      "yesterday_close": 101.42,
+      "sma200": 107.7598,
+      "premarket_high": 104.49,
+      "last_price": 104.49,
+      "last_bar_et": "11:05",
+      "high_of_day": 105.7,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.69,
-      "catalyst": "History offers both hope and a warning for Nvidia investors with the stock down nearly half from its record.",
-      "market_cap": 47279697920
+      "gap_pct": 3.12,
+      "catalyst": "GameStop's stock sank after hours when a new filing opened the door to a share sale bigger than the company itself.",
+      "market_cap": 45921595392
     },
     {
       "ticker": "FIG",
@@ -359,9 +473,9 @@
       "yesterday_close": 15.55,
       "sma200": 22.0226,
       "premarket_high": 15.75,
-      "last_price": 16.1,
-      "last_bar_et": "10:35",
-      "high_of_day": 16.12,
+      "last_price": 15.9953,
+      "last_bar_et": "11:05",
+      "high_of_day": 16.175,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -369,9 +483,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.34,
+      "gap_pct": 3.38,
       "catalyst": "Key TakeawaysAdobe expects roughly flat Creativity subscription revenue and about 3% ARR growth in fiscal 2027, and its stock fell 2% today.",
-      "market_cap": 8604965888
+      "market_cap": 8613000192
     },
     {
       "ticker": "FLEX",
@@ -382,8 +496,8 @@
       "yesterday_close": 66.63,
       "sma200": 104.4956,
       "premarket_high": 68.1,
-      "last_price": 68.9,
-      "last_bar_et": "10:34",
+      "last_price": 68.77,
+      "last_bar_et": "11:05",
       "high_of_day": 71.46,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -392,56 +506,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.87,
+      "gap_pct": 3.18,
       "catalyst": "Investing.com -- Flex Ltd (NASDAQ:FLEX) shares climbed 3.3% in Friday trading after the company’s board of directors formally approved the spin-off of its cloud and power infrastructure division, Axiom Solutions…",
-      "market_cap": 25485406208
-    },
-    {
-      "ticker": "GFI",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 1.7771,
-      "yesterday_high": 39.63,
-      "yesterday_close": 37.31,
-      "sma200": 40.1879,
-      "premarket_high": 39.28,
-      "last_price": 38.495,
-      "last_bar_et": "10:35",
-      "high_of_day": 39.36,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.3,
-      "catalyst": "Investing.com-- Shares in Australia's Northern Star Resources (ASX:NST) fell on Wednesday after South African miner Gold Fields (JO:GFIJ) withdrew its A$39.3 billion ($25.9 billion) takeover proposal, ending its latest…",
-      "market_cap": 33543202816
-    },
-    {
-      "ticker": "JOBY",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.298,
-      "yesterday_high": 3.71,
-      "yesterday_close": 3.51,
-      "sma200": 7.6421,
-      "premarket_high": 3.59,
-      "last_price": 3.6521,
-      "last_bar_et": "10:35",
-      "high_of_day": 3.6699,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.13,
-      "catalyst": "Flying taxis could be coming to a city near you, but developers like Joby Aviation must first clear regulatory hurdles.",
-      "market_cap": 3705660928
+      "market_cap": 25433679872
     }
   ],
-  "scan_time_et": "10:35"
+  "scan_time_et": "11:05"
 }
