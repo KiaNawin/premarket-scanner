@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-11",
-  "generated_at_et": "2026-12-11 09:35:01 EST",
+  "generated_at_et": "2026-12-11 10:05:42 EST",
   "source_premarket_file": "premarket_scan_2026-12-11.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,7 +10,7 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 26,
+  "candidates": 20,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
@@ -23,111 +23,19 @@
       "yesterday_close": 11.82,
       "sma200": 13.3324,
       "premarket_high": 12.6,
-      "last_price": 12.485,
-      "last_bar_et": "09:34",
-      "high_of_day": 12.52,
+      "last_price": 12.6918,
+      "last_bar_et": "10:05",
+      "high_of_day": 12.7,
       "checks_now": {
         "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.89,
-      "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
-      "market_cap": 8166772224
-    },
-    {
-      "ticker": "AFRM",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 3.3442,
-      "yesterday_high": 62.4,
-      "yesterday_close": 61.64,
-      "sma200": 67.0817,
-      "premarket_high": 63.93,
-      "last_price": 62.6,
-      "last_bar_et": "09:34",
-      "high_of_day": 64.01,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.18,
-      "catalyst": "Investing.com -- Wells Fargo has updated its top picks in the Payments, Processors, and IT Services sector, naming five stocks to its \"Fab 5 of Fintech\" list.",
-      "market_cap": 21601970176
-    },
-    {
-      "ticker": "APP",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 28.0325,
-      "yesterday_high": 454.8,
-      "yesterday_close": 438.37,
-      "sma200": 404.1398,
-      "premarket_high": 460.51,
-      "last_price": 440.4,
-      "last_bar_et": "09:34",
-      "high_of_day": 455.9,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 3.62,
-      "catalyst": "Investing.com -- JPMorgan named its top internet picks for 2027 and upgraded Airbnb, AppLovin, Roblox and Duolingo to Overweight in its sector outlooks.",
-      "market_cap": 150744924160
-    },
-    {
-      "ticker": "AU",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 3.9257,
-      "yesterday_high": 82.05,
-      "yesterday_close": 77.29,
-      "sma200": 93.4745,
-      "premarket_high": 80.64,
-      "last_price": 79.37,
-      "last_bar_et": "09:34",
-      "high_of_day": 80.12,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.15,
-      "catalyst": "Based on the average brokerage recommendation (ABR), AngloGold Ashanti (AU) should be added to one's portfolio.",
-      "market_cap": 40354267136
-    },
-    {
-      "ticker": "AVGO",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 19.355,
-      "yesterday_high": 345.7,
-      "yesterday_close": 322.66,
-      "sma200": 366.916,
-      "premarket_high": 330.9295,
-      "last_price": 335.63,
-      "last_bar_et": "09:34",
-      "high_of_day": 337.865,
-      "checks_now": {
-        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.49,
-      "catalyst": "Chip stocks attempted to rebound on Friday as Nvidia shares showed signs of stabilization.",
-      "market_cap": 1591623811072
+      "gap_pct": 7.15,
+      "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
+      "market_cap": 8382123008
     },
     {
       "ticker": "BIDU",
@@ -138,9 +46,9 @@
       "yesterday_close": 61.57,
       "sma200": 103.801,
       "premarket_high": 64.52,
-      "last_price": 65.12,
-      "last_bar_et": "09:34",
-      "high_of_day": 65.46,
+      "last_price": 65.4,
+      "last_bar_et": "10:05",
+      "high_of_day": 65.91,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -148,9 +56,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.5,
+      "gap_pct": 5.97,
       "catalyst": "Quick Read Baidu CEO Robin Li says most companies investing heavily in AI have yet to see meaningful gains in sales or profits, raising questions about whether the technology’s boom can deliver lasting returns.",
-      "market_cap": 21819365376
+      "market_cap": 22181292032
     },
     {
       "ticker": "BILI",
@@ -161,9 +69,9 @@
       "yesterday_close": 12.35,
       "sma200": 18.0176,
       "premarket_high": 12.75,
-      "last_price": 12.96,
-      "last_bar_et": "09:34",
-      "high_of_day": 12.96,
+      "last_price": 12.78,
+      "last_bar_et": "10:05",
+      "high_of_day": 13.0901,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -171,55 +79,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.64,
+      "gap_pct": 3.42,
       "catalyst": "Asian equities traded in the US as American depositary receipts opened the week lower Monday morning.",
       "market_cap": 5048481280
     },
     {
       "ticker": "CCL",
-      "status": "WAITING",
+      "status": "NO_SIGNAL",
       "signal": false,
       "atr14": 1.0021,
       "yesterday_high": 29.64,
       "yesterday_close": 29.11,
       "sma200": 26.8218,
       "premarket_high": 30.28,
-      "last_price": 30.22,
-      "last_bar_et": "09:34",
-      "high_of_day": 30.31,
+      "last_price": 30.04,
+      "last_bar_et": "10:05",
+      "high_of_day": 30.515,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 3.18,
+      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
+      "gap_pct": 3.13,
       "catalyst": "Consumer stocks were advancing pre-bell Friday, with the State Street Consumer Staples Select Sector.",
-      "market_cap": 40345026560
-    },
-    {
-      "ticker": "CIFR",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.8639,
-      "yesterday_high": 8.07,
-      "yesterday_close": 7.38,
-      "sma200": 16.3656,
-      "premarket_high": 7.82,
-      "last_price": 7.495,
-      "last_bar_et": "09:34",
-      "high_of_day": 7.8099,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.47,
-      "catalyst": "Key TakeawaysTeraWulf fell 19% in the past month as worries about paying for the AI buildout hit neocloud stocks like IREN, and a reported $5 billion bond plan added to the selling.",
-      "market_cap": 3529847296
+      "market_cap": 40371920896
     },
     {
       "ticker": "CORT",
@@ -230,8 +115,8 @@
       "yesterday_close": 69.05,
       "sma200": 79.2291,
       "premarket_high": 95.0,
-      "last_price": 78.315,
-      "last_bar_et": "09:34",
+      "last_price": 76.12,
+      "last_bar_et": "10:05",
       "high_of_day": 79.5,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -240,124 +125,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 12.41,
-      "catalyst": "Investing.com -- Shares of Corcept Therapeutics (NASDAQ: CORT) jumped 30% in pre-market trading on Friday after the U.S.",
-      "market_cap": 8441347072
+      "gap_pct": 8.47,
+      "catalyst": "Key TakeawaysCorcept Therapeutics shares jumped 7% after the FDA pushed its relacorilant decision back 90 days, to March 17, 2027.",
+      "market_cap": 8158436352
     },
     {
       "ticker": "DAL",
-      "status": "WAITING",
+      "status": "NO_SIGNAL",
       "signal": false,
       "atr14": 2.9364,
       "yesterday_high": 82.82,
       "yesterday_close": 80.16,
       "sma200": 78.8246,
-      "premarket_high": 83.69,
-      "last_price": 84.1,
-      "last_bar_et": "09:34",
-      "high_of_day": 84.1999,
+      "premarket_high": 83.6222,
+      "last_price": 84.42,
+      "last_bar_et": "10:05",
+      "high_of_day": 84.83,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 3.75,
+      "reason": "Failing now: price_above_high_of_day",
+      "gap_pct": 5.13,
       "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
-      "market_cap": 54705414144
-    },
-    {
-      "ticker": "EBAY",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 3.9457,
-      "yesterday_high": 107.01,
-      "yesterday_close": 101.42,
-      "sma200": 107.7598,
-      "premarket_high": 104.49,
-      "last_price": 105.065,
-      "last_bar_et": "09:34",
-      "high_of_day": 105.55,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.08,
-      "catalyst": "Today's big story: Why Love The Yo-Yo Economy.",
-      "market_cap": 46020370432
-    },
-    {
-      "ticker": "FLEX",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 5.9507,
-      "yesterday_high": 72.0,
-      "yesterday_close": 66.63,
-      "sma200": 104.4956,
-      "premarket_high": 68.1,
-      "last_price": 70.635,
-      "last_bar_et": "09:34",
-      "high_of_day": 71.46,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": true
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.65,
-      "catalyst": "If you own Flex stock, the past three months have been hard to watch.",
-      "market_cap": 25566687232
-    },
-    {
-      "ticker": "GFI",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 1.7771,
-      "yesterday_high": 39.63,
-      "yesterday_close": 37.31,
-      "sma200": 40.1879,
-      "premarket_high": 39.44,
-      "last_price": 38.715,
-      "last_bar_et": "09:34",
-      "high_of_day": 39.34,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.72,
-      "catalyst": "Investing.com-- Shares in Australia's Northern Star Resources (ASX:NST) fell on Wednesday after South African miner Gold Fields (JO:GFIJ) withdrew its A$39.3 billion ($25.9 billion) takeover proposal, ending its latest…",
-      "market_cap": 34035079168
-    },
-    {
-      "ticker": "HUT",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 6.3007,
-      "yesterday_high": 63.231,
-      "yesterday_close": 59.22,
-      "sma200": 82.5458,
-      "premarket_high": 61.6,
-      "last_price": 59.61,
-      "last_bar_et": "09:34",
-      "high_of_day": 61.4,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.09,
-      "catalyst": "Applied Digital Corp.",
-      "market_cap": 7358902272
+      "market_cap": 55448854528
     },
     {
       "ticker": "LI",
@@ -368,9 +161,9 @@
       "yesterday_close": 10.65,
       "sma200": 13.9796,
       "premarket_high": 11.32,
-      "last_price": 11.62,
-      "last_bar_et": "09:34",
-      "high_of_day": 11.7,
+      "last_price": 11.485,
+      "last_bar_et": "10:05",
+      "high_of_day": 11.71,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -378,9 +171,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.95,
+      "gap_pct": 7.98,
       "catalyst": "NIO plans three 2027 model launches, building on strong third-quarter sales as it seeks growth across its brands.",
-      "market_cap": 11073105920
+      "market_cap": 11243543552
     },
     {
       "ticker": "LUV",
@@ -390,112 +183,158 @@
       "yesterday_high": 42.99,
       "yesterday_close": 40.94,
       "sma200": 43.0027,
-      "premarket_high": 42.93,
-      "last_price": 43.5,
-      "last_bar_et": "09:34",
-      "high_of_day": 43.5,
+      "premarket_high": 42.9139,
+      "last_price": 43.9801,
+      "last_bar_et": "10:05",
+      "high_of_day": 44.2,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
-        "price_above_high_of_day": true
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.76,
-      "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
-      "market_cap": 20881590272
-    },
-    {
-      "ticker": "META",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 27.1464,
-      "yesterday_high": 673.42,
-      "yesterday_close": 649.34,
-      "sma200": 627.2824,
-      "premarket_high": 668.94,
-      "last_price": 669.505,
-      "last_bar_et": "09:34",
-      "high_of_day": 677.44,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 4.21,
-      "catalyst": "Meta may be the best-placed company to win consumer AI agents.",
-      "market_cap": 1711505670144
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 7.4,
+      "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
+      "market_cap": 21562089472
     },
     {
       "ticker": "MICC",
-      "status": "WAITING",
+      "status": "NO_SIGNAL",
       "signal": false,
       "atr14": 0.3696,
       "yesterday_high": 19.755,
       "yesterday_close": 19.66,
       "sma200": 17.5112,
       "premarket_high": 21.37,
-      "last_price": 20.32,
-      "last_bar_et": "09:34",
-      "high_of_day": 20.39,
+      "last_price": 20.555,
+      "last_bar_et": "10:05",
+      "high_of_day": 20.68,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 3.18,
+      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
+      "gap_pct": 4.88,
       "catalyst": "Investing.com -- Shares of Magnum Ice Cream hit a record high Friday as the sector looks set to be among the food industry’s busiest for dealmaking next year, Reuters reported.",
-      "market_cap": 12276150272
+      "market_cap": 12439188480
     },
     {
-      "ticker": "MU",
+      "ticker": "NU",
       "status": "FAIL",
       "signal": false,
-      "atr14": 69.1693,
-      "yesterday_high": 776.73,
-      "yesterday_close": 709.77,
-      "sma200": 790.9722,
-      "premarket_high": 736.99,
-      "last_price": 732.29,
-      "last_bar_et": "09:34",
-      "high_of_day": 744.0,
+      "atr14": 0.5711,
+      "yesterday_high": 12.91,
+      "yesterday_close": 12.23,
+      "sma200": 13.73,
+      "premarket_high": 12.52,
+      "last_price": 12.705,
+      "last_bar_et": "10:05",
+      "high_of_day": 12.77,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.06,
-      "catalyst": "Chip stocks attempted to rebound on Friday as Nvidia shares showed signs of stabilization.",
-      "market_cap": 830193074176
+      "gap_pct": 3.92,
+      "catalyst": "Revenue is surging, payments are booming, and analysts still keep cutting price targets.",
+      "market_cap": 61425188864
+    },
+    {
+      "ticker": "QXO",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.7,
+      "yesterday_high": 12.24,
+      "yesterday_close": 11.6,
+      "sma200": 15.5734,
+      "premarket_high": 11.9,
+      "last_price": 12.045,
+      "last_bar_et": "10:05",
+      "high_of_day": 12.12,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.36,
+      "catalyst": "QXO's buyouts and pricing gains strengthen its market position, but rising debt and weaker 2026 earnings prospects weigh on the outlook.",
+      "market_cap": 12458703872
     },
     {
       "ticker": "RBLX",
-      "status": "WAITING",
+      "status": "NO_SIGNAL",
       "signal": false,
       "atr14": 3.7404,
       "yesterday_high": 71.84,
       "yesterday_close": 69.66,
       "sma200": 50.0697,
-      "premarket_high": 72.64,
-      "last_price": 71.685,
-      "last_bar_et": "09:34",
-      "high_of_day": 73.6,
+      "premarket_high": 72.4197,
+      "last_price": 72.63,
+      "last_bar_et": "10:05",
+      "high_of_day": 73.61,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_high_of_day",
+      "gap_pct": 3.62,
+      "catalyst": "Roblox's CEO unloaded a huge block of shares just as the stock rallied, yet the filings reveal a plan set months earlier.",
+      "market_cap": 51735343104
+    },
+    {
+      "ticker": "RIVN",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.6824,
+      "yesterday_high": 11.38,
+      "yesterday_close": 11.01,
+      "sma200": 15.0277,
+      "premarket_high": 11.1,
+      "last_price": 11.55,
+      "last_bar_et": "10:05",
+      "high_of_day": 11.58,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.68,
+      "catalyst": "Rivian's D2 robotaxi expands its autonomy ambitions with Uber, while R2 growth and software gains face heavy investment needs and rising cash burn.",
+      "market_cap": 16922563584
+    },
+    {
+      "ticker": "RKT",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 0.7166,
+      "yesterday_high": 15.595,
+      "yesterday_close": 14.87,
+      "sma200": 13.9454,
+      "premarket_high": 15.1,
+      "last_price": 15.515,
+      "last_bar_et": "10:05",
+      "high_of_day": 15.53,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 3.72,
-      "catalyst": "Investing.com -- Piper Sandler upgraded Airbnb and Roblox to Overweight and downgraded Netflix and Zillow to Neutral, reshuffling its internet coverage after a year in which the group fell 16% on average.",
-      "market_cap": 51710287872
+      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
+      "gap_pct": 3.97,
+      "catalyst": "Target downgraded, Five Below upgraded: Wall Street's top analyst calls.",
+      "market_cap": 43930636288
     },
     {
       "ticker": "RYAAY",
@@ -506,9 +345,9 @@
       "yesterday_close": 55.67,
       "sma200": 58.1559,
       "premarket_high": 59.7,
-      "last_price": 59.175,
-      "last_bar_et": "09:34",
-      "high_of_day": 59.215,
+      "last_price": 59.52,
+      "last_bar_et": "10:05",
+      "high_of_day": 59.66,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -516,9 +355,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.44,
+      "gap_pct": 7.13,
       "catalyst": "Gain insight on European airlines and more in the latest Market Talks covering the auto and transport sector.",
-      "market_cap": 30402134016
+      "market_cap": 30775037952
     },
     {
       "ticker": "SNN",
@@ -529,8 +368,8 @@
       "yesterday_close": 30.49,
       "sma200": 30.5464,
       "premarket_high": 31.7,
-      "last_price": 31.55,
-      "last_bar_et": "09:34",
+      "last_price": 31.52,
+      "last_bar_et": "10:05",
       "high_of_day": 31.69,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -539,9 +378,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.61,
+      "gap_pct": 3.54,
       "catalyst": "SNN advances spatial surgery with TESSA's first U.S. procedures, unlocking potential growth opportunities through AI-powered surgical guidance.",
-      "market_cap": 13101318144
+      "market_cap": 13111708672
+    },
+    {
+      "ticker": "STLA",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.1736,
+      "yesterday_high": 3.29,
+      "yesterday_close": 3.22,
+      "sma200": 5.8706,
+      "premarket_high": 3.36,
+      "last_price": 3.325,
+      "last_bar_et": "10:05",
+      "high_of_day": 3.37,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.57,
+      "catalyst": "Canadian officials have agreed to pay Stellantis roughly $330 million over the next three years after the automaker scrapped the sale of its Toronto-area assembly plant to a local defense firm.",
+      "market_cap": 9699899392
     },
     {
       "ticker": "UAL",
@@ -552,9 +414,9 @@
       "yesterday_close": 102.15,
       "sma200": 107.8163,
       "premarket_high": 107.95,
-      "last_price": 108.755,
-      "last_bar_et": "09:34",
-      "high_of_day": 109.1,
+      "last_price": 110.03,
+      "last_bar_et": "10:05",
+      "high_of_day": 110.23,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -562,9 +424,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.14,
+      "gap_pct": 7.68,
       "catalyst": "Quick Read Bernstein estimates the FAA’s Nov.",
-      "market_cap": 34825428992
+      "market_cap": 35699392512
     },
     {
       "ticker": "VOD",
@@ -575,8 +437,8 @@
       "yesterday_close": 14.25,
       "sma200": 15.3534,
       "premarket_high": 14.89,
-      "last_price": 14.8,
-      "last_bar_et": "09:34",
+      "last_price": 14.78,
+      "last_bar_et": "10:05",
       "high_of_day": 14.835,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -585,9 +447,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.07,
+      "gap_pct": 3.75,
       "catalyst": "Tesla and SpaceX recently announced they were calling off talks after failing to reach terms.",
-      "market_cap": 34304184320
+      "market_cap": 34257842176
     },
     {
       "ticker": "XPEV",
@@ -598,9 +460,9 @@
       "yesterday_close": 8.54,
       "sma200": 13.1858,
       "premarket_high": 8.79,
-      "last_price": 8.96,
-      "last_bar_et": "09:34",
-      "high_of_day": 9.0199,
+      "last_price": 8.885,
+      "last_bar_et": "10:05",
+      "high_of_day": 9.03,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -608,10 +470,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.36,
+      "gap_pct": 4.33,
       "catalyst": "Key TakeawaysNIO grew third-quarter revenue 55.",
-      "market_cap": 8516413440
+      "market_cap": 8538254848
     }
   ],
-  "scan_time_et": "09:35"
+  "scan_time_et": "10:05"
 }
