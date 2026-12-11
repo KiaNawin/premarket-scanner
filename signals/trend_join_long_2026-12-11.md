@@ -1,14 +1,15 @@
 **Trend-join Long — 2026-12-11**
-3 valid entries out of 23 pre-market gappers (generated 2026-12-11 12:06:00 EST)
+3 valid entries out of 24 pre-market gappers (generated 2026-12-11 12:36:00 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| DAL | 10:18 | $84.95 | +7.92% | Quick Read Bernstein estimates the FAA’s Nov. |
-| BEKE | 11:00 | $19.40 | +3.14% | BEKE vs. |
-| CHWY | 11:34 | $26.89 | +4.87% | Chewy's move reflects a shift from advertisers buying clicks at the top of the funnel to winning high-intent recommendations in AI search and inside agents. |
+| DAL | 10:18 | $84.95 | +8.48% | Quick Read Bernstein estimates the FAA’s Nov. |
+| BEKE | 11:00 | $19.40 | +3.16% | BEKE vs. |
+| CHWY | 11:34 | $26.89 | +4.54% | Chewy's move reflects a shift from advertisers buying clicks at the top of the funnel to winning high-intent recommendations in AI search and inside agents. |
 
 Not triggered:
 - AAL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ADI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AFRM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AKAM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -26,5 +27,5 @@ Not triggered:
 - CORT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRDO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CSCO: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_high_of_day
-- EGO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - F: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- FLEX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
