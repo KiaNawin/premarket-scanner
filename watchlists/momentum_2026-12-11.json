@@ -1,0 +1,3787 @@
+{
+ "as_of": "2026-12-11",
+ "filter": "ret 1m/3m/6m any ≥ 30% · rank top 10% · 20-day avg $ volume ≥ $20M · price ≥ $5 · weekly Stage 2 · setup today (base tight or first retest)",
+ "funnel": {
+  "universe": 7030,
+  "prefilter": 2842,
+  "with_prices": 2842,
+  "ranked": 2800,
+  "strong": 168,
+  "leaders": 26
+ },
+ "error": null,
+ "leaders": [
+  {
+   "ticker": "XERS",
+   "price": 18.53,
+   "ret_1m": 17.06,
+   "ret_3m": 148.72,
+   "ret_6m": 167.39,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 18.4337,
+   "ema21": 17.2836,
+   "prev_high": 18.95,
+   "prev_low2": 18.37
+  },
+  {
+   "ticker": "REPL",
+   "price": 24.33,
+   "ret_1m": 4.51,
+   "ret_3m": 88.31,
+   "ret_6m": 182.25,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 23.54,
+    "date": "2026-11-30"
+   },
+   "ema9": 24.6997,
+   "ema21": 23.0313,
+   "prev_high": 24.9,
+   "prev_low2": 23.71
+  },
+  {
+   "ticker": "VRDN",
+   "price": 38.54,
+   "ret_1m": 24.89,
+   "ret_3m": 81.45,
+   "ret_6m": 138.79,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 37.9613,
+   "ema21": 35.2024,
+   "prev_high": 38.86,
+   "prev_low2": 37.95
+  },
+  {
+   "ticker": "AMPL",
+   "price": 18.55,
+   "ret_1m": 10.22,
+   "ret_3m": 47.34,
+   "ret_6m": 169.62,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 17.84,
+    "date": "2026-12-01"
+   },
+   "ema9": 18.9343,
+   "ema21": 18.226,
+   "prev_high": 19.1,
+   "prev_low2": 18.31
+  },
+  {
+   "ticker": "SLS",
+   "price": 16.77,
+   "ret_1m": 100.36,
+   "ret_3m": 45.19,
+   "ret_6m": 116.39,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 16.5321,
+   "ema21": 14.8864,
+   "prev_high": 18.14,
+   "prev_low2": 16.4
+  },
+  {
+   "ticker": "TRAX",
+   "price": 47.78,
+   "ret_1m": -8.69,
+   "ret_3m": 31.12,
+   "ret_6m": 180.56,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 47.98,
+    "date": "2026-12-09"
+   },
+   "ema9": 48.7509,
+   "ema21": 47.9002,
+   "prev_high": 50.25,
+   "prev_low2": 47.17
+  },
+  {
+   "ticker": "CRAI",
+   "price": 234.88,
+   "ret_1m": 18.39,
+   "ret_3m": 45.54,
+   "ret_6m": 60.05,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 232.4674,
+   "ema21": 223.6639,
+   "prev_high": 235.09,
+   "prev_low2": 230.13
+  },
+  {
+   "ticker": "PANW",
+   "price": 439.12,
+   "ret_1m": 34.55,
+   "ret_3m": 32.81,
+   "ret_6m": 57.09,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 432.33,
+    "date": "2026-12-03"
+   },
+   "ema9": 434.5332,
+   "ema21": 403.1836,
+   "prev_high": 461.15,
+   "prev_low2": 437.3
+  },
+  {
+   "ticker": "ECO",
+   "price": 85.57,
+   "ret_1m": 14.42,
+   "ret_3m": 22.72,
+   "ret_6m": 104.91,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 83.9836,
+   "ema21": 82.5017,
+   "prev_high": 86.78,
+   "prev_low2": 84.51
+  },
+  {
+   "ticker": "VSTM",
+   "price": 8.44,
+   "ret_1m": -3.32,
+   "ret_3m": 15.3,
+   "ret_6m": 114.21,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 7.86,
+    "date": "2026-12-09"
+   },
+   "ema9": 8.249,
+   "ema21": 8.2548,
+   "prev_high": 8.51,
+   "prev_low2": 7.53
+  },
+  {
+   "ticker": "NAVN",
+   "price": 31.49,
+   "ret_1m": 27.59,
+   "ret_3m": 49.81,
+   "ret_6m": 39.15,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 30.88,
+    "date": "2026-12-09"
+   },
+   "ema9": 30.0837,
+   "ema21": 28.437,
+   "prev_high": 32.955,
+   "prev_low2": 31.405
+  },
+  {
+   "ticker": "REGN",
+   "price": 1035.6,
+   "ret_1m": 13.16,
+   "ret_3m": 32.65,
+   "ret_6m": 69.73,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 1021.0741,
+   "ema21": 982.8846,
+   "prev_high": 1054.8,
+   "prev_low2": 1034.96
+  },
+  {
+   "ticker": "HURN",
+   "price": 183.65,
+   "ret_1m": 10.32,
+   "ret_3m": 22.49,
+   "ret_6m": 72.55,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 181.3912,
+   "ema21": 178.6302,
+   "prev_high": 187.29,
+   "prev_low2": 180.67
+  },
+  {
+   "ticker": "FCN",
+   "price": 211.93,
+   "ret_1m": 7.39,
+   "ret_3m": 43.13,
+   "ret_6m": 36.11,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 211.1945,
+   "ema21": 205.067,
+   "prev_high": 214.22,
+   "prev_low2": 211.29
+  },
+  {
+   "ticker": "LFTO",
+   "price": 26.0,
+   "ret_1m": 42.54,
+   "ret_3m": 41.69,
+   "ret_6m": 1.33,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 26.5,
+    "date": "2026-12-09"
+   },
+   "ema9": 25.3398,
+   "ema21": 23.6629,
+   "prev_high": 26.73,
+   "prev_low2": 25.7
+  },
+  {
+   "ticker": "ADT",
+   "price": 9.94,
+   "ret_1m": 0.4,
+   "ret_3m": 40.99,
+   "ret_6m": 49.08,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 9.9243,
+   "ema21": 9.7377,
+   "prev_high": 9.945,
+   "prev_low2": 9.93
+  },
+  {
+   "ticker": "WEN",
+   "price": 9.65,
+   "ret_1m": 16.6,
+   "ret_3m": 27.45,
+   "ret_6m": 44.43,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 9.2988,
+    "date": "2026-12-09"
+   },
+   "ema9": 9.3613,
+   "ema21": 8.8956,
+   "prev_high": 9.67,
+   "prev_low2": 9.16
+  },
+  {
+   "ticker": "TGTX",
+   "price": 67.52,
+   "ret_1m": 5.07,
+   "ret_3m": 25.29,
+   "ret_6m": 40.52,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 68.03,
+    "date": "2026-12-09"
+   },
+   "ema9": 68.2349,
+   "ema21": 66.5529,
+   "prev_high": 69.5,
+   "prev_low2": 67.0
+  },
+  {
+   "ticker": "DIS",
+   "price": 132.41,
+   "ret_1m": 11.07,
+   "ret_3m": 24.27,
+   "ret_6m": 32.97,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 130.695,
+   "ema21": 126.2429,
+   "prev_high": 133.25,
+   "prev_low2": 131.79
+  },
+  {
+   "ticker": "BBIO",
+   "price": 88.98,
+   "ret_1m": 13.11,
+   "ret_3m": 22.83,
+   "ret_6m": 31.72,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 89.49,
+    "date": "2026-12-09"
+   },
+   "ema9": 88.4603,
+   "ema21": 84.8305,
+   "prev_high": 89.74,
+   "prev_low2": 87.61
+  },
+  {
+   "ticker": "VAC",
+   "price": 125.32,
+   "ret_1m": 8.33,
+   "ret_3m": 21.94,
+   "ret_6m": 36.02,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 119.99,
+    "date": "2026-12-09"
+   },
+   "ema9": 115.0287,
+   "ema21": 113.1775,
+   "prev_high": 128.0,
+   "prev_low2": 114.46
+  },
+  {
+   "ticker": "RYTM",
+   "price": 123.32,
+   "ret_1m": 8.22,
+   "ret_3m": 17.77,
+   "ret_6m": 40.68,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 120.7065,
+   "ema21": 116.5068,
+   "prev_high": 123.7,
+   "prev_low2": 119.915
+  },
+  {
+   "ticker": "PI",
+   "price": 189.84,
+   "ret_1m": 10.49,
+   "ret_3m": 7.36,
+   "ret_6m": 45.94,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 185.0,
+    "date": "2026-12-09"
+   },
+   "ema9": 181.9044,
+   "ema21": 176.2743,
+   "prev_high": 191.515,
+   "prev_low2": 179.17
+  },
+  {
+   "ticker": "AMGN",
+   "price": 471.67,
+   "ret_1m": 1.97,
+   "ret_3m": 25.72,
+   "ret_6m": 34.77,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 481.2106,
+    "date": "2026-12-09"
+   },
+   "ema9": 475.6731,
+   "ema21": 467.9672,
+   "prev_high": 480.1,
+   "prev_low2": 469.78
+  },
+  {
+   "ticker": "LNG",
+   "price": 320.84,
+   "ret_1m": 9.32,
+   "ret_3m": 15.53,
+   "ret_6m": 34.2,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 319.4258,
+   "ema21": 311.8104,
+   "prev_high": 324.99,
+   "prev_low2": 319.62
+  },
+  {
+   "ticker": "NET",
+   "price": 330.87,
+   "ret_1m": 8.2,
+   "ret_3m": 7.94,
+   "ret_6m": 45.48,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 332.22,
+    "date": "2026-12-03"
+   },
+   "ema9": 344.7744,
+   "ema21": 328.6655,
+   "prev_high": 358.98,
+   "prev_low2": 330.28
+  }
+ ],
+ "strong": [
+  {
+   "ticker": "XERS",
+   "price": 18.53,
+   "ret_1m": 17.06,
+   "ret_3m": 148.72,
+   "ret_6m": 167.39,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 18.4337,
+   "ema21": 17.2836,
+   "prev_high": 18.95,
+   "prev_low2": 18.37
+  },
+  {
+   "ticker": "REPL",
+   "price": 24.33,
+   "ret_1m": 4.51,
+   "ret_3m": 88.31,
+   "ret_6m": 182.25,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 23.54,
+    "date": "2026-11-30"
+   },
+   "ema9": 24.6997,
+   "ema21": 23.0313,
+   "prev_high": 24.9,
+   "prev_low2": 23.71
+  },
+  {
+   "ticker": "VRDN",
+   "price": 38.54,
+   "ret_1m": 24.89,
+   "ret_3m": 81.45,
+   "ret_6m": 138.79,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 37.9613,
+   "ema21": 35.2024,
+   "prev_high": 38.86,
+   "prev_low2": 37.95
+  },
+  {
+   "ticker": "AMPL",
+   "price": 18.55,
+   "ret_1m": 10.22,
+   "ret_3m": 47.34,
+   "ret_6m": 169.62,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 17.84,
+    "date": "2026-12-01"
+   },
+   "ema9": 18.9343,
+   "ema21": 18.226,
+   "prev_high": 19.1,
+   "prev_low2": 18.31
+  },
+  {
+   "ticker": "SLS",
+   "price": 16.77,
+   "ret_1m": 100.36,
+   "ret_3m": 45.19,
+   "ret_6m": 116.39,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 16.5321,
+   "ema21": 14.8864,
+   "prev_high": 18.14,
+   "prev_low2": 16.4
+  },
+  {
+   "ticker": "TRAX",
+   "price": 47.78,
+   "ret_1m": -8.69,
+   "ret_3m": 31.12,
+   "ret_6m": 180.56,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 47.98,
+    "date": "2026-12-09"
+   },
+   "ema9": 48.7509,
+   "ema21": 47.9002,
+   "prev_high": 50.25,
+   "prev_low2": 47.17
+  },
+  {
+   "ticker": "CRAI",
+   "price": 234.88,
+   "ret_1m": 18.39,
+   "ret_3m": 45.54,
+   "ret_6m": 60.05,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 232.4674,
+   "ema21": 223.6639,
+   "prev_high": 235.09,
+   "prev_low2": 230.13
+  },
+  {
+   "ticker": "PANW",
+   "price": 439.12,
+   "ret_1m": 34.55,
+   "ret_3m": 32.81,
+   "ret_6m": 57.09,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 432.33,
+    "date": "2026-12-03"
+   },
+   "ema9": 434.5332,
+   "ema21": 403.1836,
+   "prev_high": 461.15,
+   "prev_low2": 437.3
+  },
+  {
+   "ticker": "ECO",
+   "price": 85.57,
+   "ret_1m": 14.42,
+   "ret_3m": 22.72,
+   "ret_6m": 104.91,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 83.9836,
+   "ema21": 82.5017,
+   "prev_high": 86.78,
+   "prev_low2": 84.51
+  },
+  {
+   "ticker": "VSTM",
+   "price": 8.44,
+   "ret_1m": -3.32,
+   "ret_3m": 15.3,
+   "ret_6m": 114.21,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 7.86,
+    "date": "2026-12-09"
+   },
+   "ema9": 8.249,
+   "ema21": 8.2548,
+   "prev_high": 8.51,
+   "prev_low2": 7.53
+  },
+  {
+   "ticker": "NAVN",
+   "price": 31.49,
+   "ret_1m": 27.59,
+   "ret_3m": 49.81,
+   "ret_6m": 39.15,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 30.88,
+    "date": "2026-12-09"
+   },
+   "ema9": 30.0837,
+   "ema21": 28.437,
+   "prev_high": 32.955,
+   "prev_low2": 31.405
+  },
+  {
+   "ticker": "REGN",
+   "price": 1035.6,
+   "ret_1m": 13.16,
+   "ret_3m": 32.65,
+   "ret_6m": 69.73,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 1021.0741,
+   "ema21": 982.8846,
+   "prev_high": 1054.8,
+   "prev_low2": 1034.96
+  },
+  {
+   "ticker": "HURN",
+   "price": 183.65,
+   "ret_1m": 10.32,
+   "ret_3m": 22.49,
+   "ret_6m": 72.55,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 181.3912,
+   "ema21": 178.6302,
+   "prev_high": 187.29,
+   "prev_low2": 180.67
+  },
+  {
+   "ticker": "FCN",
+   "price": 211.93,
+   "ret_1m": 7.39,
+   "ret_3m": 43.13,
+   "ret_6m": 36.11,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 211.1945,
+   "ema21": 205.067,
+   "prev_high": 214.22,
+   "prev_low2": 211.29
+  },
+  {
+   "ticker": "LFTO",
+   "price": 26.0,
+   "ret_1m": 42.54,
+   "ret_3m": 41.69,
+   "ret_6m": 1.33,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 26.5,
+    "date": "2026-12-09"
+   },
+   "ema9": 25.3398,
+   "ema21": 23.6629,
+   "prev_high": 26.73,
+   "prev_low2": 25.7
+  },
+  {
+   "ticker": "ADT",
+   "price": 9.94,
+   "ret_1m": 0.4,
+   "ret_3m": 40.99,
+   "ret_6m": 49.08,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 9.9243,
+   "ema21": 9.7377,
+   "prev_high": 9.945,
+   "prev_low2": 9.93
+  },
+  {
+   "ticker": "WEN",
+   "price": 9.65,
+   "ret_1m": 16.6,
+   "ret_3m": 27.45,
+   "ret_6m": 44.43,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 9.2988,
+    "date": "2026-12-09"
+   },
+   "ema9": 9.3613,
+   "ema21": 8.8956,
+   "prev_high": 9.67,
+   "prev_low2": 9.16
+  },
+  {
+   "ticker": "TGTX",
+   "price": 67.52,
+   "ret_1m": 5.07,
+   "ret_3m": 25.29,
+   "ret_6m": 40.52,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 68.03,
+    "date": "2026-12-09"
+   },
+   "ema9": 68.2349,
+   "ema21": 66.5529,
+   "prev_high": 69.5,
+   "prev_low2": 67.0
+  },
+  {
+   "ticker": "DIS",
+   "price": 132.41,
+   "ret_1m": 11.07,
+   "ret_3m": 24.27,
+   "ret_6m": 32.97,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 130.695,
+   "ema21": 126.2429,
+   "prev_high": 133.25,
+   "prev_low2": 131.79
+  },
+  {
+   "ticker": "BBIO",
+   "price": 88.98,
+   "ret_1m": 13.11,
+   "ret_3m": 22.83,
+   "ret_6m": 31.72,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 89.49,
+    "date": "2026-12-09"
+   },
+   "ema9": 88.4603,
+   "ema21": 84.8305,
+   "prev_high": 89.74,
+   "prev_low2": 87.61
+  },
+  {
+   "ticker": "VAC",
+   "price": 125.32,
+   "ret_1m": 8.33,
+   "ret_3m": 21.94,
+   "ret_6m": 36.02,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 119.99,
+    "date": "2026-12-09"
+   },
+   "ema9": 115.0287,
+   "ema21": 113.1775,
+   "prev_high": 128.0,
+   "prev_low2": 114.46
+  },
+  {
+   "ticker": "RYTM",
+   "price": 123.32,
+   "ret_1m": 8.22,
+   "ret_3m": 17.77,
+   "ret_6m": 40.68,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 120.7065,
+   "ema21": 116.5068,
+   "prev_high": 123.7,
+   "prev_low2": 119.915
+  },
+  {
+   "ticker": "PI",
+   "price": 189.84,
+   "ret_1m": 10.49,
+   "ret_3m": 7.36,
+   "ret_6m": 45.94,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 185.0,
+    "date": "2026-12-09"
+   },
+   "ema9": 181.9044,
+   "ema21": 176.2743,
+   "prev_high": 191.515,
+   "prev_low2": 179.17
+  },
+  {
+   "ticker": "AMGN",
+   "price": 471.67,
+   "ret_1m": 1.97,
+   "ret_3m": 25.72,
+   "ret_6m": 34.77,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 481.2106,
+    "date": "2026-12-09"
+   },
+   "ema9": 475.6731,
+   "ema21": 467.9672,
+   "prev_high": 480.1,
+   "prev_low2": 469.78
+  },
+  {
+   "ticker": "LNG",
+   "price": 320.84,
+   "ret_1m": 9.32,
+   "ret_3m": 15.53,
+   "ret_6m": 34.2,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": true,
+    "ok": true
+   },
+   "first_retest": null,
+   "ema9": 319.4258,
+   "ema21": 311.8104,
+   "prev_high": 324.99,
+   "prev_low2": 319.62
+  },
+  {
+   "ticker": "NET",
+   "price": 330.87,
+   "ret_1m": 8.2,
+   "ret_3m": 7.94,
+   "ret_6m": 45.48,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": {
+    "level": 332.22,
+    "date": "2026-12-03"
+   },
+   "ema9": 344.7744,
+   "ema21": 328.6655,
+   "prev_high": 358.98,
+   "prev_low2": 330.28
+  },
+  {
+   "ticker": "KOD",
+   "price": 116.82,
+   "ret_1m": 8.11,
+   "ret_3m": 255.18,
+   "ret_6m": 243.89,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 115.5354,
+   "ema21": 110.8571,
+   "prev_high": 117.14,
+   "prev_low2": 112.36
+  },
+  {
+   "ticker": "NTSK",
+   "price": 34.44,
+   "ret_1m": 60.63,
+   "ret_3m": 134.29,
+   "ret_6m": 295.41,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 33.1704,
+   "ema21": 29.5832,
+   "prev_high": 36.2,
+   "prev_low2": 33.94
+  },
+  {
+   "ticker": "GDYN",
+   "price": 14.89,
+   "ret_1m": 5.9,
+   "ret_3m": 86.59,
+   "ret_6m": 131.57,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 14.5574,
+   "ema21": 13.8618,
+   "prev_high": 15.09,
+   "prev_low2": 14.37
+  },
+  {
+   "ticker": "MRNA",
+   "price": 238.7,
+   "ret_1m": -4.84,
+   "ret_3m": 65.8,
+   "ret_6m": 380.86,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 244.8255,
+   "ema21": 236.7924,
+   "prev_high": 252.3,
+   "prev_low2": 235.5
+  },
+  {
+   "ticker": "RPD",
+   "price": 17.035,
+   "ret_1m": 17.56,
+   "ret_3m": 65.23,
+   "ret_6m": 138.92,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 17.398,
+   "ema21": 16.6252,
+   "prev_high": 17.3,
+   "prev_low2": 16.71
+  },
+  {
+   "ticker": "XNCR",
+   "price": 39.94,
+   "ret_1m": 1.4,
+   "ret_3m": 63.62,
+   "ret_6m": 230.36,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 39.393,
+   "ema21": 37.7512,
+   "prev_high": 40.68,
+   "prev_low2": 37.425
+  },
+  {
+   "ticker": "VIA",
+   "price": 41.4,
+   "ret_1m": -7.28,
+   "ret_3m": 60.71,
+   "ret_6m": 180.49,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 43.6927,
+   "ema21": 43.4518,
+   "prev_high": 43.56,
+   "prev_low2": 41.085
+  },
+  {
+   "ticker": "CDNA",
+   "price": 78.93,
+   "ret_1m": -2.28,
+   "ret_3m": 57.04,
+   "ret_6m": 233.6,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 82.0297,
+   "ema21": 79.8675,
+   "prev_high": 85.0,
+   "prev_low2": 78.43
+  },
+  {
+   "ticker": "SLN",
+   "price": 19.92,
+   "ret_1m": 0.66,
+   "ret_3m": 53.0,
+   "ret_6m": 198.2,
+   "ret_rank_top_pct": 1,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 19.9368,
+   "ema21": 19.6518,
+   "prev_high": 19.94,
+   "prev_low2": 19.92
+  },
+  {
+   "ticker": "BRZE",
+   "price": 46.53,
+   "ret_1m": 0.63,
+   "ret_3m": 94.36,
+   "ret_6m": 114.82,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 46.5759,
+   "ema21": 45.9318,
+   "prev_high": 46.72,
+   "prev_low2": 46.375
+  },
+  {
+   "ticker": "TENB",
+   "price": 53.33,
+   "ret_1m": 27.1,
+   "ret_3m": 77.12,
+   "ret_6m": 98.47,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 52.981,
+   "ema21": 49.5839,
+   "prev_high": 56.0,
+   "prev_low2": 52.84
+  },
+  {
+   "ticker": "GMAB",
+   "price": 56.31,
+   "ret_1m": 4.14,
+   "ret_3m": 73.42,
+   "ret_6m": 123.1,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 56.7638,
+   "ema21": 55.1285,
+   "prev_high": 57.71,
+   "prev_low2": 56.28
+  },
+  {
+   "ticker": "UPBD",
+   "price": 30.62,
+   "ret_1m": 24.17,
+   "ret_3m": 71.49,
+   "ret_6m": 72.5,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 29.5558,
+   "ema21": 27.5416,
+   "prev_high": 30.95,
+   "prev_low2": 28.89
+  },
+  {
+   "ticker": "RSKD",
+   "price": 9.93,
+   "ret_1m": 17.1,
+   "ret_3m": 63.05,
+   "ret_6m": 101.42,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 10.3033,
+   "ema21": 10.0045,
+   "prev_high": 10.64,
+   "prev_low2": 9.83
+  },
+  {
+   "ticker": "S",
+   "price": 31.92,
+   "ret_1m": 36.24,
+   "ret_3m": 61.62,
+   "ret_6m": 116.26,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 29.9921,
+   "ema21": 27.3782,
+   "prev_high": 32.91,
+   "prev_low2": 31.865
+  },
+  {
+   "ticker": "ZS",
+   "price": 262.33,
+   "ret_1m": 34.58,
+   "ret_3m": 59.43,
+   "ret_6m": 108.02,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 268.3368,
+   "ema21": 250.1563,
+   "prev_high": 278.65,
+   "prev_low2": 260.67
+  },
+  {
+   "ticker": "APPN",
+   "price": 54.96,
+   "ret_1m": 4.99,
+   "ret_3m": 58.11,
+   "ret_6m": 132.49,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 55.4016,
+   "ema21": 54.2451,
+   "prev_high": 55.909,
+   "prev_low2": 54.0
+  },
+  {
+   "ticker": "GKOS",
+   "price": 254.74,
+   "ret_1m": 7.85,
+   "ret_3m": 52.31,
+   "ret_6m": 105.01,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 259.2437,
+   "ema21": 250.9014,
+   "prev_high": 268.69,
+   "prev_low2": 248.66
+  },
+  {
+   "ticker": "QLYS",
+   "price": 228.33,
+   "ret_1m": 30.39,
+   "ret_3m": 51.94,
+   "ret_6m": 106.02,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 229.2274,
+   "ema21": 216.2087,
+   "prev_high": 247.35,
+   "prev_low2": 227.31
+  },
+  {
+   "ticker": "AZTA",
+   "price": 45.73,
+   "ret_1m": 12.97,
+   "ret_3m": 48.23,
+   "ret_6m": 103.61,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 47.8937,
+   "ema21": 46.6164,
+   "prev_high": 47.15,
+   "prev_low2": 45.62
+  },
+  {
+   "ticker": "PRCH",
+   "price": 23.47,
+   "ret_1m": 6.92,
+   "ret_3m": 42.67,
+   "ret_6m": 141.46,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 22.5326,
+   "ema21": 21.7049,
+   "prev_high": 24.17,
+   "prev_low2": 22.41
+  },
+  {
+   "ticker": "MBX",
+   "price": 82.95,
+   "ret_1m": 47.26,
+   "ret_3m": 40.55,
+   "ret_6m": 122.68,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 66.021,
+   "ema21": 60.8861,
+   "prev_high": 85.84,
+   "prev_low2": 63.16
+  },
+  {
+   "ticker": "GCT",
+   "price": 68.76,
+   "ret_1m": 11.32,
+   "ret_3m": 32.56,
+   "ret_6m": 105.56,
+   "ret_rank_top_pct": 2,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 69.1613,
+   "ema21": 66.5166,
+   "prev_high": 71.22,
+   "prev_low2": 68.28
+  },
+  {
+   "ticker": "SGRY",
+   "price": 25.83,
+   "ret_1m": -3.37,
+   "ret_3m": 79.62,
+   "ret_6m": 72.89,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 26.1349,
+   "ema21": 25.6374,
+   "prev_high": 25.92,
+   "prev_low2": 25.69
+  },
+  {
+   "ticker": "FIGS",
+   "price": 21.22,
+   "ret_1m": -5.23,
+   "ret_3m": 58.95,
+   "ret_6m": 88.12,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 21.7882,
+   "ema21": 21.5099,
+   "prev_high": 21.78,
+   "prev_low2": 20.87
+  },
+  {
+   "ticker": "LIND",
+   "price": 40.38,
+   "ret_1m": 14.16,
+   "ret_3m": 57.3,
+   "ret_6m": 74.58,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 39.3526,
+   "ema21": 37.3621,
+   "prev_high": 40.42,
+   "prev_low2": 40.37
+  },
+  {
+   "ticker": "ARDT",
+   "price": 17.03,
+   "ret_1m": -5.02,
+   "ret_3m": 55.1,
+   "ret_6m": 76.11,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 16.5129,
+   "ema21": 16.012,
+   "prev_high": 17.51,
+   "prev_low2": 16.32
+  },
+  {
+   "ticker": "SN",
+   "price": 246.83,
+   "ret_1m": 8.98,
+   "ret_3m": 53.5,
+   "ret_6m": 82.04,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 249.2069,
+   "ema21": 238.7219,
+   "prev_high": 252.38,
+   "prev_low2": 245.2
+  },
+  {
+   "ticker": "PCOR",
+   "price": 77.0,
+   "ret_1m": 0.97,
+   "ret_3m": 44.57,
+   "ret_6m": 82.46,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 78.4506,
+   "ema21": 76.1616,
+   "prev_high": 79.7,
+   "prev_low2": 76.99
+  },
+  {
+   "ticker": "BOX",
+   "price": 46.97,
+   "ret_1m": 10.39,
+   "ret_3m": 39.17,
+   "ret_6m": 84.27,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 47.845,
+   "ema21": 46.2582,
+   "prev_high": 48.777,
+   "prev_low2": 46.87
+  },
+  {
+   "ticker": "KYMR",
+   "price": 159.17,
+   "ret_1m": 16.49,
+   "ret_3m": 38.46,
+   "ret_6m": 91.86,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 164.6255,
+   "ema21": 155.5251,
+   "prev_high": 166.4,
+   "prev_low2": 158.4
+  },
+  {
+   "ticker": "KNSA",
+   "price": 101.17,
+   "ret_1m": 6.47,
+   "ret_3m": 32.65,
+   "ret_6m": 96.14,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 105.2364,
+   "ema21": 101.3249,
+   "prev_high": 110.83,
+   "prev_low2": 98.058
+  },
+  {
+   "ticker": "BILL",
+   "price": 61.7,
+   "ret_1m": 14.81,
+   "ret_3m": 30.58,
+   "ret_6m": 92.03,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 61.7348,
+   "ema21": 59.9835,
+   "prev_high": 61.96,
+   "prev_low2": 61.7
+  },
+  {
+   "ticker": "MGNI",
+   "price": 30.94,
+   "ret_1m": 8.49,
+   "ret_3m": 30.16,
+   "ret_6m": 90.99,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 29.6184,
+   "ema21": 28.2724,
+   "prev_high": 31.46,
+   "prev_low2": 30.45
+  },
+  {
+   "ticker": "DOCU",
+   "price": 83.27,
+   "ret_1m": 7.22,
+   "ret_3m": 26.84,
+   "ret_6m": 86.91,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 83.4632,
+   "ema21": 81.3785,
+   "prev_high": 84.725,
+   "prev_low2": 82.12
+  },
+  {
+   "ticker": "ANF",
+   "price": 178.24,
+   "ret_1m": 15.74,
+   "ret_3m": 22.73,
+   "ret_6m": 96.69,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 177.4038,
+   "ema21": 170.451,
+   "prev_high": 178.41,
+   "prev_low2": 170.55
+  },
+  {
+   "ticker": "U",
+   "price": 52.49,
+   "ret_1m": 4.27,
+   "ret_3m": 19.4,
+   "ret_6m": 96.52,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 51.6965,
+   "ema21": 50.0571,
+   "prev_high": 56.21,
+   "prev_low2": 51.96
+  },
+  {
+   "ticker": "ATRC",
+   "price": 58.98,
+   "ret_1m": 4.83,
+   "ret_3m": 8.14,
+   "ret_6m": 107.6,
+   "ret_rank_top_pct": 3,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 58.7984,
+   "ema21": 57.8973,
+   "prev_high": 59.51,
+   "prev_low2": 57.37
+  },
+  {
+   "ticker": "SG",
+   "price": 12.88,
+   "ret_1m": -2.72,
+   "ret_3m": 81.41,
+   "ret_6m": 40.92,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 13.1745,
+   "ema21": 12.7174,
+   "prev_high": 13.41,
+   "prev_low2": 12.775
+  },
+  {
+   "ticker": "VCEL",
+   "price": 59.52,
+   "ret_1m": 0.83,
+   "ret_3m": 55.24,
+   "ret_6m": 54.32,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 61.257,
+   "ema21": 58.8741,
+   "prev_high": 62.61,
+   "prev_low2": 59.2
+  },
+  {
+   "ticker": "PTC",
+   "price": 196.18,
+   "ret_1m": -0.19,
+   "ret_3m": 50.01,
+   "ret_6m": 65.71,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 196.4592,
+   "ema21": 195.5805,
+   "prev_high": 196.92,
+   "prev_low2": 196.12
+  },
+  {
+   "ticker": "BAH",
+   "price": 109.76,
+   "ret_1m": 26.41,
+   "ret_3m": 45.6,
+   "ret_6m": 44.23,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 101.4938,
+   "ema21": 94.2164,
+   "prev_high": 112.25,
+   "prev_low2": 107.45
+  },
+  {
+   "ticker": "AXGN",
+   "price": 61.0,
+   "ret_1m": 19.87,
+   "ret_3m": 44.69,
+   "ret_6m": 44.0,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 61.6139,
+   "ema21": 58.7754,
+   "prev_high": 61.6,
+   "prev_low2": 59.38
+  },
+  {
+   "ticker": "BHC",
+   "price": 8.46,
+   "ret_1m": 2.05,
+   "ret_3m": 44.37,
+   "ret_6m": 63.95,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 8.7971,
+   "ema21": 8.5428,
+   "prev_high": 9.2,
+   "prev_low2": 8.45
+  },
+  {
+   "ticker": "BIIB",
+   "price": 301.41,
+   "ret_1m": 19.02,
+   "ret_3m": 38.8,
+   "ret_6m": 50.74,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 289.8506,
+   "ema21": 274.7119,
+   "prev_high": 305.0,
+   "prev_low2": 297.68
+  },
+  {
+   "ticker": "EXPO",
+   "price": 91.9,
+   "ret_1m": 7.22,
+   "ret_3m": 37.19,
+   "ret_6m": 63.58,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 92.2263,
+   "ema21": 89.8261,
+   "prev_high": 93.38,
+   "prev_low2": 91.72
+  },
+  {
+   "ticker": "IBTA",
+   "price": 56.3,
+   "ret_1m": -6.63,
+   "ret_3m": 36.85,
+   "ret_6m": 78.33,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 57.0495,
+   "ema21": 56.2587,
+   "prev_high": 57.185,
+   "prev_low2": 56.02
+  },
+  {
+   "ticker": "CERT",
+   "price": 10.27,
+   "ret_1m": -15.3,
+   "ret_3m": 36.03,
+   "ret_6m": 94.88,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 10.9363,
+   "ema21": 10.9958,
+   "prev_high": 10.8,
+   "prev_low2": 10.15
+  },
+  {
+   "ticker": "SAIL",
+   "price": 23.38,
+   "ret_1m": 17.13,
+   "ret_3m": 35.61,
+   "ret_6m": 62.14,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 24.194,
+   "ema21": 23.2038,
+   "prev_high": 24.27,
+   "prev_low2": 23.125
+  },
+  {
+   "ticker": "HNGE",
+   "price": 118.52,
+   "ret_1m": -3.82,
+   "ret_3m": 33.78,
+   "ret_6m": 83.04,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 117.6102,
+   "ema21": 115.479,
+   "prev_high": 121.25,
+   "prev_low2": 116.82
+  },
+  {
+   "ticker": "ATEX",
+   "price": 108.67,
+   "ret_1m": 43.99,
+   "ret_3m": 32.23,
+   "ret_6m": 33.44,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 105.5991,
+   "ema21": 96.1086,
+   "prev_high": 112.77,
+   "prev_low2": 108.04
+  },
+  {
+   "ticker": "PD",
+   "price": 16.62,
+   "ret_1m": 6.74,
+   "ret_3m": 17.96,
+   "ret_6m": 89.51,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 16.1319,
+   "ema21": 15.8668,
+   "prev_high": 17.06,
+   "prev_low2": 16.32
+  },
+  {
+   "ticker": "PAYC",
+   "price": 252.79,
+   "ret_1m": 6.4,
+   "ret_3m": 15.66,
+   "ret_6m": 91.77,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 253.5709,
+   "ema21": 250.4103,
+   "prev_high": 262.075,
+   "prev_low2": 249.87
+  },
+  {
+   "ticker": "AMLX",
+   "price": 30.02,
+   "ret_1m": -2.88,
+   "ret_3m": -5.06,
+   "ret_6m": 115.82,
+   "ret_rank_top_pct": 4,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 31.043,
+   "ema21": 30.4112,
+   "prev_high": 32.132,
+   "prev_low2": 29.94
+  },
+  {
+   "ticker": "ATEN",
+   "price": 36.92,
+   "ret_1m": 33.13,
+   "ret_3m": 49.55,
+   "ret_6m": 13.53,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 35.9267,
+   "ema21": 33.2586,
+   "prev_high": 38.72,
+   "prev_low2": 36.16
+  },
+  {
+   "ticker": "TGLS",
+   "price": 55.66,
+   "ret_1m": 22.46,
+   "ret_3m": 45.88,
+   "ret_6m": 28.22,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 55.9579,
+   "ema21": 52.6754,
+   "prev_high": 58.86,
+   "prev_low2": 55.24
+  },
+  {
+   "ticker": "CBRL",
+   "price": 68.83,
+   "ret_1m": 5.71,
+   "ret_3m": 39.62,
+   "ret_6m": 52.59,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 71.7709,
+   "ema21": 71.5035,
+   "prev_high": 69.65,
+   "prev_low2": 67.0
+  },
+  {
+   "ticker": "AVPT",
+   "price": 17.36,
+   "ret_1m": 2.78,
+   "ret_3m": 37.12,
+   "ret_6m": 60.0,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 18.0122,
+   "ema21": 17.5305,
+   "prev_high": 18.415,
+   "prev_low2": 17.33
+  },
+  {
+   "ticker": "EPAM",
+   "price": 157.71,
+   "ret_1m": -3.92,
+   "ret_3m": 33.75,
+   "ret_6m": 70.02,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 161.793,
+   "ema21": 158.8103,
+   "prev_high": 159.99,
+   "prev_low2": 156.13
+  },
+  {
+   "ticker": "ABSI",
+   "price": 10.62,
+   "ret_1m": 6.52,
+   "ret_3m": 29.35,
+   "ret_6m": 63.13,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 10.3319,
+   "ema21": 9.9066,
+   "prev_high": 10.95,
+   "prev_low2": 10.16
+  },
+  {
+   "ticker": "PCTY",
+   "price": 182.64,
+   "ret_1m": 2.03,
+   "ret_3m": 28.93,
+   "ret_6m": 68.75,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 183.702,
+   "ema21": 180.1573,
+   "prev_high": 189.65,
+   "prev_low2": 182.06
+  },
+  {
+   "ticker": "ONC",
+   "price": 439.79,
+   "ret_1m": 3.72,
+   "ret_3m": 26.92,
+   "ret_6m": 68.97,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 439.5305,
+   "ema21": 425.0754,
+   "prev_high": 445.15,
+   "prev_low2": 438.75
+  },
+  {
+   "ticker": "MANH",
+   "price": 248.5,
+   "ret_1m": -3.51,
+   "ret_3m": 23.13,
+   "ret_6m": 77.13,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 254.629,
+   "ema21": 252.1846,
+   "prev_high": 255.71,
+   "prev_low2": 245.4
+  },
+  {
+   "ticker": "OKTA",
+   "price": 196.28,
+   "ret_1m": 10.05,
+   "ret_3m": 17.89,
+   "ret_6m": 67.05,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 210.013,
+   "ema21": 205.8006,
+   "prev_high": 213.48,
+   "prev_low2": 194.36
+  },
+  {
+   "ticker": "INTA",
+   "price": 43.81,
+   "ret_1m": -3.5,
+   "ret_3m": 17.67,
+   "ret_6m": 88.84,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 45.9793,
+   "ema21": 45.4856,
+   "prev_high": 45.62,
+   "prev_low2": 42.89
+  },
+  {
+   "ticker": "ELF",
+   "price": 113.82,
+   "ret_1m": -3.96,
+   "ret_3m": 17.45,
+   "ret_6m": 87.57,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 118.7962,
+   "ema21": 116.5921,
+   "prev_high": 122.135,
+   "prev_low2": 112.37
+  },
+  {
+   "ticker": "GTLB",
+   "price": 50.32,
+   "ret_1m": 7.84,
+   "ret_3m": 7.09,
+   "ret_6m": 77.18,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 51.8213,
+   "ema21": 50.3168,
+   "prev_high": 52.97,
+   "prev_low2": 50.2
+  },
+  {
+   "ticker": "RNG",
+   "price": 71.57,
+   "ret_1m": -2.39,
+   "ret_3m": 4.02,
+   "ret_6m": 90.7,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 73.507,
+   "ema21": 73.4592,
+   "prev_high": 75.81,
+   "prev_low2": 71.11
+  },
+  {
+   "ticker": "ABCL",
+   "price": 11.07,
+   "ret_1m": -11.16,
+   "ret_3m": 1.65,
+   "ret_6m": 110.06,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 11.4876,
+   "ema21": 11.4956,
+   "prev_high": 11.8,
+   "prev_low2": 11.01
+  },
+  {
+   "ticker": "CHYM",
+   "price": 33.43,
+   "ret_1m": 2.74,
+   "ret_3m": 1.3,
+   "ret_6m": 93.8,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 34.8662,
+   "ema21": 33.7357,
+   "prev_high": 36.585,
+   "prev_low2": 33.08
+  },
+  {
+   "ticker": "LIFE",
+   "price": 35.51,
+   "ret_1m": -1.42,
+   "ret_3m": -11.78,
+   "ret_6m": 106.69,
+   "ret_rank_top_pct": 5,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 35.831,
+   "ema21": 35.4864,
+   "prev_high": 37.47,
+   "prev_low2": 35.31
+  },
+  {
+   "ticker": "VERX",
+   "price": 17.61,
+   "ret_1m": -1.29,
+   "ret_3m": 43.64,
+   "ret_6m": 45.42,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 18.2413,
+   "ema21": 17.8642,
+   "prev_high": 18.065,
+   "prev_low2": 17.31
+  },
+  {
+   "ticker": "OPCH",
+   "price": 31.54,
+   "ret_1m": -0.35,
+   "ret_3m": 34.33,
+   "ret_6m": 51.78,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 31.542,
+   "ema21": 31.4685,
+   "prev_high": 31.56,
+   "prev_low2": 31.49
+  },
+  {
+   "ticker": "VNT",
+   "price": 43.02,
+   "ret_1m": -0.2,
+   "ret_3m": 33.8,
+   "ret_6m": 50.25,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 44.9152,
+   "ema21": 43.8389,
+   "prev_high": 45.47,
+   "prev_low2": 42.98
+  },
+  {
+   "ticker": "TBBB",
+   "price": 65.88,
+   "ret_1m": -2.87,
+   "ret_3m": 30.56,
+   "ret_6m": 57.57,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 66.3719,
+   "ema21": 65.8212,
+   "prev_high": 66.55,
+   "prev_low2": 63.55
+  },
+  {
+   "ticker": "CHKP",
+   "price": 171.15,
+   "ret_1m": 18.39,
+   "ret_3m": 30.01,
+   "ret_6m": 39.01,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 172.5734,
+   "ema21": 165.1624,
+   "prev_high": 177.43,
+   "prev_low2": 170.77
+  },
+  {
+   "ticker": "DXC",
+   "price": 14.69,
+   "ret_1m": -4.05,
+   "ret_3m": 28.97,
+   "ret_6m": 66.55,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 15.048,
+   "ema21": 14.8632,
+   "prev_high": 15.14,
+   "prev_low2": 14.53
+  },
+  {
+   "ticker": "PAR",
+   "price": 22.82,
+   "ret_1m": 2.33,
+   "ret_3m": 26.78,
+   "ret_6m": 56.09,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 23.5487,
+   "ema21": 22.7493,
+   "prev_high": 23.5,
+   "prev_low2": 22.75
+  },
+  {
+   "ticker": "EXLS",
+   "price": 44.63,
+   "ret_1m": 0.74,
+   "ret_3m": 26.57,
+   "ret_6m": 56.1,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 45.0231,
+   "ema21": 44.1698,
+   "prev_high": 45.3,
+   "prev_low2": 44.55
+  },
+  {
+   "ticker": "CON",
+   "price": 43.89,
+   "ret_1m": 3.01,
+   "ret_3m": 25.77,
+   "ret_6m": 61.66,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 43.6727,
+   "ema21": 42.9647,
+   "prev_high": 44.065,
+   "prev_low2": 43.12
+  },
+  {
+   "ticker": "CRL",
+   "price": 327.65,
+   "ret_1m": -5.25,
+   "ret_3m": 17.75,
+   "ret_6m": 74.23,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 342.3728,
+   "ema21": 340.9855,
+   "prev_high": 342.38,
+   "prev_low2": 325.92
+  },
+  {
+   "ticker": "ETON",
+   "price": 61.69,
+   "ret_1m": -8.66,
+   "ret_3m": 8.08,
+   "ret_6m": 92.12,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 63.9666,
+   "ema21": 63.1,
+   "prev_high": 63.44,
+   "prev_low2": 61.31
+  },
+  {
+   "ticker": "VOR",
+   "price": 23.24,
+   "ret_1m": 18.81,
+   "ret_3m": 4.22,
+   "ret_6m": 64.94,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 22.1947,
+   "ema21": 21.1576,
+   "prev_high": 24.225,
+   "prev_low2": 21.54
+  },
+  {
+   "ticker": "NIQ",
+   "price": 17.05,
+   "ret_1m": -18.89,
+   "ret_3m": -4.43,
+   "ret_6m": 108.95,
+   "ret_rank_top_pct": 6,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 17.4386,
+   "ema21": 17.7191,
+   "prev_high": 18.0,
+   "prev_low2": 17.05
+  },
+  {
+   "ticker": "OSW",
+   "price": 32.32,
+   "ret_1m": 0.51,
+   "ret_3m": 48.97,
+   "ret_6m": 30.78,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 32.394,
+   "ema21": 31.5379,
+   "prev_high": 32.77,
+   "prev_low2": 32.24
+  },
+  {
+   "ticker": "PGNY",
+   "price": 36.97,
+   "ret_1m": 1.48,
+   "ret_3m": 35.17,
+   "ret_6m": 44.13,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 36.9842,
+   "ema21": 35.9359,
+   "prev_high": 37.57,
+   "prev_low2": 36.8
+  },
+  {
+   "ticker": "ADMA",
+   "price": 12.33,
+   "ret_1m": -2.68,
+   "ret_3m": 33.59,
+   "ret_6m": 48.2,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 13.0197,
+   "ema21": 12.9895,
+   "prev_high": 12.94,
+   "prev_low2": 12.155
+  },
+  {
+   "ticker": "GRAL",
+   "price": 100.54,
+   "ret_1m": -19.4,
+   "ret_3m": 31.89,
+   "ret_6m": 67.12,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 107.4023,
+   "ema21": 110.8523,
+   "prev_high": 112.0,
+   "prev_low2": 97.37
+  },
+  {
+   "ticker": "BIP",
+   "price": 47.56,
+   "ret_1m": 21.64,
+   "ret_3m": 30.25,
+   "ret_6m": 26.71,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 46.5642,
+   "ema21": 44.3894,
+   "prev_high": 47.67,
+   "prev_low2": 46.32
+  },
+  {
+   "ticker": "KVYO",
+   "price": 21.1,
+   "ret_1m": 3.28,
+   "ret_3m": 28.97,
+   "ret_6m": 47.66,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 22.9856,
+   "ema21": 22.6485,
+   "prev_high": 23.48,
+   "prev_low2": 21.055
+  },
+  {
+   "ticker": "SAIC",
+   "price": 164.67,
+   "ret_1m": 7.96,
+   "ret_3m": 27.13,
+   "ret_6m": 44.16,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 161.1614,
+   "ema21": 155.3004,
+   "prev_high": 166.11,
+   "prev_low2": 160.89
+  },
+  {
+   "ticker": "PLMR",
+   "price": 167.61,
+   "ret_1m": 4.35,
+   "ret_3m": 25.75,
+   "ret_6m": 46.47,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 168.2104,
+   "ema21": 163.5648,
+   "prev_high": 170.95,
+   "prev_low2": 166.48
+  },
+  {
+   "ticker": "FLYW",
+   "price": 22.36,
+   "ret_1m": 0.04,
+   "ret_3m": 25.13,
+   "ret_6m": 51.29,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 23.208,
+   "ema21": 22.6163,
+   "prev_high": 23.2,
+   "prev_low2": 22.155
+  },
+  {
+   "ticker": "ADPT",
+   "price": 29.77,
+   "ret_1m": 1.4,
+   "ret_3m": 23.02,
+   "ret_6m": 58.94,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 30.6439,
+   "ema21": 29.7927,
+   "prev_high": 31.74,
+   "prev_low2": 29.6
+  },
+  {
+   "ticker": "HAE",
+   "price": 124.96,
+   "ret_1m": 2.12,
+   "ret_3m": 21.69,
+   "ret_6m": 56.51,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 124.9385,
+   "ema21": 123.149,
+   "prev_high": 125.77,
+   "prev_low2": 122.37
+  },
+  {
+   "ticker": "ZIM",
+   "price": 32.57,
+   "ret_1m": 24.05,
+   "ret_3m": 17.88,
+   "ret_6m": 34.54,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 31.4046,
+   "ema21": 29.9456,
+   "prev_high": 32.697,
+   "prev_low2": 32.26
+  },
+  {
+   "ticker": "ZETA",
+   "price": 34.09,
+   "ret_1m": -2.79,
+   "ret_3m": 12.96,
+   "ret_6m": 69.94,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 34.6408,
+   "ema21": 34.2103,
+   "prev_high": 35.7,
+   "prev_low2": 33.5
+  },
+  {
+   "ticker": "CCC",
+   "price": 7.71,
+   "ret_1m": 0.0,
+   "ret_3m": 11.9,
+   "ret_6m": 67.61,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 7.708,
+   "ema21": 7.6873,
+   "prev_high": 7.72,
+   "prev_low2": 7.71
+  },
+  {
+   "ticker": "LFST",
+   "price": 14.38,
+   "ret_1m": -1.24,
+   "ret_3m": 10.87,
+   "ret_6m": 67.02,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 14.3099,
+   "ema21": 14.0895,
+   "prev_high": 14.63,
+   "prev_low2": 14.31
+  },
+  {
+   "ticker": "DHT",
+   "price": 22.57,
+   "ret_1m": 16.27,
+   "ret_3m": 9.98,
+   "ret_6m": 55.01,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 22.3569,
+   "ema21": 21.8411,
+   "prev_high": 22.76,
+   "prev_low2": 22.01
+  },
+  {
+   "ticker": "BWIN",
+   "price": 32.14,
+   "ret_1m": -0.12,
+   "ret_3m": 8.4,
+   "ret_6m": 74.01,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 32.1988,
+   "ema21": 32.1618,
+   "prev_high": 32.22,
+   "prev_low2": 32.1
+  },
+  {
+   "ticker": "TXG",
+   "price": 58.49,
+   "ret_1m": -7.01,
+   "ret_3m": -14.73,
+   "ret_6m": 101.34,
+   "ret_rank_top_pct": 7,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 60.0904,
+   "ema21": 60.5417,
+   "prev_high": 63.55,
+   "prev_low2": 57.3
+  },
+  {
+   "ticker": "ULCC",
+   "price": 8.05,
+   "ret_1m": -0.49,
+   "ret_3m": 43.24,
+   "ret_6m": 32.62,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 8.1784,
+   "ema21": 7.9353,
+   "prev_high": 8.65,
+   "prev_low2": 7.75
+  },
+  {
+   "ticker": "IDXX",
+   "price": 707.59,
+   "ret_1m": 1.57,
+   "ret_3m": 40.2,
+   "ret_6m": 26.83,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 713.6956,
+   "ema21": 697.815,
+   "prev_high": 712.84,
+   "prev_low2": 701.88
+  },
+  {
+   "ticker": "BB",
+   "price": 10.59,
+   "ret_1m": 15.86,
+   "ret_3m": 38.07,
+   "ret_6m": 13.99,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 10.3427,
+   "ema21": 9.739,
+   "prev_high": 10.84,
+   "prev_low2": 10.5
+  },
+  {
+   "ticker": "KSS",
+   "price": 23.3,
+   "ret_1m": -5.37,
+   "ret_3m": 35.93,
+   "ret_6m": 36.14,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 24.9017,
+   "ema21": 24.7288,
+   "prev_high": 24.06,
+   "prev_low2": 22.97
+  },
+  {
+   "ticker": "ACN",
+   "price": 240.05,
+   "ret_1m": -7.14,
+   "ret_3m": 31.58,
+   "ret_6m": 46.18,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 243.6091,
+   "ema21": 241.6645,
+   "prev_high": 244.82,
+   "prev_low2": 238.42
+  },
+  {
+   "ticker": "ENR",
+   "price": 26.33,
+   "ret_1m": 7.02,
+   "ret_3m": 29.28,
+   "ret_6m": 35.65,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 27.1651,
+   "ema21": 26.709,
+   "prev_high": 27.185,
+   "prev_low2": 26.0
+  },
+  {
+   "ticker": "HAS",
+   "price": 117.33,
+   "ret_1m": -3.11,
+   "ret_3m": 28.94,
+   "ret_6m": 41.95,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 115.4789,
+   "ema21": 114.5983,
+   "prev_high": 120.19,
+   "prev_low2": 116.64
+  },
+  {
+   "ticker": "MTD",
+   "price": 1665.34,
+   "ret_1m": -4.91,
+   "ret_3m": 28.74,
+   "ret_6m": 45.92,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 1697.6286,
+   "ema21": 1696.703,
+   "prev_high": 1707.91,
+   "prev_low2": 1662.4301
+  },
+  {
+   "ticker": "G",
+   "price": 44.35,
+   "ret_1m": 3.4,
+   "ret_3m": 26.73,
+   "ret_6m": 40.41,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 44.8542,
+   "ema21": 43.7438,
+   "prev_high": 45.01,
+   "prev_low2": 44.14
+  },
+  {
+   "ticker": "IBN",
+   "price": 37.03,
+   "ret_1m": 6.16,
+   "ret_3m": 26.0,
+   "ret_6m": 35.98,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 37.0125,
+   "ema21": 35.8133,
+   "prev_high": 37.63,
+   "prev_low2": 36.9
+  },
+  {
+   "ticker": "WWW",
+   "price": 24.12,
+   "ret_1m": 11.2,
+   "ret_3m": 21.66,
+   "ret_6m": 33.89,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 24.9579,
+   "ema21": 24.5234,
+   "prev_high": 25.01,
+   "prev_low2": 23.96
+  },
+  {
+   "ticker": "LH",
+   "price": 378.08,
+   "ret_1m": 2.14,
+   "ret_3m": 21.59,
+   "ret_6m": 43.11,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 379.5439,
+   "ema21": 372.9394,
+   "prev_high": 384.66,
+   "prev_low2": 374.52
+  },
+  {
+   "ticker": "ALRM",
+   "price": 67.03,
+   "ret_1m": 1.78,
+   "ret_3m": 21.08,
+   "ret_6m": 44.43,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 67.3911,
+   "ema21": 66.5996,
+   "prev_high": 67.81,
+   "prev_low2": 66.585
+  },
+  {
+   "ticker": "TRMD",
+   "price": 37.77,
+   "ret_1m": 14.32,
+   "ret_3m": 11.78,
+   "ret_6m": 45.44,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 36.3862,
+   "ema21": 35.6383,
+   "prev_high": 37.94,
+   "prev_low2": 37.111
+  },
+  {
+   "ticker": "P",
+   "price": 109.08,
+   "ret_1m": 6.96,
+   "ret_3m": 11.1,
+   "ret_6m": 57.31,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 109.9098,
+   "ema21": 109.2362,
+   "prev_high": 114.68,
+   "prev_low2": 108.41
+  },
+  {
+   "ticker": "FRO",
+   "price": 47.84,
+   "ret_1m": 14.32,
+   "ret_3m": 8.78,
+   "ret_6m": 50.46,
+   "ret_rank_top_pct": 8,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 47.2466,
+   "ema21": 46.5275,
+   "prev_high": 48.94,
+   "prev_low2": 47.41
+  },
+  {
+   "ticker": "CBOE",
+   "price": 373.58,
+   "ret_1m": 2.66,
+   "ret_3m": 33.25,
+   "ret_6m": 26.91,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 374.2719,
+   "ema21": 364.7633,
+   "prev_high": 383.0,
+   "prev_low2": 372.99
+  },
+  {
+   "ticker": "CVLT",
+   "price": 168.75,
+   "ret_1m": 0.27,
+   "ret_3m": 29.74,
+   "ret_6m": 33.05,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 170.3348,
+   "ema21": 165.4282,
+   "prev_high": 174.02,
+   "prev_low2": 168.09
+  },
+  {
+   "ticker": "KD",
+   "price": 16.43,
+   "ret_1m": -4.86,
+   "ret_3m": 24.94,
+   "ret_6m": 45.66,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 16.8626,
+   "ema21": 16.4193,
+   "prev_high": 16.83,
+   "prev_low2": 16.038
+  },
+  {
+   "ticker": "TYL",
+   "price": 418.65,
+   "ret_1m": -0.71,
+   "ret_3m": 24.35,
+   "ret_6m": 41.68,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 420.2538,
+   "ema21": 415.0001,
+   "prev_high": 422.69,
+   "prev_low2": 414.1
+  },
+  {
+   "ticker": "ROP",
+   "price": 472.56,
+   "ret_1m": -0.4,
+   "ret_3m": 21.94,
+   "ret_6m": 42.75,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 482.2086,
+   "ema21": 475.8758,
+   "prev_high": 485.96,
+   "prev_low2": 471.57
+  },
+  {
+   "ticker": "RBRK",
+   "price": 105.17,
+   "ret_1m": -3.81,
+   "ret_3m": 21.37,
+   "ret_6m": 47.19,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 111.3656,
+   "ema21": 111.9045,
+   "prev_high": 112.0,
+   "prev_low2": 104.87
+  },
+  {
+   "ticker": "TAK",
+   "price": 22.09,
+   "ret_1m": 5.54,
+   "ret_3m": 20.97,
+   "ret_6m": 39.19,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 22.446,
+   "ema21": 22.0827,
+   "prev_high": 22.3,
+   "prev_low2": 22.02
+  },
+  {
+   "ticker": "ADP",
+   "price": 316.38,
+   "ret_1m": 3.58,
+   "ret_3m": 17.94,
+   "ret_6m": 42.1,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 317.5829,
+   "ema21": 312.4322,
+   "prev_high": 322.39,
+   "prev_low2": 315.21
+  },
+  {
+   "ticker": "CACI",
+   "price": 723.49,
+   "ret_1m": 11.72,
+   "ret_3m": 16.47,
+   "ret_6m": 37.7,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 700.3357,
+   "ema21": 670.139,
+   "prev_high": 734.65,
+   "prev_low2": 721.34
+  },
+  {
+   "ticker": "INSW",
+   "price": 104.74,
+   "ret_1m": 11.74,
+   "ret_3m": 5.92,
+   "ret_6m": 47.87,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": true,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 102.344,
+   "ema21": 100.5628,
+   "prev_high": 106.26,
+   "prev_low2": 102.25
+  },
+  {
+   "ticker": "VREX",
+   "price": 18.32,
+   "ret_1m": -0.7,
+   "ret_3m": -0.76,
+   "ret_6m": 66.09,
+   "ret_rank_top_pct": 9,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 18.1963,
+   "ema21": 18.1546,
+   "prev_high": 18.34,
+   "prev_low2": 18.25
+  },
+  {
+   "ticker": "FWONA",
+   "price": 108.62,
+   "ret_1m": 4.57,
+   "ret_3m": 24.81,
+   "ret_6m": 30.4,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 106.9475,
+   "ema21": 103.718,
+   "prev_high": 113.91,
+   "prev_low2": 107.59
+  },
+  {
+   "ticker": "RYAN",
+   "price": 47.31,
+   "ret_1m": 0.23,
+   "ret_3m": 24.45,
+   "ret_6m": 37.97,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 48.8054,
+   "ema21": 48.0985,
+   "prev_high": 48.825,
+   "prev_low2": 46.685
+  },
+  {
+   "ticker": "VLTO",
+   "price": 115.52,
+   "ret_1m": -2.28,
+   "ret_3m": 22.93,
+   "ret_6m": 40.18,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 118.221,
+   "ema21": 117.2424,
+   "prev_high": 118.13,
+   "prev_low2": 115.26
+  },
+  {
+   "ticker": "MCK",
+   "price": 1081.65,
+   "ret_1m": 0.0,
+   "ret_3m": 22.81,
+   "ret_6m": 37.67,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 1073.6801,
+   "ema21": 1064.3211,
+   "prev_high": 1083.04,
+   "prev_low2": 1064.33
+  },
+  {
+   "ticker": "FROG",
+   "price": 106.75,
+   "ret_1m": 3.09,
+   "ret_3m": 22.45,
+   "ret_6m": 36.02,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 112.2577,
+   "ema21": 109.7474,
+   "prev_high": 111.87,
+   "prev_low2": 106.51
+  },
+  {
+   "ticker": "CGON",
+   "price": 80.24,
+   "ret_1m": 10.46,
+   "ret_3m": 10.91,
+   "ret_6m": 39.21,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 83.841,
+   "ema21": 81.7948,
+   "prev_high": 83.04,
+   "prev_low2": 79.995
+  },
+  {
+   "ticker": "VRNS",
+   "price": 49.66,
+   "ret_1m": 1.14,
+   "ret_3m": 10.06,
+   "ret_6m": 48.42,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 49.7094,
+   "ema21": 49.4566,
+   "prev_high": 50.13,
+   "prev_low2": 49.62
+  },
+  {
+   "ticker": "HNI",
+   "price": 49.69,
+   "ret_1m": 1.58,
+   "ret_3m": 6.8,
+   "ret_6m": 52.2,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 50.1565,
+   "ema21": 49.4485,
+   "prev_high": 51.47,
+   "prev_low2": 49.54
+  },
+  {
+   "ticker": "THC",
+   "price": 278.48,
+   "ret_1m": -4.06,
+   "ret_3m": 5.61,
+   "ret_6m": 60.81,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": true,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 277.5572,
+   "ema21": 277.1798,
+   "prev_high": 278.68,
+   "prev_low2": 265.4
+  },
+  {
+   "ticker": "SLDE",
+   "price": 24.45,
+   "ret_1m": -1.34,
+   "ret_3m": 4.7,
+   "ret_6m": 54.03,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 24.6931,
+   "ema21": 24.7134,
+   "prev_high": 25.39,
+   "prev_low2": 24.24
+  },
+  {
+   "ticker": "VEEV",
+   "price": 270.39,
+   "ret_1m": -11.51,
+   "ret_3m": 3.04,
+   "ret_6m": 67.37,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": false,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 274.3423,
+   "ema21": 279.1579,
+   "prev_high": 276.77,
+   "prev_low2": 269.99
+  },
+  {
+   "ticker": "NEO",
+   "price": 17.51,
+   "ret_1m": 3.24,
+   "ret_3m": 1.1,
+   "ret_6m": 52.66,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 17.4277,
+   "ema21": 16.9171,
+   "prev_high": 18.62,
+   "prev_low2": 17.2
+  },
+  {
+   "ticker": "AVAH",
+   "price": 12.33,
+   "ret_1m": -6.52,
+   "ret_3m": -12.43,
+   "ret_6m": 76.14,
+   "ret_rank_top_pct": 10,
+   "base_tight": {
+    "hl": false,
+    "contr": false,
+    "reclaim": true,
+    "ok": false
+   },
+   "first_retest": null,
+   "ema9": 12.2718,
+   "ema21": 12.2282,
+   "prev_high": 12.6,
+   "prev_low2": 12.08
+  }
+ ]
+}
