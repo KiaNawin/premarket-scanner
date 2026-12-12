@@ -137,7 +137,12 @@ class TestValidatorZones(unittest.TestCase):
         import json, subprocess, tempfile
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         with tempfile.TemporaryDirectory() as d:
-            ohlc = {"as_of": "2026-12-04", "tickers": {t: [["2026-12-04"] + [r["p"]] * 4 + [1]] for t, r in
+            import datetime as dt
+            day = dt.date.today()                       # a fixed date goes stale: the validator FAILs old prices
+            while day.weekday() >= 5:
+                day -= dt.timedelta(days=1)
+            d0 = day.isoformat()
+            ohlc = {"as_of": d0, "tickers": {t: [[d0] + [r["p"]] * 4 + [1]] for t, r in
                                                        list(rows.items()) + [("SPY", {"p": 1})]}}
             with open(os.path.join(d, "ohlc.json"), "w", encoding="utf-8") as f:
                 json.dump(ohlc, f)
