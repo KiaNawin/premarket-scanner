@@ -67,6 +67,12 @@ class TestRDCF(unittest.TestCase):
         self.assertEqual(d["currency"], "TWD")
         self.assertEqual(RD.reverse_dcf(fin(), 100.0, 1e12, "A", DEFAULTS, fx=None, fin_ccy="TWD")[0], None)
 
+    def test_currency_mismatch_guard(self):
+        # TWD statements, USD market cap, no FX applied → EV ≤ 0 → no result instead of "growth > 150%"
+        d, why = RD.reverse_dcf(fin(cash=5000, debt=10), 100.0, 1000 * B, "A", DEFAULTS)
+        self.assertIsNone(d)
+        self.assertIn("EV ≤ 0", why)
+
     def test_cyclical(self):
         self.assertFalse(RD._cyclical([100, 80, 60, 40]))         # steady grower (newest first)
         self.assertTrue(RD._cyclical([100, -20, 60, 40]))         # went negative

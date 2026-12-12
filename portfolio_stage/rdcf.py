@@ -125,6 +125,8 @@ def reverse_dcf(fin: dict | None, price: float | None, mcap: float | None, tier:
         cap = price * shares
     cash, debt = _first(qb.get("cash")) or 0.0, _first(qb.get("total_debt")) or 0.0
     ev = cap * fx + debt - cash
+    if ev <= 0:          # net cash bigger than the whole market cap: almost always statements in another currency
+        return None, (f"EV ≤ 0 — statements look like a different currency than the price ({fin_ccy or '?'})")
     owner = fcf - sbc
     rev_ttm = _sum4(qi.get("revenue")) or _first(ai.get("revenue"))
 

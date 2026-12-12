@@ -74,9 +74,9 @@ def _row(df: pd.DataFrame | None, names: list[str]) -> pd.Series | None:
 def fundamentals(ticker: str, cfg: dict, ticker_obj=None) -> dict:
     path = os.path.join(cfg["paths"]["cache"], "fundamentals", f"{ticker}.json")
     hit = D.cache_json(path, max_age_days=cfg["data"]["fundamentals_refresh_days"])
-    if hit is not None and hit.get("v") == 2:
+    if hit is not None and hit.get("v") == 3:      # v3: + currency / financial_currency (Reverse DCF FX)
         return hit
-    out = {"v": 2, "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(), "name": None, "mcap": None,
+    out = {"v": 3, "fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(), "name": None, "mcap": None,
            "rev_growth": None, "rev_growth_q_yoy": None, "ni": None, "fcf": None, "shares_chg": None,
            "rev_ttm": None, "ni_quarters": [], "total_cash": None, "total_debt": None, "debt_to_equity": None,
            "current_ratio": None, "forward_pe": None, "trailing_pe": None, "ev_to_sales": None, "reasons": {}}
