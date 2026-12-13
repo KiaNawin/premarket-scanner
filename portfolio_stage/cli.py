@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 from . import analysis as A
 from . import data as D
 from . import insider_sig as IS
+from . import fin_history as FH
 from . import ledger as L
 from .config import load_config, load_dotenv
 
@@ -234,6 +235,7 @@ def cmd_run(args, cfg) -> int:
     rows, rel_ret, sector_by_ticker = {}, {}, {}
     q_state_path = os.path.join(cfg["paths"]["cache"], "quality_state.json")
     q_state = D.cache_json(q_state_path) or {}                     # quarters seen, 🏗 streaks, suggested tiers
+    fh_dir = os.path.join(cfg["paths"]["cache"], "fin_history")     # tools/webull_fin_fetch.py writes here
     from . import details as DT
     from . import rdcf as RD
     from . import sectors as SC
@@ -399,8 +401,17 @@ def cmd_run(args, cfg) -> int:
                 nr["details"] = "; ".join(f"{k}: {v}" for k, v in det["errors"].items())[:300]
             q1, _ = Q.scores(fu, cfg)                      # v1, kept one month for comparison
             r["quality_v1"] = {"scores": q1, "pct": Q.pct_of(q1)}
+            stored = (q_state.get("quarters") or {}).get(t)
+            fin = det["financials"] or {}
+            try:                                           # older quarters from Webull (never breaks the run)
+                wq, r["fin_history"] = FH.history(t, Q.periods(fin.get("quarterly")), cfg, fh_dir,
+                                                  Q.periods(fin.get("annual")))
+            except Exception as e:  # noqa: BLE001
+                wq, r["fin_history"] = {}, None
+                nr["fin_history"] = f"{type(e).__name__}: {e}"[:200]
             qs, qwhy, qx = Q.v2(fu, det["financials"], det["profile"], cfg,
-                                (q_state.get("quarters") or {}).get(t))
+                                FH.combine(stored, wq) if wq else stored)
+            qx["_quarters"] = Q.merge_history(stored, det["financials"])   # state keeps Yahoo's quarters only
             nr.update({f"quality.{k}": v for k, v in qwhy.items()})
             if all(v is not None for v in qs.values()):
                 r["quality"] = qs
@@ -452,7 +463,7 @@ def cmd_run(args, cfg) -> int:
             if k in ("levels", "quality", "earnings_soon", "gaps_open", "first_retest", "valuation", "profile", "margins",
                      "insider", "insider_sig", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf",
                      "quality_v1", "growth_capex", "growth_trend", "fcf_per_share", "quality_notes", "tier_suggested",
-                     "tier_mismatch", "lender", "cyclical_rev", "consistency_basis") or "all" in nr:
+                     "tier_mismatch", "lender", "cyclical_rev", "consistency_basis", "fin_history") or "all" in nr:
                 continue
             if r.get(k) is None and k not in nr:
                 n = r.get("history_days") or 0
@@ -513,6 +524,9 @@ def cmd_run(args, cfg) -> int:
         alerts = [a for a in alerts if a[0] != "Weights"] + weight_alerts(rows, cfg, sz_total)
     alerts += plan_alerts(rows, cfg, sz_total, (R.previous_run(cfg["paths"]["output"], as_of.isoformat())[1] or {}))
     alerts += IS.alerts(rows, (R.previous_run(cfg["paths"]["output"], as_of.isoformat())[1] or {}))
+    fh_alert = FH.status_alert(FH.status(fh_dir), cfg)    # Webull history fetch failing (home IP changed?)
+    if fh_alert:
+        alerts.append(("Missing data", fh_alert))
     for t, r in rows.items():                             # how much to add at a shown buy point
         sz = AC.position_size(r, sz_total, cfg, sz_ctx)
         if sz and r.get("daily_entry") is not None:

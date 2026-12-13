@@ -51,6 +51,7 @@ DEFAULTS = {
                        "lender": {"sectors": ["Financial Services"], "industry_words": ["bank", "mortgage"],
                                   "industry_words_if_no_ebitda": ["credit services"]},
                        "trend_pts": 5, "dilution_pct": 3,
+                       "fin_history": {"enabled": True, "max_diff_pct": 3, "stale_days": 14},
                        "tier_suggest": {"a_min_pct": 80, "a_min_cash_margin_pct": 10, "b_min_pct": 60,
                                         "b_min_rev_growth_pct": 20}},
     "rs_score": {"windows_days": [63, 126, 189, 252], "weights": [0.4, 0.2, 0.2, 0.2]},

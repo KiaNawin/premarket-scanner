@@ -153,6 +153,11 @@ quality_scores:                       # 0-5 per field (count of cut-offs passed)
     industry_words_if_no_ebitda: ["credit services"]   # SoFi (no EBITDA line) yes · Visa / Mastercard no
   trend_pts: 5                        # growth_trend: latest 2 quarters vs the 3 before, ± 5 points
   dilution_pct: 3                     # shares up ≥ 3% in a year → fcf_per_share.dilution
+  fin_history:                        # older quarters from Webull (tools/webull_fin_fetch.py → cache/fin_history/)
+    enabled: true                     # Yahoo stays the source of the latest quarter; Webull only fills older ones
+    max_diff_pct: 3                   # a line is used only if Webull and Yahoo agree within 3% on shared quarters,
+                                      # and each fiscal year's 4 Webull quarters add up to Yahoo's annual revenue
+    stale_days: 14                    # no successful Webull fetch for 14 days → morning ❓ alert (home IP changed?)
   tier_suggest:                       # tier_suggested (meta.csv tier stays the user's)
     a_min_pct: 80                     # A: quality ≥ 80% + owner cash margin ≥ 10% + not cyclical_rev
     a_min_cash_margin_pct: 10
