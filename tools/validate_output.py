@@ -55,6 +55,19 @@ def main(folder, holdings=None):
             q = v.get("quality")
             if q and any(not (0 <= float(q.get(x, -1)) <= 5) for x in ("growth", "profitability", "consistency", "balance_sheet", "valuation")):
                 warn(f"{k}: quality ต้องมีครบ 5 ช่อง ค่า 0–5")
+            # ---- quality v2 (scanner-quality-v2.md): คะแนน 0–5 ทีละครึ่งแต้ม = ไม่ผ่าน · เทียบ v1 / 🏗 = เตือน
+            for src, qq in (("quality", q), ("quality_partial", v.get("quality_partial")),
+                            ("quality_v1", (v.get("quality_v1") or {}).get("scores"))):
+                for fld, sc in (qq or {}).items():
+                    if sc is None: continue
+                    if not isinstance(sc, (int, float)) or isinstance(sc, bool) or not (0 <= sc <= 5) or (sc * 2) % 1:
+                        fail(f"{k}: {src}.{fld} = {sc!r} ต้องเป็น 0–5 ทีละครึ่งแต้ม")
+            p1, p2 = (v.get("quality_v1") or {}).get("pct"), v.get("quality_pct")
+            if isinstance(p1, (int, float)) and isinstance(p2, (int, float)) and abs(p2 - p1) > 20:
+                warn(f"คะแนนคุณภาพเปลี่ยนแรง {k}: v1 {p1:g}% → v2 {p2:g}% (ช่วยจับบั๊ก)")
+            gcx = v.get("growth_capex") or {}
+            if gcx.get("on") and (gcx.get("ni_ttm") is None or gcx["ni_ttm"] <= 0):
+                warn(f"{k}: growth_capex.on แต่กำไรสุทธิ 4 ไตรมาส ≤ 0 (ไม่ควรเกิด)")
             # ---- ฟิลด์ swing (เพิ่มตาม scanner_prompt_swing.md) ตรวจเฉพาะเมื่อมีฟิลด์นั้น
             isnum = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
             for x in ("ema9", "ema21", "prev_high", "prev_low2", "ret_1m", "ret_3m", "ret_6m", "ret_rank_top_pct"):

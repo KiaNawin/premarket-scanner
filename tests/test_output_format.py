@@ -178,6 +178,8 @@ class OutputFormat(unittest.TestCase):
         self.assertIn("อัปโหลดได้", self._read(out, "validate.txt"))
 
     def test_real_validator_passes_with_quality_and_etf(self):
+        fin = statements_fixture()                                     # quality v2 reads the statements
+        self.details_by = {"NVDA": {"financials": fin}, "BRK-B": {"financials": fin}}
         with open(self.cfg["paths"]["meta"], "a", encoding="utf-8") as f:
             f.write("SPYM,def,EC\n")                                    # an ETF holding
         L.append_trades(self.cfg["paths"]["trades"], [{"datetime": "2026-01-02T21:31:00+07:00", "ticker": "SPYM",
@@ -491,6 +493,22 @@ class LevelAlerts(unittest.TestCase):
     def test_quiet_in_the_middle(self):
         lv = {"S1": 90, "S2": 85, "R1": 110, "TP1": 110}
         self.assertEqual(self.ev(100, lv, {"p": 101, "atr": 2, "levels": lv}), [])
+
+
+def statements_fixture(rev_q=(30, 28, 26, 25, 24), ni_q=(6, 5, 5, 4, 4), rev_y=(100, 80, 64, 50), ni_y=(18, 14, 10, 8)):
+    """Yahoo-shaped statements: 5 quarters (newest first) + 4 fiscal years, the last fiscal year ending before the
+    3 newest quarters (like real data)."""
+    qp = ["2026-09-30", "2026-06-30", "2026-03-31", "2025-12-31", "2025-09-30"]
+    yp = ["2025-12-31", "2024-12-31", "2023-12-31", "2022-12-31"]
+    q = {"income": {"periods": qp, "revenue": list(rev_q), "net_income": list(ni_q), "ebitda": [x * 1.5 for x in ni_q]},
+         "cashflow": {"periods": qp, "operating_cf": [x * 1.2 for x in ni_q], "capex": [-1] * 5,
+                      "fcf": [x * 1.2 - 1 for x in ni_q], "sbc": [0.5] * 5},
+         "balance": {"periods": qp, "cash": [9] * 5, "total_debt": [1] * 5, "shares": [10] * 5}}
+    a = {"income": {"periods": yp, "revenue": list(rev_y), "net_income": list(ni_y)},
+         "cashflow": {"periods": yp, "operating_cf": [x * 1.2 for x in ni_y], "capex": [-4] * 4,
+                      "fcf": [x * 1.2 - 4 for x in ni_y], "sbc": [2] * 4},
+         "balance": {"periods": yp, "cash": [9] * 4, "total_debt": [1] * 4, "shares": [10] * 4}}
+    return {"quarterly": q, "annual": a}
 
 
 class QualityAndRS(unittest.TestCase):

@@ -135,6 +135,29 @@ quality_scores:                       # 0-5 per field (count of cut-offs passed)
   debt_to_equity: [25, 50, 100, 150, 250]   # lower is better (Yahoo reports D/E in %)
   pe: [15, 20, 30, 45, 70]            # lower is better (forward P/E, else trailing)
   ev_to_sales: [2, 4, 8, 15, 30]      # lower is better (used when there is no P/E)
+  # ---- v2 (13 ธ.ค. 2026, claude/scanner-quality-v2.md) — ข้อมูลประกอบ ไม่เปลี่ยนเกณฑ์เติม/ขนาดไม้/tier ใน meta.csv
+  net_debt_ebitda: [0.5, 1, 2, 3, 4]  # balance sheet when cash < debt: lower is better (≤0.5 → 5 … >4 → 0)
+  growth_capex:                       # "ลงทุนขยาย 🏗" — all 5 → profitability (b) uses (OCF − SBC) / revenue
+    min_capex_pct_rev: 15
+    min_capex_growth_pct: 30          # latest 4 quarters vs the 4 before (else latest quarter YoY / fiscal year)
+    min_rev_growth_pct: 10
+    min_ocf_sbc_margin_pct: 15        # + net income TTM > 0 and operating income TTM > 0 (one-off gains excluded)
+    review_after_quarters: 8          # 🏗 for 8 quarters and revenue growth not above where it started → review
+  consistency:
+    quarter_equivalents: 12           # quarters after the last fiscal year count 1, fiscal years count 4
+    min_units: 6
+    cyclical_drop_pct: 10             # a period with revenue down ≥ 10% YoY → cyclical_rev
+  lender:                             # banks / lenders: profitability = net margin only, balance sheet = D/E
+    sectors: ["Financial Services"]
+    industry_words: ["bank", "mortgage"]
+    industry_words_if_no_ebitda: ["credit services"]   # SoFi (no EBITDA line) yes · Visa / Mastercard no
+  trend_pts: 5                        # growth_trend: latest 2 quarters vs the 3 before, ± 5 points
+  dilution_pct: 3                     # shares up ≥ 3% in a year → fcf_per_share.dilution
+  tier_suggest:                       # tier_suggested (meta.csv tier stays the user's)
+    a_min_pct: 80                     # A: quality ≥ 80% + owner cash margin ≥ 10% + not cyclical_rev
+    a_min_cash_margin_pct: 10
+    b_min_pct: 60                     # B: quality ≥ 60% + (owner cash > 0 or revenue growth ≥ 20%)
+    b_min_rev_growth_pct: 20          # else C · lenders skip the cash conditions
 
 rs_score:                             # 1-99 percentile among your holdings of IBD-style weighted
   windows_days: [63, 126, 189, 252]   # return vs SPY: 40% last 3 months + 20% each earlier quarter

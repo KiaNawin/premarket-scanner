@@ -231,6 +231,8 @@ def cmd_run(args, cfg) -> int:
         rank_why = f"universe scan failed: {ures['error']}" if ures["error"] else None
 
     rows, rel_ret, sector_by_ticker = {}, {}, {}
+    q_state_path = os.path.join(cfg["paths"]["cache"], "quality_state.json")
+    q_state = D.cache_json(q_state_path) or {}                     # quarters seen, 🏗 streaks, suggested tiers
     from . import details as DT
     from . import rdcf as RD
     from . import sectors as SC
@@ -388,21 +390,30 @@ def cmd_run(args, cfg) -> int:
                 if r[k] is None:
                     nr[k] = {"pe": "no trailing P/E (loss-making or not provided)", "forward_pe": "no forward P/E",
                              "ps": "no price/sales from Yahoo"}[k]
-            qs, qwhy = Q.scores(fu, cfg)
+            det = DT.details(yt, cfg, as_of)               # detail page: profile, margins, statements, insider
+            r.update(profile=det["profile"], margins=det["margins"], financials=det["financials"],
+                     insider=det["insider"])
+            if det.get("errors"):
+                nr["details"] = "; ".join(f"{k}: {v}" for k, v in det["errors"].items())[:300]
+            q1, _ = Q.scores(fu, cfg)                      # v1, kept one month for comparison
+            r["quality_v1"] = {"scores": q1, "pct": Q.pct_of(q1)}
+            qs, qwhy, qx = Q.v2(fu, det["financials"], det["profile"], cfg,
+                                (q_state.get("quarters") or {}).get(t))
             nr.update({f"quality.{k}": v for k, v in qwhy.items()})
             if all(v is not None for v in qs.values()):
                 r["quality"] = qs
             else:                 # quality is all 5 numbers or null — partial scores kept separately
                 r["quality_partial"] = qs
                 nr["quality"] = "incomplete: " + ", ".join(k for k, v in qs.items() if v is None)
-            r["quality_pct"] = DT.quality_pct(r["quality"])
+            r["quality_pct"] = Q.pct_of(qs)
             if r["quality_pct"] is None:
                 nr["quality_pct"] = "needs all four business scores"
-            det = DT.details(yt, cfg, as_of)               # detail page: profile, margins, statements, insider
-            r.update(profile=det["profile"], margins=det["margins"], financials=det["financials"],
-                     insider=det["insider"])
-            if det.get("errors"):
-                nr["details"] = "; ".join(f"{k}: {v}" for k, v in det["errors"].items())[:300]
+            r.update({k: v for k, v in qx.items() if not k.startswith("_")})
+            r["tier_suggested"], r["tier_suggested_why"] = Q.suggest_tier(
+                r["quality_pct"], qx["_cash_margin_pct"], qx["_rev_growth"], qx["cyclical_rev"], qx["lender"], cfg)
+            if r["tier_suggested"] is None:
+                nr["tier_suggested"] = "needs quality_pct"
+            r.update(Q.update_state(q_state, t, qx, r["tier_suggested"], tier, cfg))
             pc, fc = (fu or {}).get("currency") or "USD", (fu or {}).get("financial_currency") or "USD"
             r["rdcf"], why = RD.reverse_dcf(det["financials"], px, r.get("mcap"), tier, cfg, r.get("rev_growth_q_yoy"),
                                             fx=RD.fx_rate(pc, fc), fin_ccy=fc)
@@ -429,13 +440,17 @@ def cmd_run(args, cfg) -> int:
             ev["errors"] = [e for e in (e_err if not ev["earnings"] else None, n_err) if e]
         rows[t] = r
 
+    if q_state:
+        D.save_json(q_state_path, q_state)
     scores = A.percentile_scores(rel_ret)
     for t, r in rows.items():
         r["rs_score"] = scores.get(t)
         nr = r["null_reasons"]
         for k in R.KEYS:                          # any remaining null gets a reason
             if k in ("levels", "quality", "earnings_soon", "gaps_open", "first_retest", "valuation", "profile", "margins",
-                     "insider", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf") or "all" in nr:
+                     "insider", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf",
+                     "quality_v1", "growth_capex", "growth_trend", "fcf_per_share", "quality_notes", "tier_suggested",
+                     "tier_mismatch", "lender", "cyclical_rev", "consistency_basis") or "all" in nr:
                 continue
             if r.get(k) is None and k not in nr:
                 n = r.get("history_days") or 0
