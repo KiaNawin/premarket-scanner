@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 from . import analysis as A
 from . import data as D
+from . import insider_sig as IS
 from . import ledger as L
 from .config import load_config, load_dotenv
 
@@ -245,7 +246,7 @@ def cmd_run(args, cfg) -> int:
              "tier": tier, "levels": {k: None for k in R.LEVEL_KEYS},
              "quality": None, **{k: None for k in SW.FIELDS}, "ret_rank_top_pct": None,
              "valuation": None, "pe": None, "forward_pe": None, "ps": None,
-             "quality_pct": None, "profile": None, "margins": None, "insider": None, "financials": None,
+             "quality_pct": None, "profile": None, "margins": None, "insider": None, "insider_sig": None, "financials": None,
              "accumulate": None, "add_gate": None, "daily_entry": None, "macd_w": None,
              "null_reasons": {}}
         nr = r["null_reasons"]
@@ -393,6 +394,7 @@ def cmd_run(args, cfg) -> int:
             det = DT.details(yt, cfg, as_of)               # detail page: profile, margins, statements, insider
             r.update(profile=det["profile"], margins=det["margins"], financials=det["financials"],
                      insider=det["insider"])
+            r["insider_sig"] = IS.signal(det["insider"], as_of, cfg)      # 👔 information only
             if det.get("errors"):
                 nr["details"] = "; ".join(f"{k}: {v}" for k, v in det["errors"].items())[:300]
             q1, _ = Q.scores(fu, cfg)                      # v1, kept one month for comparison
@@ -448,7 +450,7 @@ def cmd_run(args, cfg) -> int:
         nr = r["null_reasons"]
         for k in R.KEYS:                          # any remaining null gets a reason
             if k in ("levels", "quality", "earnings_soon", "gaps_open", "first_retest", "valuation", "profile", "margins",
-                     "insider", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf",
+                     "insider", "insider_sig", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf",
                      "quality_v1", "growth_capex", "growth_trend", "fcf_per_share", "quality_notes", "tier_suggested",
                      "tier_mismatch", "lender", "cyclical_rev", "consistency_basis") or "all" in nr:
                 continue
@@ -510,6 +512,7 @@ def cmd_run(args, cfg) -> int:
     if sz_total != total:                                 # weight alerts on the same base as sizing (whole portfolio)
         alerts = [a for a in alerts if a[0] != "Weights"] + weight_alerts(rows, cfg, sz_total)
     alerts += plan_alerts(rows, cfg, sz_total, (R.previous_run(cfg["paths"]["output"], as_of.isoformat())[1] or {}))
+    alerts += IS.alerts(rows, (R.previous_run(cfg["paths"]["output"], as_of.isoformat())[1] or {}))
     for t, r in rows.items():                             # how much to add at a shown buy point
         sz = AC.position_size(r, sz_total, cfg, sz_ctx)
         if sz and r.get("daily_entry") is not None:

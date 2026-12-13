@@ -8,7 +8,8 @@ Values Yahoo doesn't provide stay null; nothing is estimated.
               op_margin_change_pts (latest fiscal year vs the one before), gross_margin_ttm_pct
   financials  {quarterly|annual: {income|balance|cashflow: {periods: [YYYY-MM-DD newest first], LINE: [values]}}}
   insider     {transactions: [{date, insider, position, type: buy|sell|other, shares, value, text}],
-               buys_6m, sells_6m, net_shares_6m, net_value_6m}
+               buys_6m, sells_6m, net_shares_6m, net_value_6m,
+               trades_6m: [{date, insider, position, type: buy|sell, shares, value}] (all of them, for insider_sig.py)}
 """
 from __future__ import annotations
 
@@ -87,7 +88,7 @@ def _kind(text: str) -> str:
 
 
 def insider(df, as_of: dt.date, keep: int = 15, months: int = 6) -> dict:
-    out = {"transactions": [], "buys_6m": 0, "sells_6m": 0, "net_shares_6m": 0.0, "net_value_6m": 0.0}
+    out = {"transactions": [], "buys_6m": 0, "sells_6m": 0, "net_shares_6m": 0.0, "net_value_6m": 0.0, "trades_6m": []}
     if df is None or getattr(df, "empty", True):
         return out
     since = pd.Timestamp(as_of) - pd.DateOffset(months=months)
@@ -103,6 +104,9 @@ def insider(df, as_of: dt.date, keep: int = 15, months: int = 6) -> dict:
             out["buys_6m" if kind == "buy" else "sells_6m"] += 1
             out["net_shares_6m"] += sign * (shares or 0)
             out["net_value_6m"] += sign * (value or 0)
+            if len(out["trades_6m"]) < 200:
+                out["trades_6m"].append({"date": when.strftime("%Y-%m-%d"), "insider": r.get("Insider"),
+                                         "position": r.get("Position"), "type": kind, "shares": shares, "value": value})
         if len(out["transactions"]) < keep:
             out["transactions"].append({"date": when.strftime("%Y-%m-%d") if pd.notna(when) else None,
                                         "insider": r.get("Insider"), "position": r.get("Position"), "type": kind,
