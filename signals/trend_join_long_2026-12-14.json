@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-14",
-  "generated_at_et": "2026-12-14 11:09:04 EST",
+  "generated_at_et": "2026-12-14 11:39:48 EST",
   "source_premarket_file": "premarket_scan_2026-12-14.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,34 +10,21 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 18,
-  "valid_count": 2,
+  "candidates": 13,
+  "valid_count": 1,
   "valid_entries": [
     {
       "ticker": "LSCC",
       "signal_time_et": "2026-12-14 10:03",
       "entry_price": 158.99,
-      "last_price": 161.76,
-      "gap_pct": 9.18,
+      "last_price": 161.185,
+      "gap_pct": 8.13,
       "yesterday_high": 151.66,
       "yesterday_close": 149.03,
       "sma200": 119.7174,
       "premarket_high": 154.96,
       "hod_before_signal": 158.67,
-      "catalyst": "Key TakeawaysLumentum jumped 6% after Bank of America upgraded Marvell, which is buying it for 4."
-    },
-    {
-      "ticker": "CSCO",
-      "signal_time_et": "2026-12-14 10:15",
-      "entry_price": 122.61,
-      "last_price": 123.33,
-      "gap_pct": 4.81,
-      "yesterday_high": 120.42,
-      "yesterday_close": 117.58,
-      "sma200": 104.4959,
-      "premarket_high": 119.2,
-      "hod_before_signal": 122.35,
-      "catalyst": "Key TakeawaysArista Networks shares rose 4% after JPMorgan put it on its Analyst Focus List with a $270 target, alongside Coherent. $270 is about 36x 2028 consensus earnings, Arista’s five-year average multiple, so the…"
+      "catalyst": "The Dow Jones index gains Monday."
     }
   ],
   "evaluated": [
@@ -50,9 +37,9 @@
       "yesterday_close": 149.03,
       "sma200": 119.7174,
       "premarket_high": 154.96,
-      "last_price": 161.76,
-      "last_bar_et": "11:08",
-      "high_of_day": 162.99,
+      "last_price": 161.185,
+      "last_bar_et": "11:39",
+      "high_of_day": 163.1899,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -63,58 +50,22 @@
       "entry_price": 158.99,
       "hod_before_signal": 158.67,
       "low_5m": 156.7,
-      "gap_pct": 9.18,
-      "catalyst": "Key TakeawaysLumentum jumped 6% after Bank of America upgraded Marvell, which is buying it for 4.",
-      "market_cap": 23165009920
+      "gap_pct": 8.13,
+      "catalyst": "The Dow Jones index gains Monday.",
+      "market_cap": 22995050496
     },
     {
-      "ticker": "CSCO",
-      "status": "VALID_ENTRY",
-      "signal": true,
-      "atr14": 4.7436,
-      "yesterday_high": 120.42,
-      "yesterday_close": 117.58,
-      "sma200": 104.4959,
-      "premarket_high": 119.2,
-      "last_price": 123.33,
-      "last_bar_et": "11:09",
-      "high_of_day": 123.905,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "signal_time_et": "2026-12-14 10:15",
-      "entry_price": 122.61,
-      "hod_before_signal": 122.35,
-      "low_5m": 121.95,
-      "gap_pct": 4.81,
-      "catalyst": "Key TakeawaysArista Networks shares rose 4% after JPMorgan put it on its Analyst Focus List with a $270 target, alongside Coherent. $270 is about 36x 2028 consensus earnings, Arista’s five-year average multiple, so the…",
-      "market_cap": 485630771200
-    },
-    {
-      "ticker": "ANT",
-      "status": "SHORT_HISTORY",
-      "signal": false,
-      "reason": "Only 16 trading days of history (< 200 needed for SMA200)",
-      "history_days": 16,
-      "gap_pct": 4.53,
-      "catalyst": "The banks that took Anthropic (ANT) public think the stock has room to run. they also forecast that the Claude maker will burn through about $60 billion next year.",
-      "market_cap": 1701306302464
-    },
-    {
-      "ticker": "AVGO",
+      "ticker": "ALAB",
       "status": "FAIL",
       "signal": false,
-      "atr14": 18.2786,
-      "yesterday_high": 353.22,
-      "yesterday_close": 350.8,
-      "sma200": 367.0615,
-      "premarket_high": 354.7,
-      "last_price": 363.6,
-      "last_bar_et": "11:08",
-      "high_of_day": 366.17,
+      "atr14": 21.7316,
+      "yesterday_high": 188.19,
+      "yesterday_close": 187.07,
+      "sma200": 263.0526,
+      "premarket_high": 188.76,
+      "last_price": 192.785,
+      "last_bar_et": "11:39",
+      "high_of_day": 199.9,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -122,9 +73,19 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.15,
-      "catalyst": "It's time to debate AI trades: Nvidia vs.",
-      "market_cap": 1727099305984
+      "gap_pct": 4.35,
+      "catalyst": "Key TakeawaysMarvell Technology (MRVL:NASDAQ) CEO Matt Murphy said on Mad Money that Marvell’s custom chip business will double next year and triple the year after.",
+      "market_cap": 34142806016
+    },
+    {
+      "ticker": "ANT",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 16 trading days of history (< 200 needed for SMA200)",
+      "history_days": 16,
+      "gap_pct": 4.78,
+      "catalyst": "The Federal Reserve raised interest rates Wednesday, but for \"Big Short\" investor Steve Eisman, the biggest news of the week came from a construction site in West Virginia.",
+      "market_cap": 1702977077248
     },
     {
       "ticker": "COHR",
@@ -135,88 +96,19 @@
       "yesterday_close": 255.83,
       "sma200": 296.6345,
       "premarket_high": 268.17,
-      "last_price": 268.3699,
-      "last_bar_et": "11:09",
+      "last_price": 263.615,
+      "last_bar_et": "11:39",
       "high_of_day": 275.2,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.64,
+      "gap_pct": 3.7,
       "catalyst": "Key TakeawaysCoherent (COHR:NYSE) fell on Dec.",
-      "market_cap": 52682309632
-    },
-    {
-      "ticker": "CRWV",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 5.2114,
-      "yesterday_high": 44.64,
-      "yesterday_close": 40.75,
-      "sma200": 84.6292,
-      "premarket_high": 41.35,
-      "last_price": 42.18,
-      "last_bar_et": "11:09",
-      "high_of_day": 44.7,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.88,
-      "catalyst": "“The 8:30” hosts, Julie Hyman, Pras Subramanian, and Jake Conley, discuss the announcement that Anthropic (ANT) will join the Nasdaq-100 (^NDX) while CoreWeave (CRWV) is getting removed.",
-      "market_cap": 23842742272
-    },
-    {
-      "ticker": "GEV",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 43.6867,
-      "yesterday_high": 700.88,
-      "yesterday_close": 684.93,
-      "sma200": 946.7286,
-      "premarket_high": 705.58,
-      "last_price": 714.26,
-      "last_bar_et": "11:09",
-      "high_of_day": 726.59,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.15,
-      "catalyst": "Key TakeawaysGE Vernova shares rose 4% after Citi upgraded the stock to Buy with a $988 price target.",
-      "market_cap": 188960899072
-    },
-    {
-      "ticker": "INFQ",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.8371,
-      "yesterday_high": 8.7,
-      "yesterday_close": 8.42,
-      "sma200": 11.6608,
-      "premarket_high": 8.52,
-      "last_price": 8.94,
-      "last_bar_et": "11:09",
-      "high_of_day": 8.9725,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.29,
-      "catalyst": "Big Blue is targeting a nearly $5 billion quantum computing book of business by 2030 as competition to commercialize the technology intensifies.",
-      "market_cap": 2027172608
+      "market_cap": 52211773440
     },
     {
       "ticker": "KEYS",
@@ -227,9 +119,9 @@
       "yesterday_close": 295.84,
       "sma200": 324.6381,
       "premarket_high": 298.0,
-      "last_price": 305.21,
-      "last_bar_et": "11:08",
-      "high_of_day": 305.695,
+      "last_price": 307.465,
+      "last_bar_et": "11:39",
+      "high_of_day": 307.79,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -237,9 +129,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.02,
+      "gap_pct": 3.71,
       "catalyst": "Markets are being pulled by two strong forces right now: a powerful U.S. dollar that rewards dollar assets, and a wave of AI enthusiasm feeding into some of the largest tech stocks on the board.",
-      "market_cap": 51715014656
+      "market_cap": 52176289792
     },
     {
       "ticker": "LITE",
@@ -250,8 +142,8 @@
       "yesterday_close": 574.78,
       "sma200": 811.4342,
       "premarket_high": 585.0,
-      "last_price": 609.39,
-      "last_bar_et": "11:09",
+      "last_price": 604.03,
+      "last_bar_et": "11:39",
       "high_of_day": 616.8199,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -260,22 +152,22 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.57,
+      "gap_pct": 5.45,
       "catalyst": "Key TakeawaysCoherent (COHR:NYSE) fell on Dec.",
-      "market_cap": 54962765824
+      "market_cap": 55097434112
     },
     {
-      "ticker": "NBIS",
+      "ticker": "OKLO",
       "status": "FAIL",
       "signal": false,
-      "atr14": 11.5005,
-      "yesterday_high": 91.5,
-      "yesterday_close": 84.29,
-      "sma200": 179.6078,
-      "premarket_high": 86.18,
-      "last_price": 87.5201,
-      "last_bar_et": "11:08",
-      "high_of_day": 89.92,
+      "atr14": 1.6928,
+      "yesterday_high": 18.74,
+      "yesterday_close": 18.13,
+      "sma200": 46.0202,
+      "premarket_high": 18.5,
+      "last_price": 18.5314,
+      "last_bar_et": "11:39",
+      "high_of_day": 19.235,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -283,45 +175,22 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.81,
-      "catalyst": "Key TakeawaysCoreWeave shares jumped 4% on a $4.",
-      "market_cap": 25620172800
+      "gap_pct": 3.31,
+      "catalyst": "OKLO's cash reserve and reactor progress support its long-term case, while losses, dilution and a long road to power sales keep execution risks in focus.",
+      "market_cap": 3660293632
     },
     {
-      "ticker": "NET",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 26.5508,
-      "yesterday_high": 350.0,
-      "yesterday_close": 309.43,
-      "sma200": 266.8381,
-      "premarket_high": 313.8,
-      "last_price": 328.975,
-      "last_bar_et": "11:09",
-      "high_of_day": 335.5929,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 5.88,
-      "catalyst": "Key TakeawaysCloudflare shares rose 7% this morning with no news of their own, as Datadog and Snowflake led a software rebound from last week’s AI sell-off.",
-      "market_cap": 117529362432
-    },
-    {
-      "ticker": "NOK",
+      "ticker": "ORCL",
       "status": "FAIL",
       "signal": false,
-      "atr14": 0.37,
-      "yesterday_high": 7.58,
-      "yesterday_close": 7.47,
-      "sma200": 10.4296,
-      "premarket_high": 7.6,
-      "last_price": 7.705,
-      "last_bar_et": "11:09",
-      "high_of_day": 7.8,
+      "atr14": 6.5579,
+      "yesterday_high": 99.33,
+      "yesterday_close": 97.18,
+      "sma200": 149.69,
+      "premarket_high": 100.38,
+      "last_price": 101.6,
+      "last_bar_et": "11:39",
+      "high_of_day": 103.5,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -329,9 +198,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.21,
-      "catalyst": "CIEN's Q4 adjusted gross margin fell to 41.5% after an inventory charge.",
-      "market_cap": 43545513984
+      "gap_pct": 4.35,
+      "catalyst": "December got off to its worst start since the 1980s.",
+      "market_cap": 316790308864
     },
     {
       "ticker": "ORKA",
@@ -342,8 +211,8 @@
       "yesterday_close": 94.07,
       "sma200": 79.0507,
       "premarket_high": 112.0,
-      "last_price": 115.46,
-      "last_bar_et": "11:08",
+      "last_price": 112.715,
+      "last_bar_et": "11:39",
       "high_of_day": 118.635,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -352,55 +221,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 23.04,
+      "gap_pct": 18.73,
       "catalyst": "Shares of Oruka Therapeutics (NASDAQ:ORKA) rose 15.",
-      "market_cap": 7866715136
-    },
-    {
-      "ticker": "PURR",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.6691,
-      "yesterday_high": 7.24,
-      "yesterday_close": 7.0,
-      "sma200": 8.2294,
-      "premarket_high": 7.34,
-      "last_price": 7.4964,
-      "last_bar_et": "11:08",
-      "high_of_day": 7.735,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.28,
-      "catalyst": "Hyperliquid Strategies Inc.",
-      "market_cap": 2062329856
-    },
-    {
-      "ticker": "QBTS",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.9624,
-      "yesterday_high": 9.3,
-      "yesterday_close": 8.64,
-      "sma200": 17.4406,
-      "premarket_high": 8.81,
-      "last_price": 9.0599,
-      "last_bar_et": "11:08",
-      "high_of_day": 9.18,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.91,
-      "catalyst": "Key TakeawaysStarting Dec.",
-      "market_cap": 3449071616
+      "market_cap": 7582540288
     },
     {
       "ticker": "SKYD",
@@ -411,8 +234,8 @@
       "yesterday_close": 7.06,
       "sma200": 9.4978,
       "premarket_high": 7.44,
-      "last_price": 7.855,
-      "last_bar_et": "11:09",
+      "last_price": 7.85,
+      "last_bar_et": "11:38",
       "high_of_day": 7.92,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -421,9 +244,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 11.05,
+      "gap_pct": 10.55,
       "catalyst": "Quick Read Sen.",
-      "market_cap": 39571922944
+      "market_cap": 39370153984
     },
     {
       "ticker": "SNDK",
@@ -434,8 +257,8 @@
       "yesterday_close": 85.59,
       "sma200": 161.5656,
       "premarket_high": 87.3,
-      "last_price": 90.3499,
-      "last_bar_et": "11:09",
+      "last_price": 90.59,
+      "last_bar_et": "11:39",
       "high_of_day": 94.48,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -444,10 +267,56 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.55,
+      "gap_pct": 6.19,
       "catalyst": "Sandisk (NASDAQ:SNDK) shares have plunged 71% from their June record, including a 16.5% decline last week, as Wall Street warns of falling memory prices.",
-      "market_cap": 102021357568
+      "market_cap": 103666335744
+    },
+    {
+      "ticker": "TSLA",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 20.9421,
+      "yesterday_high": 352.95,
+      "yesterday_close": 349.17,
+      "sma200": 379.8142,
+      "premarket_high": 357.92,
+      "last_price": 363.39,
+      "last_bar_et": "11:39",
+      "high_of_day": 370.55,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.05,
+      "catalyst": "A week after Tesla (TSLA) and SpaceX (SPCX) called off merger talks, Tesla had erased its gains and SpaceX had recovered most of its losses.",
+      "market_cap": 1438823743488
+    },
+    {
+      "ticker": "UEC",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.43,
+      "yesterday_high": 5.28,
+      "yesterday_close": 5.16,
+      "sma200": 10.9768,
+      "premarket_high": 5.31,
+      "last_price": 5.461,
+      "last_bar_et": "11:39",
+      "high_of_day": 5.545,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.01,
+      "catalyst": "Regulatory approvals, not demand, have set the pace of growth, so the uncapped pricing bet only pays if permits keep moving.",
+      "market_cap": 2713698560
     }
   ],
-  "scan_time_et": "11:09"
+  "scan_time_et": "11:39"
 }
