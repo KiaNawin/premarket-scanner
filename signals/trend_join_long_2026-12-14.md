@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-14**
-2 valid entries out of 19 pre-market gappers (generated 2026-12-14 14:05:52 EST)
+2 valid entries out of 19 pre-market gappers (generated 2026-12-14 14:35:01 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ Not triggered:
 - KEYS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - LITE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - MRVL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ORKA: NO_SIGNAL — Failing now: price_above_high_of_day
+- ORKA: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - PURR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SKYD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SNDK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)

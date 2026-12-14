@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-14",
-  "generated_at_et": "2026-12-14 14:05:52 EST",
+  "generated_at_et": "2026-12-14 14:35:01 EST",
   "source_premarket_file": "premarket_scan_2026-12-14.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -17,7 +17,7 @@
       "ticker": "LSCC",
       "signal_time_et": "2026-12-14 10:03",
       "entry_price": 158.99,
-      "last_price": 160.23,
+      "last_price": 158.13,
       "gap_pct": 7.39,
       "yesterday_high": 151.66,
       "yesterday_close": 149.03,
@@ -30,7 +30,7 @@
       "ticker": "VKTX",
       "signal_time_et": "2026-12-14 11:43",
       "entry_price": 41.69,
-      "last_price": 40.605,
+      "last_price": 40.59,
       "gap_pct": 6.3,
       "yesterday_high": 41.645,
       "yesterday_close": 38.15,
@@ -50,8 +50,8 @@
       "yesterday_close": 149.03,
       "sma200": 119.7174,
       "premarket_high": 154.96,
-      "last_price": 160.23,
-      "last_bar_et": "14:05",
+      "last_price": 158.13,
+      "last_bar_et": "14:34",
       "high_of_day": 163.1899,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -76,8 +76,8 @@
       "yesterday_close": 38.15,
       "sma200": 32.2705,
       "premarket_high": 39.0,
-      "last_price": 40.605,
-      "last_bar_et": "14:05",
+      "last_price": 40.59,
+      "last_bar_et": "14:34",
       "high_of_day": 41.7,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -102,8 +102,8 @@
       "yesterday_close": 3.68,
       "sma200": 2.2418,
       "premarket_high": 3.77,
-      "last_price": 3.791,
-      "last_bar_et": "14:05",
+      "last_price": 3.79,
+      "last_bar_et": "14:34",
       "high_of_day": 3.8675,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -135,8 +135,8 @@
       "yesterday_close": 165.35,
       "sma200": 206.6004,
       "premarket_high": 166.8272,
-      "last_price": 177.775,
-      "last_bar_et": "14:05",
+      "last_price": 177.29,
+      "last_bar_et": "14:34",
       "high_of_day": 184.4,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -158,8 +158,8 @@
       "yesterday_close": 684.93,
       "sma200": 946.7286,
       "premarket_high": 705.58,
-      "last_price": 708.11,
-      "last_bar_et": "14:05",
+      "last_price": 711.4075,
+      "last_bar_et": "14:34",
       "high_of_day": 726.59,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -181,8 +181,8 @@
       "yesterday_close": 9.36,
       "sma200": 10.1996,
       "premarket_high": 10.28,
-      "last_price": 11.14,
-      "last_bar_et": "14:05",
+      "last_price": 11.355,
+      "last_bar_et": "14:34",
       "high_of_day": 11.41,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -204,8 +204,8 @@
       "yesterday_close": 295.84,
       "sma200": 324.6381,
       "premarket_high": 298.0,
-      "last_price": 306.28,
-      "last_bar_et": "14:05",
+      "last_price": 305.275,
+      "last_bar_et": "14:34",
       "high_of_day": 308.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -227,8 +227,8 @@
       "yesterday_close": 574.78,
       "sma200": 811.4342,
       "premarket_high": 585.0,
-      "last_price": 595.89,
-      "last_bar_et": "14:05",
+      "last_price": 594.3175,
+      "last_bar_et": "14:34",
       "high_of_day": 616.8199,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -250,8 +250,8 @@
       "yesterday_close": 148.86,
       "sma200": 193.2886,
       "premarket_high": 153.53,
-      "last_price": 153.05,
-      "last_bar_et": "14:05",
+      "last_price": 152.92,
+      "last_bar_et": "14:34",
       "high_of_day": 160.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -273,16 +273,16 @@
       "yesterday_close": 94.07,
       "sma200": 79.0507,
       "premarket_high": 112.0,
-      "last_price": 112.42,
-      "last_bar_et": "14:05",
+      "last_price": 110.505,
+      "last_bar_et": "14:34",
       "high_of_day": 118.635,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
-      "reason": "Failing now: price_above_high_of_day",
+      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
       "gap_pct": 19.44,
       "catalyst": "Oruka Therapeutics stock surged Monday, nearing a buy point, after scoring a \"home run\" with its yearly plaque psoriasis treatment.",
       "market_cap": 7620181504
@@ -296,8 +296,8 @@
       "yesterday_close": 7.0,
       "sma200": 8.2294,
       "premarket_high": 7.34,
-      "last_price": 7.5102,
-      "last_bar_et": "14:05",
+      "last_price": 7.505,
+      "last_bar_et": "14:34",
       "high_of_day": 7.735,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -319,8 +319,8 @@
       "yesterday_close": 7.06,
       "sma200": 9.4978,
       "premarket_high": 7.44,
-      "last_price": 7.78,
-      "last_bar_et": "14:05",
+      "last_price": 7.8,
+      "last_bar_et": "14:34",
       "high_of_day": 7.9299,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -342,8 +342,8 @@
       "yesterday_close": 85.59,
       "sma200": 161.5656,
       "premarket_high": 87.3,
-      "last_price": 88.985,
-      "last_bar_et": "14:05",
+      "last_price": 88.4733,
+      "last_bar_et": "14:34",
       "high_of_day": 94.48,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -365,8 +365,8 @@
       "yesterday_close": 349.17,
       "sma200": 379.8142,
       "premarket_high": 357.92,
-      "last_price": 366.3125,
-      "last_bar_et": "14:05",
+      "last_price": 365.19,
+      "last_bar_et": "14:34",
       "high_of_day": 370.55,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -388,8 +388,8 @@
       "yesterday_close": 5.16,
       "sma200": 10.9768,
       "premarket_high": 5.31,
-      "last_price": 5.35,
-      "last_bar_et": "14:05",
+      "last_price": 5.365,
+      "last_bar_et": "14:34",
       "high_of_day": 5.545,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -411,8 +411,8 @@
       "yesterday_close": 14.79,
       "sma200": 15.3504,
       "premarket_high": 15.27,
-      "last_price": 15.32,
-      "last_bar_et": "14:05",
+      "last_price": 15.315,
+      "last_bar_et": "14:34",
       "high_of_day": 15.52,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -434,8 +434,8 @@
       "yesterday_close": 303.89,
       "sma200": 423.9884,
       "premarket_high": 306.0,
-      "last_price": 320.95,
-      "last_bar_et": "14:05",
+      "last_price": 320.89,
+      "last_bar_et": "14:34",
       "high_of_day": 327.7654,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -459,5 +459,5 @@
       "market_cap": 3472398336
     }
   ],
-  "scan_time_et": "14:05"
+  "scan_time_et": "14:35"
 }
