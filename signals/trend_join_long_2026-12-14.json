@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-14",
-  "generated_at_et": "2026-12-14 10:08:41 EST",
+  "generated_at_et": "2026-12-14 10:38:09 EST",
   "source_premarket_file": "premarket_scan_2026-12-14.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,21 +10,47 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 18,
-  "valid_count": 1,
+  "candidates": 25,
+  "valid_count": 3,
   "valid_entries": [
     {
       "ticker": "LSCC",
       "signal_time_et": "2026-12-14 10:03",
       "entry_price": 158.99,
-      "last_price": 158.98,
-      "gap_pct": 6.15,
+      "last_price": 160.915,
+      "gap_pct": 8.46,
       "yesterday_high": 151.66,
       "yesterday_close": 149.03,
       "sma200": 119.7174,
       "premarket_high": 154.96,
       "hod_before_signal": 158.67,
       "catalyst": "Anthropic initiated, Costco downgraded: Wall Street's top analyst calls."
+    },
+    {
+      "ticker": "CSCO",
+      "signal_time_et": "2026-12-14 10:15",
+      "entry_price": 122.61,
+      "last_price": 123.53,
+      "gap_pct": 5.27,
+      "yesterday_high": 120.42,
+      "yesterday_close": 117.58,
+      "sma200": 104.4959,
+      "premarket_high": 119.2,
+      "hod_before_signal": 122.35,
+      "catalyst": "Hewlett Packard Enterprise stock surges 75.3% over the past year."
+    },
+    {
+      "ticker": "ILMN",
+      "signal_time_et": "2026-12-14 10:18",
+      "entry_price": 205.8979,
+      "last_price": 205.925,
+      "gap_pct": 3.67,
+      "yesterday_high": 203.92,
+      "yesterday_close": 198.65,
+      "sma200": 187.3407,
+      "premarket_high": 201.41,
+      "hod_before_signal": 205.22,
+      "catalyst": "The latest monthly list of new buys by the best mutual funds showcases heavy investments in Apple (AAPL), Visa (V), Illumina (ILMN) and SharkNinja (SN)."
     }
   ],
   "evaluated": [
@@ -37,9 +63,9 @@
       "yesterday_close": 149.03,
       "sma200": 119.7174,
       "premarket_high": 154.96,
-      "last_price": 158.98,
-      "last_bar_et": "10:08",
-      "high_of_day": 159.85,
+      "last_price": 160.915,
+      "last_bar_et": "10:38",
+      "high_of_day": 162.2,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -50,9 +76,84 @@
       "entry_price": 158.99,
       "hod_before_signal": 158.67,
       "low_5m": 156.7,
-      "gap_pct": 6.15,
+      "gap_pct": 8.46,
       "catalyst": "Anthropic initiated, Costco downgraded: Wall Street's top analyst calls.",
-      "market_cap": 22363570176
+      "market_cap": 23027763200
+    },
+    {
+      "ticker": "CSCO",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 4.7436,
+      "yesterday_high": 120.42,
+      "yesterday_close": 117.58,
+      "sma200": 104.4959,
+      "premarket_high": 119.2,
+      "last_price": 123.53,
+      "last_bar_et": "10:38",
+      "high_of_day": 123.905,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-14 10:15",
+      "entry_price": 122.61,
+      "hod_before_signal": 122.35,
+      "low_5m": 121.95,
+      "gap_pct": 5.27,
+      "catalyst": "Hewlett Packard Enterprise stock surges 75.3% over the past year.",
+      "market_cap": 487917387776
+    },
+    {
+      "ticker": "ILMN",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 10.1071,
+      "yesterday_high": 203.92,
+      "yesterday_close": 198.65,
+      "sma200": 187.3407,
+      "premarket_high": 201.41,
+      "last_price": 205.925,
+      "last_bar_et": "10:37",
+      "high_of_day": 206.5199,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-14 10:18",
+      "entry_price": 205.8979,
+      "hod_before_signal": 205.22,
+      "low_5m": 203.3368,
+      "gap_pct": 3.67,
+      "catalyst": "The latest monthly list of new buys by the best mutual funds showcases heavy investments in Apple (AAPL), Visa (V), Illumina (ILMN) and SharkNinja (SN).",
+      "market_cap": 31180464128
+    },
+    {
+      "ticker": "ALAB",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 21.7316,
+      "yesterday_high": 188.19,
+      "yesterday_close": 187.07,
+      "sma200": 263.0526,
+      "premarket_high": 188.76,
+      "last_price": 196.31,
+      "last_bar_et": "10:38",
+      "high_of_day": 199.9,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 5.73,
+      "catalyst": "A once-booming commodity market is forcing a strategic rethink.",
+      "market_cap": 34515091456
     },
     {
       "ticker": "AMC",
@@ -63,8 +164,8 @@
       "yesterday_close": 3.68,
       "sma200": 2.2418,
       "premarket_high": 3.77,
-      "last_price": 3.8029,
-      "last_bar_et": "10:08",
+      "last_price": 3.7905,
+      "last_bar_et": "10:38",
       "high_of_day": 3.8675,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -73,32 +174,42 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.64,
+      "gap_pct": 3.4,
       "catalyst": "AMC Entertainment Holdings (NYSE:AMC) said Monday advance ticket sales for “Avengers: Doomsday” and “Dune: Part Three” topped $100 million across its U.S. theaters and its ODEON Cinemas in Europe, a company record.",
-      "market_cap": 3409749504
+      "market_cap": 3391897344
     },
     {
-      "ticker": "APLD",
+      "ticker": "AMD",
       "status": "FAIL",
       "signal": false,
-      "atr14": 1.594,
-      "yesterday_high": 11.9,
-      "yesterday_close": 10.665,
-      "sma200": 28.4428,
-      "premarket_high": 10.96,
-      "last_price": 10.9217,
-      "last_bar_et": "10:08",
-      "high_of_day": 11.29,
+      "atr14": 34.0243,
+      "yesterday_high": 424.4,
+      "yesterday_close": 420.28,
+      "sma200": 445.81,
+      "premarket_high": 422.66,
+      "last_price": 435.31,
+      "last_bar_et": "10:38",
+      "high_of_day": 438.95,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.42,
-      "catalyst": "Key TakeawaysChamath Palihapitiya expects AI borrowers to pay 11% to 15% for new money, and their bonds to trade at yields of 19% to 22%.",
-      "market_cap": 3337265408
+      "gap_pct": 4.1,
+      "catalyst": "Investing.com -- A screen of large U.S. tech names (market cap above $50B, projected 3-year revenue CAGR above 12%, analyst target upside above 10%) returned 43 matches.",
+      "market_cap": 723785023488
+    },
+    {
+      "ticker": "ANT",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 16 trading days of history (< 200 needed for SMA200)",
+      "history_days": 16,
+      "gap_pct": 4.77,
+      "catalyst": "“The 8:30” hosts, Julie Hyman, Pras Subramanian, and Jake Conley, discuss the announcement that Anthropic (ANT) will join the Nasdaq-100 (^NDX) while CoreWeave (CRWV) is getting removed.",
+      "market_cap": 1703252459520
     },
     {
       "ticker": "AVGO",
@@ -109,8 +220,8 @@
       "yesterday_close": 350.8,
       "sma200": 367.0615,
       "premarket_high": 354.7,
-      "last_price": 360.04,
-      "last_bar_et": "10:08",
+      "last_price": 361.3154,
+      "last_bar_et": "10:38",
       "high_of_day": 366.17,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -119,22 +230,22 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.15,
+      "gap_pct": 3.33,
       "catalyst": "It's time to debate AI trades: Nvidia vs.",
-      "market_cap": 1726884478976
+      "market_cap": 1730249883648
     },
     {
-      "ticker": "AXTI",
+      "ticker": "DDOG",
       "status": "FAIL",
       "signal": false,
-      "atr14": 4.505,
-      "yesterday_high": 33.93,
-      "yesterday_close": 33.66,
-      "sma200": 67.007,
-      "premarket_high": 33.98,
-      "last_price": 34.79,
-      "last_bar_et": "10:08",
-      "high_of_day": 36.1999,
+      "atr14": 12.1463,
+      "yesterday_high": 174.06,
+      "yesterday_close": 165.35,
+      "sma200": 206.6004,
+      "premarket_high": 166.8272,
+      "last_price": 182.54,
+      "last_bar_et": "10:38",
+      "high_of_day": 183.2,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -142,45 +253,22 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.77,
-      "catalyst": "AXTI's vertically integrated supply chain could strengthen its competitive edge as AI infrastructure investments drive rising demand for InP substrates.",
-      "market_cap": 2315069696
+      "gap_pct": 10.25,
+      "catalyst": "ServiceNow stock fell 5.5% on Friday, December 11.",
+      "market_cap": 65823473664
     },
     {
-      "ticker": "BB",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 0.6179,
-      "yesterday_high": 10.79,
-      "yesterday_close": 10.55,
-      "sma200": 7.6899,
-      "premarket_high": 10.87,
-      "last_price": 10.77,
-      "last_bar_et": "10:08",
-      "high_of_day": 11.04,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 3.08,
-      "catalyst": "BB heads into Q3 earnings with QNX momentum and a $1.2 billion-plus royalty backlog, but valuation and government deal timing warrant caution.",
-      "market_cap": 6386911232
-    },
-    {
-      "ticker": "BE",
+      "ticker": "DELL",
       "status": "FAIL",
       "signal": false,
-      "atr14": 19.5506,
-      "yesterday_high": 181.332,
-      "yesterday_close": 175.94,
-      "sma200": 226.4017,
-      "premarket_high": 179.42,
-      "last_price": 182.52,
-      "last_bar_et": "10:08",
-      "high_of_day": 186.68,
+      "atr14": 32.9371,
+      "yesterday_high": 311.88,
+      "yesterday_close": 300.8,
+      "sma200": 363.1673,
+      "premarket_high": 306.15,
+      "last_price": 313.19,
+      "last_bar_et": "10:38",
+      "high_of_day": 315.33,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -188,45 +276,45 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.04,
-      "catalyst": "Key TakeawaysSen.",
-      "market_cap": 54001311744
+      "gap_pct": 4.6,
+      "catalyst": "Dell Technologies shares lost about 9% on Friday, December 11, and have now fallen nearly half from their fall peak.",
+      "market_cap": 196135157760
     },
     {
-      "ticker": "CORZ",
+      "ticker": "GEV",
       "status": "FAIL",
       "signal": false,
-      "atr14": 1.0669,
-      "yesterday_high": 11.33,
-      "yesterday_close": 10.79,
-      "sma200": 18.863,
-      "premarket_high": 10.97,
-      "last_price": 10.93,
-      "last_bar_et": "10:08",
-      "high_of_day": 11.285,
+      "atr14": 43.6867,
+      "yesterday_high": 700.88,
+      "yesterday_close": 684.93,
+      "sma200": 946.7286,
+      "premarket_high": 705.58,
+      "last_price": 715.905,
+      "last_bar_et": "10:38",
+      "high_of_day": 726.59,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.06,
-      "catalyst": "Key TakeawaysNvidia plans to lease its newest Vera Rubin systems to regional cloud providers instead of selling them, a shift that could add to competitive pressure on neoclouds like CoreWeave.",
-      "market_cap": 3578110720
+      "gap_pct": 4.76,
+      "catalyst": "Anthropic initiated, Costco downgraded: Wall Street's top analyst calls.",
+      "market_cap": 189821108224
     },
     {
-      "ticker": "CRWV",
+      "ticker": "HBAN",
       "status": "FAIL",
       "signal": false,
-      "atr14": 5.2114,
-      "yesterday_high": 44.64,
-      "yesterday_close": 40.75,
-      "sma200": 84.6292,
-      "premarket_high": 41.35,
-      "last_price": 42.854,
-      "last_bar_et": "10:08",
-      "high_of_day": 44.7,
+      "atr14": 0.425,
+      "yesterday_high": 13.33,
+      "yesterday_close": 12.64,
+      "sma200": 16.2679,
+      "premarket_high": 12.97,
+      "last_price": 13.01,
+      "last_bar_et": "10:38",
+      "high_of_day": 13.215,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -234,32 +322,55 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.96,
-      "catalyst": "Wall Street's AI fears aren't discouraging the veteran investor.",
-      "market_cap": 24431828992
+      "gap_pct": 3.32,
+      "catalyst": "Huntington Bancshares stock fell 6.6% on Friday, December 11.",
+      "market_cap": 26320959488
     },
     {
-      "ticker": "HUT",
+      "ticker": "INFQ",
       "status": "FAIL",
       "signal": false,
-      "atr14": 6.0336,
-      "yesterday_high": 61.43,
-      "yesterday_close": 55.92,
-      "sma200": 82.5513,
-      "premarket_high": 57.3702,
-      "last_price": 57.52,
-      "last_bar_et": "10:08",
-      "high_of_day": 59.79,
+      "atr14": 0.8371,
+      "yesterday_high": 8.7,
+      "yesterday_close": 8.42,
+      "sma200": 11.6608,
+      "premarket_high": 8.52,
+      "last_price": 8.9,
+      "last_bar_et": "10:38",
+      "high_of_day": 8.95,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.32,
-      "catalyst": "Key TakeawaysNscale paused work on the West Virginia campus behind Anthropic’s roughly $45 billion commitment while it looks for financing.",
-      "market_cap": 6986185728
+      "gap_pct": 5.66,
+      "catalyst": "Big Blue is targeting a nearly $5 billion quantum computing book of business by 2030 as competition to commercialize the technology intensifies.",
+      "market_cap": 2003416576
+    },
+    {
+      "ticker": "IQMX",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.8195,
+      "yesterday_high": 9.49,
+      "yesterday_close": 9.36,
+      "sma200": 10.1996,
+      "premarket_high": 10.28,
+      "last_price": 10.935,
+      "last_bar_et": "10:38",
+      "high_of_day": 11.41,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 18.8,
+      "catalyst": "IQM Quantum Computers Oyj (HLSE:IQMX) has been chosen to lead a major consortium in the UK government's ProQure quantum computing program.",
+      "market_cap": 2236326400
     },
     {
       "ticker": "LITE",
@@ -270,8 +381,8 @@
       "yesterday_close": 574.78,
       "sma200": 811.4342,
       "premarket_high": 585.0,
-      "last_price": 607.88,
-      "last_bar_et": "10:08",
+      "last_price": 607.17,
+      "last_bar_et": "10:38",
       "high_of_day": 616.8199,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -280,9 +391,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.93,
+      "gap_pct": 6.25,
       "catalyst": "Anthropic initiated, Costco downgraded: Wall Street's top analyst calls.",
-      "market_cap": 55115571200
+      "market_cap": 55226204160
     },
     {
       "ticker": "MRVL",
@@ -293,8 +404,8 @@
       "yesterday_close": 148.86,
       "sma200": 193.2886,
       "premarket_high": 153.53,
-      "last_price": 156.99,
-      "last_bar_et": "10:08",
+      "last_price": 156.1,
+      "last_bar_et": "10:37",
       "high_of_day": 160.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -303,9 +414,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.79,
+      "gap_pct": 5.57,
       "catalyst": "Anthropic initiated, Costco downgraded: Wall Street's top analyst calls.",
-      "market_cap": 141548535808
+      "market_cap": 141116555264
+    },
+    {
+      "ticker": "MSTR",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 7.2871,
+      "yesterday_high": 64.0,
+      "yesterday_close": 60.16,
+      "sma200": 127.813,
+      "premarket_high": 61.51,
+      "last_price": 61.975,
+      "last_bar_et": "10:37",
+      "high_of_day": 62.62,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.02,
+      "catalyst": "Strategy's slide is testing two funds built on the same stock, one that pays weekly and one that doubles every move.",
+      "market_cap": 26639423488
     },
     {
       "ticker": "MU",
@@ -316,8 +450,8 @@
       "yesterday_close": 756.75,
       "sma200": 792.6782,
       "premarket_high": 770.75,
-      "last_price": 799.6301,
-      "last_bar_et": "10:08",
+      "last_price": 791.98,
+      "last_bar_et": "10:38",
       "high_of_day": 806.34,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -326,9 +460,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.79,
-      "catalyst": "December got off to its worst start since the 1980s.",
-      "market_cap": 907096227840
+      "gap_pct": 5.41,
+      "catalyst": "Sandisk (NASDAQ:SNDK) shares have plunged 71% from their June record, including a 16.5% decline last week, as Wall Street warns of falling memory prices.",
+      "market_cap": 905064677376
     },
     {
       "ticker": "NBIS",
@@ -339,8 +473,8 @@
       "yesterday_close": 84.29,
       "sma200": 179.6078,
       "premarket_high": 86.18,
-      "last_price": 87.8125,
-      "last_bar_et": "10:08",
+      "last_price": 88.316,
+      "last_bar_et": "10:38",
       "high_of_day": 89.92,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -349,9 +483,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.59,
+      "gap_pct": 5.33,
+      "catalyst": "Oracle climbs in the run-up to the software company’s earnings, while Anthropic rises ahead of its post-IPO lockup expiring.",
+      "market_cap": 25989230592
+    },
+    {
+      "ticker": "NET",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 26.5508,
+      "yesterday_high": 350.0,
+      "yesterday_close": 309.43,
+      "sma200": 266.8381,
+      "premarket_high": 313.8,
+      "last_price": 327.96,
+      "last_bar_et": "10:38",
+      "high_of_day": 335.5929,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
+      "gap_pct": 6.17,
       "catalyst": "Cloudflare and Nebius Group's edge-computing integration highlights a shift toward network delivery in AI infrastructure, as investors weigh software scalability against data center capital risks.",
-      "market_cap": 26074611712
+      "market_cap": 118194184192
     },
     {
       "ticker": "NOK",
@@ -362,8 +519,8 @@
       "yesterday_close": 7.47,
       "sma200": 10.4296,
       "premarket_high": 7.6,
-      "last_price": 7.7108,
-      "last_bar_et": "10:08",
+      "last_price": 7.7004,
+      "last_bar_et": "10:38",
       "high_of_day": 7.8,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -372,22 +529,45 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.62,
+      "gap_pct": 3.48,
       "catalyst": "CIEN's Q4 adjusted gross margin fell to 41.5% after an inventory charge.",
-      "market_cap": 43771871232
+      "market_cap": 43787714560
     },
     {
-      "ticker": "PURR",
+      "ticker": "NOW",
       "status": "FAIL",
       "signal": false,
-      "atr14": 0.6691,
-      "yesterday_high": 7.24,
-      "yesterday_close": 7.0,
-      "sma200": 8.2294,
-      "premarket_high": 7.34,
-      "last_price": 7.653,
-      "last_bar_et": "10:08",
-      "high_of_day": 7.735,
+      "atr14": 4.1093,
+      "yesterday_high": 79.26,
+      "yesterday_close": 75.55,
+      "sma200": 112.0307,
+      "premarket_high": 76.86,
+      "last_price": 77.6998,
+      "last_bar_et": "10:38",
+      "high_of_day": 78.32,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.1,
+      "catalyst": "ServiceNow (NOW) is back in the spotlight after Robbins LLP announced a securities class action targeting disclosures around the company’s current remaining performance obligations and the impact of early contract…",
+      "market_cap": 80874487808
+    },
+    {
+      "ticker": "OKLO",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.6928,
+      "yesterday_high": 18.74,
+      "yesterday_close": 18.13,
+      "sma200": 46.0202,
+      "premarket_high": 18.5,
+      "last_price": 18.875,
+      "last_bar_et": "10:38",
+      "high_of_day": 19.235,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -395,22 +575,45 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.89,
-      "catalyst": "Hyperliquid Strategies Inc.",
-      "market_cap": 2124684544
+      "gap_pct": 3.75,
+      "catalyst": "OKLO's cash reserve and reactor progress support its long-term case, while losses, dilution and a long road to power sales keep execution risks in focus.",
+      "market_cap": 3648986112
     },
     {
-      "ticker": "SHOP",
+      "ticker": "ORCL",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 6.5579,
+      "yesterday_high": 99.33,
+      "yesterday_close": 97.18,
+      "sma200": 149.69,
+      "premarket_high": 100.38,
+      "last_price": 102.69,
+      "last_bar_et": "10:37",
+      "high_of_day": 103.5,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 5.72,
+      "catalyst": "December got off to its worst start since the 1980s.",
+      "market_cap": 320328925184
+    },
+    {
+      "ticker": "ORKA",
       "status": "NO_SIGNAL",
       "signal": false,
-      "atr14": 9.0716,
-      "yesterday_high": 163.0,
-      "yesterday_close": 161.28,
-      "sma200": 132.2505,
-      "premarket_high": 162.65,
-      "last_price": 166.63,
-      "last_bar_et": "10:08",
-      "high_of_day": 167.6669,
+      "atr14": 5.4286,
+      "yesterday_high": 95.71,
+      "yesterday_close": 94.07,
+      "sma200": 79.0507,
+      "premarket_high": 112.0,
+      "last_price": 114.54,
+      "last_bar_et": "10:38",
+      "high_of_day": 118.635,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -418,33 +621,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.44,
-      "catalyst": "Key TakeawaysElon Musk wants SpaceX’s Grok to research shoppers’ purchases, but Meta’s Muse agent is already the No.",
-      "market_cap": 214119071744
-    },
-    {
-      "ticker": "SKYD",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.3043,
-      "yesterday_high": 7.21,
-      "yesterday_close": 7.06,
-      "sma200": 9.4978,
-      "premarket_high": 7.44,
-      "last_price": 7.665,
-      "last_bar_et": "10:08",
-      "high_of_day": 7.68,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.22,
-      "catalyst": "Quick Read Sen.",
-      "market_cap": 38411751424
+      "gap_pct": 23.6,
+      "catalyst": "Shares of Oruka Therapeutics (NASDAQ:ORKA) rose 15.",
+      "market_cap": 7913512960
     }
   ],
-  "scan_time_et": "10:08"
+  "scan_time_et": "10:38"
 }
