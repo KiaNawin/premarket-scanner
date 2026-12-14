@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-14",
-  "generated_at_et": "2026-12-14 08:35:00 EST",
+  "generated_at_et": "2026-12-14 09:05:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-14.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,10 +10,24 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 6,
+  "candidates": 9,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
+    {
+      "ticker": "CELH",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 2.0364,
+      "yesterday_high": 36.72,
+      "yesterday_close": 35.41,
+      "sma200": 31.8422,
+      "premarket_high": 36.9699,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 4.32,
+      "catalyst": "Celsius (CELH) has received quite a bit of attention from Zacks.com users lately.",
+      "market_cap": 8870945792
+    },
     {
       "ticker": "LEGN",
       "status": "WAITING",
@@ -24,7 +38,7 @@
       "sma200": 22.1142,
       "premarket_high": 20.15,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 12.9,
+      "gap_pct": 8.99,
       "catalyst": "Gilead Sciences (GILD) is expected to present updated clinical-trial data this month on its experime.",
       "market_cap": 3256740096
     },
@@ -38,8 +52,8 @@
       "sma200": 79.0507,
       "premarket_high": 112.0,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 14.86,
-      "catalyst": "Oruka Therapeutics, Inc.",
+      "gap_pct": 11.62,
+      "catalyst": "Investing.com -- Shares of Oruka Therapeutics, Inc.",
       "market_cap": 6380049408
     },
     {
@@ -52,7 +66,7 @@
       "sma200": 50.0706,
       "premarket_high": 76.75,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.51,
+      "gap_pct": 3.02,
       "catalyst": "Roblox Corp.",
       "market_cap": 51230760960
     },
@@ -64,11 +78,25 @@
       "yesterday_high": 4.66,
       "yesterday_close": 4.47,
       "sma200": 5.8085,
-      "premarket_high": 4.6198,
+      "premarket_high": 4.63,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.35,
+      "gap_pct": 3.54,
       "catalyst": "Southern Co., America’s second-largest utility by market value, faces a changing regulatory environment.",
       "market_cap": 9721901056
+    },
+    {
+      "ticker": "RKLB",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 4.1676,
+      "yesterday_high": 57.3,
+      "yesterday_close": 55.84,
+      "sma200": 76.54,
+      "premarket_high": 57.75,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.21,
+      "catalyst": "Rocket Lab posted record revenue and a swelling backlog, yet its stock sits far below its high.",
+      "market_cap": 37578764288
     },
     {
       "ticker": "SKYD",
@@ -78,11 +106,25 @@
       "yesterday_high": 7.21,
       "yesterday_close": 7.06,
       "sma200": 9.4978,
-      "premarket_high": 7.32,
+      "premarket_high": 7.4386,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.4,
+      "gap_pct": 4.82,
       "catalyst": "Quick Read Sen.",
       "market_cap": 35612209152
+    },
+    {
+      "ticker": "STLA",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 0.1714,
+      "yesterday_high": 3.39,
+      "yesterday_close": 3.34,
+      "sma200": 5.847,
+      "premarket_high": 3.48,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.6,
+      "catalyst": "MILAN, Dec 14 () - Stellantis is set to produce this year just over ‌51,000 Fiat 500, about half what ‌it was initially expecting for the slow-selling city car, ​Italy's FIM Cisl union said on Monday.",
+      "market_cap": 9701352448
     },
     {
       "ticker": "WULF",
@@ -92,12 +134,12 @@
       "yesterday_high": 10.44,
       "yesterday_close": 9.24,
       "sma200": 17.5783,
-      "premarket_high": 9.63,
+      "premarket_high": 9.65,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.3,
+      "gap_pct": 3.32,
       "catalyst": "Key TakeawaysNscale paused work on the West Virginia campus behind Anthropic’s roughly $45 billion commitment while it looks for financing.",
       "market_cap": 4634059264
     }
   ],
-  "scan_time_et": "08:35"
+  "scan_time_et": "09:05"
 }
