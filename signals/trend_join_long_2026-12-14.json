@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-14",
-  "generated_at_et": "2026-12-14 13:05:00 EST",
+  "generated_at_et": "2026-12-14 13:35:38 EST",
   "source_premarket_file": "premarket_scan_2026-12-14.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 13,
+  "candidates": 18,
   "valid_count": 2,
   "valid_entries": [
     {
       "ticker": "LSCC",
       "signal_time_et": "2026-12-14 10:03",
       "entry_price": 158.99,
-      "last_price": 160.155,
-      "gap_pct": 7.73,
+      "last_price": 159.25,
+      "gap_pct": 6.93,
       "yesterday_high": 151.66,
       "yesterday_close": 149.03,
       "sma200": 119.7174,
@@ -30,8 +30,8 @@
       "ticker": "VKTX",
       "signal_time_et": "2026-12-14 11:43",
       "entry_price": 41.69,
-      "last_price": 39.815,
-      "gap_pct": 5.01,
+      "last_price": 40.365,
+      "gap_pct": 5.96,
       "yesterday_high": 41.645,
       "yesterday_close": 38.15,
       "sma200": 32.2705,
@@ -50,8 +50,8 @@
       "yesterday_close": 149.03,
       "sma200": 119.7174,
       "premarket_high": 154.96,
-      "last_price": 160.155,
-      "last_bar_et": "13:04",
+      "last_price": 159.25,
+      "last_bar_et": "13:35",
       "high_of_day": 163.1899,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -63,9 +63,9 @@
       "entry_price": 158.99,
       "hod_before_signal": 158.67,
       "low_5m": 156.7,
-      "gap_pct": 7.73,
+      "gap_pct": 6.93,
       "catalyst": "The Dow Jones index falls Monday.",
-      "market_cap": 22874159104
+      "market_cap": 22673620992
     },
     {
       "ticker": "VKTX",
@@ -76,8 +76,8 @@
       "yesterday_close": 38.15,
       "sma200": 32.2705,
       "premarket_high": 39.0,
-      "last_price": 39.815,
-      "last_bar_et": "13:04",
+      "last_price": 40.365,
+      "last_bar_et": "13:35",
       "high_of_day": 41.7,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -89,9 +89,9 @@
       "entry_price": 41.69,
       "hod_before_signal": 41.52,
       "low_5m": 40.8612,
-      "gap_pct": 5.01,
+      "gap_pct": 5.96,
       "catalyst": "LLY wins FDA nod for Foundayo to treat adults with type II diabetes, expanding the drug's use beyond chronic weight management in obesity.",
-      "market_cap": 5118103040
+      "market_cap": 5206093824
     },
     {
       "ticker": "ANT",
@@ -99,9 +99,9 @@
       "signal": false,
       "reason": "Only 16 trading days of history (< 200 needed for SMA200)",
       "history_days": 16,
-      "gap_pct": 3.49,
-      "catalyst": "Anthropic is set to join the Nasdaq-100 next week as part of a group that includes General Motors and Hilton, while CoreWeave is among the stocks being removed.",
-      "market_cap": 1682058248192
+      "gap_pct": 4.91,
+      "catalyst": "Following Anthropic (ANT) CEO Dario Amodei's 60 Minutes interview, which aired Sunday night, the Market Hang panel discusses whether anyone can credibly estimate AI's risks.",
+      "market_cap": 1704514289664
     },
     {
       "ticker": "DDOG",
@@ -112,8 +112,8 @@
       "yesterday_close": 165.35,
       "sma200": 206.6004,
       "premarket_high": 166.8272,
-      "last_price": 177.585,
-      "last_bar_et": "13:04",
+      "last_price": 177.825,
+      "last_bar_et": "13:35",
       "high_of_day": 184.4,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -122,9 +122,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.21,
+      "gap_pct": 7.62,
       "catalyst": "Key TakeawaysCloudflare shares rose 7% this morning with no news of their own, as Datadog and Snowflake led a software rebound from last week’s AI sell-off.",
-      "market_cap": 63998402560
+      "market_cap": 64251138048
     },
     {
       "ticker": "IQMX",
@@ -135,8 +135,8 @@
       "yesterday_close": 9.36,
       "sma200": 10.1996,
       "premarket_high": 10.28,
-      "last_price": 10.735,
-      "last_bar_et": "13:03",
+      "last_price": 11.08,
+      "last_bar_et": "13:35",
       "high_of_day": 11.41,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -145,9 +145,55 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 14.85,
+      "gap_pct": 18.32,
       "catalyst": "IQM Quantum Computers Oyj (HLSE:IQMX) has been chosen to lead a major consortium in the UK government's ProQure quantum computing program.",
-      "market_cap": 2158105344
+      "market_cap": 2222286848
+    },
+    {
+      "ticker": "KEYS",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 13.9074,
+      "yesterday_high": 296.66,
+      "yesterday_close": 295.84,
+      "sma200": 324.6381,
+      "premarket_high": 298.0,
+      "last_price": 306.83,
+      "last_bar_et": "13:35",
+      "high_of_day": 308.0,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.65,
+      "catalyst": "VIAVI is gaining from AI data center expansion, 1.6T optical testing and advanced networking solutions.",
+      "market_cap": 52033576960
+    },
+    {
+      "ticker": "LITE",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 49.2976,
+      "yesterday_high": 577.35,
+      "yesterday_close": 574.78,
+      "sma200": 811.4342,
+      "premarket_high": 585.0,
+      "last_price": 595.9,
+      "last_bar_et": "13:35",
+      "high_of_day": 616.8199,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.64,
+      "catalyst": "Marvell stock is upgraded to Buy from Neutral by Bank of America as the share price has tumbled on the much-maligned Lumentum acquisition.",
+      "market_cap": 53925785600
     },
     {
       "ticker": "ORKA",
@@ -158,8 +204,8 @@
       "yesterday_close": 94.07,
       "sma200": 79.0507,
       "premarket_high": 112.0,
-      "last_price": 111.315,
-      "last_bar_et": "13:04",
+      "last_price": 111.005,
+      "last_bar_et": "13:35",
       "high_of_day": 118.635,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -168,9 +214,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 18.59,
-      "catalyst": "Clear Street’s Kaveri Pohlman maintained a ‘Buy’ rating on Oruka after trial data showed that 89% of patients who achieved complete skin clearance at Week 28 in the no-dose group maintained that response through Week…",
-      "market_cap": 7566255616
+      "gap_pct": 18.08,
+      "catalyst": "Oruka Therapeutics stock surged Monday, nearing a buy point, after scoring a \"home run\" with its yearly plaque psoriasis treatment.",
+      "market_cap": 7524551680
     },
     {
       "ticker": "PURR",
@@ -181,8 +227,8 @@
       "yesterday_close": 7.0,
       "sma200": 8.2294,
       "premarket_high": 7.34,
-      "last_price": 7.405,
-      "last_bar_et": "13:04",
+      "last_price": 7.54,
+      "last_bar_et": "13:35",
       "high_of_day": 7.735,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -191,9 +237,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.93,
+      "gap_pct": 7.36,
       "catalyst": "Hyperliquid Strategies Inc.",
-      "market_cap": 2058174592
+      "market_cap": 2078950400
+    },
+    {
+      "ticker": "SHOP",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 9.0716,
+      "yesterday_high": 163.0,
+      "yesterday_close": 161.28,
+      "sma200": 132.2505,
+      "premarket_high": 162.65,
+      "last_price": 166.79,
+      "last_bar_et": "13:35",
+      "high_of_day": 167.85,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_high_of_day",
+      "gap_pct": 3.02,
+      "catalyst": "Cathie Wood's ARK Invest Scoops Up $18.46 Million in AMD Shares During Weekly Selloff.",
+      "market_cap": 213652717568
     },
     {
       "ticker": "SKYD",
@@ -204,8 +273,8 @@
       "yesterday_close": 7.06,
       "sma200": 9.4978,
       "premarket_high": 7.44,
-      "last_price": 7.865,
-      "last_bar_et": "13:04",
+      "last_price": 7.86,
+      "last_bar_et": "13:35",
       "high_of_day": 7.9299,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -214,9 +283,55 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 11.47,
+      "gap_pct": 11.26,
       "catalyst": "Skydance (NYSE: SKYD) is in talks with the heirs who reclaimed rights to the play that inspired the film Casablanca.",
-      "market_cap": 39795384320
+      "market_cap": 39672807424
+    },
+    {
+      "ticker": "SNDK",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 10.6069,
+      "yesterday_high": 87.56,
+      "yesterday_close": 85.59,
+      "sma200": 161.5656,
+      "premarket_high": 87.3,
+      "last_price": 89.3205,
+      "last_bar_et": "13:35",
+      "high_of_day": 94.48,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.43,
+      "catalyst": "Sandisk (NASDAQ:SNDK) shares have plunged 71% from their June record, including a 16.5% decline last week, as Wall Street warns of falling memory prices.",
+      "market_cap": 101509234688
+    },
+    {
+      "ticker": "TEVA",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 1.3443,
+      "yesterday_high": 38.01,
+      "yesterday_close": 37.24,
+      "sma200": 35.6136,
+      "premarket_high": 37.86,
+      "last_price": 38.435,
+      "last_bar_et": "13:35",
+      "high_of_day": 38.57,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_high_of_day",
+      "gap_pct": 3.2,
+      "catalyst": "Newer drugs are helping JNJ weather Stelara's decline, but a MedTech slowdown and a proposed $5.5 billion talc settlement loom over its 2027 outlook.",
+      "market_cap": 44852817920
     },
     {
       "ticker": "TSLA",
@@ -227,8 +342,8 @@
       "yesterday_close": 349.17,
       "sma200": 379.8142,
       "premarket_high": 357.92,
-      "last_price": 362.425,
-      "last_bar_et": "13:04",
+      "last_price": 365.33,
+      "last_bar_et": "13:35",
       "high_of_day": 370.55,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -237,9 +352,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.69,
+      "gap_pct": 4.31,
       "catalyst": "A week after Tesla (TSLA) and SpaceX (SPCX) called off merger talks, Tesla had erased its gains and SpaceX had recovered most of its losses.",
-      "market_cap": 1432993398784
+      "market_cap": 1437973872640
     },
     {
       "ticker": "UEC",
@@ -250,8 +365,8 @@
       "yesterday_close": 5.16,
       "sma200": 10.9768,
       "premarket_high": 5.31,
-      "last_price": 5.345,
-      "last_bar_et": "13:04",
+      "last_price": 5.3978,
+      "last_bar_et": "13:35",
       "high_of_day": 5.545,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -260,9 +375,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.59,
+      "gap_pct": 4.36,
       "catalyst": "Regulatory approvals, not demand, have set the pace of growth, so the uncapped pricing bet only pays if permits keep moving.",
-      "market_cap": 2649263616
+      "market_cap": 2666661120
     },
     {
       "ticker": "VOD",
@@ -273,8 +388,8 @@
       "yesterday_close": 14.79,
       "sma200": 15.3504,
       "premarket_high": 15.27,
-      "last_price": 15.295,
-      "last_bar_et": "13:04",
+      "last_price": 15.355,
+      "last_bar_et": "13:35",
       "high_of_day": 15.52,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -283,9 +398,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.62,
+      "gap_pct": 3.75,
       "catalyst": "European equities traded in the US as American depositary receipts opened the week marginally higher.",
-      "market_cap": 35497472000
+      "market_cap": 35554938880
     },
     {
       "ticker": "WDC",
@@ -296,8 +411,8 @@
       "yesterday_close": 303.89,
       "sma200": 423.9884,
       "premarket_high": 306.0,
-      "last_price": 315.335,
-      "last_bar_et": "13:04",
+      "last_price": 319.495,
+      "last_bar_et": "13:35",
       "high_of_day": 327.7654,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -306,9 +421,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.87,
+      "gap_pct": 4.99,
       "catalyst": "Hard drive shares rebound with the memory group even as Seagate's finance chief signals this autumn's steep increases are unlikely to repeat.",
-      "market_cap": 118215032832
+      "market_cap": 119366074368
     },
     {
       "ticker": "XE",
@@ -316,10 +431,10 @@
       "signal": false,
       "reason": "Only 161 trading days of history (< 200 needed for SMA200)",
       "history_days": 161,
-      "gap_pct": 8.43,
+      "gap_pct": 8.47,
       "catalyst": "Nuclear power just took a step closer to the factory floor and the data hall, as X-energy secured U.S. regulatory approval for its first Xe-100 project with Dow in Texas.",
       "market_cap": 3427698432
     }
   ],
-  "scan_time_et": "13:05"
+  "scan_time_et": "13:35"
 }
