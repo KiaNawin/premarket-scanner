@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-15",
-  "generated_at_et": "2026-12-15 11:37:38 EST",
+  "generated_at_et": "2026-12-15 12:05:28 EST",
   "source_premarket_file": "premarket_scan_2026-12-15.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,28 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 17,
-  "valid_count": 2,
+  "candidates": 29,
+  "valid_count": 3,
   "valid_entries": [
+    {
+      "ticker": "RLAY",
+      "signal_time_et": "2026-12-15 10:04",
+      "entry_price": 22.97,
+      "last_price": 22.515,
+      "gap_pct": 15.17,
+      "yesterday_high": 20.17,
+      "yesterday_close": 19.58,
+      "sma200": 16.4831,
+      "premarket_high": 21.82,
+      "hod_before_signal": 22.925,
+      "catalyst": "Relay Therapeutics (NASDAQ:RLAY) announced Monday updated interim clinical data from its ongoing Phase 2 ReInspire trial evaluating zovegalisib in PIK3CA-driven vascular anomalies.The company also outlined a potential…"
+    },
     {
       "ticker": "NET",
       "signal_time_et": "2026-12-15 10:29",
       "entry_price": 335.63,
-      "last_price": 340.4,
-      "gap_pct": 9.33,
+      "last_price": 341.3,
+      "gap_pct": 10.05,
       "yesterday_high": 335.593,
       "yesterday_close": 311.54,
       "sma200": 267.5349,
@@ -30,8 +43,8 @@
       "ticker": "BB",
       "signal_time_et": "2026-12-15 10:43",
       "entry_price": 11.225,
-      "last_price": 11.2901,
-      "gap_pct": 6.43,
+      "last_price": 11.2999,
+      "gap_pct": 6.46,
       "yesterday_high": 11.04,
       "yesterday_close": 10.66,
       "sma200": 7.7262,
@@ -42,6 +55,32 @@
   ],
   "evaluated": [
     {
+      "ticker": "RLAY",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 1.0389,
+      "yesterday_high": 20.17,
+      "yesterday_close": 19.58,
+      "sma200": 16.4831,
+      "premarket_high": 21.82,
+      "last_price": 22.515,
+      "last_bar_et": "12:05",
+      "high_of_day": 23.12,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-15 10:04",
+      "entry_price": 22.97,
+      "hod_before_signal": 22.925,
+      "low_5m": 22.43,
+      "gap_pct": 15.17,
+      "catalyst": "Relay Therapeutics (NASDAQ:RLAY) announced Monday updated interim clinical data from its ongoing Phase 2 ReInspire trial evaluating zovegalisib in PIK3CA-driven vascular anomalies.The company also outlined a potential…",
+      "market_cap": 4991474688
+    },
+    {
       "ticker": "NET",
       "status": "VALID_ENTRY",
       "signal": true,
@@ -50,9 +89,9 @@
       "yesterday_close": 311.54,
       "sma200": 267.5349,
       "premarket_high": 335.39,
-      "last_price": 340.4,
-      "last_bar_et": "11:37",
-      "high_of_day": 341.8,
+      "last_price": 341.3,
+      "last_bar_et": "12:05",
+      "high_of_day": 343.4666,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -63,9 +102,9 @@
       "entry_price": 335.63,
       "hod_before_signal": 335.44,
       "low_5m": 332.33,
-      "gap_pct": 9.33,
+      "gap_pct": 10.05,
       "catalyst": "Cloudflare just scored the biggest deal in its history — and the AI lab is a mystery.",
-      "market_cap": 122098868224
+      "market_cap": 122889125888
     },
     {
       "ticker": "BB",
@@ -76,8 +115,8 @@
       "yesterday_close": 10.66,
       "sma200": 7.7262,
       "premarket_high": 11.19,
-      "last_price": 11.2901,
-      "last_bar_et": "11:36",
+      "last_price": 11.2999,
+      "last_bar_et": "12:05",
       "high_of_day": 11.49,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -89,9 +128,78 @@
       "entry_price": 11.225,
       "hod_before_signal": 11.17,
       "low_5m": 10.995,
-      "gap_pct": 6.43,
+      "gap_pct": 6.46,
       "catalyst": "Alissa Coram and Justin Nielsen walk through Monday's market action with a discussion of key stocks to watch in Stock Market Today.",
-      "market_cap": 6666161664
+      "market_cap": 6657004544
+    },
+    {
+      "ticker": "ABVX",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 4.4853,
+      "yesterday_high": 73.3,
+      "yesterday_close": 71.27,
+      "sma200": 108.2767,
+      "premarket_high": 76.68,
+      "last_price": 79.41,
+      "last_bar_et": "12:05",
+      "high_of_day": 80.07,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 11.62,
+      "catalyst": "Key TakeawaysAbivax shares jumped 11% after its third-quarter update showed €1.",
+      "market_cap": 6957455360
+    },
+    {
+      "ticker": "AGLT",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.2436,
+      "yesterday_high": 10.98,
+      "yesterday_close": 10.77,
+      "sma200": 11.4541,
+      "premarket_high": 11.4,
+      "last_price": 11.06,
+      "last_bar_et": "12:05",
+      "high_of_day": 11.36,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.2,
+      "catalyst": "Agility Robotics (AGLT) is back in focus after its share price jumped 22% ahead of December 16 business updates and fresh attention on Digit’s role in a US Air Force inspection contract.",
+      "market_cap": 2690829056
+    },
+    {
+      "ticker": "ALAB",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 19.8159,
+      "yesterday_high": 199.9,
+      "yesterday_close": 184.34,
+      "sma200": 263.3802,
+      "premarket_high": 189.7,
+      "last_price": 191.33,
+      "last_bar_et": "12:05",
+      "high_of_day": 197.2,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.39,
+      "catalyst": "The Dow Jones index falls Tuesday on wholesale inflation worries.",
+      "market_cap": 33624578048
     },
     {
       "ticker": "ANT",
@@ -99,9 +207,9 @@
       "signal": false,
       "reason": "Only 17 trading days of history (< 200 needed for SMA200)",
       "history_days": 17,
-      "gap_pct": 5.91,
+      "gap_pct": 4.86,
       "catalyst": "Keep an eye on what Google and Amazon do with their Anthropic stock.",
-      "market_cap": 1750495657984
+      "market_cap": 1725700374528
     },
     {
       "ticker": "ARM",
@@ -112,8 +220,8 @@
       "yesterday_close": 151.9,
       "sma200": 237.3706,
       "premarket_high": 155.31,
-      "last_price": 160.635,
-      "last_bar_et": "11:37",
+      "last_price": 161.9,
+      "last_bar_et": "12:05",
       "high_of_day": 162.8275,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -122,9 +230,65 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.76,
-      "catalyst": "The Dow Jones index falls Tuesday on wholesale inflation worries.",
-      "market_cap": 173500497920
+      "gap_pct": 6.89,
+      "catalyst": "Key TakeawaysArm shares rose 5% today as AI chip stocks rallied on a blowout cloud quarter and a cloud giant’s word that its AI build-out is fully funded through fiscal 2030.",
+      "market_cap": 173826850816
+    },
+    {
+      "ticker": "CBRS",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 148 trading days of history (< 200 needed for SMA200)",
+      "history_days": 148,
+      "gap_pct": 9.17,
+      "catalyst": "Key TakeawaysOpenAI reportedly fell short of its fourth-quarter revenue targets in November, and its enterprise revenue grew just 1% from October.",
+      "market_cap": 27073005568
+    },
+    {
+      "ticker": "CRDO",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 9.8909,
+      "yesterday_high": 92.26,
+      "yesterday_close": 83.7,
+      "sma200": 179.5936,
+      "premarket_high": 85.65,
+      "last_price": 86.6,
+      "last_bar_et": "12:05",
+      "high_of_day": 88.62,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.03,
+      "catalyst": "Zevenbergen Capital Investments, an investment management firm, released its Q3 2026 investor letter for “Zevenbergen Growth Equity Strategy.” The letter can be downloaded here.",
+      "market_cap": 16490710016
+    },
+    {
+      "ticker": "CRWD",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 16.3178,
+      "yesterday_high": 241.68,
+      "yesterday_close": 227.34,
+      "sma200": 186.4526,
+      "premarket_high": 231.99,
+      "last_price": 233.95,
+      "last_bar_et": "12:05",
+      "high_of_day": 235.63,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
+      "gap_pct": 3.03,
+      "catalyst": "Cybersecurity is emerging as a potential AI-driven growth opportunity in 2027.",
+      "market_cap": 241670766592
     },
     {
       "ticker": "CRWV",
@@ -135,8 +299,8 @@
       "yesterday_close": 39.55,
       "sma200": 84.4292,
       "premarket_high": 40.74,
-      "last_price": 41.721,
-      "last_bar_et": "11:37",
+      "last_price": 41.4298,
+      "last_bar_et": "12:05",
       "high_of_day": 42.63,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -145,9 +309,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.26,
+      "gap_pct": 5.52,
       "catalyst": "The Dow Jones index falls Tuesday on wholesale inflation worries.",
-      "market_cap": 23713222656
+      "market_cap": 23516354560
     },
     {
       "ticker": "DDOG",
@@ -158,19 +322,19 @@
       "yesterday_close": 176.0,
       "sma200": 206.9206,
       "premarket_high": 179.35,
-      "last_price": 183.12,
-      "last_bar_et": "11:37",
-      "high_of_day": 184.8,
+      "last_price": 186.05,
+      "last_bar_et": "12:05",
+      "high_of_day": 186.47,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.76,
-      "catalyst": "Both stocks have beaten the market in 2026, yet only one fits the needs of someone living off a portfolio.",
-      "market_cap": 66563612672
+      "gap_pct": 5.45,
+      "catalyst": "Datadog's 33,500 customers meet UiPath's heavy reliance on top clients, and the two take very different paths to enterprise spending.",
+      "market_cap": 67112394752
     },
     {
       "ticker": "GME",
@@ -181,8 +345,8 @@
       "yesterday_close": 20.17,
       "sma200": 22.9395,
       "premarket_high": 20.35,
-      "last_price": 20.95,
-      "last_bar_et": "11:37",
+      "last_price": 20.88,
+      "last_bar_et": "12:05",
       "high_of_day": 21.255,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -191,9 +355,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.97,
+      "gap_pct": 3.32,
       "catalyst": "Grand Theft Auto's publisher just launched its biggest game ever, yet its shares are sliding while rivals barely flinch.",
-      "market_cap": 10588198912
+      "market_cap": 10536953856
     },
     {
       "ticker": "INFQ",
@@ -204,19 +368,19 @@
       "yesterday_close": 8.48,
       "sma200": 11.645,
       "premarket_high": 8.73,
-      "last_price": 9.035,
-      "last_bar_et": "11:37",
+      "last_price": 8.945,
+      "last_bar_et": "12:05",
       "high_of_day": 9.145,
       "checks_now": {
-        "price_above_yesterday_high": true,
+        "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.08,
+      "gap_pct": 6.37,
       "catalyst": "Quantinuum is investing $40 million in photonics start-up Monarch Quantum to shrink fragile, room-sized laser setups onto mass-producible microchips.",
-      "market_cap": 2058847232
+      "market_cap": 2046403584
     },
     {
       "ticker": "IONQ",
@@ -227,8 +391,8 @@
       "yesterday_close": 28.4,
       "sma200": 40.4763,
       "premarket_high": 28.7,
-      "last_price": 30.175,
-      "last_bar_et": "11:37",
+      "last_price": 30.11,
+      "last_bar_et": "12:05",
       "high_of_day": 30.479,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -237,9 +401,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.48,
-      "catalyst": "D-Wave Quantum faces volatile system sales, rising expenses, acquisition execution risks and margin pressure heading into 2027.",
-      "market_cap": 14066979840
+      "gap_pct": 6.21,
+      "catalyst": "Key TakeawaysIonQ jumped 6%, with Rigetti and D-Wave rising too, after Bank of America kept its Buy rating and said it stays constructive on quantum into 2027.",
+      "market_cap": 13974404096
     },
     {
       "ticker": "IREN",
@@ -250,8 +414,8 @@
       "yesterday_close": 11.54,
       "sma200": 39.5819,
       "premarket_high": 12.0,
-      "last_price": 11.995,
-      "last_bar_et": "11:37",
+      "last_price": 11.925,
+      "last_bar_et": "12:05",
       "high_of_day": 12.315,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -260,9 +424,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.55,
+      "gap_pct": 3.95,
       "catalyst": "Key TakeawaysDell stock fell 11% in a week on Nvidia’s plan to keep ownership of some AI systems and its warning on neocloud financing.",
-      "market_cap": 5124115456
+      "market_cap": 5098654208
     },
     {
       "ticker": "KOD",
@@ -273,8 +437,8 @@
       "yesterday_close": 119.04,
       "sma200": 54.6377,
       "premarket_high": 141.9064,
-      "last_price": 126.81,
-      "last_bar_et": "11:36",
+      "last_price": 127.312,
+      "last_bar_et": "12:04",
       "high_of_day": 135.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -283,9 +447,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 6.49,
+      "gap_pct": 6.85,
       "catalyst": "Polen Capital, an investment management company, released its Q3 2026 investor letter for its “5Perspectives Ultra-Small Growth Strategy”.",
-      "market_cap": 8296073216
+      "market_cap": 8315371520
     },
     {
       "ticker": "LITE",
@@ -296,8 +460,8 @@
       "yesterday_close": 575.05,
       "sma200": 810.8049,
       "premarket_high": 591.41,
-      "last_price": 594.9,
-      "last_bar_et": "11:37",
+      "last_price": 593.645,
+      "last_bar_et": "12:05",
       "high_of_day": 606.61,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -306,9 +470,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.32,
-      "catalyst": "The Dow Jones index falls Tuesday on wholesale inflation worries.",
-      "market_cap": 54345658368
+      "gap_pct": 3.83,
+      "catalyst": "BofA says the selloff since the $115 billion Lumentum deal went too far.",
+      "market_cap": 54147506176
     },
     {
       "ticker": "MRVL",
@@ -319,8 +483,8 @@
       "yesterday_close": 147.51,
       "sma200": 193.6177,
       "premarket_high": 151.5,
-      "last_price": 151.675,
-      "last_bar_et": "11:37",
+      "last_price": 152.3255,
+      "last_bar_et": "12:05",
       "high_of_day": 154.775,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -329,9 +493,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.66,
-      "catalyst": "Key TakeawaysMarvell shares rose 3% after Oracle said its AI build-out is fully funded and signed $42 billion of new cloud contracts.",
-      "market_cap": 137719119872
+      "gap_pct": 3.71,
+      "catalyst": "BofA says the selloff since the $115 billion Lumentum deal went too far.",
+      "market_cap": 137804382208
+    },
+    {
+      "ticker": "MU",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 61.4086,
+      "yesterday_high": 806.34,
+      "yesterday_close": 739.65,
+      "sma200": 794.3146,
+      "premarket_high": 764.9,
+      "last_price": 765.78,
+      "last_bar_et": "12:05",
+      "high_of_day": 776.59,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.14,
+      "catalyst": "One year of patience in Western Digital (NASDAQ:WDC) has produced a six-figure profit for one hypothetical retiree, and the latest rebound in storage stocks just added to it.",
+      "market_cap": 874273243136
     },
     {
       "ticker": "ORCL",
@@ -342,9 +529,9 @@
       "yesterday_close": 98.6,
       "sma200": 149.456,
       "premarket_high": 105.24,
-      "last_price": 108.01,
-      "last_bar_et": "11:36",
-      "high_of_day": 109.42,
+      "last_price": 108.835,
+      "last_bar_et": "12:05",
+      "high_of_day": 110.0,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -352,9 +539,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.82,
+      "gap_pct": 10.87,
       "catalyst": "Stocks aimed for a comeback as investors assessed Oracle's earnings and wholesale inflation data.",
-      "market_cap": 338208980992
+      "market_cap": 341295497216
     },
     {
       "ticker": "PANW",
@@ -365,9 +552,9 @@
       "yesterday_close": 430.13,
       "sma200": 301.0079,
       "premarket_high": 437.99,
-      "last_price": 445.56,
-      "last_bar_et": "11:37",
-      "high_of_day": 447.5,
+      "last_price": 445.11,
+      "last_bar_et": "12:05",
+      "high_of_day": 447.8,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
@@ -375,9 +562,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.67,
+      "gap_pct": 3.55,
       "catalyst": "Cybersecurity stocks like BUG, SentinelOne, and Netskope are surging in late 2026 amid post-quantum encryption warnings, major breaches, and strong earnings, though valuations now exceed analyst price targets.",
-      "market_cap": 366855651328
+      "market_cap": 366336344064
     },
     {
       "ticker": "QBTS",
@@ -388,8 +575,8 @@
       "yesterday_close": 8.62,
       "sma200": 17.3898,
       "premarket_high": 8.74,
-      "last_price": 8.945,
-      "last_bar_et": "11:37",
+      "last_price": 8.85,
+      "last_bar_et": "12:05",
       "high_of_day": 9.115,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -398,9 +585,101 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.52,
-      "catalyst": "D-Wave Quantum is acquiring defense engineering firm Davidson Technologies, projected to generate over $100 million in 2026 revenue, as it seeks stability amid lagging sales and widening losses.",
-      "market_cap": 3429536512
+      "gap_pct": 3.02,
+      "catalyst": "Key TakeawaysIonQ jumped 6%, with Rigetti and D-Wave rising too, after Bank of America kept its Buy rating and said it stays constructive on quantum into 2027.",
+      "market_cap": 3382522880
+    },
+    {
+      "ticker": "RGTI",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.0028,
+      "yesterday_high": 10.69,
+      "yesterday_close": 9.98,
+      "sma200": 15.8246,
+      "premarket_high": 10.1084,
+      "last_price": 10.34,
+      "last_bar_et": "12:05",
+      "high_of_day": 10.5495,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.01,
+      "catalyst": "Key TakeawaysIonQ jumped 6%, with Rigetti and D-Wave rising too, after Bank of America kept its Buy rating and said it stays constructive on quantum into 2027.",
+      "market_cap": 3566657024
+    },
+    {
+      "ticker": "RKLB",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 3.9376,
+      "yesterday_high": 59.02,
+      "yesterday_close": 56.92,
+      "sma200": 76.4791,
+      "premarket_high": 57.57,
+      "last_price": 59.67,
+      "last_bar_et": "12:05",
+      "high_of_day": 60.715,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.76,
+      "catalyst": "Quick Read Amazon ordered 28 launches from Eric Schmidt’s Relativity Space as it races to build its satellite internet network and compete with SpaceX.",
+      "market_cap": 40263856128
+    },
+    {
+      "ticker": "SYM",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 2.3421,
+      "yesterday_high": 31.88,
+      "yesterday_close": 30.73,
+      "sma200": 44.8407,
+      "premarket_high": 32.57,
+      "last_price": 32.5,
+      "last_bar_et": "12:05",
+      "high_of_day": 33.0,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.25,
+      "catalyst": "Symbotic Inc. said Monday that its expanded agreement with Walmart Inc. includes about $7 billion in additional work, with a potential 400-store automation deal representing another $5 billion-plus in backlog…",
+      "market_cap": 19828469760
+    },
+    {
+      "ticker": "WDC",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 23.0743,
+      "yesterday_high": 327.78,
+      "yesterday_close": 315.35,
+      "sma200": 424.1666,
+      "premarket_high": 321.8156,
+      "last_price": 323.88,
+      "last_bar_et": "12:05",
+      "high_of_day": 331.89,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.1,
+      "catalyst": "One year of patience in Western Digital (NASDAQ:WDC) has produced a six-figure profit for one hypothetical retiree, and the latest rebound in storage stocks just added to it.",
+      "market_cap": 121827246080
     },
     {
       "ticker": "WULF",
@@ -411,8 +690,8 @@
       "yesterday_close": 8.71,
       "sma200": 17.5408,
       "premarket_high": 8.97,
-      "last_price": 9.17,
-      "last_bar_et": "11:37",
+      "last_price": 9.11,
+      "last_bar_et": "12:05",
       "high_of_day": 9.36,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -421,10 +700,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.57,
+      "gap_pct": 4.99,
       "catalyst": "Key TakeawaysCoreWeave closed a $4.",
-      "market_cap": 4631552000
+      "market_cap": 4603968512
     }
   ],
-  "scan_time_et": "11:37"
+  "scan_time_et": "12:05"
 }
