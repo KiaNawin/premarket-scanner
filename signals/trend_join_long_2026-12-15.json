@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-15",
-  "generated_at_et": "2026-12-15 08:35:00 EST",
+  "generated_at_et": "2026-12-15 09:05:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-15.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,7 +10,7 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 6,
+  "candidates": 5,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
@@ -24,23 +24,9 @@
       "sma200": 108.2767,
       "premarket_high": 76.68,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 6.43,
+      "gap_pct": 6.33,
       "catalyst": "Abivax SA (NASDAQ:ABVX) shares advanced more than 1% in premarket trading on Tuesday after the clinical-stage biotechnology company reported its third-quarter financial results, maintaining its regulatory and clinical…",
       "market_cap": 6240345088
-    },
-    {
-      "ticker": "AGLT",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 1.2436,
-      "yesterday_high": 10.98,
-      "yesterday_close": 10.77,
-      "sma200": 11.4541,
-      "premarket_high": 11.4,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.64,
-      "catalyst": "Agility Robotics (AGLT) is back in focus after its share price jumped 22% ahead of December 16 business updates and fresh attention on Digit’s role in a US Air Force inspection contract.",
-      "market_cap": 2607308288
     },
     {
       "ticker": "BB",
@@ -52,7 +38,7 @@
       "sma200": 7.7262,
       "premarket_high": 11.19,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.83,
+      "gap_pct": 3.48,
       "catalyst": "Alissa Coram and Justin Nielsen walk through Monday's market action with a discussion of key stocks to watch in Stock Market Today.",
       "market_cap": 6257763840
     },
@@ -66,8 +52,8 @@
       "sma200": 54.6377,
       "premarket_high": 141.9064,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 12.88,
-      "catalyst": "Investing.com -- Kodiak Sciences (NASDAQ: KOD) shares rose 14% on Tuesday morning after the biotechnology company announced positive Phase 3 results for its experimental eye treatment Keyzelody, with both tested doses…",
+      "gap_pct": 10.73,
+      "catalyst": "The biotech firm announced positive late-stage clinical trial results for its experimental treatment for inflammation-related vision impairment.",
       "market_cap": 7784686592
     },
     {
@@ -80,8 +66,8 @@
       "sma200": 267.5349,
       "premarket_high": 335.39,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 6.87,
-      "catalyst": "Cloudflare stock climbed amid a seven-year, $8.6 billion deal to provide computing infrastructure to an unnamed, AI model maker.",
+      "gap_pct": 5.19,
+      "catalyst": "Investing.com -- Oracle Corporation (ORCL) offers stronger current earnings and valuation support.",
       "market_cap": 111653527552
     },
     {
@@ -92,12 +78,12 @@
       "yesterday_high": 103.5,
       "yesterday_close": 98.6,
       "sma200": 149.456,
-      "premarket_high": 105.21,
+      "premarket_high": 105.24,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 6.34,
+      "gap_pct": 4.55,
       "catalyst": "Investors assessed Oracle's (ORCL) earnings and awaited new inflation data, while bitcoin (BTC-USD) forfeited its December gains.",
       "market_cap": 307406012416
     }
   ],
-  "scan_time_et": "08:35"
+  "scan_time_et": "09:05"
 }
