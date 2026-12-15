@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-15**
-3 valid entries out of 24 pre-market gappers (generated 2026-12-15 14:05:04 EST)
+3 valid entries out of 24 pre-market gappers (generated 2026-12-15 14:35:02 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
@@ -26,6 +26,6 @@ Not triggered:
 - PURR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - RGTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - RKLB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- S: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_high_of_day
+- S: NO_SIGNAL — Failing now: price_above_yesterday_high
 - SYM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - WULF: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
