@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-15",
-  "generated_at_et": "2026-12-15 13:35:25 EST",
+  "generated_at_et": "2026-12-15 14:05:04 EST",
   "source_premarket_file": "premarket_scan_2026-12-15.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 28,
+  "candidates": 24,
   "valid_count": 3,
   "valid_entries": [
     {
       "ticker": "RLAY",
       "signal_time_et": "2026-12-15 10:04",
       "entry_price": 22.97,
-      "last_price": 22.4,
-      "gap_pct": 14.68,
+      "last_price": 22.51,
+      "gap_pct": 14.63,
       "yesterday_high": 20.17,
       "yesterday_close": 19.58,
       "sma200": 16.4831,
@@ -30,8 +30,8 @@
       "ticker": "NET",
       "signal_time_et": "2026-12-15 10:29",
       "entry_price": 335.63,
-      "last_price": 344.23,
-      "gap_pct": 10.77,
+      "last_price": 345.34,
+      "gap_pct": 10.81,
       "yesterday_high": 335.593,
       "yesterday_close": 311.54,
       "sma200": 267.5349,
@@ -43,8 +43,8 @@
       "ticker": "BB",
       "signal_time_et": "2026-12-15 10:43",
       "entry_price": 11.225,
-      "last_price": 11.3411,
-      "gap_pct": 6.66,
+      "last_price": 11.235,
+      "gap_pct": 5.68,
       "yesterday_high": 11.04,
       "yesterday_close": 10.66,
       "sma200": 7.7262,
@@ -63,8 +63,8 @@
       "yesterday_close": 19.58,
       "sma200": 16.4831,
       "premarket_high": 21.82,
-      "last_price": 22.4,
-      "last_bar_et": "13:35",
+      "last_price": 22.51,
+      "last_bar_et": "14:04",
       "high_of_day": 23.12,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -76,9 +76,9 @@
       "entry_price": 22.97,
       "hod_before_signal": 22.925,
       "low_5m": 22.43,
-      "gap_pct": 14.68,
+      "gap_pct": 14.63,
       "catalyst": "Relay Therapeutics (NASDAQ:RLAY) announced Monday updated interim clinical data from its ongoing Phase 2 ReInspire trial evaluating zovegalisib in PIK3CA-driven vascular anomalies.The company also outlined a potential…",
-      "market_cap": 4962749440
+      "market_cap": 4945072640
     },
     {
       "ticker": "NET",
@@ -89,8 +89,8 @@
       "yesterday_close": 311.54,
       "sma200": 267.5349,
       "premarket_high": 335.39,
-      "last_price": 344.23,
-      "last_bar_et": "13:35",
+      "last_price": 345.34,
+      "last_bar_et": "14:04",
       "high_of_day": 347.79,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -102,9 +102,9 @@
       "entry_price": 335.63,
       "hod_before_signal": 335.44,
       "low_5m": 332.33,
-      "gap_pct": 10.77,
+      "gap_pct": 10.81,
       "catalyst": "Cloudflare just scored the biggest deal in its history — and the AI lab is a mystery.",
-      "market_cap": 123899781120
+      "market_cap": 123742093312
     },
     {
       "ticker": "BB",
@@ -115,8 +115,8 @@
       "yesterday_close": 10.66,
       "sma200": 7.7262,
       "premarket_high": 11.19,
-      "last_price": 11.3411,
-      "last_bar_et": "13:35",
+      "last_price": 11.235,
+      "last_bar_et": "14:04",
       "high_of_day": 11.49,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -128,9 +128,9 @@
       "entry_price": 11.225,
       "hod_before_signal": 11.17,
       "low_5m": 10.995,
-      "gap_pct": 6.66,
+      "gap_pct": 5.68,
       "catalyst": "Investing.com -- BlackBerry Ltd (NYSE:BB) stock rose 6% on Tuesday after the company announced that its encryption module received FIPS 140-3 validation for post-quantum cryptography.",
-      "market_cap": 6677491712
+      "market_cap": 6601177600
     },
     {
       "ticker": "ABVX",
@@ -141,8 +141,8 @@
       "yesterday_close": 71.27,
       "sma200": 108.2767,
       "premarket_high": 76.68,
-      "last_price": 80.85,
-      "last_bar_et": "13:33",
+      "last_price": 80.275,
+      "last_bar_et": "14:05",
       "high_of_day": 81.33,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -151,9 +151,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 13.69,
+      "gap_pct": 13.18,
       "catalyst": "Abivax SA (NASDAQ:ABVX, EPA:ABVX) shares rose 14% to $81.04 Tuesday after the biotech listed a year-end filing for its ulcerative colitis drug candidate, obefazimod, in Monday’s third-quarter update.",
-      "market_cap": 7094923264
+      "market_cap": 7066028544
     },
     {
       "ticker": "ALAB",
@@ -164,42 +164,19 @@
       "yesterday_close": 184.34,
       "sma200": 263.3802,
       "premarket_high": 189.7,
-      "last_price": 191.505,
-      "last_bar_et": "13:35",
+      "last_price": 188.95,
+      "last_bar_et": "14:05",
       "high_of_day": 197.2,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.65,
+      "gap_pct": 3.47,
       "catalyst": "The Federal Reserve just lifted interest rates again, reminding everyone that borrowed money now has a real price.",
-      "market_cap": 33718083584
-    },
-    {
-      "ticker": "AMD",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 32.4414,
-      "yesterday_high": 438.98,
-      "yesterday_close": 408.5,
-      "sma200": 446.8515,
-      "premarket_high": 416.8,
-      "last_price": 419.85,
-      "last_bar_et": "13:35",
-      "high_of_day": 426.25,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.41,
-      "catalyst": "Chip stocks attempted to rebound on Tuesday as Oracle's strong quarterly results provided a jolt of optimism to the battered AI trade.",
-      "market_cap": 699902459904
+      "market_cap": 33372016640
     },
     {
       "ticker": "ANT",
@@ -207,9 +184,9 @@
       "signal": false,
       "reason": "Only 17 trading days of history (< 200 needed for SMA200)",
       "history_days": 17,
-      "gap_pct": 4.84,
+      "gap_pct": 4.66,
       "catalyst": "Anthropic stock jumped Tuesday thanks to more bullish notes from across Wall Street.",
-      "market_cap": 1726702813184
+      "market_cap": 1724890480640
     },
     {
       "ticker": "ARM",
@@ -220,8 +197,8 @@
       "yesterday_close": 151.9,
       "sma200": 237.3706,
       "premarket_high": 155.31,
-      "last_price": 159.46,
-      "last_bar_et": "13:35",
+      "last_price": 158.89,
+      "last_bar_et": "14:04",
       "high_of_day": 162.8275,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -230,9 +207,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.36,
-      "catalyst": "Arm got a boost from a bullish analyst note and benefited from Oracle's strong quarter.",
-      "market_cap": 171146493952
+      "gap_pct": 4.78,
+      "catalyst": "The Dow Jones index falls Tuesday on wholesale inflation worries.",
+      "market_cap": 170301210624
     },
     {
       "ticker": "CBRS",
@@ -240,32 +217,9 @@
       "signal": false,
       "reason": "Only 148 trading days of history (< 200 needed for SMA200)",
       "history_days": 148,
-      "gap_pct": 9.84,
+      "gap_pct": 7.48,
       "catalyst": "Put $10,000 into a stock, watch it grow tenfold, and you are holding $100,000.",
-      "market_cap": 27223666688
-    },
-    {
-      "ticker": "CRDO",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 9.8909,
-      "yesterday_high": 92.26,
-      "yesterday_close": 83.7,
-      "sma200": 179.5936,
-      "premarket_high": 85.65,
-      "last_price": 86.53,
-      "last_bar_et": "13:35",
-      "high_of_day": 88.62,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.79,
-      "catalyst": "Credo's revenue doubled, yet its shares have lost nearly 40% this year and sit far below their peak.",
-      "market_cap": 16460455936
+      "market_cap": 26726725632
     },
     {
       "ticker": "CRWV",
@@ -276,8 +230,8 @@
       "yesterday_close": 39.55,
       "sma200": 84.4292,
       "premarket_high": 40.74,
-      "last_price": 42.025,
-      "last_bar_et": "13:34",
+      "last_price": 41.6671,
+      "last_bar_et": "14:04",
       "high_of_day": 42.67,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -286,9 +240,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.65,
-      "catalyst": "Anthropic’s arrival comes with a buyer that has no choice.",
-      "market_cap": 23817400320
+      "gap_pct": 5.56,
+      "catalyst": "A strong cloud quarter has turned Oracle (NYSE:ORCL) into one of the biggest large-cap gainers while the broader market slides.",
+      "market_cap": 23493605376
     },
     {
       "ticker": "DDOG",
@@ -299,8 +253,8 @@
       "yesterday_close": 176.0,
       "sma200": 206.9206,
       "premarket_high": 179.35,
-      "last_price": 189.48,
-      "last_bar_et": "13:35",
+      "last_price": 187.135,
+      "last_bar_et": "14:04",
       "high_of_day": 190.4699,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -309,9 +263,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.9,
+      "gap_pct": 6.81,
       "catalyst": "Datadog's 33,500 customers meet UiPath's heavy reliance on top clients, and the two take very different paths to enterprise spending.",
-      "market_cap": 68504215552
+      "market_cap": 67827261440
     },
     {
       "ticker": "EQX",
@@ -322,8 +276,8 @@
       "yesterday_close": 9.06,
       "sma200": 11.8623,
       "premarket_high": 9.32,
-      "last_price": 9.365,
-      "last_bar_et": "13:35",
+      "last_price": 9.375,
+      "last_bar_et": "14:04",
       "high_of_day": 9.4668,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -332,9 +286,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.37,
+      "gap_pct": 3.59,
       "catalyst": "A major position vanished from Prem Watsa's latest 13F, yet Fairfax never actually sold it.",
-      "market_cap": 11202688000
+      "market_cap": 11237360640
     },
     {
       "ticker": "GME",
@@ -345,8 +299,8 @@
       "yesterday_close": 20.17,
       "sma200": 22.9395,
       "premarket_high": 20.35,
-      "last_price": 20.885,
-      "last_bar_et": "13:35",
+      "last_price": 20.81,
+      "last_bar_et": "14:04",
       "high_of_day": 21.255,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -355,9 +309,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.64,
+      "gap_pct": 3.32,
       "catalyst": "Grand Theft Auto's publisher just launched its biggest game ever, yet its shares are sliding while rivals barely flinch.",
-      "market_cap": 10562197504
+      "market_cap": 10524987392
     },
     {
       "ticker": "IONQ",
@@ -368,8 +322,8 @@
       "yesterday_close": 28.4,
       "sma200": 40.4763,
       "premarket_high": 28.7,
-      "last_price": 29.745,
-      "last_bar_et": "13:35",
+      "last_price": 29.7267,
+      "last_bar_et": "14:04",
       "high_of_day": 30.479,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -378,9 +332,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.48,
-      "catalyst": "The software giant will provide technology for a new quantum computing center in New Mexico.",
-      "market_cap": 13893399552
+      "gap_pct": 5.07,
+      "catalyst": "Key TakeawaysQuantinuum stock jumped 9% after Bank of America reiterated its Buy rating and called the company “the current performance leader. ”Rigetti Computing and D-Wave Quantum rose too, without BofA’s backing.",
+      "market_cap": 13784623104
     },
     {
       "ticker": "IREN",
@@ -391,8 +345,8 @@
       "yesterday_close": 11.54,
       "sma200": 39.5819,
       "premarket_high": 12.0,
-      "last_price": 11.965,
-      "last_bar_et": "13:35",
+      "last_price": 11.86,
+      "last_bar_et": "14:05",
       "high_of_day": 12.315,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -401,9 +355,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.89,
+      "gap_pct": 3.08,
       "catalyst": "Key TakeawaysTeraWulf rose 5% today after Bloomberg reported that Anthropic will help pay the interest on TeraWulf’s planned $5.",
-      "market_cap": 5100775936
+      "market_cap": 5045609472
     },
     {
       "ticker": "KOD",
@@ -414,8 +368,8 @@
       "yesterday_close": 119.04,
       "sma200": 54.6377,
       "premarket_high": 141.9064,
-      "last_price": 129.0499,
-      "last_bar_et": "13:35",
+      "last_price": 126.97,
+      "last_bar_et": "14:05",
       "high_of_day": 135.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -424,32 +378,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 8.2,
+      "gap_pct": 6.5,
       "catalyst": "Kodiak Sciences Inc (NASDAQ:KOD) shares rose over 7% on Tuesday after both doses of its experimental eye drug Keyzelody met the primary and key secondary goals in the phase 3 PEAK trial.",
-      "market_cap": 8430140928
-    },
-    {
-      "ticker": "LITE",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 44.1691,
-      "yesterday_high": 616.82,
-      "yesterday_close": 575.05,
-      "sma200": 810.8049,
-      "premarket_high": 591.41,
-      "last_price": 595.65,
-      "last_bar_et": "13:35",
-      "high_of_day": 606.61,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.58,
-      "catalyst": "While NVIDIA sinks and Broadcom barely moves, Marvell has pulled away from the AI chip pack.",
-      "market_cap": 54109872128
+      "market_cap": 8290521088
     },
     {
       "ticker": "MRVL",
@@ -460,19 +391,19 @@
       "yesterday_close": 147.51,
       "sma200": 193.6177,
       "premarket_high": 151.5,
-      "last_price": 152.58,
-      "last_bar_et": "13:35",
+      "last_price": 151.36,
+      "last_bar_et": "14:05",
       "high_of_day": 154.775,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.58,
+      "gap_pct": 3.02,
       "catalyst": "While NVIDIA sinks and Broadcom barely moves, Marvell has pulled away from the AI chip pack.",
-      "market_cap": 137696624640
+      "market_cap": 136695676928
     },
     {
       "ticker": "MU",
@@ -483,19 +414,19 @@
       "yesterday_close": 739.65,
       "sma200": 794.3146,
       "premarket_high": 764.9,
-      "last_price": 768.63,
-      "last_bar_et": "13:35",
+      "last_price": 762.79,
+      "last_bar_et": "14:05",
       "high_of_day": 776.59,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.12,
-      "catalyst": "Plenty of early investors will be able to sell the AI lab’s shares on Tuesday—but perhaps they shouldn’t cash out just yet.",
-      "market_cap": 875613126656
+      "gap_pct": 3.15,
+      "catalyst": "While Nvidia and Broadcom battle for dominance in the artificial intelligence (AI) chip market, Taiwan Semiconductor is positioned to profit regardless of which company comes out on top.",
+      "market_cap": 866284077056
     },
     {
       "ticker": "ORCL",
@@ -506,8 +437,8 @@
       "yesterday_close": 98.6,
       "sma200": 149.456,
       "premarket_high": 105.24,
-      "last_price": 109.705,
-      "last_bar_et": "13:35",
+      "last_price": 109.32,
+      "last_bar_et": "14:05",
       "high_of_day": 110.29,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -516,32 +447,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 11.15,
+      "gap_pct": 10.96,
       "catalyst": "Stocks aimed for a comeback as investors assessed Oracle's earnings and wholesale inflation data.",
-      "market_cap": 342526984192
-    },
-    {
-      "ticker": "PANW",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 27.7157,
-      "yesterday_high": 452.33,
-      "yesterday_close": 430.13,
-      "sma200": 301.0079,
-      "premarket_high": 437.99,
-      "last_price": 442.53,
-      "last_bar_et": "13:35",
-      "high_of_day": 448.115,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.09,
-      "catalyst": "Anthropic’s arrival comes with a buyer that has no choice.",
-      "market_cap": 364294111232
+      "market_cap": 340765507584
     },
     {
       "ticker": "PURR",
@@ -552,8 +460,8 @@
       "yesterday_close": 7.41,
       "sma200": 8.2461,
       "premarket_high": 7.66,
-      "last_price": 7.71,
-      "last_bar_et": "13:35",
+      "last_price": 7.695,
+      "last_bar_et": "14:05",
       "high_of_day": 7.8099,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -562,9 +470,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.18,
+      "gap_pct": 4.12,
       "catalyst": "Polen Capital, an investment management company, released its Q3 2026 investor letter for its “5Perspectives Ultra-Small Growth Strategy”.",
-      "market_cap": 2142662400
+      "market_cap": 2132966912
     },
     {
       "ticker": "RGTI",
@@ -575,8 +483,8 @@
       "yesterday_close": 9.98,
       "sma200": 15.8246,
       "premarket_high": 10.1084,
-      "last_price": 10.355,
-      "last_bar_et": "13:35",
+      "last_price": 10.4301,
+      "last_bar_et": "14:04",
       "high_of_day": 10.57,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -585,9 +493,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.11,
-      "catalyst": "Key TakeawaysIonQ jumped 6%, with Rigetti and D-Wave rising too, after Bank of America kept its Buy rating and said it stays constructive on quantum into 2027.",
-      "market_cap": 3568370944
+      "gap_pct": 4.96,
+      "catalyst": "Key TakeawaysQuantinuum stock jumped 9% after Bank of America reiterated its Buy rating and called the company “the current performance leader. ”Rigetti Computing and D-Wave Quantum rose too, without BofA’s backing.",
+      "market_cap": 3588938240
     },
     {
       "ticker": "RKLB",
@@ -598,8 +506,8 @@
       "yesterday_close": 56.92,
       "sma200": 76.4791,
       "premarket_high": 57.57,
-      "last_price": 58.64,
-      "last_bar_et": "13:35",
+      "last_price": 58.45,
+      "last_bar_et": "14:05",
       "high_of_day": 60.715,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -608,9 +516,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.44,
+      "gap_pct": 3.14,
       "catalyst": "Quick Read Amazon ordered 28 launches from Eric Schmidt’s Relativity Space as it races to build its satellite internet network and compete with SpaceX.",
-      "market_cap": 39656161280
+      "market_cap": 39456358400
     },
     {
       "ticker": "S",
@@ -621,8 +529,8 @@
       "yesterday_close": 30.33,
       "sma200": 19.4128,
       "premarket_high": 31.1164,
-      "last_price": 31.34,
-      "last_bar_et": "13:35",
+      "last_price": 31.21,
+      "last_bar_et": "14:04",
       "high_of_day": 31.44,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -631,9 +539,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.28,
+      "gap_pct": 3.13,
       "catalyst": "Cybersecurity stocks like BUG, SentinelOne, and Netskope are surging in late 2026 amid post-quantum encryption warnings, major breaches, and strong earnings, though valuations now exceed analyst price targets.",
-      "market_cap": 10865428480
+      "market_cap": 10868897792
     },
     {
       "ticker": "SYM",
@@ -644,8 +552,8 @@
       "yesterday_close": 30.73,
       "sma200": 44.8407,
       "premarket_high": 32.57,
-      "last_price": 32.03,
-      "last_bar_et": "13:35",
+      "last_price": 31.99,
+      "last_bar_et": "14:04",
       "high_of_day": 33.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -654,9 +562,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.33,
+      "gap_pct": 4.08,
       "catalyst": "We just published a list of the 10 AI Stocks to Buy on the Dip and Symbotic Inc.",
-      "market_cap": 19455604736
+      "market_cap": 19407101952
     },
     {
       "ticker": "WULF",
@@ -667,8 +575,8 @@
       "yesterday_close": 8.71,
       "sma200": 17.5408,
       "premarket_high": 8.97,
-      "last_price": 9.22,
-      "last_bar_et": "13:35",
+      "last_price": 9.135,
+      "last_bar_et": "14:05",
       "high_of_day": 9.37,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -677,10 +585,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.14,
+      "gap_pct": 5.17,
       "catalyst": "Key TakeawaysTeraWulf rose 5% today after Bloomberg reported that Anthropic will help pay the interest on TeraWulf’s planned $5.",
-      "market_cap": 4639074816
+      "market_cap": 4591430144
     }
   ],
-  "scan_time_et": "13:35"
+  "scan_time_et": "14:05"
 }
