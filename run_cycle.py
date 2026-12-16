@@ -394,7 +394,12 @@ def run_eod(day: dt.date, args) -> int:
     try:                                           # 🧾 options shadow test on the same alerts
         import options_shadow
         opt_new = options_shadow.score_day(day, {"B": scored or [], "A": (pbres or {}).get("scored") or []})
-        optres = {"scored": opt_new, "stats": options_shadow.stats()}
+        try:
+            import pullback_scanner as PBS
+            a_since = PBS.load_config().get("stats_since")
+        except Exception:
+            a_since = None
+        optres = {"scored": opt_new, "stats": options_shadow.stats(a_since=a_since), "a_since": a_since}
     except Exception:
         traceback.print_exc()
     # 17 Dec 2026: no message every night — one shadow-test summary on the last trading day of the week
@@ -414,7 +419,8 @@ def run_eod(day: dt.date, args) -> int:
     w_opt = None
     if optres is not None:
         import options_shadow
-        w_opt = {"scored": week(options_shadow._dedupe(options_shadow._read_csv(options_shadow.TRADES_CSV))),
+        w_opt = {"scored": week(options_shadow.drop_old_a(options_shadow._dedupe(
+                     options_shadow._read_csv(options_shadow.TRADES_CSV)), optres.get("a_since"))),
                  "stats": optres["stats"]}
     w_swing = {"compare": swing["compare"], "new": [], "events": []} if swing and swing.get("compare") else None
     msg = tg.build_eod_message(day.isoformat(), w_scored, st, w_swing, pullback=w_pb, options=w_opt,

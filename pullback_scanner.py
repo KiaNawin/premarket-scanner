@@ -263,6 +263,14 @@ def run(day: dt.date, now: dt.datetime | None = None, fetcher=None, watch_dir: s
     if portfolio and not rows:
         out["error"] = "ไม่มีรายชื่อหุ้นในพอร์ต (INVEST_GATE ว่าง)"
         return out
+    if portfolio:                                                # stale holdings -> may watch sold / miss new buys
+        try:
+            age = (day - dt.date.fromisoformat(str(as_of))).days
+        except ValueError:
+            age = None
+        if age is None or age > cfg["max_list_age_days"]:
+            out["error"] = f"รายชื่อหุ้นในพอร์ตเก่าเกินไป ({as_of}) — คอมที่บ้านยังไม่ได้อัปเดต INVEST_GATE"
+            return out
     if not rows:
         if as_of is None:
             out["error"] = "ยังไม่มีรายชื่อหุ้นโมเมนตัม (watchlists/momentum_*.json)"

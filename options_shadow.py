@@ -285,8 +285,15 @@ def _dedupe(rows: list[dict]) -> list[dict]:
     return out
 
 
-def stats(trades_csv: str = TRADES_CSV) -> dict:
-    rows = _dedupe(_read_csv(trades_csv))                       # older files hold a few repeated alerts
+def drop_old_a(rows: list[dict], a_since: str | None) -> list[dict]:
+    """Drop 🎯 ข้อ A rows dated before a_since (ข้อ A restarted on held stocks only, 18 Dec 2026)."""
+    if not a_since:
+        return rows
+    return [r for r in rows if r.get("kind") != "A" or str(r.get("date", "")) >= a_since]
+
+
+def stats(trades_csv: str = TRADES_CSV, a_since: str | None = None) -> dict:
+    rows = drop_old_a(_dedupe(_read_csv(trades_csv)), a_since)  # older files hold a few repeated alerts
     liq = [r for r in rows if r.get("liquid") in ("True", "true") and _f(r.get("est_pct")) is not None]
     quality = {}
     for r in rows:

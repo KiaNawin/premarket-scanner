@@ -215,6 +215,20 @@ class PortfolioUniverse(unittest.TestCase):
             self.assertEqual((out["evaluated"], seen), ([], []))
             lw.assert_not_called()
 
+    def test_stale_gate_is_error(self):
+        for as_of in ("2026-11-08", None):                       # DAY = 13 Nov -> 5 days old / missing date
+            gate = {"t": {"AAA": {}}}
+            if as_of:
+                gate["as_of"] = as_of
+            out, seen, lw = self.run_pb("portfolio", json.dumps(gate))
+            self.assertIn("รายชื่อหุ้นในพอร์ตเก่าเกินไป", out["error"])
+            self.assertEqual((out["evaluated"], seen), ([], []))
+
+    def test_gate_four_days_old_ok(self):
+        out, seen, lw = self.run_pb("portfolio", json.dumps({"as_of": "2026-11-09", "t": {"AAA": {}}}))
+        self.assertIsNone(out["error"])
+        self.assertEqual(seen, [["AAA"]])
+
     def test_momentum_unchanged(self):
         c = cfg()
         c["universe"] = "momentum"
