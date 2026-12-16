@@ -45,6 +45,7 @@ DEFAULTS = {
                        "debt_to_equity": [25, 50, 100, 150, 250], "pe": [15, 20, 30, 45, 70],
                        "ev_to_sales": [2, 4, 8, 15, 30],
                        "net_debt_ebitda": [0.5, 1, 2, 3, 4],
+                       "debt": {"high_x": 4, "rising_x": 1.0, "core_max_x": 3},
                        "growth_capex": {"min_capex_pct_rev": 15, "min_capex_growth_pct": 30, "min_rev_growth_pct": 10,
                                         "min_ocf_sbc_margin_pct": 15, "review_after_quarters": 8},
                        "consistency": {"quarter_equivalents": 12, "min_units": 6, "cyclical_drop_pct": 10},

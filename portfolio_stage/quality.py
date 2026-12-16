@@ -18,7 +18,7 @@ v2 (13 Dec 2026, claude/scanner-quality-v2.md) — `quality`:
   balance_sheet  cash ≥ debt → 5 (cash ≥ 2× debt or no debt) else 4 · otherwise net debt / EBITDA TTM
                  (≤ 0.5 → 5 … > 4 → 0; EBITDA ≤ 0 → 0) · lenders keep debt-to-equity · current ratio < 1 → −0.5
   valuation      unchanged: forward P/E, else trailing P/E, else EV/Sales (cheaper = higher) — not in quality_pct
-Extra fields: growth_capex, lender, cyclical_rev, consistency_basis, growth_trend, fcf_per_share, quality_notes,
+Extra fields: growth_capex, debt (⚠️ หนี้สูง / หนี้เพิ่ม, see debt_check), lender, cyclical_rev, consistency_basis, growth_trend, fcf_per_share, quality_notes,
 tier_suggested / tier_mismatch (see suggest_tier). v1 (`scores`) is kept for `quality_v1` for one month.
 """
 from __future__ import annotations
@@ -350,6 +350,59 @@ def balance_sheet(fu: dict | None, qs, ys, lender: bool, cfg: dict) -> tuple[flo
     return bs, note, None
 
 
+def _nd(cash, debt, ebitda):
+    """Net debt / EBITDA, or None (missing numbers or EBITDA ≤ 0). Net cash gives a negative number."""
+    if cash is None or debt is None or ebitda is None or ebitda <= 0:
+        return None
+    return (debt - cash) / ebitda
+
+
+def debt_check(fu: dict | None, qs, ys, lender: bool, cfg: dict) -> dict | None:
+    """⚠️ หนี้สูง / ⚠️ หนี้เพิ่ม (master-rules INV-12 ⑤, 16 Dec 2026) — information only, never blocks adding or forces a sale.
+    high:   net debt / EBITDA > debt.high_x, or EBITDA ≤ 0 while debt > cash
+    rising: net debt / EBITDA now > 0 and up ≥ debt.rising_x within a year (a year ago counted as ≥ 0) — latest quarter vs the quarter a year before (TTM
+            EBITDA, needs 8 quarters) else the latest fiscal year vs the one before
+    nd_ebitda is on the same basis as the balance-sheet score (Yahoo cash/debt, TTM or fiscal-year EBITDA), so the core
+    criterion ⑤ (≤ debt.core_max_x) reads the number shown in quality_notes. Lenders → None (they use D/E)."""
+    if lender:
+        return None
+    dc = (cfg.get("quality_scores") or {}).get("debt") or {}
+    high_x, rise_x = float(dc.get("high_x", 4)), float(dc.get("rising_x", 1.0))
+    fu = fu or {}
+    last = qs[0] if qs else (ys[0] if ys else {})
+    cash = fu.get("total_cash") if fu.get("total_cash") is not None else last.get("cash")
+    debt = fu.get("total_debt") if fu.get("total_debt") is not None else last.get("debt")
+    ebitda, _ = _pick(qs, ys, "ebitda")
+    if cash is None or debt is None or ebitda is None:
+        return None
+    nd = _nd(cash, debt, ebitda)
+    neg = ebitda <= 0 and debt > cash
+    now = prev = None
+    basis = None
+    ya = year_ago(qs, 0) if qs else None
+    if ya is not None:
+        i = qs.index(ya)
+        now = _nd(qs[0].get("cash"), qs[0].get("debt"), ttm(qs, "ebitda", 0))
+        prev = _nd(ya.get("cash"), ya.get("debt"), ttm(qs, "ebitda", i))
+        basis = "quarterly" if now is not None and prev is not None else None
+    if basis is None and len(ys) >= 2:
+        now = _nd(ys[0].get("cash"), ys[0].get("debt"), ys[0].get("ebitda"))
+        prev = _nd(ys[1].get("cash"), ys[1].get("debt"), ys[1].get("ebitda"))
+        basis = "annual" if now is not None and prev is not None else None
+    high = bool(neg or (nd is not None and nd > high_x))
+    rising = bool(basis and now > 0 and now - max(prev, 0.0) >= rise_x)   # net cash shrinking alone is not debt
+    parts = []
+    if high:
+        parts.append("⚠️ หนี้สูง: " + ("EBITDA ติดลบ แต่หนี้มากกว่าเงินสด" if neg else f"หนี้สุทธิ/EBITDA {nd:.1f} เท่า"))
+    if rising:
+        was = "จากเงินสดมากกว่าหนี้ → หนี้สุทธิ/EBITDA " if prev <= 0 else f"หนี้สุทธิ/EBITDA {prev:.1f} → "
+        parts.append(f"⚠️ หนี้เพิ่ม: {was}{now:.1f} เท่า ใน 1 ปี"
+                     + (" (งบรายปี)" if basis == "annual" else ""))
+    return {"nd_ebitda": round(nd, 2) if nd is not None else None, "ebitda_negative": neg,
+            "nd_ebitda_prev": round(prev, 2) if basis else None, "nd_ebitda_now": round(now, 2) if basis else None,
+            "basis": basis, "high": high, "rising": rising, "text": " · ".join(parts) or None}
+
+
 def fcf_per_share(qs, ys, fu: dict | None, cfg: dict) -> dict | None:
     """Owner FCF (FCF − SBC) per share, latest 4 quarters vs the 4 before (fiscal years when quarters run short)."""
     fu = fu or {}
@@ -471,6 +524,7 @@ def v2(fu: dict | None, fin: dict | None, profile: dict | None, cfg: dict,
              "consistency_basis": cinfo.get("basis") if c is not None else None,
              "growth_trend": growth_trend(qs, cfg),
              "fcf_per_share": None if lender else fcf_per_share(qs, ys, fu, cfg),
+             "debt": debt_check(fu, qs, ys, lender, cfg),
              "quality_notes": notes, "sbc_missing": sbc_missing,
              "_cash_margin_pct": round(cash_margin, 1) if cash_margin is not None else None,
              "_rev_growth": g, "_latest_quarter": qs[0]["period"] if qs else None, "_quarters": qs}

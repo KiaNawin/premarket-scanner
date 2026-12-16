@@ -462,7 +462,7 @@ def cmd_run(args, cfg) -> int:
         for k in R.KEYS:                          # any remaining null gets a reason
             if k in ("levels", "quality", "earnings_soon", "gaps_open", "first_retest", "valuation", "profile", "margins",
                      "insider", "insider_sig", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf",
-                     "quality_v1", "growth_capex", "growth_trend", "fcf_per_share", "quality_notes", "tier_suggested",
+                     "quality_v1", "growth_capex", "growth_trend", "fcf_per_share", "debt", "quality_notes", "tier_suggested",
                      "tier_mismatch", "lender", "cyclical_rev", "consistency_basis", "fin_history") or "all" in nr:
                 continue
             if r.get(k) is None and k not in nr:

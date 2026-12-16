@@ -237,3 +237,51 @@ class Validator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DebtCheck(unittest.TestCase):
+    """⚠️ หนี้สูง / ⚠️ หนี้เพิ่ม (master-rules INV-12 ⑤, 16 ธ.ค. 2026) — information only."""
+
+    def run_check(self, q, y, fu=None, lender=False):
+        f = fin(q, y)
+        return Q.debt_check(fu, Q.periods(f["quarterly"]), Q.periods(f["annual"]), lender, DEFAULTS)
+
+    def test_rising_from_net_cash_annual(self):
+        y = {"cash": [3 * B, 4 * B], "debt": [14 * B, 0.7 * B], "ebitda": [2 * B, 1.8 * B]}
+        r = self.run_check({}, y, fu={"total_cash": 3 * B, "total_debt": 9 * B})
+        self.assertTrue(r["rising"])
+        self.assertFalse(r["high"])                      # Yahoo TTM-style total: (9 − 3) / 2 = 3.0
+        self.assertEqual(r["basis"], "annual")
+        self.assertIn("จากเงินสดมากกว่าหนี้", r["text"])
+
+    def test_net_cash_shrinking_is_not_rising(self):
+        y = {"cash": [10 * B, 30 * B], "debt": [1 * B, 1 * B], "ebitda": [2 * B, 2 * B]}
+        r = self.run_check({}, y)
+        self.assertFalse(r["rising"])
+        self.assertFalse(r["high"])
+        self.assertIsNone(r["text"])
+
+    def test_high_and_negative_ebitda(self):
+        y = {"cash": [1 * B, 1 * B], "debt": [11 * B, 11 * B], "ebitda": [2 * B, 2 * B]}
+        r = self.run_check({}, y)
+        self.assertTrue(r["high"])
+        self.assertFalse(r["rising"])
+        self.assertAlmostEqual(r["nd_ebitda"], 5.0)
+        y = {"cash": [1 * B], "debt": [5 * B], "ebitda": [-1 * B]}
+        r = self.run_check({}, y)
+        self.assertTrue(r["high"] and r["ebitda_negative"])
+        self.assertIn("EBITDA ติดลบ", r["text"])
+
+    def test_quarterly_basis_when_eight_quarters(self):
+        qp = ["2026-09-30", "2026-06-30", "2026-03-31", "2025-12-31",
+              "2025-09-30", "2025-06-30", "2025-03-31", "2024-12-31"]
+        q = {"ebitda": [1 * B] * 8, "cash": [1 * B] * 8, "debt": [9 * B, 8 * B, 7 * B, 6 * B, 4 * B, 4 * B, 4 * B, 4 * B]}
+        f = fin(q, {}, qp=qp)
+        r = Q.debt_check(None, Q.periods(f["quarterly"]), Q.periods(f["annual"]), False, DEFAULTS)
+        self.assertEqual(r["basis"], "quarterly")       # (9−1)/4 = 2.0 now vs (4−1)/4 = 0.75 a year ago
+        self.assertTrue(r["rising"])
+        self.assertFalse(r["high"])
+
+    def test_lender_and_missing(self):
+        self.assertIsNone(self.run_check({}, {"cash": [1 * B], "debt": [5 * B], "ebitda": [1 * B]}, lender=True))
+        self.assertIsNone(self.run_check({}, {"cash": [1 * B]}))

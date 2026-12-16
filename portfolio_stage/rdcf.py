@@ -177,11 +177,11 @@ def rdcf_text(d: dict) -> str:
     if d["implied_growth_pct"] is not None:
         lo, hi = d["implied_range_pct"]
         rng = f" (ช่วง {lo:g}–{hi:g}%)" if lo is not None and hi is not None else ""
-        core = f"ราคานี้ = ตลาดคาด{what}โต ~{d['implied_growth_pct']:g}%/ปี {d['years']} ปี{rng}"
+        core = f"ราคานี้ = ตลาดคาด{what} โต ~{d['implied_growth_pct']:g}%/ปี {d['years']} ปี{rng}"
     elif d["out_of_range"] == "below":
-        core = f"ราคานี้ = ตลาดคาด{what}หดตัวเกิน 50%/ปี"
+        core = f"ราคานี้ = ตลาดคาด{what} หดตัวเกิน 50%/ปี"
     else:
-        core = f"ราคานี้ = ตลาดคาด{what}โตเกิน 150%/ปี"
+        core = f"ราคานี้ = ตลาดคาด{what} โตเกิน 150%/ปี"
     hist = (f" · {d['hist_basis']} โต {d['hist_growth_pct']:g}%/ปี" if d.get("hist_growth_pct") is not None else "")
     v = f" → {_VERDICT[d['verdict']]}" if d.get("verdict") else ""
     notes = []
