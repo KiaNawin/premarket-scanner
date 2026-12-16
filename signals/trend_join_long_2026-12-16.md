@@ -1,10 +1,10 @@
 **Trend-join Long — 2026-12-16**
-2 valid entries out of 36 pre-market gappers (generated 2026-12-16 12:05:55 EST)
+2 valid entries out of 33 pre-market gappers (generated 2026-12-16 12:35:41 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| ALKS | 11:10 | $64.46 | +23.39% | Alkermes stock gapped up Wednesday on a "clear win" in another sleep-wake disorder, setting the company up to lead the space. |
-| HAFN | 12:04 | $9.01 | +3.21% | Hafnia has delivered a very strong multi‑year share price run, so the immediate question for anyone looking at the stock today is whether that move is consistent with the cash flows the business is expected to generate. |
+| ALKS | 11:10 | $64.46 | +23.71% | Results from a study focused on “idiopathic hypersomnia” reinforced, at least to some analysts, that Alkermes is the leading developer in a market labeled as a multibillion-dollar opportunity. |
+| HAFN | 12:04 | $9.01 | +4.07% | Hafnia has delivered a very strong multi‑year share price run, so the immediate question for anyone looking at the stock today is whether that move is consistent with the cash flows the business is expected to generate. |
 
 Not triggered:
 - ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -22,6 +22,7 @@ Not triggered:
 - CLS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRDO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- CTRI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ECO: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - EXK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -37,7 +38,3 @@ Not triggered:
 - KLAC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - LITE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - LRCX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MCHP: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MRVL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MXL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
