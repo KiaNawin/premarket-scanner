@@ -184,6 +184,61 @@ class PortfolioOnly(Dedup):
         self.assertFalse(tg.is_portfolio_add("A", None))
 
 
+class PortfolioUniverse(unittest.TestCase):
+    """17 Dec 2026: ข้อ A watches only the held stocks (INVEST_GATE), stats start fresh at stats_since."""
+    NOW = dt.datetime(2026, 12, 18, 11, 0, tzinfo=ET)
+
+    def run_pb(self, universe, gate_raw):
+        c = cfg()
+        c["universe"] = universe
+        seen = []
+        fetcher = lambda tickers: (seen.append(list(tickers)) or {})
+        with mock.patch.object(PB, "load_config", return_value=c), \
+                mock.patch.object(PB, "load_watchlist", return_value=([{"ticker": "MOM"}], "2026-12-17")) as lw, \
+                mock.patch.dict(os.environ, {TG.GATE_ENV: gate_raw or ""}):
+            out = PB.run(DAY, now=self.NOW, fetcher=fetcher,
+                         caps_fetcher=lambda t: self.fail("market-cap filter must be skipped for the portfolio"))
+        return out, seen, lw
+
+    def test_portfolio_uses_held_only(self):
+        gate = json.dumps({"as_of": "2026-12-17", "t": {"ZZH": {}, "AAA": {}}})
+        out, seen, lw = self.run_pb("portfolio", gate)
+        lw.assert_not_called()
+        self.assertEqual(seen, [["AAA", "ZZH"]])
+        self.assertEqual([e["ticker"] for e in out["evaluated"]], ["AAA", "ZZH"])
+        self.assertEqual((out["as_of"], out["watch"], out["error"]), ("2026-12-17", 2, None))
+
+    def test_empty_gate_is_error(self):
+        for raw in (None, json.dumps({"as_of": "2026-12-17", "t": {}})):
+            out, seen, lw = self.run_pb("portfolio", raw)
+            self.assertEqual(out["error"], "ไม่มีรายชื่อหุ้นในพอร์ต (INVEST_GATE ว่าง)")
+            self.assertEqual((out["evaluated"], seen), ([], []))
+            lw.assert_not_called()
+
+    def test_momentum_unchanged(self):
+        c = cfg()
+        c["universe"] = "momentum"
+        c["min_market_cap"] = 0
+        with mock.patch.object(PB, "load_config", return_value=c), \
+                mock.patch.object(PB, "load_watchlist", return_value=([{"ticker": "MOM"}], "2026-12-17")):
+            out = PB.run(DAY, now=self.NOW, fetcher=lambda t: {})
+        self.assertEqual([e["ticker"] for e in out["evaluated"]], ["MOM"])
+        self.assertEqual(PB.DEFAULTS["universe"], "momentum")
+        self.assertIsNone(PB.DEFAULTS["stats_since"])
+
+    def test_stats_since_ignores_older_rows(self):
+        import trade_journal
+        rows = [{"date": d, "ticker": "AAA", "result_r": r, "pnl_usd": r * 100, "exit_reason": "stop"}
+                for d, r in (("2026-12-16", "-1"), ("2026-12-17", "-1"), ("2026-12-18", "2"), ("2026-12-19", "1"))]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "t.csv")
+            trade_journal._write_trades(rows, path)
+            self.assertEqual(trade_journal.stats(path)["trades"], 4)
+            st = trade_journal.stats(path, since="2026-12-18")
+            self.assertEqual((st["trades"], st["total_r"], st["since"]), (2, 3.0, "2026-12-18"))
+            self.assertEqual(trade_journal.stats(path, since="2027-01-01"), {"trades": 0})
+
+
 class GapList(unittest.TestCase):
     """One gap list per day from 09:00 ET; resend + delete the old one only on a new ticker or new news."""
 

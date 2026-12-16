@@ -44,8 +44,10 @@
     ]
   },
   "pullback": {
-    "_help": "ข้อ A — ย่อลงแนวรับ (หุ้นจากสแกนโมเมนตัม). near_atr/below_atr = แตะแนวรับได้ใกล้แค่ไหน (×ATR14 รายวัน) · max_bars_after_touch = ต้องมีแท่ง 5 นาทีปิดเหนือ high แท่งก่อนภายในกี่แท่งหลังแตะ · max_entry_atr = ไม่ไล่ราคาเกินแนวรับ + n×ATR · stop = low ต่ำสุดตั้งแต่แตะ · include_no_setup = เฝ้าหุ้นแรงที่ยังไม่มี setup รายวันด้วย · min_market_cap = มูลค่าตลาดขั้นต่ำ (0 = ไม่กรอง)",
+    "_help": "ข้อ A — ย่อลงแนวรับ (หุ้นจากสแกนโมเมนตัม). near_atr/below_atr = แตะแนวรับได้ใกล้แค่ไหน (×ATR14 รายวัน) · max_bars_after_touch = ต้องมีแท่ง 5 นาทีปิดเหนือ high แท่งก่อนภายในกี่แท่งหลังแตะ · max_entry_atr = ไม่ไล่ราคาเกินแนวรับ + n×ATR · stop = low ต่ำสุดตั้งแต่แตะ · include_no_setup = เฝ้าหุ้นแรงที่ยังไม่มี setup รายวันด้วย · min_market_cap = มูลค่าตลาดขั้นต่ำ (0 = ไม่กรอง) · universe = หุ้นที่เฝ้า: portfolio (เฉพาะหุ้นที่ถือใน Dime จาก INVEST_GATE) หรือ momentum (รายชื่อโมเมนตัมทั้งตลาดแบบเดิม) · stats_since = สถิติและสรุปรายสัปดาห์นับเฉพาะเทรดข้อ A ตั้งแต่วันที่นี้เป็นต้นไป (เทรดเก่ายังอยู่ใน history/pullback_trades.csv)",
     "enabled": true,
+    "universe": "portfolio",
+    "stats_since": "2026-12-18",
     "near_atr": 0.3,
     "below_atr": 0.5,
     "max_bars_after_touch": 6,

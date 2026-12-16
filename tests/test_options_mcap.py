@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -41,7 +42,8 @@ class SizeFilter(unittest.TestCase):
 
     def test_pullback_drops_small(self):
         import json
-        with tempfile.TemporaryDirectory() as tmp:
+        c = dict(PB.load_config(), universe="momentum")                # the momentum-list path (cap filter applies)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(PB, "load_config", return_value=c):
             with open(os.path.join(tmp, "momentum_2026-11-24.json"), "w") as f:
                 json.dump({"strong": [{"ticker": "BIG"}, {"ticker": "SML"}]}, f)
             res = PB.run(DAY, dt.datetime.combine(DAY, dt.time(10, 30), ET), fetcher=lambda ts: {},

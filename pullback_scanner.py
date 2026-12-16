@@ -44,7 +44,7 @@ BAR = dt.timedelta(minutes=5)
 DEFAULTS = {"enabled": True, "near_atr": 0.3, "below_atr": 0.5, "max_bars_after_touch": 6,
             "max_entry_atr": 1.0, "start_et": "09:45", "end_et": "15:30", "min_stop_pct": 0.5,
             "wide_stop_pct": 6.0, "targets_r": [1, 2, 3], "exit_target_r": 2, "max_list_age_days": 4,
-            "include_no_setup": True, "min_market_cap": 2e9}
+            "include_no_setup": True, "min_market_cap": 2e9, "universe": "momentum", "stats_since": None}
 LEVEL_NAMES = {"ema9": "EMA9", "ema21": "EMA21", "retest": "แนวเดิม"}
 
 
@@ -251,8 +251,18 @@ def run(day: dt.date, now: dt.datetime | None = None, fetcher=None, watch_dir: s
     if not cfg.get("enabled", True):
         out["error"] = "disabled"
         return out
-    rows, as_of = load_watchlist(day, cfg, watch_dir)
+    portfolio = cfg.get("universe") == "portfolio"
+    if portfolio:                                                # held stocks only (INVEST_GATE secret)
+        import telegram_notify
+        gate = telegram_notify.load_invest_gate()
+        rows = [{"ticker": t} for t in sorted(telegram_notify.held_tickers(gate))]
+        as_of = (gate or {}).get("as_of")
+    else:
+        rows, as_of = load_watchlist(day, cfg, watch_dir)
     out["as_of"], out["watch"] = as_of, len(rows)
+    if portfolio and not rows:
+        out["error"] = "ไม่มีรายชื่อหุ้นในพอร์ต (INVEST_GATE ว่าง)"
+        return out
     if not rows:
         if as_of is None:
             out["error"] = "ยังไม่มีรายชื่อหุ้นโมเมนตัม (watchlists/momentum_*.json)"
@@ -261,7 +271,7 @@ def run(day: dt.date, now: dt.datetime | None = None, fetcher=None, watch_dir: s
         else:
             out["error"] = f"รายชื่อหุ้นโมเมนตัม {as_of} ว่าง (ไม่มีหุ้นผ่านเกณฑ์ หรือสแกนไม่สำเร็จ)"
         return out
-    if cfg.get("min_market_cap"):                                # mid/large caps only (same rule as Scanner A)
+    if cfg.get("min_market_cap") and not portfolio:              # mid/large caps only (same rule as Scanner A)
         try:
             caps = (caps_fetcher or _market_caps)([r["ticker"] for r in rows])
         except Exception:

@@ -387,7 +387,7 @@ def run_eod(day: dt.date, args) -> int:
         import pullback_scanner as PBS
         pb_scored = trade_journal.score_day(day, _fetch_minutes, signals_dir=PBS.SIGNALS_DIR,
                                             trades_csv=PBS.TRADES_CSV)
-        pbres = {"scored": pb_scored, "stats": trade_journal.stats(PBS.TRADES_CSV)}
+        pbres = {"scored": pb_scored, "stats": trade_journal.stats(PBS.TRADES_CSV, since=PBS.load_config().get("stats_since"))}
     except Exception:
         traceback.print_exc()
     optres = None
@@ -408,7 +408,9 @@ def run_eod(day: dt.date, args) -> int:
     w_pb = None
     if pbres is not None:
         import pullback_scanner as PBS
-        w_pb = {"scored": week(trade_journal._read_trades(PBS.TRADES_CSV)), "stats": pbres["stats"]}
+        since = PBS.load_config().get("stats_since") or ""
+        w_pb = {"scored": [r for r in week(trade_journal._read_trades(PBS.TRADES_CSV))
+                           if str(r.get("date", "")) >= since], "stats": pbres["stats"]}
     w_opt = None
     if optres is not None:
         import options_shadow

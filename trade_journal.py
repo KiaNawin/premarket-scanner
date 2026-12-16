@@ -157,8 +157,9 @@ def score_day(day: dt.date, fetch_minutes, signals_dir: str = SIGNALS_DIR, trade
 
 
 # ----------------------------------------------------------------------------- statistics
-def stats(trades_csv: str = TRADES_CSV, last_n: int = 20) -> dict:
-    rows = [r for r in _read_trades(trades_csv) if _num(r.get("result_r")) is not None]
+def stats(trades_csv: str = TRADES_CSV, last_n: int = 20, since: str | None = None) -> dict:
+    rows = [r for r in _read_trades(trades_csv) if _num(r.get("result_r")) is not None
+            and (not since or str(r.get("date", "")) >= since)]
     rs = [float(r["result_r"]) for r in rows]
     if not rs:
         return {"trades": 0}
