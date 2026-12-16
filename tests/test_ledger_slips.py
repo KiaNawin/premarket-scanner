@@ -181,3 +181,38 @@ class Events(unittest.TestCase):
              "date": "2026-10-27", "source": "nasdaq", "main": True}]
         news, err = E.big_news("NVDA", "NVIDIA Corporation", self.cfg, dt.date(2026, 10, 29))
         self.assertEqual([n["url"] for n in news], ["https://x/1", "https://x/6"])
+
+
+class TelegramFocus(unittest.TestCase):
+    """Slim morning message (17 Dec 2026): 📌 top 3, zone events only when new for core/div, ⚖️ weekly."""
+
+    def setUp(self):
+        from portfolio_stage import notify as N
+        self.N = N
+        self.rows = {"AAA": {"role": "core"}, "BBB": {"role": None}, "CCC": {"role": "div"}}
+        self.alerts = [("Support/resistance", "**AAA** หลุดโซนแนวรับ S1 $10.00–11.00 (ตอนนี้ $9.50) → แนวรับถัดไป S1 $8–9"),
+                       ("Support/resistance", "**BBB** หลุดโซนแนวรับ S1 $5.00–6.00 (ตอนนี้ $4.90)"),
+                       ("Support/resistance", "**CCC** อยู่ในโซนแนวรับ S1 $20.00–21.00"),
+                       ("Weights", "**AAA** 9.0% (เกิน 8%) — ขายส่วนเกิน ~$50"),
+                       ("Gap", "**AAA** +6.0% ก่อนตลาดเปิด"),
+                       ("Take profit", "**AAA** ห่างเส้น 10 สัปดาห์ 30%"),
+                       ("Stop broken", "**CCC** $1 < stop")]
+
+    def test_first_day_of_week(self):
+        top, rest, hidden, folded = self.N.focus_alerts(self.alerts, self.rows, "2026-12-15", None, "2026-12-12")
+        self.assertEqual([k for k, _ in top], ["Stop broken", "Take profit"])
+        self.assertIn(("Weights", self.alerts[3][1]), rest)            # new week → full list
+        self.assertEqual(folded, [])
+        self.assertEqual(hidden, 2)                                     # BBB not core/div, CCC "อยู่ในโซน"
+        self.assertNotIn("Gap", [k for k, _ in rest])
+
+    def test_same_week_and_unchanged_zone(self):
+        prev = [["Support/resistance", "**AAA** หลุดโซนแนวรับ S1 $10.00–11.00 (ตอนนี้ $9.80) → แนวรับถัดไป S1 $8–9"]]
+        top, rest, hidden, folded = self.N.focus_alerts(self.alerts, self.rows, "2026-12-16", prev, "2026-12-15")
+        self.assertEqual(hidden, 3)                                     # AAA same zone event as yesterday
+        self.assertEqual(len(folded), 1)
+        msg = self.N.build_message({"as_of": "2026-12-16"}, self.alerts, self.rows,
+                                   focus={"prev_alerts": prev, "prev_as_of": "2026-12-15"})
+        self.assertIn("📌 ต้องดูวันนี้", msg)
+        self.assertIn("น้ำหนักพอร์ตเกินเพดาน 1 รายการ", msg)
+        self.assertNotIn("หลุดโซนแนวรับ", msg)

@@ -192,3 +192,5 @@ def write_outputs(out_dir: str, meta: dict, rows: dict, alerts: list[tuple[str, 
             A += [f"## {ALERT_ICONS.get(kind, '')} {ALERT_TH.get(kind, kind)}".replace("##  ", "## "), *[f"- {x}" for x in items], ""]
     with open(os.path.join(out_dir, "alerts.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(A) + "\n")
+    with open(os.path.join(out_dir, "alerts.json"), "w", encoding="utf-8") as f:       # next run's Telegram compares
+        json.dump([[k, x] for k, x in alerts], f, ensure_ascii=False)

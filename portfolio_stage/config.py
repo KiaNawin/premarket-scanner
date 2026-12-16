@@ -40,7 +40,7 @@ DEFAULTS = {
     "ingest": {"model": "claude-sonnet-5-5", "slip_timezone": "Asia/Bangkok", "amount_tolerance_pct": 1.0,
                "check_price_vs_day_range": True, "day_range_tolerance_pct": 2.0},
     "reconcile": {"tolerance_pct": 2.0},
-    "telegram": {"silent": False, "send_when_no_alerts": True},
+    "telegram": {"silent": False, "send_when_no_alerts": True, "focus": True, "momentum": False},
     "quality_scores": {"growth_pct": [0, 5, 10, 20, 40], "net_margin_pct": [-10, 0, 5, 15, 25],
                        "debt_to_equity": [25, 50, 100, 150, 250], "pe": [15, 20, 30, 45, 70],
                        "ev_to_sales": [2, 4, 8, 15, 30],

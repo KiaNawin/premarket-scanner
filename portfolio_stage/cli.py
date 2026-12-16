@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import os
 import sys
 from zoneinfo import ZoneInfo
@@ -611,13 +612,24 @@ def cmd_run(args, cfg) -> int:
         from . import notify as N
         tcfg = cfg.get("telegram", {})
         if alerts or not vres["ok"] or tcfg.get("send_when_no_alerts", True):
-            msg = N.build_message(meta_out, alerts, rows, vres)
+            focus = None
+            if tcfg.get("focus", True):                     # slim layout (notify.focus_alerts), 17 Dec 2026
+                prev_name, _ = R.previous_run(cfg["paths"]["output"], as_of.isoformat())
+                prev_alerts = None
+                if prev_name:
+                    try:
+                        with open(os.path.join(cfg["paths"]["output"], prev_name, "alerts.json"), encoding="utf-8") as f:
+                            prev_alerts = json.load(f)
+                    except (OSError, ValueError):
+                        prev_alerts = None
+                focus = {"prev_alerts": prev_alerts, "prev_as_of": prev_name}
+            msg = N.build_message(meta_out, alerts, rows, vres, focus=focus)
             if gate_note:
                 import html as _html
                 msg += "\n" + _html.escape(gate_note)
             sent = N.send(msg, silent=tcfg.get("silent", False))
             print("✓ ส่ง Telegram แล้ว" if sent else "✗ ส่ง Telegram ไม่สำเร็จ — เช็ก TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID ใน .env")
-            if ures is not None:
+            if ures is not None and tcfg.get("momentum", False):      # swing watch list: backend only since 17 Dec
                 N.send(U.telegram_text(as_of.isoformat(), ures, cfg["momentum"]["telegram_rows"]),
                        silent=tcfg.get("silent", False))
             sec = meta_out.get("sectors") or {}

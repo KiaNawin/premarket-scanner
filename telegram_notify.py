@@ -99,7 +99,9 @@ def _exit_th(reason: str) -> str:
 # --------------------------------------------------------------------------- #
 # Section builders
 # --------------------------------------------------------------------------- #
-def section_a(payload: dict | None, note: str | None = None) -> str:
+def section_a(payload: dict | None, note: str | None = None, held: set | None = None) -> str:
+    """held = tickers in the Dime portfolio (from INVEST_GATE) → marked 📌 and listed first."""
+    held = held or set()
     lines = [HEADER_A]
     if payload is None:
         lines.append(_e(note or "วันนี้ยังไม่มีผลสแกนก่อนตลาดเปิด"))
@@ -132,8 +134,9 @@ def section_a(payload: dict | None, note: str | None = None) -> str:
         return "\n".join(lines)
 
     lines.append("")
+    results = sorted(results, key=lambda r: r["ticker"] not in held)          # stable: holdings first
     for i, r in enumerate(results[:MAX_A_ROWS], 1):
-        lines.append(f"{i}. <b>{_e(r['ticker'])}</b> {_money(r.get('price'))} "
+        lines.append(f"{i}. {'📌 ' if r['ticker'] in held else ''}<b>{_e(r['ticker'])}</b> {_money(r.get('price'))} "
                      f"<b>{r.get('gap_pct', 0):+.2f}%</b> · vol ก่อนเปิด {_vol(r.get('premarket_volume'))}"
                      + (f" · {_cap(r['market_cap'])}" if r.get("market_cap") else ""))
         if r.get("catalyst"):
@@ -304,30 +307,31 @@ def _stats_lines(st: dict, title: str) -> list[str]:
     return out
 
 
-def pullback_eod_section(pb: dict | None) -> list[str]:
+def pullback_eod_section(pb: dict | None, period: str = "วันนี้", detail: bool = True) -> list[str]:
     if not pb or (not pb.get("scored") and not (pb.get("stats") or {}).get("trades")):
         return []
-    out = ["", "<b>🎯 ข้อ A ย่อลงแนวรับ — วันนี้</b>"]
+    out = ["", f"<b>🎯 ข้อ A ย่อลงแนวรับ — {period}</b>"]
     scored = pb.get("scored") or []
     done = [r for r in scored if r.get("result_r") is not None]
     if scored:
         day_r = sum(float(r["result_r"]) for r in done)
-        out.append(f"สัญญาณวันนี้ {len(scored)} · ผลวันนี้ <b>{day_r:+.2f}R</b>")
-        out += _scored_lines(scored)
+        out.append(f"สัญญาณ{period} {len(scored)} · ผล{period} <b>{day_r:+.2f}R</b>")
+        if detail:
+            out += _scored_lines(scored)
     else:
-        out.append("วันนี้ไม่มีสัญญาณ")
+        out.append(f"{period}ไม่มีสัญญาณ")
     sl = _stats_lines(pb.get("stats") or {}, "📈 ข้อ A ทั้งหมด")
     if sl:
         out += [""] + sl
     return out
 
 
-def options_eod_section(opt: dict | None) -> list[str]:
+def options_eod_section(opt: dict | None, detail: bool = True) -> list[str]:
     """🧾 Options shadow test: call bought at the ask vs the stock plan, in R (premium = 1R)."""
     if not opt or (not opt.get("scored") and not (opt.get("stats") or {}).get("signals")):
         return []
     out = ["", "<b>🧾 ออปชันเงา — ถ้าซื้อ call แทนหุ้น (ใช้ค่า premium = 1R)</b>"]
-    for r in opt.get("scored") or []:
+    for r in (opt.get("scored") or []) if detail else []:
         tag = "🚨" if r.get("kind") == "B" else "🎯"
         if r.get("ask") in (None, "", 0) or r.get("est_pct") is None:
             out.append(f"   ❔ {tag} {_e(r['ticker'])} — {_e(r.get('note') or 'ไม่มีข้อมูล')}")
@@ -359,24 +363,31 @@ def options_eod_section(opt: dict | None) -> list[str]:
 
 
 def build_eod_message(day: str, scored: list[dict], st: dict, swing: dict | None = None,
-                      pullback: dict | None = None, options: dict | None = None) -> str:
-    """Daily summary after the close: today's alerts replayed with the plan, plus all-time stats."""
-    lines = [f"<b>📊 สรุปประจำวัน {day} — Trend-join Long 🚨</b>"]
+                      pullback: dict | None = None, options: dict | None = None, week_from: str | None = None) -> str:
+    """Summary of the alerts replayed with the plan, plus all-time stats. week_from set → the weekly shadow-test
+    summary (sent on the last trading day of the week instead of a message every night)."""
+    period = "สัปดาห์นี้" if week_from else "วันนี้"
+    title = (f"🧪 สรุปทดสอบเงารายสัปดาห์ {week_from} ถึง {day} — Trend-join Long 🚨" if week_from
+             else f"📊 สรุปประจำวัน {day} — Trend-join Long 🚨")
+    lines = [f"<b>{title}</b>"]
+    if week_from:
+        lines.append("<i>หุ้นเล่นรอบ/ทดสอบเงา ไม่แจ้งระหว่างวันแล้ว — เก็บผลหลังบ้าน สรุปสัปดาห์ละครั้ง</i>")
     done = [r for r in scored if r.get("result_r") is not None]
     if not scored:
-        lines.append("วันนี้ไม่มีสัญญาณ")
+        lines.append(f"{period}ไม่มีสัญญาณ")
     else:
         day_r = sum(float(r["result_r"]) for r in done)
         day_usd = sum(float(r["pnl_usd"] or 0) for r in done)
-        lines.append(f"สัญญาณวันนี้ {len(scored)} · ผลวันนี้ <b>{day_r:+.2f}R</b> ({_signed_money(day_usd)})")
-        lines.append("")
-        lines += _scored_lines(scored)
+        lines.append(f"สัญญาณ{period} {len(scored)} · ผล{period} <b>{day_r:+.2f}R</b> ({_signed_money(day_usd)})")
+        if not week_from:                          # weekly: totals only, the trades stay in history/*.csv
+            lines.append("")
+            lines += _scored_lines(scored)
     sl = _stats_lines(st, "📈 สถิติทั้งหมด")
     if sl:
         lines += [""] + sl
     lines.append("<i>จำลองตามกติกาสัญญาณ: ออกที่ stop / เป้า / ปิดตลาด ไม่รวม slippage และค่าธรรมเนียม</i>")
-    lines += pullback_eod_section(pullback)
-    lines += options_eod_section(options)
+    lines += pullback_eod_section(pullback, period, detail=not week_from)
+    lines += options_eod_section(options, detail=not week_from)
     lines += swing_section(swing)
     return "\n".join(lines)
 
@@ -506,6 +517,41 @@ def build_alert(new_entries: list[dict], scan_time_et: str | None = None, pullba
     return "\n".join(lines)
 
 
+def held_tickers(gate: dict | None) -> set:
+    """Tickers in the Dime portfolio according to INVEST_GATE (empty when not configured)."""
+    return set((gate or {}).get("t") or {})
+
+
+def is_portfolio_add(ticker: str, gate: dict | None) -> bool:
+    """True when the stock is held AND today is a long-term add point (INV-07 ⭐ or 🟢, not extended).
+    Only these trade signals still alert with sound (user 17 Dec 2026: swing trades are recorded, not sent)."""
+    g = ((gate or {}).get("t") or {}).get(ticker)
+    return bool(g and g.get("ok") and not g.get("ext") and (g.get("wk") or g.get("sig")))
+
+
+def gap_signature(payload: dict | None) -> dict:
+    """{ticker: has_news} of the rows shown in the gap list — what decides whether an update is worth sending."""
+    return {r["ticker"]: bool(r.get("catalyst")) for r in ((payload or {}).get("results") or [])[:MAX_A_ROWS]}
+
+
+def gap_changes(old: dict, new: dict) -> tuple[list[str], list[str]]:
+    """(new tickers, tickers that got news since the last message). Tickers that dropped off are not a reason."""
+    added = [t for t in new if t not in old]
+    news = [t for t in new if t in old and new[t] and not old[t]]
+    return added, news
+
+
+def build_gap_message(payload: dict | None, note: str | None = None, gate: dict | None = None,
+                      update: tuple[list[str], list[str]] | None = None) -> str:
+    """The one pre-open gap list of the day; update=(added, news) puts a 🔄 line on top (the old message is deleted)."""
+    head = []
+    if update:
+        added, news = update
+        bits = ([f"ตัวใหม่ {', '.join(added)}"] if added else []) + ([f"ข่าวใหม่ {', '.join(news)}"] if news else [])
+        head = [f"🔄 <b>อัปเดต</b> — {_e(' · '.join(bits))} (ข้อความเก่าลบแล้ว)", ""]
+    return "\n".join(head) + section_a(payload, note, held_tickers(gate))
+
+
 def section_b(rep: dict | None, note: str | None = None) -> str:
     lines = [HEADER_B]
     if rep is None:
@@ -569,13 +615,39 @@ def split_message(text: str, limit: int = TG_LIMIT) -> list[str]:
 def send_telegram(text: str, token: str | None = None, chat_id: str | None = None, retries: int = 3,
                   silent: bool = False) -> bool:
     """silent=True delivers without a notification sound (used for the routine 30-min report)."""
+    return send_telegram_ids(text, token, chat_id, retries, silent) is not None
+
+
+def delete_messages(ids: list, token: str | None = None, chat_id: str | None = None) -> bool:
+    """Delete earlier bot messages (Telegram allows it for 48 h). Never raises; False if any delete failed."""
+    token = token or os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat_id = chat_id or os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat_id or not ids:
+        return not ids
+    ok = True
+    for mid in ids:
+        try:
+            r = requests.post(f"https://api.telegram.org/bot{token}/deleteMessage",
+                              json={"chat_id": chat_id, "message_id": int(mid)}, timeout=20)
+            ok = ok and r.ok
+            if not r.ok:
+                print(f"Telegram delete {mid}: {r.status_code} {r.text}", file=sys.stderr)
+        except (requests.RequestException, ValueError) as e:
+            print(f"Telegram delete {mid} failed: {e}", file=sys.stderr)
+            ok = False
+    return ok
+
+
+def send_telegram_ids(text: str, token: str | None = None, chat_id: str | None = None, retries: int = 3,
+                      silent: bool = False) -> list[int] | None:
+    """Send (split into chunks if long) and return the message ids, or None if any chunk failed."""
     token = token or os.environ.get("TELEGRAM_BOT_TOKEN")
     chat_id = chat_id or os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat_id:
         print("TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set — printing instead:\n" + text, file=sys.stderr)
-        return False
+        return None
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    ok = True
+    ok, ids = True, []
     for chunk in split_message(text):
         for attempt in range(1, retries + 1):
             try:
@@ -586,6 +658,12 @@ def send_telegram(text: str, token: str | None = None, chat_id: str | None = Non
                     time.sleep(int(r.json().get("parameters", {}).get("retry_after", 3)))
                     continue
                 if r.ok:
+                    try:
+                        mid = ((r.json() or {}).get("result") or {}).get("message_id")
+                    except (ValueError, AttributeError):
+                        mid = None
+                    if mid is not None:
+                        ids.append(mid)
                     break
                 print(f"Telegram error {r.status_code}: {r.text}", file=sys.stderr)
             except requests.RequestException as e:
@@ -593,7 +671,7 @@ def send_telegram(text: str, token: str | None = None, chat_id: str | None = Non
             time.sleep(2 * attempt)
         else:
             ok = False
-    return ok
+    return ids if ok else None
 
 
 if __name__ == "__main__":

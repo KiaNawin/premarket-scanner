@@ -41,6 +41,7 @@ A_START, A_END = dt.time(8, 30), dt.time(14, 0)   # Scanner A window
 B_END = dt.time(15, 0)                              # Scanner B runs until 15:00
 B_DELAY = dt.timedelta(minutes=5)
 ALERT_START, ALERT_END = dt.time(10, 0), dt.time(11, 30)   # fast 5-min Scanner B checks (--alert)
+GAP_FIRST = dt.time(9, 0)                                   # the day's one gap list: first full slot from 09:00 ET (30 min before the open)
 PB_START = dt.time(9, 50)                                   # ข้อ A pullback checks start (first signal bar ends 09:45)
 PB_END = dt.time(15, 40)                                    # last ข้อ A check (last signal bar ends 15:30, config end_et)
 STEP = dt.timedelta(minutes=30)
@@ -184,22 +185,29 @@ def send_new_alerts(rep: dict | None, day: dt.date, args, pb: dict | None = None
         r["swing_plan"] = trade_plan.make_swing_plan(r, cfg)
     b_tickers = {r["ticker"] for r in new_b}
     a_by = {r["ticker"]: r for r in new_a}
+    gate = tg.load_invest_gate()
     send_b = [r for r in new_b if r["ticker"] not in done_a]
     send_a = [r for r in new_a if r["ticker"] not in done_b and r["ticker"] not in b_tickers]
+    # 17 Dec 2026: swing signals are recorded only (journal, EOD scoring, options shadow) — the loud message goes
+    # out only for stocks held in the Dime portfolio that are at a long-term add point (⭐/🟢).
+    backend = [r["ticker"] for r in send_b + send_a if not tg.is_portfolio_add(r["ticker"], gate)]
+    send_b = [r for r in send_b if tg.is_portfolio_add(r["ticker"], gate)]
+    send_a = [r for r in send_a if tg.is_portfolio_add(r["ticker"], gate)]
     paired = {r["ticker"]: a_by[r["ticker"]] for r in send_b if r["ticker"] in a_by}
     quiet = [r["ticker"] for r in new_b if r["ticker"] in done_a] + \
             [r["ticker"] for r in new_a if r["ticker"] in done_b]
     delivered = True
     if send_b or send_a:
         msg = tg.build_alert(send_b, rep.get("scan_time_et") if rep else (pb or {}).get("check_time_et"),
-                             pullbacks=send_a, paired=paired, gate=tg.load_invest_gate())
+                             pullbacks=send_a, paired=paired, gate=gate)
         if args.dry_run:
             print("----- ALERT (sound on) -----\n" + msg)
         else:
             delivered = tg.send_telegram(msg, silent=False)
-    if not delivered:                              # not delivered → try again next run (record only the quiet ones)
-        new_b = [r for r in new_b if r["ticker"] in done_a]
-        new_a = [r for r in new_a if r["ticker"] in done_b]
+    if not delivered:                              # not delivered → try again next run (record only the rest)
+        failed = {r["ticker"] for r in send_b + send_a}
+        new_b = [r for r in new_b if r["ticker"] not in failed]
+        new_a = [r for r in new_a if r["ticker"] not in failed]
     at = dt.datetime.now(ET).strftime("%H:%M")
     if new_b:
         add_alerted(args.state_dir, day, [r["ticker"] for r in new_b])
@@ -224,6 +232,8 @@ def send_new_alerts(rep: dict | None, day: dt.date, args, pb: dict | None = None
     tickers = [r["ticker"] for r in new_b] + [r["ticker"] for r in new_a]
     if quiet:
         print(f"Already alerted today on the other signal (recorded, no message): {', '.join(quiet)}", file=sys.stderr)
+    if backend:
+        print(f"Swing-only signals (recorded, no message): {', '.join(backend)}", file=sys.stderr)
     print(f"Alerted/recorded new entries: {', '.join(tickers)}", file=sys.stderr)
     return tickers
 
@@ -242,6 +252,49 @@ def pullback_end(d: dt.date) -> dt.time:
     """Last 5-min ข้อ A check: 15:40 ET, or 10 min after the close on early-close days."""
     close = dt.datetime.combine(d, market_close(d)) + dt.timedelta(minutes=10)
     return min(PB_END, close.time())
+
+
+def _gap_state_path(state_dir: str, day: dt.date) -> str:
+    return os.path.join(state_dir, f"gapmsg_{day.isoformat()}.json")
+
+
+def post_gap_report(a_payload: dict | None, a_note: str | None, day: dt.date, start: dt.datetime, kind: str,
+                    args) -> str | None:
+    """One gap list per day (user 17 Dec 2026), instead of a full report every 30 min:
+    - nothing before GAP_FIRST (09:00 ET) and nothing from B-only slots (Scanner A stops at 14:00)
+    - first full slot from 09:00 → send the list (silent) and remember its message ids
+    - later slots → only if a new ticker appeared or a listed one got news: send the new list, delete the old one
+    Scanner B / ข้อ A results are no longer in this message (they stay in scans/, signals/ and the EOD scoring).
+    Returns the text sent (or that would be sent with --dry-run), None when nothing was sent."""
+    if kind != "A+B" or a_payload is None or start.time() < GAP_FIRST:
+        return None
+    path = _gap_state_path(args.state_dir, day)
+    try:
+        with open(path, encoding="utf-8") as f:
+            st = json.load(f)
+    except (OSError, ValueError):
+        st = None
+    sig = tg.gap_signature(a_payload)
+    update = None
+    if st is not None:
+        added, news = tg.gap_changes(st.get("sig") or {}, sig)
+        if not added and not news:
+            print("Gap list: no new ticker or news — nothing sent.", file=sys.stderr)
+            return None
+        update = (added, news)
+    msg = tg.build_gap_message(a_payload, a_note, tg.load_invest_gate(), update)
+    if args.dry_run:
+        print("----- GAP LIST (silent) -----\n" + msg)
+        return msg
+    ids = tg.send_telegram_ids(msg, silent=True)
+    if ids is None:
+        return None                                 # not delivered → try again next slot (state unchanged)
+    if st and st.get("ids"):
+        tg.delete_messages(st["ids"])
+    os.makedirs(args.state_dir, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"ids": ids, "sig": sig, "at": start.strftime("%H:%M")}, f)
+    return msg
 
 
 def run_pullback_only(now: dt.datetime, args) -> int:
@@ -308,6 +361,16 @@ def _fetch_minutes(tickers: list[str]) -> dict:
     return yf_utils.download(tickers, period="5d", interval="1m", prepost=False)
 
 
+def last_trading_day_of_week(day: dt.date) -> bool:
+    """True when no later trading day falls in the same Mon–Sun week (Friday, or Thursday before a Friday holiday)."""
+    d = day + dt.timedelta(days=1)
+    while d.weekday() < 5:
+        if is_trading_day(d):
+            return False
+        d += dt.timedelta(days=1)
+    return True
+
+
 def run_eod(day: dt.date, args) -> int:
     """After the close: replay today's alerts with their plans, update history/trades.csv, send summary."""
     scored = trade_journal.score_day(day, _fetch_minutes)
@@ -334,11 +397,30 @@ def run_eod(day: dt.date, args) -> int:
         optres = {"scored": opt_new, "stats": options_shadow.stats()}
     except Exception:
         traceback.print_exc()
-    msg = tg.build_eod_message(day.isoformat(), scored, st, swing, pullback=pbres, options=optres)
+    # 17 Dec 2026: no message every night — one shadow-test summary on the last trading day of the week
+    if not last_trading_day_of_week(day) and not getattr(args, "force_weekly", False):
+        print(f"EOD {day}: scored and saved — weekly summary goes out on the week's last trading day.")
+        return 0
+    monday = day - dt.timedelta(days=day.weekday())
+    week = lambda rows: [{k: (None if v == "" else v) for k, v in r.items()} for r in rows     # CSV "" → None
+                         if monday.isoformat() <= str(r.get("date", "")) <= day.isoformat()]
+    w_scored = week(trade_journal._read_trades())
+    w_pb = None
+    if pbres is not None:
+        import pullback_scanner as PBS
+        w_pb = {"scored": week(trade_journal._read_trades(PBS.TRADES_CSV)), "stats": pbres["stats"]}
+    w_opt = None
+    if optres is not None:
+        import options_shadow
+        w_opt = {"scored": week(options_shadow._dedupe(options_shadow._read_csv(options_shadow.TRADES_CSV))),
+                 "stats": optres["stats"]}
+    w_swing = {"compare": swing["compare"], "new": [], "events": []} if swing and swing.get("compare") else None
+    msg = tg.build_eod_message(day.isoformat(), w_scored, st, w_swing, pullback=w_pb, options=w_opt,
+                               week_from=monday.isoformat())
     if args.dry_run:
-        print("----- EOD SUMMARY (silent) -----\n" + msg)
+        print("----- WEEKLY SHADOW SUMMARY (silent) -----\n" + msg)
     else:
-        tg.send_telegram(msg, silent=True)         # arrives ~03:20 Bangkok time, so no sound
+        tg.send_telegram(msg, silent=True)         # arrives ~04:20 Bangkok time Saturday, so no sound
     print(f"EOD {day}: {len(scored)} alerts scored, {st.get('trades', 0)} trades in history.")
     return 0
 
@@ -384,12 +466,10 @@ def run_cycle(start: dt.datetime, kind: str, args) -> str:
         send_new_alerts(b_report, day, args, pb)
     except Exception:
         traceback.print_exc()
-    msg = tg.build_message(a_payload, b_report, a_note, b_note, pb=pb)
-    if args.dry_run:
-        print("----- REPORT (silent) -----\n" + msg)
-    else:
-        tg.send_telegram(msg, silent=True)
-    return msg
+    if b_note:
+        print(b_note, file=sys.stderr)
+    msg = post_gap_report(a_payload, a_note, day, start, kind, args)
+    return msg or ""
 
 
 # --------------------------------------------------------------------------- #
@@ -452,6 +532,8 @@ def main() -> int:
     ap.add_argument("--watchlist-dir", default="watchlists")
     ap.add_argument("--state-dir", default="state")
     ap.add_argument("--date", help="--eod: score this date (YYYY-MM-DD) instead of today")
+    ap.add_argument("--weekly", dest="force_weekly", action="store_true",
+                    help="--eod: send the weekly shadow-test summary even if this is not the week's last trading day")
     ap.add_argument("--no-refresh", action="store_true",
                     help="--alert: don't re-run Scanner A, just re-check the last 30-min report's tickers")
     ap.add_argument("--force", action="store_true", help="--alert: run the full check even outside 10:00–11:30 ET / non-trading days")

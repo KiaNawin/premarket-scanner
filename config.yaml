@@ -279,6 +279,8 @@ validator:
 telegram:                             # python -m portfolio_stage run --telegram
   silent: false                       # true = no notification sound
   send_when_no_alerts: true           # still send a short "nothing to check" message
+  focus: true                         # 📌 top 3 · 📍 only changed zone events of core/div · ⚖️ full list once a week (alerts.md keeps all)
+  momentum: false                     # momentum/swing watch list to Telegram (backend only since 17 Dec 2026)
 
 events:                               # "งบ & ข่าวใหญ่สัปดาห์นี้" in alerts.md
   earnings_ahead_days: 7              # upcoming earnings: today .. +7 days (past ones: since Monday)

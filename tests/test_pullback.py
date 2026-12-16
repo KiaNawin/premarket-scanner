@@ -131,7 +131,10 @@ class Dedup(unittest.TestCase):
     def run_send(self, tmp, rep, pb):
         args = types.SimpleNamespace(state_dir=tmp, dry_run=False)
         sent = []
+        held = {"ok": True, "sig": "first_retest"}                     # held + 🟢 → still alerts with sound
+        gate = {"as_of": "2026-11-13", "t": {t: held for t in ("XYZ", "QQQ")}}
         with mock.patch.object(run_cycle.tg, "send_telegram", side_effect=lambda m, silent: sent.append(m) or True), \
+             mock.patch.object(run_cycle.tg, "load_invest_gate", return_value=gate), \
              mock.patch.object(run_cycle.trade_journal, "record_alerts"), \
              mock.patch("options_shadow.record_alerts"):
             run_cycle.send_new_alerts(rep, DAY, args, pb)
@@ -162,6 +165,65 @@ class Dedup(unittest.TestCase):
             self.assertIn("XYZ", run_cycle.read_pb_alerted(tmp, DAY))
             sent = self.run_send(tmp, None, {"evaluated": [self.a("XYZ")]})       # no repeat either
             self.assertEqual(sent, [])
+
+
+class PortfolioOnly(Dedup):
+    """17 Dec 2026: swing signals of stocks not held (or held but not ⭐/🟢) are recorded, not sent."""
+
+    def test_not_held_recorded_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            sent = self.run_send(tmp, {"evaluated": [self.b("ZZZ")]}, None)
+            self.assertEqual(sent, [])
+            self.assertIn("ZZZ", run_cycle.read_alerted(tmp, DAY))       # still journaled for the EOD scoring
+
+    def test_add_point_rules(self):
+        tg = run_cycle.tg
+        gate = {"t": {"A": {"ok": True, "wk": "1–2"}, "B": {"ok": True, "sig": "x", "ext": "ยืด"},
+                      "C": {"ok": True}, "D": {"ok": False, "sig": "x"}}}
+        self.assertEqual([t for t in "ABCDE" if tg.is_portfolio_add(t, gate)], ["A"])
+        self.assertFalse(tg.is_portfolio_add("A", None))
+
+
+class GapList(unittest.TestCase):
+    """One gap list per day from 09:00 ET; resend + delete the old one only on a new ticker or new news."""
+
+    def payload(self, *rows):
+        return {"scan_time_et": "09:00", "scan_date": "2026-11-13", "criteria": {}, "results": [
+            {"ticker": t, "price": 10.0, "gap_pct": 5.0, "premarket_volume": 100000, "catalyst": c} for t, c in rows]}
+
+    def post(self, tmp, payload, hm, ids=(11,)):
+        args = types.SimpleNamespace(state_dir=tmp, dry_run=False)
+        start = dt.datetime.combine(DAY, dt.time(*hm), run_cycle.ET)
+        sent, deleted = [], []
+        gate = {"as_of": "2026-11-13", "t": {"HELD": {"ok": True}}}
+        with mock.patch.object(run_cycle.tg, "send_telegram_ids",
+                               side_effect=lambda m, silent: sent.append(m) or list(ids)), \
+             mock.patch.object(run_cycle.tg, "delete_messages", side_effect=lambda x: deleted.extend(x) or True), \
+             mock.patch.object(run_cycle.tg, "load_invest_gate", return_value=gate):
+            run_cycle.post_gap_report(payload, None, DAY, start, "A+B", args)
+        return sent, deleted
+
+    def test_flow(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p1 = self.payload(("AAA", None), ("HELD", None))
+            self.assertEqual(self.post(tmp, p1, (8, 30)), ([], []))                 # before 09:00: nothing
+            sent, deleted = self.post(tmp, p1, (9, 0))
+            self.assertEqual(len(sent), 1)
+            self.assertLess(sent[0].index("📌 <b>HELD</b>"), sent[0].index("<b>AAA</b>"))   # holdings first
+            self.assertEqual(deleted, [])
+            self.assertEqual(self.post(tmp, self.payload(("AAA", None)), (9, 30)), ([], []))  # dropped only
+            sent, deleted = self.post(tmp, self.payload(("AAA", "FDA approval"), ("HELD", None)), (10, 0), ids=(12,))
+            self.assertIn("ข่าวใหม่ AAA", sent[0])
+            self.assertEqual(deleted, [11])
+            sent, deleted = self.post(tmp, self.payload(("AAA", "FDA"), ("NEW", None)), (10, 30), ids=(13,))
+            self.assertIn("ตัวใหม่ NEW", sent[0])
+            self.assertEqual(deleted, [12])
+
+    def test_week_end(self):
+        self.assertTrue(run_cycle.last_trading_day_of_week(dt.date(2026, 12, 11)))      # Friday
+        self.assertFalse(run_cycle.last_trading_day_of_week(dt.date(2026, 12, 10)))
+        self.assertTrue(run_cycle.last_trading_day_of_week(dt.date(2026, 11, 27)))     # Fri half day
+        self.assertTrue(run_cycle.last_trading_day_of_week(dt.date(2026, 12, 24)))     # Thu before Christmas
 
 
 class AlertWindow(unittest.TestCase):
