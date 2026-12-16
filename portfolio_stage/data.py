@@ -125,8 +125,9 @@ def prev_close(df: pd.DataFrame, today: dt.date) -> float | None:
     return float(d["Close"].iloc[-1]) if len(d) else None
 
 
-def fetch_quotes(tickers: list[str]) -> tuple[dict[str, dict], str | None]:
-    """Latest pre-market / regular quote per ticker via Yahoo's batch quote endpoint (as the scanner does)."""
+def fetch_quotes(tickers: list[str], extra_fields: str = "") -> tuple[dict[str, dict], str | None]:
+    """Latest pre-market / regular quote per ticker via Yahoo's batch quote endpoint (as the scanner does).
+    extra_fields: comma-separated quote fields appended to the scanner's defaults."""
     try:
         import premarket_scanner as PS
         from yfinance.data import YfData
@@ -135,13 +136,40 @@ def fetch_quotes(tickers: list[str]) -> tuple[dict[str, dict], str | None]:
         out = {}
         for i in range(0, len(tickers), 150):
             batch = [to_yahoo(t) for t in tickers[i:i + 150]]
-            js = data.get_raw_json(PS.QUOTE_URL, params={"symbols": ",".join(batch), "fields": PS.QUOTE_FIELDS,
+            js = data.get_raw_json(PS.QUOTE_URL, params={"symbols": ",".join(batch), "fields": PS.QUOTE_FIELDS + ("," + extra_fields if extra_fields else ""),
                                                          "formatted": "false", "lang": "en-US", "region": "US"})
             for q in (js.get("quoteResponse") or {}).get("result") or []:
                 out[q["symbol"]] = q
         return out, None
     except Exception as e:
         return {}, f"{type(e).__name__}: {e}"
+
+
+def bar_from_quote(df, q: dict | None, session: dt.date):
+    """df plus one daily bar for `session` built from Yahoo's regular-market quote, when that session is over and
+    the daily history has not caught up yet; else None."""
+    if df is None or not len(df) or not q or q.get("marketState") in ("REGULAR", "PRE"):
+        return None
+    try:
+        if dt.datetime.fromtimestamp(int(q.get("regularMarketTime")), ET).date() != session:
+            return None
+        close = float(q.get("regularMarketPrice"))
+    except (TypeError, ValueError, OSError):
+        return None
+    last = df.dropna(subset=["Close"]).index
+    if close <= 0 or (len(last) and last[-1].date() >= session):
+        return None
+
+    def num(k, default):
+        try:
+            v = float(q.get(k))
+            return v if v == v else default
+        except (TypeError, ValueError):
+            return default
+    vals = {"Open": num("regularMarketOpen", close), "High": num("regularMarketDayHigh", close),
+            "Low": num("regularMarketDayLow", close), "Close": close, "Volume": num("regularMarketVolume", 0.0)}
+    row = pd.DataFrame([{c: vals.get(c) for c in df.columns if c in vals}], index=[pd.Timestamp(session)])
+    return pd.concat([df, row.reindex(columns=df.columns)])
 
 
 def latest_trade_today(q: dict | None, today: dt.date) -> tuple[float | None, str | None]:

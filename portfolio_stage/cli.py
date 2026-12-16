@@ -218,6 +218,19 @@ def cmd_run(args, cfg) -> int:
               f"({attempt + 1}/{cfg['data']['stale_retries']})")
         __import__("time").sleep(wait)
         prices, missing = D.fetch_daily(list(held) + [bench], cfg, as_of, refresh=True)
+    patched: list[str] = []
+    if stale_reason:                                                # Yahoo's quote has the closed session already
+        bq, bq_err = D.fetch_quotes(list(held) + [bench], extra_fields="regularMarketOpen,regularMarketDayHigh,"
+                                                                        "regularMarketDayLow,regularMarketVolume")
+        for t in list(held) + [bench]:
+            ysym = D.to_yahoo(t)
+            new_df = D.bar_from_quote(prices.get(ysym), bq.get(ysym), expected)
+            if new_df is not None:
+                prices[ysym] = new_df
+                patched.append(t)
+        if bench in patched:
+            stale_reason = None
+            print(f"🩹 ใช้ราคาปิดจาก quote ของ Yahoo แทนแท่งรายวันที่ยังไม่มา: {len(patched)} ตัว ({expected})")
     spy = prices.get(bench)
     fri = A.last_complete_friday(now)
     spy_w = A.weekly_closes(spy["Close"], fri) if spy is not None else None
@@ -565,6 +578,8 @@ def cmd_run(args, cfg) -> int:
             traceback.print_exc()
             meta_out["credit"] = {"error": f"{type(e).__name__}: {e}"}
     meta_out["last_bar_complete"] = bar_complete
+    if patched:
+        meta_out["bar_from_quote"] = sorted(patched)
     meta_out["data_through"] = _last_bar_date(spy).isoformat() if _last_bar_date(spy) else None
     if stale_reason:
         meta_out["stale_reason"] = stale_reason
