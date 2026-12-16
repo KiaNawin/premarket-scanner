@@ -1,10 +1,11 @@
 **Trend-join Long — 2026-12-16**
-2 valid entries out of 33 pre-market gappers (generated 2026-12-16 12:35:41 EST)
+3 valid entries out of 31 pre-market gappers (generated 2026-12-16 13:05:35 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| ALKS | 11:10 | $64.46 | +23.71% | Results from a study focused on “idiopathic hypersomnia” reinforced, at least to some analysts, that Alkermes is the leading developer in a market labeled as a multibillion-dollar opportunity. |
-| HAFN | 12:04 | $9.01 | +4.07% | Hafnia has delivered a very strong multi‑year share price run, so the immediate question for anyone looking at the stock today is whether that move is consistent with the cash flows the business is expected to generate. |
+| ALKS | 11:10 | $64.46 | +24.28% | Results from a study focused on “idiopathic hypersomnia” reinforced, at least to some analysts, that Alkermes is the leading developer in a market labeled as a multibillion-dollar opportunity. |
+| HAFN | 12:04 | $9.01 | +4.01% | Hafnia has delivered a very strong multi‑year share price run, so the immediate question for anyone looking at the stock today is whether that move is consistent with the cash flows the business is expected to generate. |
+| ECO | 12:45 | $76.67 | +5.06% | With lucrative dividends, inexpensive valuations, and soaring earnings estimates, the recent pullback in Okeanis Eco Tankers (ECO) and International Seaways (INSW) may be an attractive buying opportunity. |
 
 Not triggered:
 - ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -24,7 +25,6 @@ Not triggered:
 - CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CTRI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ECO: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - EXK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FICO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FLEX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -36,5 +36,3 @@ Not triggered:
 - GRAL: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_high_of_day
 - JBL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - KLAC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- LITE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- LRCX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
