@@ -166,8 +166,11 @@ def bar_from_quote(df, q: dict | None, session: dt.date):
             return v if v == v else default
         except (TypeError, ValueError):
             return default
-    vals = {"Open": num("regularMarketOpen", close), "High": num("regularMarketDayHigh", close),
-            "Low": num("regularMarketDayLow", close), "Close": close, "Volume": num("regularMarketVolume", 0.0)}
+    o, h, l = (v if (v := num(k, close)) > 0 else close
+               for k in ("regularMarketOpen", "regularMarketDayHigh", "regularMarketDayLow"))
+    # Yahoo sometimes sends 0 for O/H/L and the day high/low can lag the final price: keep the bar well-formed.
+    vals = {"Open": o, "High": max(h, o, close), "Low": min(l, o, close), "Close": close,
+            "Volume": num("regularMarketVolume", 0.0)}
     row = pd.DataFrame([{c: vals.get(c) for c in df.columns if c in vals}], index=[pd.Timestamp(session)])
     return pd.concat([df, row.reindex(columns=df.columns)])
 

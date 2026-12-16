@@ -44,6 +44,16 @@ class BarFromQuote(unittest.TestCase):
         self.assertEqual(list(out.columns), ["Close"])
         self.assertEqual(out["Close"].iloc[-1], 10.5)
 
+    def test_malformed_ohl_made_consistent(self):
+        q = _quote(regularMarketOpen=0, regularMarketDayHigh=10.2, regularMarketDayLow=0)
+        r = D.bar_from_quote(_df(), q, SESSION).iloc[-1]
+        self.assertEqual(r["Open"], r["Close"])
+        self.assertGreaterEqual(r["High"], max(r["Open"], r["Close"]))
+        self.assertLessEqual(r["Low"], min(r["Open"], r["Close"]))
+        self.assertEqual((r["Open"], r["High"], r["Low"]), (10.5, 10.5, 10.5))
+        out = D.bar_from_quote(_df()[["Close", "High"]], q, SESSION)
+        self.assertEqual(out.iloc[-1].to_dict(), {"Close": 10.5, "High": 10.5})
+
     def test_none_cases(self):
         old = int(dt.datetime(2026, 12, 15, 16, 0, tzinfo=D.ET).timestamp())
         self.assertIsNone(D.bar_from_quote(_df(), _quote(regularMarketTime=old), SESSION))
