@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-16",
-  "generated_at_et": "2026-12-16 08:35:02 EST",
+  "generated_at_et": "2026-12-16 09:05:01 EST",
   "source_premarket_file": "premarket_scan_2026-12-16.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,7 +10,7 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 34,
+  "candidates": 40,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
@@ -22,9 +22,9 @@
       "yesterday_high": 34.0,
       "yesterday_close": 31.72,
       "sma200": 113.6171,
-      "premarket_high": 33.48,
+      "premarket_high": 33.5368,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.3,
+      "gap_pct": 5.61,
       "catalyst": "Oracle rises after posting strong fiscal second-quarter earnings.",
       "market_cap": 2879271936
     },
@@ -36,10 +36,10 @@
       "yesterday_high": 197.2,
       "yesterday_close": 187.8,
       "sma200": 263.7164,
-      "premarket_high": 199.5,
+      "premarket_high": 200.91,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.96,
-      "catalyst": "The firm launched on six optical interconnect names as Semtech guides to $480 million in quarterly sales.",
+      "gap_pct": 6.76,
+      "catalyst": "Key TakeawaysMarvell stock is up 77% in the past year, but it’s 53% below its June record close after its all-stock deal for Lumentum and a wave of worries about AI spending.",
       "market_cap": 32824074240
     },
     {
@@ -50,9 +50,9 @@
       "yesterday_high": 54.58,
       "yesterday_close": 53.39,
       "sma200": 42.9279,
-      "premarket_high": 61.84,
+      "premarket_high": 62.0,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 13.39,
+      "gap_pct": 15.7,
       "catalyst": "Investing.com -- Alkermes (NASDAQ: ALKS) shares rose approximately 12% in premarket trading Wednesday after the company reported positive Phase 2 results for its experimental sleep disorder drug alixorexton.",
       "market_cap": 8971844608
     },
@@ -64,9 +64,9 @@
       "yesterday_high": 305.0,
       "yesterday_close": 290.13,
       "sma200": 444.056,
-      "premarket_high": 305.6586,
+      "premarket_high": 306.0,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.95,
+      "gap_pct": 5.47,
       "catalyst": "AMZN, MS, AMAT and APT offer growth opportunities backed by AI demand, expanding wealth management operations and improving profitability.",
       "market_cap": 228369317888
     },
@@ -80,8 +80,8 @@
       "sma200": 447.9373,
       "premarket_high": 448.8699,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 6.54,
-      "catalyst": "Chip stocks lead a bounce after the Dow and Nasdaq erased their 2026 gains.",
+      "gap_pct": 6.98,
+      "catalyst": "Chip stocks rose on Wednesday after China signaled the US would cooperate with Beijing in the chip sector.",
       "market_cap": 688159719424
     },
     {
@@ -90,8 +90,8 @@
       "signal": false,
       "reason": "Only 18 trading days of history (< 200 needed for SMA200)",
       "history_days": 18,
-      "gap_pct": 3.57,
-      "catalyst": "Anthropic (NASDAQ:ANT) shares rose nearly 4% in premarket trading Wednesday amid speculation that the company is testing a successor to its flagship Claude Fable 5.2 model.",
+      "gap_pct": 3.54,
+      "catalyst": "YouTube investor Joseph Carlson said Tuesday he took the two biggest losses of his investing career selling Salesforce (NYSE:CRM) and Intuit (NASDAQ:INTU).",
       "market_cap": 1727237586944
     },
     {
@@ -104,9 +104,23 @@
       "sma200": 28.2704,
       "premarket_high": 10.95,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.5,
+      "gap_pct": 5.44,
       "catalyst": "Key TakeawaysCoreWeave stock is down 42% in 2026 as worries over how it pays for its AI buildout outweighed a $132.",
       "market_cap": 3135754496
+    },
+    {
+      "ticker": "APP",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 26.5888,
+      "yesterday_high": 443.523,
+      "yesterday_close": 432.54,
+      "sma200": 404.1414,
+      "premarket_high": 446.6,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.01,
+      "catalyst": "Investing.com -- Mizuho initiated coverage of AppLovin at Outperform and The Trade Desk at Underperform, taking opposite views on two internet names.",
+      "market_cap": 143310061568
     },
     {
       "ticker": "ARM",
@@ -116,11 +130,53 @@
       "yesterday_high": 162.828,
       "yesterday_close": 156.44,
       "sma200": 237.5309,
-      "premarket_high": 165.9,
+      "premarket_high": 166.6091,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.83,
+      "gap_pct": 6.21,
       "catalyst": "Key TakeawaysArm Holdings fell 18% in the past month as AI chip stocks, Nvidia and Intel among them, sold off on worries about AI spending.",
       "market_cap": 167390806016
+    },
+    {
+      "ticker": "ASML",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 50.7521,
+      "yesterday_high": 1298.99,
+      "yesterday_close": 1271.99,
+      "sma200": 1591.0337,
+      "premarket_high": 1326.9,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 4.23,
+      "catalyst": "Why ASML Holding Is Back In The Spotlight ASML Holding (ENXTAM:ASML) is catching fresh attention after a string of sector calls from major banks and new colour on chipmakers ramping capital spending, which together…",
+      "market_cap": 490247487488
+    },
+    {
+      "ticker": "ASX",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 1.9571,
+      "yesterday_high": 29.99,
+      "yesterday_close": 28.81,
+      "sma200": 35.1119,
+      "premarket_high": 30.5,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 5.87,
+      "catalyst": "Asian equities traded in the US as American depositary receipts were tracking higher Friday morning,.",
+      "market_cap": 63600197632
+    },
+    {
+      "ticker": "AVGO",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 17.8071,
+      "yesterday_high": 359.22,
+      "yesterday_close": 349.95,
+      "sma200": 367.36,
+      "premarket_high": 364.0,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.91,
+      "catalyst": "Chip stocks rose on Wednesday after China signaled the US would cooperate with Beijing in the chip sector.",
+      "market_cap": 1670531907584
     },
     {
       "ticker": "AXTI",
@@ -130,9 +186,9 @@
       "yesterday_high": 33.87,
       "yesterday_close": 31.68,
       "sma200": 66.9063,
-      "premarket_high": 33.48,
+      "premarket_high": 33.65,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.62,
+      "gap_pct": 6.03,
       "catalyst": "AXTI's vertically integrated supply chain could strengthen its competitive edge as AI infrastructure investments drive rising demand for InP substrates.",
       "market_cap": 2082084096
     },
@@ -144,11 +200,25 @@
       "yesterday_high": 184.55,
       "yesterday_close": 178.16,
       "sma200": 226.5674,
-      "premarket_high": 187.5776,
+      "premarket_high": 187.97,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.96,
+      "gap_pct": 5.51,
       "catalyst": "Bloom Energy owners nearly doubled their money over the past year, with the stock up about 88% from December 12, 2025 to December 15, 2026.",
       "market_cap": 52674199552
+    },
+    {
+      "ticker": "CAT",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 20.8257,
+      "yesterday_high": 544.65,
+      "yesterday_close": 528.5,
+      "sma200": 788.3271,
+      "premarket_high": 550.8,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 4.07,
+      "catalyst": "Investing.com -- For a long-term holding, the strongest candidate is Caterpillar Inc (CAT).",
+      "market_cap": 241838522368
     },
     {
       "ticker": "CBRS",
@@ -156,8 +226,8 @@
       "signal": false,
       "reason": "Only 149 trading days of history (< 200 needed for SMA200)",
       "history_days": 149,
-      "gap_pct": 7.27,
-      "catalyst": "Key TakeawaysCerebras stock is up 13% in the past week while the S&P 500 fell, with no major news of its own.",
+      "gap_pct": 9.22,
+      "catalyst": "Susquehanna says Cerebras' wafer-scale design gives it an edge in agentic AI.",
       "market_cap": 26480076800
     },
     {
@@ -168,9 +238,9 @@
       "yesterday_high": 6.849,
       "yesterday_close": 6.28,
       "sma200": 16.2229,
-      "premarket_high": 6.54,
+      "premarket_high": 6.55,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.97,
+      "gap_pct": 4.14,
       "catalyst": "Cipher Digital has had a bumpy ride, with the stock down sharply over the past year but still well ahead over a three year stretch.",
       "market_cap": 2865972992
     },
@@ -184,7 +254,7 @@
       "sma200": 320.2701,
       "premarket_high": 218.47,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 6.68,
+      "gap_pct": 7.07,
       "catalyst": "Key TakeawaysSuper Micro stock is down 28% in 2026, all of it since September, as AI hardware stocks such as Nvidia and Celestica sold off on worries about AI spending.",
       "market_cap": 25653663744
     },
@@ -196,10 +266,10 @@
       "yesterday_high": 263.99,
       "yesterday_close": 251.19,
       "sma200": 296.3618,
-      "premarket_high": 263.128,
+      "premarket_high": 263.5,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.34,
-      "catalyst": "The next big opportunity in AI chips may have less to do with processing information than with moving it.",
+      "gap_pct": 4.58,
+      "catalyst": "Marvell Technology and Coherent are expanding optical networking products and customer deals to address AI data center bandwidth bottlenecks, drawing recent Bank of America upgrades and price target increases.",
       "market_cap": 49474048000
     },
     {
@@ -212,7 +282,7 @@
       "sma200": 179.444,
       "premarket_high": 89.99,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 6.26,
+      "gap_pct": 6.27,
       "catalyst": "Credo's revenue doubled, yet its shares have lost nearly 40% this year and sit far below their peak.",
       "market_cap": 15942343680
     },
@@ -226,7 +296,7 @@
       "sma200": 84.2451,
       "premarket_high": 43.75,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.36,
+      "gap_pct": 5.8,
       "catalyst": "Key TakeawaysCoreWeave stock is down 42% in 2026 as worries over how it pays for its AI buildout outweighed a $132.",
       "market_cap": 23223304192
     },
@@ -240,7 +310,7 @@
       "sma200": 364.6437,
       "premarket_high": 312.49,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.93,
+      "gap_pct": 4.25,
       "catalyst": "Investing.com - U.S. stock index futures pared earlier gains on Wednesday, as investors assessed a tentative recovery in technology shares following a recent selloff driven by concerns over artificial intelligence…",
       "market_cap": 185999638528
     },
@@ -252,9 +322,9 @@
       "yesterday_high": 22.0,
       "yesterday_close": 20.92,
       "sma200": 36.3821,
-      "premarket_high": 21.89,
+      "premarket_high": 22.0,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.64,
+      "gap_pct": 5.16,
       "catalyst": "Forgent Power Solutions' backlog covers its full fiscal 2027 revenue outlook.",
       "market_cap": 6368652288
     },
@@ -268,9 +338,19 @@
       "sma200": 41.7711,
       "premarket_high": 43.08,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.97,
+      "gap_pct": 3.22,
       "catalyst": "Tanker payouts look irresistible, but they rise and fall with daily charter rates, and some of these companies hand over nearly every dollar they earn.",
       "market_cap": 9207683072
+    },
+    {
+      "ticker": "FRVO",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 150 trading days of history (< 200 needed for SMA200)",
+      "history_days": 150,
+      "gap_pct": 14.07,
+      "catalyst": "Fervo Energy stock is a good investment only if you're comfortable betting on a construction schedule.",
+      "market_cap": 3982781696
     },
     {
       "ticker": "GLW",
@@ -280,9 +360,9 @@
       "yesterday_high": 101.64,
       "yesterday_close": 99.16,
       "sma200": 153.8973,
-      "premarket_high": 103.52,
+      "premarket_high": 103.6675,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.4,
+      "gap_pct": 4.37,
       "catalyst": "The next big opportunity in AI chips may have less to do with processing information than with moving it.",
       "market_cap": 85416534016
     },
@@ -296,23 +376,9 @@
       "sma200": 81.43,
       "premarket_high": 96.91,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 8.05,
+      "gap_pct": 7.15,
       "catalyst": "The FDA approved a blood test Tuesday capable of detecting roughly 100 different types of cancer.",
       "market_cap": 3911708928
-    },
-    {
-      "ticker": "HAFN",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 0.3264,
-      "yesterday_high": 8.83,
-      "yesterday_close": 8.72,
-      "sma200": 8.4705,
-      "premarket_high": 8.99,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.1,
-      "catalyst": "Hafnia has delivered a very strong multi‑year share price run, so the immediate question for anyone looking at the stock today is whether that move is consistent with the cash flows the business is expected to generate.",
-      "market_cap": 4668087808
     },
     {
       "ticker": "HPE",
@@ -324,7 +390,7 @@
       "sma200": 44.5139,
       "premarket_high": 44.2,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.35,
+      "gap_pct": 3.28,
       "catalyst": "Cisco's accelerating AI infrastructure demand, growing Silicon One adoption and a $100 billion-plus networking refresh opportunity justify its premium valuation.",
       "market_cap": 56010915840
     },
@@ -336,7 +402,7 @@
       "yesterday_high": 56.93,
       "yesterday_close": 54.96,
       "sma200": 82.5659,
-      "premarket_high": 57.1,
+      "premarket_high": 57.11,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
       "gap_pct": 3.89,
       "catalyst": "Key TakeawaysNvidia gave Amazon up to 364 days to pay for tens of billions of dollars of AI chips, the Financial Times reported.",
@@ -350,10 +416,10 @@
       "yesterday_high": 53.5,
       "yesterday_close": 51.32,
       "sma200": 88.3874,
-      "premarket_high": 53.7409,
+      "premarket_high": 53.8415,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.56,
-      "catalyst": "Key TakeawaysArm Holdings fell 18% in the past month as AI chip stocks, Nvidia and Intel among them, sold off on worries about AI spending.",
+      "gap_pct": 4.79,
+      "catalyst": "Chip stocks rose on Wednesday after China signaled the US would cooperate with Beijing in the chip sector.",
       "market_cap": 272765796352
     },
     {
@@ -366,7 +432,7 @@
       "sma200": 39.4342,
       "premarket_high": 12.4802,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.15,
+      "gap_pct": 5.07,
       "catalyst": "Key TakeawaysCoreWeave stock is down 42% in 2026 as worries over how it pays for its AI buildout outweighed a $132.",
       "market_cap": 5024391168
     },
@@ -378,9 +444,9 @@
       "yesterday_high": 242.19,
       "yesterday_close": 237.56,
       "sma200": 306.4187,
-      "premarket_high": 282.8,
+      "premarket_high": 287.0,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 18.71,
+      "gap_pct": 18.92,
       "catalyst": "Investing.com -- Jabil Inc.",
       "market_cap": 24383574016
     },
@@ -392,9 +458,9 @@
       "yesterday_high": 139.68,
       "yesterday_close": 132.71,
       "sma200": 181.3392,
-      "premarket_high": 141.0,
+      "premarket_high": 141.0973,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 6.19,
+      "gap_pct": 6.22,
       "catalyst": "KLAC's strong AI-driven demand, rising process control intensity, growing backlog and improving earnings outlook justify its premium valuation and support further upside.",
       "market_cap": 172916146176
     },
@@ -406,10 +472,10 @@
       "yesterday_high": 606.66,
       "yesterday_close": 585.28,
       "sma200": 809.8151,
-      "premarket_high": 612.01,
+      "premarket_high": 614.05,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.57,
-      "catalyst": "The next big opportunity in AI chips may have less to do with processing information than with moving it.",
+      "gap_pct": 4.91,
+      "catalyst": "Marvell Technology and Coherent are expanding optical networking products and customer deals to address AI data center bandwidth bottlenecks, drawing recent Bank of America upgrades and price target increases.",
       "market_cap": 53076066304
     },
     {
@@ -420,11 +486,25 @@
       "yesterday_high": 179.9,
       "yesterday_close": 171.27,
       "sma200": 279.7792,
-      "premarket_high": 180.74,
+      "premarket_high": 181.22,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.45,
+      "gap_pct": 5.81,
       "catalyst": "Key TakeawaysMicron trades at 4.",
       "market_cap": 213945516032
+    },
+    {
+      "ticker": "MCHP",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 3.2379,
+      "yesterday_high": 58.09,
+      "yesterday_close": 56.76,
+      "sma200": 77.4066,
+      "premarket_high": 58.74,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.49,
+      "catalyst": "Anthropic is set to join the Nasdaq-100 next week as part of a group that includes General Motors and Hilton, while CoreWeave is among the stocks being removed.",
+      "market_cap": 30890131456
     },
     {
       "ticker": "MRVL",
@@ -434,10 +514,10 @@
       "yesterday_high": 154.78,
       "yesterday_close": 149.16,
       "sma200": 193.9592,
-      "premarket_high": 156.98,
+      "premarket_high": 157.32,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.93,
-      "catalyst": "The next big opportunity in AI chips may have less to do with processing information than with moving it.",
+      "gap_pct": 5.41,
+      "catalyst": "Marvell Technology and Coherent are expanding optical networking products and customer deals to address AI data center bandwidth bottlenecks, drawing recent Bank of America upgrades and price target increases.",
       "market_cap": 134240722944
     },
     {
@@ -448,11 +528,25 @@
       "yesterday_high": 776.59,
       "yesterday_close": 743.26,
       "sma200": 795.9675,
-      "premarket_high": 780.4,
+      "premarket_high": 782.34,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.72,
+      "gap_pct": 5.2,
       "catalyst": "Chip stocks lead a bounce after the Dow and Nasdaq erased their 2026 gains.",
       "market_cap": 843551277056
+    },
+    {
+      "ticker": "MXL",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 3.7879,
+      "yesterday_high": 44.77,
+      "yesterday_close": 43.07,
+      "sma200": 64.709,
+      "premarket_high": 46.29,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 6.12,
+      "catalyst": "FET, BNED, MXL and MTSI stand out for their operational efficiency, effective resource management and potential to deliver stronger portfolio returns.",
+      "market_cap": 3919370240
     },
     {
       "ticker": "NBIS",
@@ -464,24 +558,10 @@
       "sma200": 179.5467,
       "premarket_high": 88.9,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.13,
+      "gap_pct": 3.54,
       "catalyst": "Baird pointed to Nebius’ limited experience securing multibillion-dollar financing, given its capital needs to execute expansion plans next year.",
       "market_cap": 25063657472
-    },
-    {
-      "ticker": "ON",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 3.5907,
-      "yesterday_high": 62.87,
-      "yesterday_close": 60.61,
-      "sma200": 82.6022,
-      "premarket_high": 62.84,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.68,
-      "catalyst": "Global chipmakers are being pulled into the front line of U.S.–China trade friction as the Jan.",
-      "market_cap": 23594532864
     }
   ],
-  "scan_time_et": "08:35"
+  "scan_time_et": "09:05"
 }
