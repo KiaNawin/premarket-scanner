@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-16**
-3 valid entries out of 29 pre-market gappers (generated 2026-12-16 14:06:03 EST)
+3 valid entries out of 29 pre-market gappers (generated 2026-12-16 14:35:02 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
