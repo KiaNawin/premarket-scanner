@@ -1,11 +1,11 @@
 **Trend-join Long — 2026-12-16**
-3 valid entries out of 31 pre-market gappers (generated 2026-12-16 13:05:35 EST)
+3 valid entries out of 30 pre-market gappers (generated 2026-12-16 13:35:57 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| ALKS | 11:10 | $64.46 | +24.28% | Results from a study focused on “idiopathic hypersomnia” reinforced, at least to some analysts, that Alkermes is the leading developer in a market labeled as a multibillion-dollar opportunity. |
-| HAFN | 12:04 | $9.01 | +4.01% | Hafnia has delivered a very strong multi‑year share price run, so the immediate question for anyone looking at the stock today is whether that move is consistent with the cash flows the business is expected to generate. |
-| ECO | 12:45 | $76.67 | +5.06% | With lucrative dividends, inexpensive valuations, and soaring earnings estimates, the recent pullback in Okeanis Eco Tankers (ECO) and International Seaways (INSW) may be an attractive buying opportunity. |
+| ALKS | 11:10 | $64.46 | +23.30% | Results from a study focused on “idiopathic hypersomnia” reinforced, at least to some analysts, that Alkermes is the leading developer in a market labeled as a multibillion-dollar opportunity. |
+| HAFN | 12:04 | $9.01 | +4.19% | Hafnia has delivered a very strong multi‑year share price run, so the immediate question for anyone looking at the stock today is whether that move is consistent with the cash flows the business is expected to generate. |
+| ECO | 12:45 | $76.67 | +4.74% | With lucrative dividends, inexpensive valuations, and soaring earnings estimates, the recent pullback in Okeanis Eco Tankers (ECO) and International Seaways (INSW) may be an attractive buying opportunity. |
 
 Not triggered:
 - ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -28,7 +28,6 @@ Not triggered:
 - EXK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FICO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FLEX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FRO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FRVO: SHORT_HISTORY — Only 150 trading days of history (< 200 needed for SMA200)
 - GEV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
