@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-16",
-  "generated_at_et": "2026-12-16 11:07:29 EST",
+  "generated_at_et": "2026-12-16 11:35:51 EST",
   "source_premarket_file": "premarket_scan_2026-12-16.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,21 +10,34 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 32,
-  "valid_count": 1,
+  "candidates": 37,
+  "valid_count": 2,
   "valid_entries": [
     {
       "ticker": "ORKA",
       "signal_time_et": "2026-12-16 10:03",
       "entry_price": 116.69,
-      "last_price": 121.24,
-      "gap_pct": 14.34,
+      "last_price": 119.625,
+      "gap_pct": 15.6,
       "yesterday_high": 111.86,
       "yesterday_close": 105.29,
       "sma200": 79.7835,
       "premarket_high": 106.95,
       "hod_before_signal": 116.4,
-      "catalyst": "ORKA shares jump 16.3% on psoriasis data showing durable skin clearance with ORKA-001, strengthening hopes for annual dosing and an earlier phase III start."
+      "catalyst": "Key TakeawaysOruka Therapeutics rose 15% after pricing an upsized $800 million stock offering at $100 a share, up from the $500 million it proposed Monday."
+    },
+    {
+      "ticker": "ALKS",
+      "signal_time_et": "2026-12-16 11:10",
+      "entry_price": 64.46,
+      "last_price": 64.795,
+      "gap_pct": 20.72,
+      "yesterday_high": 54.58,
+      "yesterday_close": 53.39,
+      "sma200": 42.9279,
+      "premarket_high": 62.0,
+      "hod_before_signal": 64.4394,
+      "catalyst": "Alkermes stock gapped up Wednesday on a \"clear win\" in another sleep-wake disorder, setting the company up to lead the space."
     }
   ],
   "evaluated": [
@@ -37,9 +50,9 @@
       "yesterday_close": 105.29,
       "sma200": 79.7835,
       "premarket_high": 106.95,
-      "last_price": 121.24,
-      "last_bar_et": "11:07",
-      "high_of_day": 121.45,
+      "last_price": 119.625,
+      "last_bar_et": "11:35",
+      "high_of_day": 123.16,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -50,78 +63,35 @@
       "entry_price": 116.69,
       "hod_before_signal": 116.4,
       "low_5m": 113.41,
-      "gap_pct": 14.34,
-      "catalyst": "ORKA shares jump 16.3% on psoriasis data showing durable skin clearance with ORKA-001, strengthening hopes for annual dosing and an earlier phase III start.",
-      "market_cap": 8330352128
-    },
-    {
-      "ticker": "ALAB",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 18.2494,
-      "yesterday_high": 197.2,
-      "yesterday_close": 187.8,
-      "sma200": 263.7164,
-      "premarket_high": 203.76,
-      "last_price": 194.52,
-      "last_bar_et": "11:07",
-      "high_of_day": 203.8999,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.61,
-      "catalyst": "Key TakeawaysCredo and Astera Labs rose after Jabil said it expects about $27.",
-      "market_cap": 34122704896
+      "gap_pct": 15.6,
+      "catalyst": "Key TakeawaysOruka Therapeutics rose 15% after pricing an upsized $800 million stock offering at $100 a share, up from the $500 million it proposed Monday.",
+      "market_cap": 8407254016
     },
     {
       "ticker": "ALKS",
-      "status": "NO_SIGNAL",
-      "signal": false,
+      "status": "VALID_ENTRY",
+      "signal": true,
       "atr14": 2.0271,
       "yesterday_high": 54.58,
       "yesterday_close": 53.39,
       "sma200": 42.9279,
       "premarket_high": 62.0,
-      "last_price": 63.82,
-      "last_bar_et": "11:07",
-      "high_of_day": 64.4394,
+      "last_price": 64.795,
+      "last_bar_et": "11:35",
+      "high_of_day": 64.8295,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 19.79,
-      "catalyst": "Key TakeawaysAlkermes shares jumped 14% after its orexin drug alixorexton met its main goals in a Phase 2 study in idiopathic hypersomnia.",
-      "market_cap": 10758147072
-    },
-    {
-      "ticker": "AMAT",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 19.3007,
-      "yesterday_high": 305.0,
-      "yesterday_close": 290.13,
-      "sma200": 444.056,
-      "premarket_high": 306.83,
-      "last_price": 300.9501,
-      "last_bar_et": "11:07",
-      "high_of_day": 309.73,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.79,
-      "catalyst": "Key TakeawaysBank of America cut its Applied Materials (AMAT:NASDAQ) price target to $370 from $520 and kept its Buy rating, after the stock fell 51% over the past six months.",
-      "market_cap": 237240238080
+      "signal_time_et": "2026-12-16 11:10",
+      "entry_price": 64.46,
+      "hod_before_signal": 64.4394,
+      "low_5m": 63.8,
+      "gap_pct": 20.72,
+      "catalyst": "Alkermes stock gapped up Wednesday on a \"clear win\" in another sleep-wake disorder, setting the company up to lead the space.",
+      "market_cap": 10805199872
     },
     {
       "ticker": "AMD",
@@ -132,8 +102,8 @@
       "yesterday_close": 415.79,
       "sma200": 447.9373,
       "premarket_high": 448.8699,
-      "last_price": 435.985,
-      "last_bar_et": "11:07",
+      "last_price": 433.79,
+      "last_bar_et": "11:35",
       "high_of_day": 445.7842,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -142,9 +112,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.13,
+      "gap_pct": 4.18,
       "catalyst": "By Purvi Agarwal and Anjana Jayakrishnan Nair Dec 16 (Reuters) - The S&P 500 and the Nasdaq Composite indexes advanced on Wednesday, as semiconductor shares led a rebound in AI-related stocks, while.",
-      "market_cap": 723451510784
+      "market_cap": 715708301312
     },
     {
       "ticker": "AMKR",
@@ -155,8 +125,8 @@
       "yesterday_close": 28.96,
       "sma200": 54.8741,
       "premarket_high": 30.8077,
-      "last_price": 30.21,
-      "last_bar_et": "11:07",
+      "last_price": 30.03,
+      "last_bar_et": "11:35",
       "high_of_day": 30.96,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -165,9 +135,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.45,
+      "gap_pct": 3.52,
       "catalyst": "Amkor Technology (NASDAQ:AMKR) expects spending on its two-phase, $12 billion Arizona expansion to peak in 2028 and 2029, as it builds U.S. semiconductor packaging capacity for customers seeking more supply-chain…",
-      "market_cap": 7506170880
+      "market_cap": 7435544576
     },
     {
       "ticker": "ANET",
@@ -178,8 +148,8 @@
       "yesterday_close": 190.48,
       "sma200": 172.6889,
       "premarket_high": 197.87,
-      "last_price": 196.64,
-      "last_bar_et": "11:07",
+      "last_price": 197.565,
+      "last_bar_et": "11:35",
       "high_of_day": 201.35,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -188,9 +158,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 3.3,
-      "catalyst": "Arista Networks has delivered a very strong share price run over the past five years, and that kind of move naturally raises a simple question for you as an investor.",
-      "market_cap": 248662867968
+      "gap_pct": 3.86,
+      "catalyst": "Arista's AI networking boom stands against Monday.com's cheaper work platform, and the valuation gap is hard to ignore.",
+      "market_cap": 249553551360
+    },
+    {
+      "ticker": "ARM",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 11.5609,
+      "yesterday_high": 162.828,
+      "yesterday_close": 156.44,
+      "sma200": 237.5309,
+      "premarket_high": 168.9675,
+      "last_price": 163.24,
+      "last_bar_et": "11:35",
+      "high_of_day": 171.4,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 5.32,
+      "catalyst": "European equities traded in the US as American depositary receipts were lower on Wednesday morning,.",
+      "market_cap": 175865200640
     },
     {
       "ticker": "ASX",
@@ -201,8 +194,8 @@
       "yesterday_close": 28.81,
       "sma200": 35.1119,
       "premarket_high": 30.6,
-      "last_price": 30.41,
-      "last_bar_et": "11:07",
+      "last_price": 30.23,
+      "last_bar_et": "11:35",
       "high_of_day": 30.99,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -211,9 +204,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.59,
-      "catalyst": "Asian equities traded in the US as American depositary receipts were tracking higher Friday morning,.",
-      "market_cap": 67220623360
+      "gap_pct": 4.79,
+      "catalyst": "ASX raises its advanced packaging outlook and expands capacity as AI demand grows.",
+      "market_cap": 66470047744
     },
     {
       "ticker": "AXTI",
@@ -224,8 +217,8 @@
       "yesterday_close": 31.68,
       "sma200": 66.9063,
       "premarket_high": 33.78,
-      "last_price": 33.55,
-      "last_bar_et": "11:07",
+      "last_price": 33.3,
+      "last_bar_et": "11:35",
       "high_of_day": 34.9,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -234,9 +227,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.28,
+      "gap_pct": 4.89,
       "catalyst": "AXTI's vertically integrated supply chain could strengthen its competitive edge as AI infrastructure investments drive rising demand for InP substrates.",
-      "market_cap": 2219115264
+      "market_cap": 2183296512
     },
     {
       "ticker": "BE",
@@ -247,8 +240,8 @@
       "yesterday_close": 178.16,
       "sma200": 226.5674,
       "premarket_high": 187.97,
-      "last_price": 187.275,
-      "last_bar_et": "11:07",
+      "last_price": 185.575,
+      "last_bar_et": "11:35",
       "high_of_day": 191.57,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -257,9 +250,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.65,
+      "gap_pct": 4.22,
       "catalyst": "Key TakeawaysOn its Dec.",
-      "market_cap": 56121556992
+      "market_cap": 54786662400
     },
     {
       "ticker": "CBRS",
@@ -267,9 +260,9 @@
       "signal": false,
       "reason": "Only 149 trading days of history (< 200 needed for SMA200)",
       "history_days": 149,
-      "gap_pct": 11.53,
+      "gap_pct": 9.83,
       "catalyst": "Adobe upgraded, Salesforce downgraded: Wall Street's top analyst calls.",
-      "market_cap": 29580773376
+      "market_cap": 28942915584
     },
     {
       "ticker": "CLF",
@@ -280,8 +273,8 @@
       "yesterday_close": 10.17,
       "sma200": 11.2387,
       "premarket_high": 10.55,
-      "last_price": 10.605,
-      "last_bar_et": "11:07",
+      "last_price": 10.56,
+      "last_bar_et": "11:35",
       "high_of_day": 11.01,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -290,9 +283,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.38,
+      "gap_pct": 3.79,
       "catalyst": "Investing.com -- Goldman Sachs lifted its rating for Cleveland-Cliffs (NYSE: CLF) to Buy and downgraded Commercial Metals to Neutral, telling investors they are underestimating how long the current steel pricing cycle…",
-      "market_cap": 6062394368
+      "market_cap": 6000899072
     },
     {
       "ticker": "CLS",
@@ -303,8 +296,8 @@
       "yesterday_close": 203.42,
       "sma200": 320.2701,
       "premarket_high": 219.22,
-      "last_price": 217.3069,
-      "last_bar_et": "11:07",
+      "last_price": 217.115,
+      "last_bar_et": "11:35",
       "high_of_day": 223.78,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -313,9 +306,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.86,
-      "catalyst": "Key TakeawaysSuper Micro rose 7% after Jabil raised its outlook and guided to about $27.",
-      "market_cap": 27407464448
+      "gap_pct": 6.82,
+      "catalyst": "JBL tops fiscal Q1 FY2027 earnings and revenue estimates, raising its fiscal 2027 outlook as accelerating AI infrastructure demand and share gains fuel growth.",
+      "market_cap": 27344824320
     },
     {
       "ticker": "CRDO",
@@ -326,9 +319,32 @@
       "yesterday_close": 84.31,
       "sma200": 179.444,
       "premarket_high": 90.5,
-      "last_price": 89.2016,
-      "last_bar_et": "11:07",
+      "last_price": 88.295,
+      "last_bar_et": "11:35",
       "high_of_day": 92.17,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.61,
+      "catalyst": "Key TakeawaysCredo and Astera Labs rose after Jabil said it expects about $27.",
+      "market_cap": 16613620736
+    },
+    {
+      "ticker": "CRWV",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 4.4121,
+      "yesterday_high": 42.67,
+      "yesterday_close": 41.24,
+      "sma200": 84.2451,
+      "premarket_high": 43.88,
+      "last_price": 43.26,
+      "last_bar_et": "11:35",
+      "high_of_day": 45.74,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -336,9 +352,55 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.5,
-      "catalyst": "Key TakeawaysCredo and Astera Labs rose after Jabil said it expects about $27.",
-      "market_cap": 17018276864
+      "gap_pct": 5.49,
+      "catalyst": "Key TakeawaysCitizens JMP reiterated its Market Outperform rating and $180 target on CoreWeave (CRWV:NASDAQ) on Dec.",
+      "market_cap": 24423323648
+    },
+    {
+      "ticker": "DELL",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 24.6864,
+      "yesterday_high": 310.68,
+      "yesterday_close": 298.3,
+      "sma200": 364.6437,
+      "premarket_high": 312.49,
+      "last_price": 313.64,
+      "last_bar_et": "11:35",
+      "high_of_day": 317.3008,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 5.06,
+      "catalyst": "Key TakeawaysSuper Micro rose 7% after Jabil raised its outlook and guided to about $27.",
+      "market_cap": 194884976640
+    },
+    {
+      "ticker": "ECO",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 3.5663,
+      "yesterday_high": 75.22,
+      "yesterday_close": 72.87,
+      "sma200": 65.2277,
+      "premarket_high": 76.57,
+      "last_price": 75.33,
+      "last_bar_et": "11:35",
+      "high_of_day": 75.47,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
+      "gap_pct": 3.35,
+      "catalyst": "With lucrative dividends, inexpensive valuations, and soaring earnings estimates, the recent pullback in Okeanis Eco Tankers (ECO) and International Seaways (INSW) may be an attractive buying opportunity.",
+      "market_cap": 2940062720
     },
     {
       "ticker": "EXK",
@@ -349,8 +411,8 @@
       "yesterday_close": 6.7,
       "sma200": 8.9245,
       "premarket_high": 8.1784,
-      "last_price": 7.655,
-      "last_bar_et": "11:07",
+      "last_price": 7.475,
+      "last_bar_et": "11:35",
       "high_of_day": 7.88,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -359,9 +421,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 13.28,
-      "catalyst": "Key TakeawaysFirst Majestic Silver fell 14% after agreeing to buy Endeavour Silver in a share deal worth about $2.",
-      "market_cap": 2248365056
+      "gap_pct": 12.24,
+      "catalyst": "First Majestic Silver Corp.",
+      "market_cap": 2218742016
     },
     {
       "ticker": "FICO",
@@ -372,8 +434,8 @@
       "yesterday_close": 609.96,
       "sma200": 1009.3515,
       "premarket_high": 632.99,
-      "last_price": 641.01,
-      "last_bar_et": "11:07",
+      "last_price": 658.1275,
+      "last_bar_et": "11:35",
       "high_of_day": 664.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -382,9 +444,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.31,
+      "gap_pct": 8.01,
       "catalyst": "As 2026 enters its final quarter, investors are already looking forward to what the coming year may offer.",
-      "market_cap": 13734574080
+      "market_cap": 13955118080
     },
     {
       "ticker": "FLEX",
@@ -395,8 +457,8 @@
       "yesterday_close": 74.68,
       "sma200": 104.6227,
       "premarket_high": 82.2,
-      "last_price": 79.055,
-      "last_bar_et": "11:07",
+      "last_price": 78.77,
+      "last_bar_et": "11:35",
       "high_of_day": 84.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -405,9 +467,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.7,
+      "gap_pct": 5.66,
       "catalyst": "FLEX's acquisition spree expands its AI data center power portfolio, but mounting debt puts cash generation and profitability in focus.",
-      "market_cap": 29185556480
+      "market_cap": 29093191680
     },
     {
       "ticker": "FRVO",
@@ -415,9 +477,9 @@
       "signal": false,
       "reason": "Only 150 trading days of history (< 200 needed for SMA200)",
       "history_days": 150,
-      "gap_pct": 17.11,
-      "catalyst": "Key TakeawaysFervo Energy shares jumped 16% after the Department of Energy conditionally committed to lend it up to $4.",
-      "market_cap": 4651210752
+      "gap_pct": 16.89,
+      "catalyst": "Fervo said the proposed loan is made up of $4.3 billion in eligible project costs and up to $500 million in capitalized interest during construction.",
+      "market_cap": 4622977024
     },
     {
       "ticker": "GEV",
@@ -428,8 +490,8 @@
       "yesterday_close": 706.16,
       "sma200": 945.0034,
       "premarket_high": 737.9,
-      "last_price": 747.355,
-      "last_bar_et": "11:07",
+      "last_price": 754.95,
+      "last_bar_et": "11:35",
       "high_of_day": 760.72,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -438,32 +500,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.81,
-      "catalyst": "Key TakeawaysGE Vernova shares rose 5% after it doubled its quarterly dividend to $1.",
-      "market_cap": 197721718784
-    },
-    {
-      "ticker": "GLW",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 6.1179,
-      "yesterday_high": 101.64,
-      "yesterday_close": 99.16,
-      "sma200": 153.8973,
-      "premarket_high": 103.7199,
-      "last_price": 102.295,
-      "last_bar_et": "11:07",
-      "high_of_day": 104.6,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.04,
-      "catalyst": "Both companies sell optical gear into the data centers swallowing millions of miles of fiber, yet they offer retirement investors very different trade-offs on purity, price, dividends, and volatility.",
-      "market_cap": 88250540032
+      "gap_pct": 6.73,
+      "catalyst": "Rising wind power capacity and growing electricity demand put GEV, ED, OGE and MGEE in focus as long-term investment opportunities.",
+      "market_cap": 198507806720
     },
     {
       "ticker": "GRAL",
@@ -474,8 +513,8 @@
       "yesterday_close": 87.0,
       "sma200": 81.43,
       "premarket_high": 96.91,
-      "last_price": 94.24,
-      "last_bar_et": "11:07",
+      "last_price": 94.625,
+      "last_bar_et": "11:35",
       "high_of_day": 95.5,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -484,9 +523,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 6.32,
+      "gap_pct": 8.18,
       "catalyst": "The FDA approved a blood test Tuesday capable of detecting roughly 100 different types of cancer.",
-      "market_cap": 4154504704
+      "market_cap": 4227792896
     },
     {
       "ticker": "JBL",
@@ -497,8 +536,8 @@
       "yesterday_close": 237.56,
       "sma200": 306.4187,
       "premarket_high": 287.76,
-      "last_price": 273.055,
-      "last_bar_et": "11:07",
+      "last_price": 268.485,
+      "last_bar_et": "11:35",
       "high_of_day": 293.5,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -507,9 +546,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 14.91,
-      "catalyst": "Key TakeawaysCredo and Astera Labs rose after Jabil said it expects about $27.",
-      "market_cap": 28017604608
+      "gap_pct": 13.26,
+      "catalyst": "Jabil (NYSE:JBL) raised its fiscal 2027 revenue and earnings outlook after first-quarter results exceeded its guidance, as artificial intelligence demand, improved component procurement and added manufacturing capacity…",
+      "market_cap": 27609090048
     },
     {
       "ticker": "KLAC",
@@ -520,8 +559,8 @@
       "yesterday_close": 132.71,
       "sma200": 181.3392,
       "premarket_high": 142.0855,
-      "last_price": 139.12,
-      "last_bar_et": "11:07",
+      "last_price": 137.84,
+      "last_bar_et": "11:35",
       "high_of_day": 142.57,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -530,9 +569,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.91,
+      "gap_pct": 3.73,
       "catalyst": "Key TakeawaysBank of America cut its Applied Materials (AMAT:NASDAQ) price target to $370 from $520 and kept its Buy rating, after the stock fell 51% over the past six months.",
-      "market_cap": 181710864384
+      "market_cap": 178935840768
     },
     {
       "ticker": "LRCX",
@@ -543,32 +582,9 @@
       "yesterday_close": 171.27,
       "sma200": 279.7792,
       "premarket_high": 181.85,
-      "last_price": 181.075,
-      "last_bar_et": "11:06",
+      "last_price": 179.43,
+      "last_bar_et": "11:35",
       "high_of_day": 186.03,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.04,
-      "catalyst": "Key TakeawaysDutch Prime Minister Rob Jetten plans to press President Donald Trump at the G20 on the MATCH Act.",
-      "market_cap": 227199221760
-    },
-    {
-      "ticker": "MRVL",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 10.4486,
-      "yesterday_high": 154.78,
-      "yesterday_close": 149.16,
-      "sma200": 193.9592,
-      "premarket_high": 157.61,
-      "last_price": 153.5102,
-      "last_bar_et": "11:07",
-      "high_of_day": 159.0,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -576,9 +592,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.14,
-      "catalyst": "Key TakeawaysMarvell shares rose 5% this morning as chip stocks rallied on China’s account that President Trump is willing to export more chips there.",
-      "market_cap": 138632609792
+      "gap_pct": 4.76,
+      "catalyst": "Key TakeawaysBank of America cut its Lam Research (LRCX:NASDAQ) price target to $220 from $345 on Dec.",
+      "market_cap": 223564120064
     },
     {
       "ticker": "MU",
@@ -589,8 +605,8 @@
       "yesterday_close": 743.26,
       "sma200": 795.9675,
       "premarket_high": 797.17,
-      "last_price": 783.8875,
-      "last_bar_et": "11:07",
+      "last_price": 780.63,
+      "last_bar_et": "11:35",
       "high_of_day": 799.0,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -599,9 +615,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.52,
+      "gap_pct": 4.83,
       "catalyst": "As part of this week's ETF Report, The 8:30 Hosts Julie Hyman, Jake Conley, and Pras Subramanian take a closer look at the performance of several semiconductor ETFs.",
-      "market_cap": 891145289728
+      "market_cap": 882833096704
     },
     {
       "ticker": "MXL",
@@ -612,8 +628,8 @@
       "yesterday_close": 43.07,
       "sma200": 64.709,
       "premarket_high": 46.54,
-      "last_price": 45.46,
-      "last_bar_et": "11:07",
+      "last_price": 45.475,
+      "last_bar_et": "11:34",
       "high_of_day": 47.18,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -622,9 +638,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.92,
+      "gap_pct": 5.14,
       "catalyst": "FET, BNED, MXL and MTSI stand out for their operational efficiency, effective resource management and potential to deliver stronger portfolio returns.",
-      "market_cap": 4151420160
+      "market_cap": 4120935424
     },
     {
       "ticker": "NTSK",
@@ -635,19 +651,19 @@
       "yesterday_close": 34.05,
       "sma200": 15.387,
       "premarket_high": 35.44,
-      "last_price": 35.45,
-      "last_bar_et": "11:07",
+      "last_price": 35.43,
+      "last_bar_et": "11:35",
       "high_of_day": 36.299,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
+        "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
-      "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 4.05,
+      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
+      "gap_pct": 3.98,
       "catalyst": "Cybersecurity stocks like BUG, SentinelOne, and Netskope are surging in late 2026 amid post-quantum encryption warnings, major breaches, and strong earnings, though valuations now exceed analyst price targets.",
-      "market_cap": 14884356096
+      "market_cap": 14734388224
     },
     {
       "ticker": "ON",
@@ -658,8 +674,8 @@
       "yesterday_close": 60.61,
       "sma200": 82.6022,
       "premarket_high": 64.0,
-      "last_price": 63.65,
-      "last_bar_et": "11:07",
+      "last_price": 63.44,
+      "last_bar_et": "11:35",
       "high_of_day": 64.485,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -668,9 +684,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.93,
+      "gap_pct": 4.44,
       "catalyst": "ON expects AI data center revenues to double in 2027.",
-      "market_cap": 24781850624
+      "market_cap": 24565796864
     },
     {
       "ticker": "QCOM",
@@ -681,8 +697,8 @@
       "yesterday_close": 145.98,
       "sma200": 172.1828,
       "premarket_high": 150.8,
-      "last_price": 153.0,
-      "last_bar_et": "11:07",
+      "last_price": 152.47,
+      "last_bar_et": "11:35",
       "high_of_day": 154.8,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -691,9 +707,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.75,
+      "gap_pct": 4.27,
       "catalyst": "Quick Read The AI Boom Is Driving Up Smartphone Chip and Memory Costs, Threatening to Make Affordable Phones Harder to Find.",
-      "market_cap": 164009590784
+      "market_cap": 162201288704
     },
     {
       "ticker": "SKHY",
@@ -701,9 +717,9 @@
       "signal": false,
       "reason": "Only 111 trading days of history (< 200 needed for SMA200)",
       "history_days": 111,
-      "gap_pct": 6.0,
+      "gap_pct": 5.59,
       "catalyst": "Key TakeawaysStephanie Link said the chip stocks she owns are 35% to 50% off their highs and have already seen their correction.",
-      "market_cap": 879421620224
+      "market_cap": 871805747200
     },
     {
       "ticker": "SMCI",
@@ -714,8 +730,8 @@
       "yesterday_close": 21.09,
       "sma200": 31.6941,
       "premarket_high": 21.79,
-      "last_price": 22.03,
-      "last_bar_et": "11:07",
+      "last_price": 22.09,
+      "last_bar_et": "11:35",
       "high_of_day": 22.555,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -724,10 +740,125 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.41,
+      "gap_pct": 4.86,
       "catalyst": "Key TakeawaysSuper Micro rose 7% after Jabil raised its outlook and guided to about $27.",
-      "market_cap": 14549148672
+      "market_cap": 14516187136
+    },
+    {
+      "ticker": "SNDK",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 9.4533,
+      "yesterday_high": 89.78,
+      "yesterday_close": 82.25,
+      "sma200": 161.6238,
+      "premarket_high": 87.06,
+      "last_price": 87.8505,
+      "last_bar_et": "11:34",
+      "high_of_day": 91.575,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.98,
+      "catalyst": "NEW YORK (AP) — prices for the Nasdaq composite, NYSE and NYSE American listed most active stocks.",
+      "market_cap": 99727769600
+    },
+    {
+      "ticker": "STM",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.8957,
+      "yesterday_high": 40.91,
+      "yesterday_close": 39.96,
+      "sma200": 51.9404,
+      "premarket_high": 43.54,
+      "last_price": 42.485,
+      "last_bar_et": "11:35",
+      "high_of_day": 43.805,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.33,
+      "catalyst": "The next big opportunity in AI chips may have less to do with processing information than with moving it.",
+      "market_cap": 37768130560
+    },
+    {
+      "ticker": "STX",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 39.2693,
+      "yesterday_high": 538.8,
+      "yesterday_close": 510.69,
+      "sma200": 712.2734,
+      "premarket_high": 549.0,
+      "last_price": 541.91,
+      "last_bar_et": "11:35",
+      "high_of_day": 569.07,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.45,
+      "catalyst": "Baron Capital, an investment management company, released its third-quarter 2026 investor letter for its “Baron Technology ETF”.",
+      "market_cap": 124098445312
+    },
+    {
+      "ticker": "TSEM",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 9.86,
+      "yesterday_high": 130.57,
+      "yesterday_close": 123.18,
+      "sma200": 206.0175,
+      "premarket_high": 132.02,
+      "last_price": 131.62,
+      "last_bar_et": "11:34",
+      "high_of_day": 133.88,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 6.93,
+      "catalyst": "Nvidia’s decision to pause legally allowed AI chip shipments to China has turned a focused regulatory story into a broader spotlight on where AI semiconductor demand might flow next.",
+      "market_cap": 14870813696
+    },
+    {
+      "ticker": "TSM",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 14.5771,
+      "yesterday_high": 325.76,
+      "yesterday_close": 317.41,
+      "sma200": 401.9483,
+      "premarket_high": 328.0,
+      "last_price": 326.76,
+      "last_bar_et": "11:35",
+      "high_of_day": 334.58,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.11,
+      "catalyst": "Taiwan Semiconductor Manufacturing Co.",
+      "market_cap": 1691879342080
     }
   ],
-  "scan_time_et": "11:07"
+  "scan_time_et": "11:35"
 }
