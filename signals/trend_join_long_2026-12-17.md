@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-17**
-68 valid entries out of 390 pre-market gappers (generated 2026-12-17 14:18:40 EST)
+68 valid entries out of 390 pre-market gappers (generated 2026-12-17 14:35:42 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
@@ -217,7 +217,7 @@ Not triggered:
 - HIMS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - HOOD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - HPE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- HRMY: NO_SIGNAL — Failing now: price_above_high_of_day
+- HRMY: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_high_of_day
 - HSAI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - HUT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - IBKR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -344,7 +344,7 @@ Not triggered:
 - SLS: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day
 - SM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SMCI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- SMMT: NO_SIGNAL — Failing now: price_above_high_of_day
+- SMMT: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_high_of_day
 - SMTC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SNAP: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SNDK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
