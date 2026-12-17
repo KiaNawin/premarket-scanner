@@ -1,79 +1,81 @@
 **Trend-join Long — 2026-12-17**
-67 valid entries out of 400 pre-market gappers (generated 2026-12-17 13:47:46 EST)
+68 valid entries out of 390 pre-market gappers (generated 2026-12-17 14:18:40 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
-| ATEX | 10:00 | $107.47 | +10.32% | Anterix (ATEX) owns a scarce portion of the spectrum in the attractive 900 megahertz range, which is. |
-| BWLP | 10:00 | $21.99 | +3.05% | Secondhand vessel values above newbuild costs let BW LPG renew its fleet cheaply, a lever that matters for patient shareholders. |
-| PTON | 10:00 | $5.59 | +4.22% | UBS came away broadly constructive on Peloton Interactive Inc (NASDAQ:PTON), the connected fitness equipment and subscription company, after meeting management in New York, but says a sustained inflection in subscriber… |
-| SOLS | 10:00 | $72.65 | +3.42% | Celanese (CE) is well positioned to continue deleveraging amid stronger acetyls pricing, cost saving. |
-| IQMX | 10:01 | $13.37 | +4.63% | IQM Quantum Computers (NASDAQ:IQMX) has been selected to lead a consortium awarded a £14 million Phase 1 contract under the UK government’s ProQure programme, an initiative aimed at accelerating the development of… |
-| MPWR | 10:01 | $1482.99 | +10.62% | The power-chip maker's Enterprise Data sales jumped 165%, making it a direct beneficiary of AI server demand. |
-| NLST | 10:01 | $5.04 | +5.83% | Investing.com – Netlist has been through quite a journey. |
-| SUNB | 10:01 | $80.09 | +3.48% | Sunbelt Rentals plans to spend more on new rental equipment for the fiscal year than it did at its previous report. |
-| URI | 10:01 | $1069.92 | +4.13% | Today's big story: Is Google’s $1.2 Trillion Off-Balance-Sheet Bill Alarming. |
-| GEN | 10:02 | $30.71 | +3.49% | Gen Digital has logged a solid multi year share price run, and the question now is whether that move is still grounded in what the company earns. |
-| TRMD | 10:02 | $35.77 | +3.16% | TORM (CPSE:TRMD A) has set its IPO pricing on NASDAQ for 18 December 2026, targeting a US listing for its shares. |
-| ADMA | 10:03 | $12.73 | +3.56% | Adma Biologics (ADMA) reported earnings 30 days ago. |
-| ERAS | 10:03 | $19.72 | +7.08% | It's raising more capital than it originally intended. |
-| RLAY | 10:03 | $24.44 | +4.58% | Relay Therapeutics (NASDAQ:RLAY) announced Monday updated interim clinical data from its ongoing Phase 2 ReInspire trial evaluating zovegalisib in PIK3CA-driven vascular anomalies.The company also outlined a potential… |
-| XMTR | 10:03 | $117.31 | +5.88% | Xometry has delivered a steep multi year share price climb, yet the real question for anyone looking at the stock today is whether that valuation is supported by the cash the business can generate. |
-| AMZN | 10:04 | $257.62 | +3.53% | Yahoo Finance Executive Editor Brian Sozzi sits down with Beacon Holdings CEO Nilam Ganenthiran — the former president of Instacart (CART) — to discuss New York City's Delivery Protection Act, a bill to be voted on… |
-| BHVN | 10:04 | $13.83 | +7.56% | The FDA raises concerns about the design of Praxis’ drug trial, but Wall Street sees another study paving the way for approval. |
-| TLN | 10:04 | $391.49 | +4.55% | AI data center demand is lifting BE's on-site power business, but a premium valuation complicates the case for buying after the rally. |
-| ALL | 10:05 | $248.15 | +3.34% | BRK.B, CB, PGR, TRV and ALL stand out as insurers navigate softer pricing and rising rates. |
-| CDW | 10:05 | $178.00 | +3.09% | CDW Corporation has outperformed the Nasdaq over the past year, and analysts are cautiously optimistic about the stock’s prospects. |
-| DUOL | 10:05 | $170.85 | +4.24% | Duolingo has used AI to ramp up course creation from 1,800 units per quarter in 2024 to 20,500 in early 2026. |
-| ETON | 10:05 | $69.91 | +5.12% | ETON eyes an April 2027 Libervant launch in the $450 million-plus U.S. seizure rescue market, with FDA decisions shaping its growth opportunity. |
-| LSCC | 10:05 | $180.57 | +7.28% | Lattice (LSCC) witnessed a jump in share price last session on above-average trading volume. |
-| MANE | 10:05 | $150.14 | +3.73% | Key TakeawaysCathie Wood’s ARK bought 7. |
-| SEZL | 10:05 | $154.81 | +4.35% | Here is how Ralliant (RAL) and Sezzle Inc. |
-| ABCL | 10:06 | $11.61 | +8.77% | Here is how AbCellera Biologics Inc. |
-| CSCO | 10:06 | $123.14 | +3.90% | Key TakeawaysElon Musk predicted AI agents will push bandwidth needs up more than 1,000x, and said that’s good news for SpaceX’s Starlink. |
-| RVMD | 10:06 | $180.00 | +3.99% | Revolution Medicines, Inc. |
-| TNGX | 10:06 | $27.05 | +7.09% | Tango Therapeutics (TNGX) reported earnings 30 days ago. |
-| XENE | 10:06 | $55.62 | +5.43% | Today's big story: Is Google’s $1.2 Trillion Off-Balance-Sheet Bill Alarming. |
-| NXPI | 10:07 | $266.61 | +7.47% | Texas Instruments' industrial revenues are surging as energy infrastructure expands. |
-| SAIL | 10:08 | $24.75 | +7.50% | Wasatch Global Investors, an asset management company, released its third-quarter 2026 investor letter for “Core Growth Strategy.” A copy of the letter can be downloaded here. |
-| ZETA | 10:08 | $36.20 | +8.95% | ZETA surges 91% in six months as strategic acquisitions, rising AI adoption and improving profitability strengthen its long-term growth prospects. |
-| CMBT | 10:09 | $18.73 | +4.24% | Ammonia-powered ships and a tapering CapEx program both hinge on the company's tanker sales, not new borrowing. |
-| MPC | 10:09 | $347.00 | +3.26% | PSX stands to benefit from falling crude costs and relatively favorable gasoline prices, setting the stage for refining margin gains. |
-| RBLX | 10:10 | $71.31 | +4.09% | Roblox (RBLX) closed the most recent trading day at $69.5, moving 3% from the previous trading session. |
-| CNC | 10:11 | $60.65 | +3.54% | UNH faces tighter Medicaid eligibility rules, state budget constraints and rising medical costs that could complicate its margin recovery through 2028. |
-| AMD | 10:12 | $488.60 | +10.24% | Host Kenny Polcari, SlateStone Wealth Chief Market Strategist, and his panel of experts weigh in on Nvidia's (NVDA) valuation against Micron (MU), Broadcom (AVGO), and AMD (AMD), which benefit from a second source of… |
-| TXN | 10:12 | $285.04 | +5.62% | Texas Instruments recently reported strong Q3 2026 results, with broad-based strength in industrial, automotive, and data center demand, supported by its analog and embedded processing portfolio and healthy cash… |
-| DXC | 10:13 | $13.83 | +3.88% | Sales execution remains the decisive factor in whether DXC's AI pivot can offset legacy business decline. |
-| TEM | 10:13 | $65.43 | +12.15% | Key TakeawaysTempus AI shares fell 23% over the past month as AI stocks sold off, and none of its worst days came with bad news from the company. |
-| SNPS | 10:15 | $471.06 | +5.05% | We just published our list, 10 Unstoppable AI and Chip Stocks with Massive Upside According to Goldman Sachs, and Synopsys, Inc. ranked 10th on this list. |
-| XNCR | 10:17 | $39.49 | +3.85% | Xencor has delivered a sharp year to date surge, and the real puzzle now is whether that market enthusiasm lines up with what its sales can reasonably support. |
-| NTAP | 10:32 | $190.94 | +6.72% | NetApp (NTAP) has been one of the stocks most watched by Zacks.com users lately. |
-| FRO | 10:33 | $44.82 | +4.77% | Oil is back in the headlines, but for once the story is not just about price charts. |
-| SLG | 10:35 | $49.45 | +4.57% | More than 1,000 members of real estate royalty packed Cipriani 42d Street, where the festive din roared like an express train under the vaulted ceiling. |
-| CLOV | 10:43 | $4.04 | +5.13% | Oscar and Clover are growing membership and investing in healthcare technology. |
-| VLO | 10:44 | $343.24 | +3.73% | PSX stands to benefit from falling crude costs and relatively favorable gasoline prices, setting the stage for refining margin gains. |
-| ECO | 10:45 | $79.29 | +3.20% | With lucrative dividends, inexpensive valuations, and soaring earnings estimates, the recent pullback in Okeanis Eco Tankers (ECO) and International Seaways (INSW) may be an attractive buying opportunity. |
-| PTRN | 10:47 | $20.49 | +5.37% | When a single executive change at Nvidia helps trigger the best day for US stocks since 2025, founder leadership clearly still commands the market’s attention. |
-| IOT | 11:00 | $41.45 | +4.69% | The mean of analysts' price targets for Samsara Inc. |
-| VAC | 11:08 | $122.09 | +4.63% | OROVY, VAC, ONC, SSDOY and GMRS have been added to the Zacks Rank #1 (Strong Buy) List on December 17, 2026. |
-| ANET | 11:11 | $213.44 | +6.12% | The networking supplier rides the sector rebound after posting its fastest revenue growth since going public. |
-| EXTR | 11:12 | $30.92 | +5.56% | Investing.com – Extreme Networks, a maker of enterprise networking hardware and software, has been busy taking the AI revolution head-on, bringing networking, security and artificial intelligence together under a… |
-| PLTR | 11:15 | $191.00 | +5.48% | Investing.com -- Citi analysts have identified their most preferred software and enterprise AI stocks following conversations at the AI Summit New York. |
-| MU | 11:25 | $834.36 | +4.43% | Tech stocks continued to attempt a comeback as the Dow remained slightly in the red for the year. |
-| RBRK | 11:34 | $118.16 | +4.92% | Cybersecurity is drawing growth money as chip stocks stall. |
-| PENN | 11:40 | $18.43 | +4.34% | Micron downgraded, Dollar General upgraded: Wall Street's top analyst calls. |
-| HOG | 11:42 | $29.43 | +4.19% | Wells Fargo upgrades Harley-Davidson stock to Hold from Sell, citing new entry-level motorcycles and the potential benefits of LiveWire’s bankruptcy. |
-| VSTS | 11:42 | $16.60 | +5.58% | Vestis (VSTS) is at a 52-week high, but can investors hope for more gains in the future? |
-| LIFE | 11:45 | $42.24 | +3.81% | Investing.com -- Ethos Technologies Inc (NASDAQ:LIFE) stock rose 2.8% in after-hours trading Wednesday after the company announced it is set to join the Russell 3000 Index as part of FTSE Russell’s December 2026… |
-| GEO | 11:50 | $33.71 | +4.51% | A Buyback Announcement Is Only the Starting Point A $5 billion share-buyback announcement can attract attention without a single share changing hands. |
-| HAFN | 12:07 | $9.56 | +4.43% | Hafnia has delivered a very strong multi‑year share price run, so the immediate question for anyone looking at the stock today is whether that move is consistent with the cash flows the business is expected to generate. |
-| TMDX | 12:22 | $93.70 | +3.45% | TransMedics Group has seen its share price move around sharply in recent years, which naturally puts a spotlight on whether the current valuation lines up with what the business earns. |
-| PRAX | 12:51 | $366.20 | +4.06% | Praxis Precision Medicines reported that the FDA issued a complete response letter for epilepsy drug relutrigine, citing EMBOLD trial design and analysis concerns, while confirming no safety or manufacturing problems… |
-| FROG | 13:00 | $116.58 | +4.97% | AI safety has jumped from specialist debate to front-page story, and that shift is reshaping how investors think about risk in any AI exposed stock. |
-| CTAS | 13:04 | $225.21 | +3.80% | Cintas (NASDAQ:CTAS) raised its fiscal 2027 revenue and earnings forecasts after reporting 9.5% revenue growth in its second quarter, as the uniform and workplace services provider added customers and sold more… |
+| ATEX | 10:00 | $107.47 | +10.66% | Anterix (ATEX) owns a scarce portion of the spectrum in the attractive 900 megahertz range, which is. |
+| PTON | 10:00 | $5.59 | +4.41% | UBS came away broadly constructive on Peloton Interactive Inc (NASDAQ:PTON), the connected fitness equipment and subscription company, after meeting management in New York, but says a sustained inflection in subscriber… |
+| SOLS | 10:00 | $72.65 | +3.47% | Celanese (CE) is well positioned to continue deleveraging amid stronger acetyls pricing, cost saving. |
+| IQMX | 10:01 | $13.37 | +3.50% | IQM Quantum Computers (NASDAQ:IQMX) has been selected to lead a consortium awarded a £14 million Phase 1 contract under the UK government’s ProQure programme, an initiative aimed at accelerating the development of… |
+| MPWR | 10:01 | $1482.99 | +10.38% | The power-chip maker's Enterprise Data sales jumped 165%, making it a direct beneficiary of AI server demand. |
+| SUNB | 10:01 | $80.09 | +3.31% | Sunbelt Rentals plans to spend more on new rental equipment for the fiscal year than it did at its previous report. |
+| URI | 10:01 | $1069.92 | +3.53% | Today's big story: Is Google’s $1.2 Trillion Off-Balance-Sheet Bill Alarming. |
+| GEN | 10:02 | $30.71 | +3.18% | Gen Digital has logged a solid multi year share price run, and the question now is whether that move is still grounded in what the company earns. |
+| TRMD | 10:02 | $35.77 | +3.06% | TORM (CPSE:TRMD A) has set its IPO pricing on NASDAQ for 18 December 2026, targeting a US listing for its shares. |
+| ERAS | 10:03 | $19.72 | +7.24% | It's raising more capital than it originally intended. |
+| RLAY | 10:03 | $24.44 | +5.07% | Relay Therapeutics (NASDAQ:RLAY) announced Monday updated interim clinical data from its ongoing Phase 2 ReInspire trial evaluating zovegalisib in PIK3CA-driven vascular anomalies.The company also outlined a potential… |
+| XMTR | 10:03 | $117.31 | +6.01% | Xometry has delivered a steep multi year share price climb, yet the real question for anyone looking at the stock today is whether that valuation is supported by the cash the business can generate. |
+| AMZN | 10:04 | $257.62 | +3.49% | Yahoo Finance Executive Editor Brian Sozzi sits down with Beacon Holdings CEO Nilam Ganenthiran — the former president of Instacart (CART) — to discuss New York City's Delivery Protection Act, a bill to be voted on… |
+| BHVN | 10:04 | $13.83 | +7.86% | The FDA raises concerns about the design of Praxis’ drug trial, but Wall Street sees another study paving the way for approval. |
+| TLN | 10:04 | $391.49 | +4.88% | AI data center demand is lifting BE's on-site power business, but a premium valuation complicates the case for buying after the rally. |
+| ALL | 10:05 | $248.15 | +3.05% | BRK.B, CB, PGR, TRV and ALL stand out as insurers navigate softer pricing and rising rates. |
+| CDW | 10:05 | $178.00 | +3.27% | CDW Corporation has outperformed the Nasdaq over the past year, and analysts are cautiously optimistic about the stock’s prospects. |
+| DUOL | 10:05 | $170.85 | +4.89% | Duolingo has used AI to ramp up course creation from 1,800 units per quarter in 2024 to 20,500 in early 2026. |
+| ETON | 10:05 | $69.91 | +4.67% | ETON eyes an April 2027 Libervant launch in the $450 million-plus U.S. seizure rescue market, with FDA decisions shaping its growth opportunity. |
+| LSCC | 10:05 | $180.57 | +7.88% | Lattice (LSCC) witnessed a jump in share price last session on above-average trading volume. |
+| MANE | 10:05 | $150.14 | +4.29% | Key TakeawaysCathie Wood’s ARK bought 7. |
+| SEZL | 10:05 | $154.81 | +5.85% | Here is how Ralliant (RAL) and Sezzle Inc. |
+| ABCL | 10:06 | $11.61 | +8.86% | Here is how AbCellera Biologics Inc. |
+| CSCO | 10:06 | $123.14 | +4.09% | Key TakeawaysElon Musk predicted AI agents will push bandwidth needs up more than 1,000x, and said that’s good news for SpaceX’s Starlink. |
+| RVMD | 10:06 | $180.00 | +3.53% | Revolution Medicines, Inc. |
+| TNGX | 10:06 | $27.05 | +7.17% | Tango Therapeutics (TNGX) reported earnings 30 days ago. |
+| XENE | 10:06 | $55.62 | +5.15% | Today's big story: Is Google’s $1.2 Trillion Off-Balance-Sheet Bill Alarming. |
+| NXPI | 10:07 | $266.61 | +7.16% | Texas Instruments' industrial revenues are surging as energy infrastructure expands. |
+| SAIL | 10:08 | $24.75 | +8.32% | Wasatch Global Investors, an asset management company, released its third-quarter 2026 investor letter for “Core Growth Strategy.” A copy of the letter can be downloaded here. |
+| SNOW | 10:08 | $290.08 | +3.17% | Investing.com -- Citi analysts have identified their most preferred software and enterprise AI stocks following conversations at the AI Summit New York. |
+| ZETA | 10:08 | $36.20 | +9.16% | ZETA surges 91% in six months as strategic acquisitions, rising AI adoption and improving profitability strengthen its long-term growth prospects. |
+| CMBT | 10:09 | $18.73 | +3.93% | Ammonia-powered ships and a tapering CapEx program both hinge on the company's tanker sales, not new borrowing. |
+| MPC | 10:09 | $347.00 | +3.31% | PSX stands to benefit from falling crude costs and relatively favorable gasoline prices, setting the stage for refining margin gains. |
+| RBLX | 10:10 | $71.31 | +4.61% | Roblox (RBLX) closed the most recent trading day at $69.5, moving 3% from the previous trading session. |
+| CNC | 10:11 | $60.65 | +3.75% | UNH faces tighter Medicaid eligibility rules, state budget constraints and rising medical costs that could complicate its margin recovery through 2028. |
+| AMD | 10:12 | $488.60 | +9.95% | Host Kenny Polcari, SlateStone Wealth Chief Market Strategist, and his panel of experts weigh in on Nvidia's (NVDA) valuation against Micron (MU), Broadcom (AVGO), and AMD (AMD), which benefit from a second source of… |
+| TXN | 10:12 | $285.04 | +5.21% | Texas Instruments poured billions into new fabs just as the chip cycle collapsed, and holders paid for it for years. |
+| DXC | 10:13 | $13.83 | +3.95% | Sales execution remains the decisive factor in whether DXC's AI pivot can offset legacy business decline. |
+| TEM | 10:13 | $65.43 | +11.72% | Key TakeawaysTempus AI shares fell 23% over the past month as AI stocks sold off, and none of its worst days came with bad news from the company. |
+| SNPS | 10:15 | $471.06 | +4.92% | We just published our list, 10 Unstoppable AI and Chip Stocks with Massive Upside According to Goldman Sachs, and Synopsys, Inc. ranked 10th on this list. |
+| NTAP | 10:32 | $190.94 | +7.27% | NetApp (NTAP) has been one of the stocks most watched by Zacks.com users lately. |
+| FRO | 10:33 | $44.82 | +4.44% | Oil is back in the headlines, but for once the story is not just about price charts. |
+| SLG | 10:35 | $49.45 | +4.47% | More than 1,000 members of real estate royalty packed Cipriani 42d Street, where the festive din roared like an express train under the vaulted ceiling. |
+| CLOV | 10:43 | $4.04 | +5.31% | Oscar and Clover are growing membership and investing in healthcare technology. |
+| VLO | 10:44 | $343.24 | +3.85% | PSX stands to benefit from falling crude costs and relatively favorable gasoline prices, setting the stage for refining margin gains. |
+| ECO | 10:45 | $79.29 | +3.14% | With lucrative dividends, inexpensive valuations, and soaring earnings estimates, the recent pullback in Okeanis Eco Tankers (ECO) and International Seaways (INSW) may be an attractive buying opportunity. |
+| PTRN | 10:47 | $20.49 | +5.31% | When a single executive change at Nvidia helps trigger the best day for US stocks since 2025, founder leadership clearly still commands the market’s attention. |
+| AVAH | 10:57 | $13.02 | +3.92% | Aveanna Healthcare Holdings has seen its share price move sharply over recent years, which naturally raises a question for anyone looking at the stock today. |
+| IOT | 11:00 | $41.45 | +4.59% | The mean of analysts' price targets for Samsara Inc. |
+| VAC | 11:08 | $122.09 | +4.46% | OROVY, VAC, ONC, SSDOY and GMRS have been added to the Zacks Rank #1 (Strong Buy) List on December 17, 2026. |
+| MGNI | 11:10 | $32.04 | +3.52% | Reddit's revenue grew over 62% while carrying essentially no debt, and Magnite's ad-tech network reaches nearly 200 countries. |
+| ANET | 11:11 | $213.44 | +6.45% | The networking supplier rides the sector rebound after posting its fastest revenue growth since going public. |
+| EXTR | 11:12 | $30.92 | +5.71% | Investing.com – Extreme Networks, a maker of enterprise networking hardware and software, has been busy taking the AI revolution head-on, bringing networking, security and artificial intelligence together under a… |
+| PLTR | 11:15 | $191.00 | +5.82% | On Wednesday, Cathie Wood’s ARK Invest sold shares of Nvidia (NVDA), Meta Platforms (META), Palantir Technologies (PLTR) and Amazon.com (AMZN). |
+| MU | 11:25 | $834.36 | +4.09% | Tech stocks continued to attempt a comeback as the Dow remained slightly in the red for the year. |
+| KSS | 11:33 | $22.20 | +3.32% | After four years of declining sales, Kohl’s is showing signs of a retail comeback as CEO Michael Bender works to simplify the shopping experience, refresh stores, and reconnect with consumers.... |
+| RBRK | 11:34 | $118.16 | +5.19% | Cybersecurity is drawing growth money as chip stocks stall. |
+| PENN | 11:40 | $18.43 | +3.08% | Micron downgraded, Dollar General upgraded: Wall Street's top analyst calls. |
+| XNCR | 11:41 | $39.74 | +3.87% | Xencor has delivered a sharp year to date surge, and the real puzzle now is whether that market enthusiasm lines up with what its sales can reasonably support. |
+| HOG | 11:42 | $29.43 | +3.06% | Wells Fargo upgrades Harley-Davidson stock to Hold from Sell, citing new entry-level motorcycles and the potential benefits of LiveWire’s bankruptcy. |
+| VSTS | 11:42 | $16.60 | +5.39% | Vestis (VSTS) is at a 52-week high, but can investors hope for more gains in the future? |
+| LIFE | 11:45 | $42.24 | +3.76% | Investing.com -- Ethos Technologies Inc (NASDAQ:LIFE) stock rose 2.8% in after-hours trading Wednesday after the company announced it is set to join the Russell 3000 Index as part of FTSE Russell’s December 2026… |
+| GEO | 11:50 | $33.71 | +4.86% | A Buyback Announcement Is Only the Starting Point A $5 billion share-buyback announcement can attract attention without a single share changing hands. |
+| HAFN | 12:07 | $9.56 | +4.54% | Hafnia has delivered a very strong multi‑year share price run, so the immediate question for anyone looking at the stock today is whether that move is consistent with the cash flows the business is expected to generate. |
+| ZS | 12:42 | $270.62 | +3.05% | Zscaler (ZS) just rolled out a broad set of AI security tools that target one specific problem for enterprises today: how to let AI agents run at scale while still keeping data, identities, and critical systems locked… |
+| PRAX | 12:51 | $366.20 | +3.69% | Praxis Precision Medicines reported that the FDA issued a complete response letter for epilepsy drug relutrigine, citing EMBOLD trial design and analysis concerns, while confirming no safety or manufacturing problems… |
+| FROG | 13:00 | $116.58 | +5.07% | AI safety has jumped from specialist debate to front-page story, and that shift is reshaping how investors think about risk in any AI exposed stock. |
+| CTAS | 13:04 | $225.21 | +3.47% | Cintas (NASDAQ:CTAS) raised its fiscal 2027 revenue and earnings forecasts after reporting 9.5% revenue growth in its second quarter, as the uniform and workplace services provider added customers and sold more… |
 
 Not triggered:
 - AA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AAOI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ABM: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_high_of_day
 - ABVX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ACLS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ACMR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -98,14 +100,11 @@ Not triggered:
 - APO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - APTV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ARES: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ARIS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ARM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ARW: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ASML: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ASTS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ASX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- AUGO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AUR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AVAV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AVGO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -115,7 +114,6 @@ Not triggered:
 - AXP: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AXTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AYA: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
-- BBAR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BCS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BEAM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -143,7 +141,6 @@ Not triggered:
 - CIEN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CIFR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CLS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- COCO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - COF: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - COGT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - COHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -168,7 +165,6 @@ Not triggered:
 - DKNG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DMRA: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - DOCN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- DOW: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DVA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - DYN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -179,7 +175,7 @@ Not triggered:
 - EME: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ENLT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ENPH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ENTG: NO_SIGNAL — Failing now: price_above_high_of_day
+- ENTG: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - EQNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - EQX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ERO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -187,7 +183,6 @@ Not triggered:
 - ESI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ETN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - EXK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FBNC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FCX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FDXF: SHORT_HISTORY — Only 142 trading days of history (< 200 needed for SMA200)
 - FIGR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -197,18 +192,15 @@ Not triggered:
 - FLG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FLUT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FLY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FMS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FORM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FRPT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FRVO: SHORT_HISTORY — Only 151 trading days of history (< 200 needed for SMA200)
 - FSLR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FSM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FTAI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - FUTU: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GDS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- GE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GEV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GFS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - GGAL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -245,7 +237,6 @@ Not triggered:
 - ITUB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - JBL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - JMKE: SHORT_HISTORY — Only 98 trading days of history (< 200 needed for SMA200)
-- JPM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - KC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - KEYS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - KKR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -271,7 +262,6 @@ Not triggered:
 - MIAX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - MKSI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - MNDY: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- MRK: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - MRNA: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - MRVI: NO_SIGNAL — Failing now: price_above_premarket_high, price_above_high_of_day
 - MRVL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -295,6 +285,7 @@ Not triggered:
 - NVMI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - NVT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - NVTS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- NXE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - OKLO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ON: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ONDS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -311,10 +302,8 @@ Not triggered:
 - PBR-A: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PCVX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PENG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- PFG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PINS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PLXS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- PODD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - POWI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - POWL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - PPTA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -327,7 +316,6 @@ Not triggered:
 - QBTS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - QCOM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - QNT: SHORT_HISTORY — Only 136 trading days of history (< 200 needed for SMA200)
-- QXO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - RDDT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - RGC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - RGTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -337,6 +325,7 @@ Not triggered:
 - RKLB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - RMBS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - ROAD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- RRR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - RSI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SA: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SANM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -345,6 +334,7 @@ Not triggered:
 - SEI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SFBS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SHAK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- SHEL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SIMO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SITM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - SKE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
@@ -400,8 +390,8 @@ Not triggered:
 - WFC: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - WULF: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - WYNN: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- XE: SHORT_HISTORY — Only 164 trading days of history (< 200 needed for SMA200)
 - XP: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - XPEV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - XXI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- XYL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - YPF: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
