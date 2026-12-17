@@ -41,7 +41,7 @@ def focus_alerts(alerts: list[tuple[str, str]], rows: dict, as_of: str, prev_ale
                  prev_as_of: str | None) -> tuple[list[tuple[str, str]], list[tuple[str, str]], int, list[str]]:
     """Telegram-only slimming (user 17 Dec 2026) — alerts.md keeps everything.
     → (top ≤3 "ต้องดูวันนี้", the rest to show, how many zone lines hidden, weight lines folded into one line)
-    - 📍 support/resistance: only core/div holdings, never "อยู่ในโซน" (a state, not an event), and only lines
+    - 📍 support/resistance: only core/div holdings (= tier A/B since 18 Dec), never "อยู่ในโซน" (a state, not an event), and only lines
       that were not in the previous run's alerts (same zone + same event = same line)
     - ⚖️ weights: the full list on the first run of the week, one summary line on the other days
     - ⚡ gap: dropped (stale by 05:30 Bangkok; the scanner sends one pre-open gap list with holdings marked 📌)"""
@@ -139,7 +139,7 @@ def build_message(meta: dict, alerts: list[tuple[str, str]], rows: dict, vres: d
         lines.append(f"{ALERT_ICONS['Weights']} น้ำหนักพอร์ตเกินเพดาน {len(folded)} รายการ — รายการเต็มส่งวันแรกของสัปดาห์ "
                      f"(ดู alerts.md)")
     if hidden:
-        lines.append(f"<i>ซ่อนแนวรับ/แนวต้าน {hidden} รายการ (ไม่เปลี่ยนจากรอบก่อน / อยู่ในโซน / ไม่ใช่ตัวหลัก) — ดู alerts.md</i>")
+        lines.append(f"<i>ซ่อนแนวรับ/แนวต้าน {hidden} รายการ (ไม่เปลี่ยนจากรอบก่อน / อยู่ในโซน / ไม่ใช่ tier A/B) — ดู alerts.md</i>")
     zl = zone_warning_line(vres)
     if zl:
         lines.append(html.escape(zl))

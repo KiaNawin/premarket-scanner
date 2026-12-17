@@ -172,7 +172,7 @@ class TestRolesAndTakeProfit(unittest.TestCase):
         from portfolio_stage.accumulate import position_size
         sz = position_size(self._row(100), 10000, self._cfg(), {"any_roles": True, "group_usd": {"semi": 500}})
         self.assertEqual(sz["usd"], 0)
-        self.assertIn("นอกแผน", sz["text"])
+        self.assertIn("tier C/ETF ธีม — ไม่เติม", sz["text"])
 
     def test_no_roles_means_old_behaviour(self):
         from portfolio_stage.accumulate import position_size
@@ -184,7 +184,7 @@ class TestRolesAndTakeProfit(unittest.TestCase):
         ctx = {"any_roles": True, "group_usd": {"semi": 2100}, "group_plan_usd": {"semi": 300}}
         sz = position_size(self._row(300, "core"), 10000, self._cfg(), ctx)
         self.assertGreater(sz["usd"], 100)            # group over cap overall, core still gets its tranche
-        self.assertIn("ขายตัวนอกแผน", sz["text"])
+        self.assertIn("ขาย tier C/ETF ธีมในกลุ่ม", sz["text"])
 
     def test_plan_alerts(self):
         from portfolio_stage.cli import plan_alerts
@@ -197,6 +197,19 @@ class TestRolesAndTakeProfit(unittest.TestCase):
         self.assertIn("Weights", kinds)
         self.assertIn("ZZZ 15.0%", txt)               # out-of-plan named for cutting
         self.assertIn("ขาย 1/4", txt)                   # AAA +43% above the 10-week line
-        self.assertIn("นอกแผน → ขายตอนเด้ง: ZZZ 2", txt)
+        self.assertIn("tier C/ETF ธีม → ขายตอนเด้ง: ZZZ 2", txt)
         again = plan_alerts(rows, cfg, 10000, rows)     # same state as last run → no repeat take-profit alerts
         self.assertNotIn("Take profit", [k for k, _ in again])
+
+
+class TestTierOnlyRoles(unittest.TestCase):
+    """18 Dec 2026: the meta.csv role column is gone — A = core, B/EC = div, C/ET = out."""
+
+    def test_role_from_tier(self):
+        from portfolio_stage.accumulate import role_from_tier, role_of
+        self.assertEqual(role_from_tier("A"), "core")
+        self.assertEqual(role_from_tier("b"), "div")
+        self.assertEqual(role_from_tier("EC"), "div")          # broad ETF (SMH) counts as B
+        for t in ("C", "ET", None, ""):
+            self.assertIsNone(role_from_tier(t))
+            self.assertEqual(role_of({"role": role_from_tier(t)}), "out")

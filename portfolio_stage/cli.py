@@ -14,6 +14,7 @@ import os
 import sys
 from zoneinfo import ZoneInfo
 
+from . import accumulate as AC
 from . import analysis as A
 from . import data as D
 from . import insider_sig as IS
@@ -258,7 +259,8 @@ def cmd_run(args, cfg) -> int:
         m = meta.get(t, {})
         tier = m.get("quality") or None                    # letter A/B/C/EC/ET from meta.csv
         r = {"shares": round(p.shares, 6), "avg_cost": A.r2(p.avg_cost, 4),
-             "cost_source": "dime" if t in cost_basis else "opening snapshot", "group": m.get("group") or None, "role": m.get("role") or None,
+             "cost_source": "dime" if t in cost_basis else "opening snapshot", "group": m.get("group") or None,
+             "role": AC.role_from_tier(tier),           # tier-only (18 Dec): A core / B·EC div / C·ET out — meta role unused
              "tier": tier, "levels": {k: None for k in R.LEVEL_KEYS},
              "quality": None, **{k: None for k in SW.FIELDS}, "ret_rank_top_pct": None,
              "valuation": None, "pe": None, "forward_pe": None, "ps": None,
@@ -288,7 +290,6 @@ def cmd_run(args, cfg) -> int:
         rel_ret[t] = A.weighted_rel_return(df["Close"], spy["Close"], rsc["windows_days"], rsc["weights"]) \
             if spy is not None else None
         tt = A.minervini(df, rs, cfg)
-        from . import accumulate as AC
         acc, acc_why = AC.evaluate(df, fri, st["stage"], cfg)
         r["accumulate"] = acc if acc.get("state") else None
         if acc_why:
@@ -521,7 +522,6 @@ def cmd_run(args, cfg) -> int:
         import traceback
         traceback.print_exc()
         meta_out["summary"] = {"null_reasons": {"all": f"summary failed: {type(e).__name__}: {e}"}}
-    from . import accumulate as AC
     sz_total = (meta_out.get("summary") or {}).get("total_usd") or total   # stocks + cash + gold
     grp_usd = {}
     for r in rows.values():
@@ -903,10 +903,10 @@ def plan_alerts(rows, cfg, total: float, prev_rows: dict) -> list[tuple[str, str
             continue
         cut = sorted([(t, v) for t, v in items if AC.role_of(rows[t], any_roles) == "out"], key=lambda x: -x[1])
         over = gv - total * cap / 100
-        names = ", ".join(f"{t} {v / total * 100:.1f}%" for t, v in cut[:6]) or ("ไม่มีตัวนอกแผน — ลดตัวที่ถือเกินเป้า" if any_roles
-                                                                    else "ใส่คอลัมน์ role ใน meta.csv เพื่อให้ระบุตัวที่ควรลด")
+        names = ", ".join(f"{t} {v / total * 100:.1f}%" for t, v in cut[:6]) or ("ไม่มี tier C/ETF ธีม — ลดตัวที่ถือเกินเป้า" if any_roles
+                                                                    else "ใส่ tier ใน meta.csv เพื่อให้ระบุตัวที่ควรลด")
         out.append(("Weights", f"กลุ่ม **{g}** {gv / total * 100:.1f}% เกินเพดาน {cap:g}% (~${over:,.0f}) — "
-                               f"ลดตัวนอกแผนก่อน (ขายตอนเด้ง): {names}"))
+                               f"ลด tier C/ETF ธีมก่อน (ขายตอนเด้ง): {names}"))
     ext_pct, rsi_max = float(tp.get("extended_pct_above_sma10w", 25)), float(tp.get("rsi_w_max", 80))
     trim, nb = float(tp.get("extended_trim", 0.25)), int(tp.get("below_sma30w_weeks", 2))
 
@@ -929,8 +929,8 @@ def plan_alerts(rows, cfg, total: float, prev_rows: dict) -> list[tuple[str, str
         if b >= nb > ob:
             broke[AC.role_of(r, any_roles)].append(f"{t} {b}")
     head = f"ปิดต่ำกว่าเส้น 30 สัปดาห์ ≥{nb} สัปดาห์ (ตัวเลข = จำนวนสัปดาห์)"
-    for role, act in (("out", "นอกแผน → ขายตอนเด้ง"), ("div", "กระจายความเสี่ยง → ลดครึ่งตอนเด้ง"),
-                      ("core", "ตัวหลัก → ไม่บังคับขาย ทบทวนงบ/เหตุผลที่ถือ")):
+    for role, act in (("out", "tier C/ETF ธีม → ขายตอนเด้ง"), ("div", "tier B/ETF กระจาย → ลดครึ่งตอนเด้ง"),
+                      ("core", "tier A → ไม่บังคับขาย ทบทวนงบ/เหตุผลที่ถือ")):
         if broke[role]:
             out.append(("Take profit", f"แนวโน้มรายสัปดาห์เสีย · {act}: {', '.join(broke[role])} — {head}"))
     return out

@@ -330,13 +330,21 @@ def position_size(r: dict, total_usd: float | None, cfg: dict, ctx: dict | None 
 
 
 def role_of(r: dict, any_roles: bool = True) -> str:
-    """core / div / out from the optional "role" column of portfolio/meta.csv (the rebalance page's ⭐ ตัวหลัก,
-    🛡 กระจายความเสี่ยง, ↘ นอกแผน). Kept out of config.yaml: the lists are personal and this repo is public.
-    No roles set anywhere (any_roles False) → every holding counts as core; a blank role → out of plan."""
+    """core / div / out for sizing and the take-profit rules. Since 18 Dec 2026 the row's "role" is derived from the
+    tier (role_from_tier — the meta.csv role column is no longer used): A = core, B/EC = div, C/ET = out.
+    No roles set anywhere (any_roles False) → every holding counts as core; a blank role → out."""
     if not any_roles:
         return "core"
     role = (r.get("role") or "").strip().lower()
     return role if role in ("core", "div") else "out"
+
+
+def role_from_tier(tier: str | None) -> str | None:
+    """Tier-only portfolio (user 18 Dec 2026): A → core (add, never forced to sell), B and broad ETFs (EC, e.g. SMH)
+    → div (add, halve on a broken weekly trend), C and theme ETFs (ET) → out (no adds, first to cut when a group is
+    over its cap, sell on the bounce when the weekly trend breaks)."""
+    t = (tier or "").strip().upper()
+    return {"A": "core", "B": "div", "EC": "div"}.get(t)
 
 
 def _biz_days(a, b) -> int:
@@ -399,7 +407,7 @@ def _size_target_weight(r: dict, total_usd: float | None, sc: dict, ctx: dict | 
             usd, limited = 0.0, "group_full"
         elif usd > groom:
             usd, limited = groom, "group"
-    swap = 0.0                                # core-first: room taken from out-of-plan holdings → sell those alongside
+    swap = 0.0                                # A/B first: room taken from tier C/ETF holdings → sell those alongside
     if gcap is not None and usd > 0 and role != "out" and ctx.get("group_plan_usd") is not None:
         swap = float((ctx.get("group_usd") or {}).get(grp, held)) + usd - total_usd * float(gcap) / 100
     out = {"method": "target_weight", "usd": round(usd, 2), "shares": round(usd / p, 2), "kind": kind,
@@ -429,7 +437,7 @@ def size_text(sz: dict) -> str:
         if sz["limited_by"] == "full":
             return f"ถึงน้ำหนักเป้า {sz['target_pct']:g}% ของพอร์ตแล้ว — ไม่เติม"
         if sz["limited_by"] == "out_of_plan":
-            return "นอกแผน — ไม่เติม (ขายตอนเด้งตามแผนพอร์ต)"
+            return "tier C/ETF ธีม — ไม่เติม (ลดตอนเด้งตามแผนพอร์ต)"
         if sz["limited_by"] == "group_full":
             return f"กลุ่ม {sz.get('group')} เต็มเพดาน {sz.get('group_cap_pct', 0):g}% ของพอร์ตแล้ว — ไม่เติม"
         head = {"star": "⭐ ", "small": "", "normal": ""}[sz["kind"]]
@@ -444,7 +452,7 @@ def size_text(sz: dict) -> str:
         if sz.get("earnings"):
             d = sz["earnings"]
             warn = f"⚠️ งบออก {int(d[8:10])}/{int(d[5:7])} — ไม่ควรเติมก่อนงบ ถ้าเติม: "
-        sw = (f" · กลุ่ม {sz.get('group')} เกินเพดาน: ขายตัวนอกแผนในกลุ่ม ~${sz['swap_usd']:,.0f} คู่กัน"
+        sw = (f" · กลุ่ม {sz.get('group')} เกินเพดาน: ขาย tier C/ETF ธีมในกลุ่ม ~${sz['swap_usd']:,.0f} คู่กัน"
               if sz.get("swap_usd") else "")
         return (f"{warn}{head}{part} ~${sz['usd']:,.0f} ({sz['shares']:g} หุ้น) · "
                 f"น้ำหนัก {sz['weight_pct']:g}% → เป้า {sz['target_pct']:g}%{rv}{sw}")
