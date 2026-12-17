@@ -18,15 +18,15 @@ import os
 
 from .analysis import round_px
 
-ALERT_ORDER = ["Stop broken", "Bond yield", "Credit spread", "Stage change", "Weekly support", "Accumulation", "Weekly momentum", "Gap", "Earnings this week", "Big news this week", "Take profit", "Insider buy", "Weights",
+ALERT_ORDER = ["Stop broken", "Bond yield", "Credit spread", "Stage change", "Weekly support", "Accumulation", "Weekly momentum", "Gap", "Earnings this week", "Big news this week", "Take profit", "Insider buy", "Tier suggestion", "Weights",
                "Support/resistance", "Missing data", "Portfolio data"]
 ALERT_ICONS = {"Bond yield": "🏛", "Credit spread": "💳", "Stop broken": "🔴", "Weekly support": "🧱", "Stage change": "🔄", "Accumulation": "🧺", "Weekly momentum": "📊", "Gap": "⚡", "Earnings this week": "📅",
-               "Big news this week": "📰", "Weights": "⚖️", "Take profit": "💰", "Insider buy": "👔", "Support/resistance": "📍",
+               "Big news this week": "📰", "Weights": "⚖️", "Take profit": "💰", "Insider buy": "👔", "Tier suggestion": "🧪", "Support/resistance": "📍",
                "Missing data": "❓", "Portfolio data": "📝"}
 
 
 ALERT_TH = {"Bond yield": "Bond yield สหรัฐ", "Credit spread": "Credit spread", "Stop broken": "หลุด stop", "Weekly support": "แนวรับรายสัปดาห์ (จุดเติมดี)", "Stage change": "เปลี่ยน Stage", "Accumulation": "ตัวช่วยสะสม", "Gap": "Gap",
-            "Earnings this week": "งบสัปดาห์นี้", "Big news this week": "ข่าวใหญ่สัปดาห์นี้", "Weights": "น้ำหนักพอร์ต", "Take profit": "ทำกำไร / แนวโน้มเสีย", "Insider buy": "ผู้บริหารซื้อหุ้น (ข้อมูลประกอบ)",
+            "Earnings this week": "งบสัปดาห์นี้", "Big news this week": "ข่าวใหญ่สัปดาห์นี้", "Weights": "น้ำหนักพอร์ต", "Take profit": "ทำกำไร / แนวโน้มเสีย", "Insider buy": "ผู้บริหารซื้อหุ้น (ข้อมูลประกอบ)", "Tier suggestion": "tier แนะนำเปลี่ยน (คุณตัดสิน)",
             "Support/resistance": "แนวรับ/แนวต้าน", "Missing data": "ข้อมูลขาด", "Portfolio data": "ข้อมูลพอร์ต"}
 
 
@@ -45,7 +45,7 @@ SWING_KEYS = ["ema9", "ema21", "avwap", "prev_high", "prev_low2", "gaps_open", "
               "ret_1m", "ret_3m", "ret_6m", "ret_rank_top_pct"]
 VALUE_KEYS = ["valuation", "pe", "forward_pe", "ps"]
 DETAIL_KEYS = ["rdcf", "level_zones", "weekly_levels", "accumulate", "macd_w", "add_gate", "daily_entry", "quality_pct",
-               "quality_v1", "growth_capex", "lender", "cyclical_rev", "consistency_basis", "growth_trend",
+               "quality_v1", "growth_capex", "lender", "cyclical_rev", "cyclical_why", "consistency_basis", "growth_trend",
                "fcf_per_share", "debt", "quality_notes", "tier_suggested", "tier_suggested_why", "tier_mismatch", "fin_history",
                "profile", "margins", "insider", "insider_sig", "financials"]
 KEYS = SPEC_KEYS + SWING_KEYS + VALUE_KEYS + ["atr", "slope", "trend_label", "tt_score", "rs_mansfield", "ret3m_vs_spy", "support",

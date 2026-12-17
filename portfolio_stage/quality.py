@@ -450,6 +450,7 @@ def v2(fu: dict | None, fin: dict | None, profile: dict | None, cfg: dict,
     notes: dict[str, str] = {}
     qs = merge_history(history, fin)
     ys = periods((fin or {}).get("annual"))
+    cyc = cyclical_check(merge_history(history, fin, keep=24), ys, profile, cfg)   # longer window, own copy
     lender = is_lender(profile, ys, qs, cfg)
 
     g, gbasis = rev_growth(fu, qs, ys)
@@ -503,7 +504,7 @@ def v2(fu: dict | None, fin: dict | None, profile: dict | None, cfg: dict,
         notes["consistency"] = (f"กำไรบวก {cinfo['profit_share'] * 100:.0f}% · รายได้โต {cinfo['rev_up_share'] * 100:.0f}% "
                                 f"ของช่วง {cinfo['profit_units']} ไตรมาส"
                                 + (" (ใช้งบรายปีช่วย)" if cinfo["basis"] == "annual" else "")
-                                + (" · ⚠️ รายได้เคยหด ≥10% (วัฏจักร)" if cinfo["cyclical_rev"] else ""))
+                                + (f" · ⚠️ วัฏจักร ({cyc['why'][0]})" if cyc["on"] else ""))
     else:
         why["consistency"] = cwhy
 
@@ -520,7 +521,7 @@ def v2(fu: dict | None, fin: dict | None, profile: dict | None, cfg: dict,
     else:
         why["valuation"] = "no fundamentals"
 
-    extra = {"growth_capex": gc, "lender": lender, "cyclical_rev": cinfo.get("cyclical_rev") if cinfo else None,
+    extra = {"growth_capex": gc, "lender": lender, "cyclical_rev": cyc["on"], "cyclical_why": cyc["why"],
              "consistency_basis": cinfo.get("basis") if c is not None else None,
              "growth_trend": growth_trend(qs, cfg),
              "fcf_per_share": None if lender else fcf_per_share(qs, ys, fu, cfg),
@@ -531,8 +532,41 @@ def v2(fu: dict | None, fin: dict | None, profile: dict | None, cfg: dict,
     return out, why, extra
 
 
+def cyclical_check(qs_long: list[dict], ys: list[dict], profile: dict | None, cfg: dict) -> dict:
+    """Cyclical revenue (user chose rule ③ + industry, 18 Dec 2026) — feeds tier_suggested only (A needs not cyclical):
+      quarterly: revenue down ≥ drop_pct YoY for ≥ consec_quarters quarters in a row, or down ≥ deep_drop_pct once,
+                 over up to window_quarters quarters of YoY (Yahoo + Webull history)
+      annual:    only when fewer than min_quarters YoY quarters exist — a fiscal year down ≥ drop_pct
+      industry:  Yahoo industry in `industries` (equipment, heavy machinery, storage, power producers, autos, commodities)
+    Leaves on its own once the drop rolls out of the window (industry never leaves)."""
+    cc = cfg["quality_scores"].get("cyclical") or {}
+    drop, deep = float(cc.get("drop_pct", 10)), float(cc.get("deep_drop_pct", 30))
+    consec, win = int(cc.get("consec_quarters", 3)), int(cc.get("window_quarters", 20))
+    yo = [x for x in quarter_yoy(qs_long, "rev", win) if x.get("yoy_pct") is not None]
+    why, run, best, worst = [], 0, 0, None
+    for x in yo:
+        run = run + 1 if x["yoy_pct"] <= -drop else 0
+        best = max(best, run)
+        if worst is None or x["yoy_pct"] < worst["yoy_pct"]:
+            worst = x
+    if best >= consec:
+        why.append(f"รายได้หด ≥{drop:g}% ติดกัน {best} ไตรมาส")
+    if worst is not None and worst["yoy_pct"] <= -deep:
+        why.append(f"รายได้หด {worst['yoy_pct']:.0f}% ({worst['period'][:7]})")
+    if len(yo) < int(cc.get("min_quarters", 12)):
+        for a, b in zip(ys[:6], ys[1:6]):
+            g = _growth(a.get("rev"), b.get("rev"))
+            if g is not None and g * 100 <= -drop:
+                why.append(f"รายได้ปีงบ {str(a['period'])[:4]} หด {g * 100:.0f}%")
+                break
+    ind = (profile or {}).get("industry")
+    if ind and ind in set(cc.get("industries") or []):
+        why.append(f"อุตสาหกรรม {ind}")
+    return {"on": bool(why), "why": why, "quarters": len(yo)}
+
+
 def suggest_tier(pct: float | None, cash_margin_pct: float | None, rev_g: float | None, cyclical: bool | None,
-                 lender: bool, cfg: dict) -> tuple[str | None, str | None]:
+                 lender: bool, cfg: dict, cyclical_why: list | None = None) -> tuple[str | None, str | None]:
     """A / B / C from the data (information only) + a short Thai reason."""
     ts = cfg["quality_scores"]["tier_suggest"]
     if pct is None:
@@ -544,7 +578,7 @@ def suggest_tier(pct: float | None, cash_margin_pct: float | None, rev_g: float 
                                    or (rev_g is not None and rev_g * 100 >= ts["b_min_rev_growth_pct"])):
         why = []
         if pct >= ts["a_min_pct"] and cyclical:
-            why.append("รายได้แกว่งตามวัฏจักร")
+            why.append("วัฏจักร" + (f": {cyclical_why[0]}" if cyclical_why else ""))
         elif pct >= ts["a_min_pct"]:
             why.append(f"เงินสดหลังหัก SBC ไม่ถึง {ts['a_min_cash_margin_pct']:g}%")
         return "B", f"คุณภาพ {pct:g}%{cm}" + (f" · {why[0]}" if why else "")

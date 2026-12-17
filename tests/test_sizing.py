@@ -213,3 +213,23 @@ class TestTierOnlyRoles(unittest.TestCase):
         for t in ("C", "ET", None, ""):
             self.assertIsNone(role_from_tier(t))
             self.assertEqual(role_of({"role": role_from_tier(t)}), "out")
+
+
+class TestTierAlerts(unittest.TestCase):
+    """🧪 suggested-tier change in the morning message (18 Dec 2026)."""
+
+    def test_changes_only(self):
+        from portfolio_stage.cli import tier_alerts
+        rows = {"AAA": {"tier": "A", "tier_suggested": "B", "tier_suggested_why": "ติดวัฏจักร"},
+                "BBB": {"tier": "B", "tier_suggested": "B"},
+                "CCC": {"tier": "C", "tier_suggested": "B"},          # new holding, differs → alert
+                "DDD": {"tier": "A", "tier_suggested": "A"}}          # new holding, same → quiet
+        prev = {"AAA": {"tier_suggested": "A"}, "BBB": {"tier_suggested": "B"}}
+        out = tier_alerts(rows, prev)
+        txt = " ".join(x for _, x in out)
+        self.assertEqual([k for k, _ in out], ["Tier suggestion", "Tier suggestion"])
+        self.assertIn("**AAA** tier แนะนำเปลี่ยน A → B (ติดวัฏจักร)", txt)
+        self.assertIn("**CCC** tier แนะนำเปลี่ยน – → B", txt)
+        self.assertEqual(tier_alerts(rows, {}), [])               # no previous run → no flood
+        back = {"AAA": {"tier": "A", "tier_suggested": "A"}}
+        self.assertIn("ตรงกับ tier ใน meta.csv แล้ว", tier_alerts(back, {"AAA": {"tier_suggested": "B"}})[0][1])

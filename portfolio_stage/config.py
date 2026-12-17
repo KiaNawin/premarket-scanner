@@ -49,6 +49,8 @@ DEFAULTS = {
                        "growth_capex": {"min_capex_pct_rev": 15, "min_capex_growth_pct": 30, "min_rev_growth_pct": 10,
                                         "min_ocf_sbc_margin_pct": 15, "review_after_quarters": 8},
                        "consistency": {"quarter_equivalents": 12, "min_units": 6, "cyclical_drop_pct": 10},
+                       "cyclical": {"drop_pct": 10, "consec_quarters": 3, "deep_drop_pct": 30, "window_quarters": 20,
+                                    "min_quarters": 12, "industries": []},
                        "lender": {"sectors": ["Financial Services"], "industry_words": ["bank", "mortgage"],
                                   "industry_words_if_no_ebitda": ["credit services"]},
                        "trend_pts": 5, "dilution_pct": 3,

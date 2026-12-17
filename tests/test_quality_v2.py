@@ -285,3 +285,39 @@ class DebtCheck(unittest.TestCase):
     def test_lender_and_missing(self):
         self.assertIsNone(self.run_check({}, {"cash": [1 * B], "debt": [5 * B], "ebitda": [1 * B]}, lender=True))
         self.assertIsNone(self.run_check({}, {"cash": [1 * B]}))
+
+
+class TestCyclicalCheck(unittest.TestCase):
+    """Rule ③ + industry (user 18 Dec 2026)."""
+
+    def _qs(self, yoy_by_age):
+        """Quarter rows newest first: revenue chosen so YoY (vs 4 quarters back) follows yoy_by_age (newest first)."""
+        n = len(yoy_by_age) + 4
+        ends = []
+        y, q = 2026, 3
+        for _ in range(n):
+            ends.append(f"{y}-{['03-31', '06-30', '09-30', '12-31'][q - 1]}")
+            q -= 1
+            if q == 0:
+                y, q = y - 1, 4
+        rev = [100.0] * n
+        for i in range(n - 5, -1, -1):                       # oldest YoY first
+            g = yoy_by_age[i] if i < len(yoy_by_age) else 5
+            rev[i] = rev[i + 4] * (1 + g / 100)
+        return [{"period": e, "rev": r} for e, r in zip(ends, rev)]
+
+    def test_rules(self):
+        from portfolio_stage.quality import cyclical_check
+        from portfolio_stage.config import load_config
+        cfg = load_config(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config.yaml"))
+        flat = self._qs([5] * 16)
+        self.assertFalse(cyclical_check(flat, [], {"industry": "Software - Infrastructure"}, cfg)["on"])
+        two = self._qs([5] * 6 + [-12, -11] + [5] * 8)                       # 2 quarters −10%: not enough
+        self.assertFalse(cyclical_check(two, [], {}, cfg)["on"])
+        three = self._qs([5] * 6 + [-12, -15, -11] + [5] * 7)                # 3 in a row
+        self.assertTrue(cyclical_check(three, [], {}, cfg)["on"])
+        deep = self._qs([5] * 10 + [-35] + [5] * 5)                          # one deep drop
+        self.assertIn("-35%", " ".join(cyclical_check(deep, [], {}, cfg)["why"]))
+        ind = cyclical_check(flat, [], {"industry": "Semiconductor Equipment & Materials"}, cfg)
+        self.assertTrue(ind["on"])
+        self.assertIn("อุตสาหกรรม", ind["why"][0])

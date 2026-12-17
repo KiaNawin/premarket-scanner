@@ -438,7 +438,8 @@ def cmd_run(args, cfg) -> int:
                 nr["quality_pct"] = "needs all four business scores"
             r.update({k: v for k, v in qx.items() if not k.startswith("_")})
             r["tier_suggested"], r["tier_suggested_why"] = Q.suggest_tier(
-                r["quality_pct"], qx["_cash_margin_pct"], qx["_rev_growth"], qx["cyclical_rev"], qx["lender"], cfg)
+                r["quality_pct"], qx["_cash_margin_pct"], qx["_rev_growth"], qx["cyclical_rev"], qx["lender"], cfg,
+                qx.get("cyclical_why"))
             if r["tier_suggested"] is None:
                 nr["tier_suggested"] = "needs quality_pct"
             r.update(Q.update_state(q_state, t, qx, r["tier_suggested"], tier, cfg))
@@ -478,7 +479,7 @@ def cmd_run(args, cfg) -> int:
             if k in ("levels", "quality", "earnings_soon", "gaps_open", "first_retest", "valuation", "profile", "margins",
                      "insider", "insider_sig", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf",
                      "quality_v1", "growth_capex", "growth_trend", "fcf_per_share", "debt", "quality_notes", "tier_suggested",
-                     "tier_mismatch", "lender", "cyclical_rev", "consistency_basis", "fin_history") or "all" in nr:
+                     "tier_mismatch", "lender", "cyclical_rev", "cyclical_why", "consistency_basis", "fin_history") or "all" in nr:
                 continue
             if r.get(k) is None and k not in nr:
                 n = r.get("history_days") or 0
@@ -538,6 +539,7 @@ def cmd_run(args, cfg) -> int:
         alerts = [a for a in alerts if a[0] != "Weights"] + weight_alerts(rows, cfg, sz_total)
     alerts += plan_alerts(rows, cfg, sz_total, (R.previous_run(cfg["paths"]["output"], as_of.isoformat())[1] or {}))
     alerts += IS.alerts(rows, (R.previous_run(cfg["paths"]["output"], as_of.isoformat())[1] or {}))
+    alerts += tier_alerts(rows, (R.previous_run(cfg["paths"]["output"], as_of.isoformat())[1] or {}))
     fh_alert = FH.status_alert(FH.status(fh_dir), cfg)    # Webull history fetch failing (home IP changed?)
     if fh_alert:
         alerts.append(("Missing data", fh_alert))
@@ -933,6 +935,29 @@ def plan_alerts(rows, cfg, total: float, prev_rows: dict) -> list[tuple[str, str
                       ("core", "tier A → ไม่บังคับขาย ทบทวนงบ/เหตุผลที่ถือ")):
         if broke[role]:
             out.append(("Take profit", f"แนวโน้มรายสัปดาห์เสีย · {act}: {', '.join(broke[role])} — {head}"))
+    return out
+
+
+def tier_alerts(rows: dict, prev_rows: dict) -> list[tuple[str, str]]:
+    """🧪 Morning line when the suggested tier changes (user 18 Dec 2026: tiers now decide adds/sells, so a new quarter
+    that moves the suggestion should show the same morning — the user decides; the system never edits meta.csv).
+    Fires once per change vs the previous run; a holding new since the last run fires only if it differs from its
+    meta.csv tier. No previous run at all → nothing (avoids a first-day flood)."""
+    out = []
+    if not prev_rows:
+        return out
+    for t, r in sorted(rows.items()):
+        s, cur = r.get("tier_suggested"), r.get("tier")
+        if not s:
+            continue
+        old_row = prev_rows.get(t)
+        old = (old_row or {}).get("tier_suggested")
+        if old == s or (old_row is None and s == cur):
+            continue
+        why = f" ({r['tier_suggested_why']})" if r.get("tier_suggested_why") else ""
+        tail = ("ตรงกับ tier ใน meta.csv แล้ว" if s == cur else
+                f"tier ใน meta.csv = {cur or '–'} · ถ้าจะเปลี่ยน สั่งในแชทโปรเจค (tier กำหนดการเติม/ลด/ขาย)")
+        out.append(("Tier suggestion", f"**{t}** tier แนะนำเปลี่ยน {old or '–'} → {s}{why} — {tail}"))
     return out
 
 
