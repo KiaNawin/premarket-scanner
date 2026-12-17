@@ -1,33 +1,14 @@
 **Trend-join Long — 2026-12-17**
-0 valid entries out of 27 pre-market gappers (generated 2026-12-17 09:44:42 EST)
+1 valid entry out of 7 pre-market gappers (generated 2026-12-17 10:15:44 EST)
 
-_No valid entries yet._
+| Ticker | Signal (ET) | Entry | Gap % | Catalyst |
+|---|---|---|---|---|
+| AMD | 10:12 | $488.60 | +6.28% | Key TakeawaysJim Cramer said on Mad Money that Nvidia stock would soar with a new CEO and Jensen Huang as non-executive chief scientist. |
 
 Not triggered:
-- ABCL: WAITING — Before 10:00 ET signal window
-- AEIS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ALAB: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ALM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- AG: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AMAT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- AMKR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- APH: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- APLD: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ARM: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ASML: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- ASX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- AXTI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- BMNR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BNTX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- BULL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- COHR: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- CORZ: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- CRCL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- CRDO: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- CRWV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- DELL: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FPS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- FRVO: SHORT_HISTORY — Only 151 trading days of history (< 200 needed for SMA200)
-- GLW: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- HIMS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- HPE: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- HUT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- IBRX: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
