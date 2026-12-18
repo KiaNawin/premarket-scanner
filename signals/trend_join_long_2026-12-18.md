@@ -1,15 +1,24 @@
 **Trend-join Long — 2026-12-18**
-0 valid entries out of 9 pre-market gappers (generated 2026-12-18 09:05:00 EST)
+0 valid entries out of 18 pre-market gappers (generated 2026-12-18 09:35:00 EST)
 
 _No valid entries yet._
 
 Not triggered:
-- BSY: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- CBSH: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- DRI: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- KMX: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NAMS: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- NEOG: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- SMDS: SHORT_HISTORY — Only 9 trading days of history (< 200 needed for SMA200)
-- WBI: WAITING — Market opens 09:30 ET; signals start 10:00 ET
-- WTTR: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- ACN: WAITING — Before 10:00 ET signal window
+- CCL: WAITING — Before 10:00 ET signal window
+- CRWD: WAITING — Before 10:00 ET signal window
+- DRI: WAITING — Before 10:00 ET signal window
+- FTNT: WAITING — Before 10:00 ET signal window
+- KMX: WAITING — Before 10:00 ET signal window
+- LIF: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- NTSK: WAITING — Before 10:00 ET signal window
+- OKTA: WAITING — Before 10:00 ET signal window
+- ONDS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- PANW: WAITING — Before 10:00 ET signal window
+- RBRK: WAITING — Before 10:00 ET signal window
+- RDDT: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- S: WAITING — Before 10:00 ET signal window
+- SAIL: WAITING — Before 10:00 ET signal window
+- TENB: WAITING — Before 10:00 ET signal window
+- TLK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
+- ZS: WAITING — Before 10:00 ET signal window
