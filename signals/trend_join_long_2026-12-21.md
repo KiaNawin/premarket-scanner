@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-21**
-25 valid entries out of 93 pre-market gappers (generated 2026-12-21 14:16:35 EST)
+25 valid entries out of 93 pre-market gappers (generated 2026-12-21 14:35:07 EST)
 
 | Ticker | Signal (ET) | Entry | Gap % | Catalyst |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Not triggered:
 - ASTS: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AVAV: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - AXON: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
-- BB: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_high_of_day
+- BB: NO_SIGNAL — Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day
 - BILI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - BIRK: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
 - CAI: FAIL — Yesterday's close is below the 200 SMA (not in an uptrend)
