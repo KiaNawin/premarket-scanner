@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-22",
-  "generated_at_et": "2026-12-22 12:05:49 EST",
+  "generated_at_et": "2026-12-22 12:35:10 EST",
   "source_premarket_file": "premarket_scan_2026-12-22.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -11,14 +11,27 @@
     "Signal only after 10:00 AM ET"
   ],
   "candidates": 20,
-  "valid_count": 5,
+  "valid_count": 9,
   "valid_entries": [
+    {
+      "ticker": "CHA",
+      "signal_time_et": "2026-12-22 10:03",
+      "entry_price": 14.25,
+      "last_price": 14.185,
+      "gap_pct": 3.06,
+      "yesterday_high": 13.9,
+      "yesterday_close": 13.71,
+      "sma200": 11.422,
+      "premarket_high": 13.64,
+      "hod_before_signal": 14.23,
+      "catalyst": "KDP's U.S."
+    },
     {
       "ticker": "DHT",
       "signal_time_et": "2026-12-22 10:05",
       "entry_price": 23.07,
-      "last_price": 23.335,
-      "gap_pct": 3.88,
+      "last_price": 23.41,
+      "gap_pct": 4.21,
       "yesterday_high": 22.8,
       "yesterday_close": 22.45,
       "sma200": 19.7664,
@@ -30,8 +43,8 @@
       "ticker": "BEKE",
       "signal_time_et": "2026-12-22 10:14",
       "entry_price": 18.805,
-      "last_price": 18.9,
-      "gap_pct": 4.77,
+      "last_price": 18.955,
+      "gap_pct": 5.13,
       "yesterday_high": 18.118,
       "yesterday_close": 18.02,
       "sma200": 16.9664,
@@ -43,8 +56,8 @@
       "ticker": "APPN",
       "signal_time_et": "2026-12-22 10:15",
       "entry_price": 56.42,
-      "last_price": 56.565,
-      "gap_pct": 3.74,
+      "last_price": 56.85,
+      "gap_pct": 4.44,
       "yesterday_high": 55.475,
       "yesterday_close": 54.56,
       "sma200": 33.7547,
@@ -56,8 +69,8 @@
       "ticker": "ECO",
       "signal_time_et": "2026-12-22 10:16",
       "entry_price": 86.6,
-      "last_price": 86.985,
-      "gap_pct": 3.2,
+      "last_price": 87.22,
+      "gap_pct": 3.83,
       "yesterday_high": 85.18,
       "yesterday_close": 84.08,
       "sma200": 65.8397,
@@ -69,17 +82,82 @@
       "ticker": "FRO",
       "signal_time_et": "2026-12-22 10:17",
       "entry_price": 49.81,
-      "last_price": 50.11,
-      "gap_pct": 3.37,
+      "last_price": 50.14,
+      "gap_pct": 3.41,
       "yesterday_high": 49.28,
       "yesterday_close": 48.39,
       "sma200": 41.9785,
       "premarket_high": 49.7942,
       "hod_before_signal": 49.8,
       "catalyst": "Oil is back in the headlines, but for once the story is not just about price charts."
+    },
+    {
+      "ticker": "GDDY",
+      "signal_time_et": "2026-12-22 10:28",
+      "entry_price": 104.615,
+      "last_price": 104.8,
+      "gap_pct": 3.58,
+      "yesterday_high": 104.225,
+      "yesterday_close": 101.27,
+      "sma200": 93.7594,
+      "premarket_high": 102.25,
+      "hod_before_signal": 104.36,
+      "catalyst": "Quick Read GoDaddy is expanding its ChatGPT integration with more than 50 functions designed to help entrepreneurs launch and manage online businesses, including checking domain availability, choosing business email…"
+    },
+    {
+      "ticker": "BZ",
+      "signal_time_et": "2026-12-22 11:35",
+      "entry_price": 15.305,
+      "last_price": 15.425,
+      "gap_pct": 3.25,
+      "yesterday_high": 15.28,
+      "yesterday_close": 14.92,
+      "sma200": 14.7699,
+      "premarket_high": 14.92,
+      "hod_before_signal": 15.265,
+      "catalyst": "Kanzhun Limited recently completed a US$495 million convertible bond offering due December 14, 2027, issued as senior unsecured Eurodollar notes under Regulation S and Rule 144A."
+    },
+    {
+      "ticker": "DHC",
+      "signal_time_et": "2026-12-22 12:20",
+      "entry_price": 8.505,
+      "last_price": 8.52,
+      "gap_pct": 3.03,
+      "yesterday_high": 8.33,
+      "yesterday_close": 8.26,
+      "sma200": 7.985,
+      "premarket_high": 8.5,
+      "hod_before_signal": 8.5,
+      "catalyst": "Its senior housing push targets occupancy, but the call leaves open whether lower concessions can hold those gains."
     }
   ],
   "evaluated": [
+    {
+      "ticker": "CHA",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.6259,
+      "yesterday_high": 13.9,
+      "yesterday_close": 13.71,
+      "sma200": 11.422,
+      "premarket_high": 13.64,
+      "last_price": 14.185,
+      "last_bar_et": "12:33",
+      "high_of_day": 14.3,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-22 10:03",
+      "entry_price": 14.25,
+      "hod_before_signal": 14.23,
+      "low_5m": 14.05,
+      "gap_pct": 3.06,
+      "catalyst": "KDP's U.S.",
+      "market_cap": 2695485952
+    },
     {
       "ticker": "DHT",
       "status": "VALID_ENTRY",
@@ -89,9 +167,9 @@
       "yesterday_close": 22.45,
       "sma200": 19.7664,
       "premarket_high": 22.7513,
-      "last_price": 23.335,
-      "last_bar_et": "12:05",
-      "high_of_day": 23.35,
+      "last_price": 23.41,
+      "last_bar_et": "12:34",
+      "high_of_day": 23.47,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -102,9 +180,9 @@
       "entry_price": 23.07,
       "hod_before_signal": 23.0578,
       "low_5m": 22.96,
-      "gap_pct": 3.88,
+      "gap_pct": 4.21,
       "catalyst": "We own seven tanker stocks: Ardmore Shipping Corporation (ASC), DHT Holdings, Inc.",
-      "market_cap": 4152038656
+      "market_cap": 4168073216
     },
     {
       "ticker": "BEKE",
@@ -115,9 +193,9 @@
       "yesterday_close": 18.02,
       "sma200": 16.9664,
       "premarket_high": 18.6,
-      "last_price": 18.9,
-      "last_bar_et": "12:05",
-      "high_of_day": 18.91,
+      "last_price": 18.955,
+      "last_bar_et": "12:34",
+      "high_of_day": 18.9599,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -128,9 +206,9 @@
       "entry_price": 18.805,
       "hod_before_signal": 18.78,
       "low_5m": 18.57,
-      "gap_pct": 4.77,
+      "gap_pct": 5.13,
       "catalyst": "Asian equities traded in the US as American depositary receipts were falling on Tuesday morning, dow.",
-      "market_cap": 20671707136
+      "market_cap": 20726454272
     },
     {
       "ticker": "APPN",
@@ -141,9 +219,9 @@
       "yesterday_close": 54.56,
       "sma200": 33.7547,
       "premarket_high": 54.51,
-      "last_price": 56.565,
-      "last_bar_et": "12:05",
-      "high_of_day": 56.71,
+      "last_price": 56.85,
+      "last_bar_et": "12:34",
+      "high_of_day": 56.98,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -154,9 +232,9 @@
       "entry_price": 56.42,
       "hod_before_signal": 56.195,
       "low_5m": 55.915,
-      "gap_pct": 3.74,
+      "gap_pct": 4.44,
       "catalyst": "VANCOUVER, British Columbia, December 19, 2026 — Leads & Copy — Bahia Metals Corp.",
-      "market_cap": 4040299776
+      "market_cap": 4067425536
     },
     {
       "ticker": "ECO",
@@ -167,9 +245,9 @@
       "yesterday_close": 84.08,
       "sma200": 65.8397,
       "premarket_high": 85.91,
-      "last_price": 86.985,
-      "last_bar_et": "12:05",
-      "high_of_day": 87.28,
+      "last_price": 87.22,
+      "last_bar_et": "12:34",
+      "high_of_day": 87.46,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -180,9 +258,9 @@
       "entry_price": 86.6,
       "hod_before_signal": 86.49,
       "low_5m": 86.2946,
-      "gap_pct": 3.2,
+      "gap_pct": 3.83,
       "catalyst": "The Energy Select Sector SPDR Fund is up nearly 37% year-to-date, far outpacing major U.S. benchmark indexes.",
-      "market_cap": 3390833152
+      "market_cap": 3408598528
     },
     {
       "ticker": "FRO",
@@ -193,9 +271,9 @@
       "yesterday_close": 48.39,
       "sma200": 41.9785,
       "premarket_high": 49.7942,
-      "last_price": 50.11,
-      "last_bar_et": "12:05",
-      "high_of_day": 50.13,
+      "last_price": 50.14,
+      "last_bar_et": "12:34",
+      "high_of_day": 50.17,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -206,32 +284,87 @@
       "entry_price": 49.81,
       "hod_before_signal": 49.8,
       "low_5m": 49.5833,
-      "gap_pct": 3.37,
+      "gap_pct": 3.41,
       "catalyst": "Oil is back in the headlines, but for once the story is not just about price charts.",
-      "market_cap": 11147841536
+      "market_cap": 11144502272
     },
     {
-      "ticker": "ACI",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.4909,
-      "yesterday_high": 10.79,
-      "yesterday_close": 10.64,
-      "sma200": 14.0316,
-      "premarket_high": 10.82,
-      "last_price": 10.9501,
-      "last_bar_et": "12:05",
-      "high_of_day": 10.9813,
+      "ticker": "GDDY",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 4.4102,
+      "yesterday_high": 104.225,
+      "yesterday_close": 101.27,
+      "sma200": 93.7594,
+      "premarket_high": 102.25,
+      "last_price": 104.8,
+      "last_bar_et": "12:34",
+      "high_of_day": 104.94,
       "checks_now": {
         "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
+        "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.05,
-      "catalyst": "Albertsons' (ACI) fiscal third-quarter identical sales are likely to top Wall Street's expectations.",
-      "market_cap": 5161192448
+      "signal_time_et": "2026-12-22 10:28",
+      "entry_price": 104.615,
+      "hod_before_signal": 104.36,
+      "low_5m": 103.68,
+      "gap_pct": 3.58,
+      "catalyst": "Quick Read GoDaddy is expanding its ChatGPT integration with more than 50 functions designed to help entrepreneurs launch and manage online businesses, including checking domain availability, choosing business email…",
+      "market_cap": 11929549824
+    },
+    {
+      "ticker": "BZ",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.5396,
+      "yesterday_high": 15.28,
+      "yesterday_close": 14.92,
+      "sma200": 14.7699,
+      "premarket_high": 14.92,
+      "last_price": 15.425,
+      "last_bar_et": "12:34",
+      "high_of_day": 15.46,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-22 11:35",
+      "entry_price": 15.305,
+      "hod_before_signal": 15.265,
+      "low_5m": 15.215,
+      "gap_pct": 3.25,
+      "catalyst": "Kanzhun Limited recently completed a US$495 million convertible bond offering due December 14, 2027, issued as senior unsecured Eurodollar notes under Regulation S and Rule 144A.",
+      "market_cap": 6575037440
+    },
+    {
+      "ticker": "DHC",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.2821,
+      "yesterday_high": 8.33,
+      "yesterday_close": 8.26,
+      "sma200": 7.985,
+      "premarket_high": 8.5,
+      "last_price": 8.52,
+      "last_bar_et": "12:32",
+      "high_of_day": 8.52,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-22 12:20",
+      "entry_price": 8.505,
+      "hod_before_signal": 8.5,
+      "low_5m": 8.485,
+      "gap_pct": 3.03,
+      "catalyst": "Its senior housing push targets occupancy, but the call leaves open whether lower concessions can hold those gains.",
+      "market_cap": 2063923200
     },
     {
       "ticker": "AMRZ",
@@ -242,8 +375,8 @@
       "yesterday_close": 43.34,
       "sma200": 47.7157,
       "premarket_high": 46.0,
-      "last_price": 44.93,
-      "last_bar_et": "12:04",
+      "last_price": 45.0,
+      "last_bar_et": "12:34",
       "high_of_day": 45.675,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -252,55 +385,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.76,
+      "gap_pct": 3.67,
       "catalyst": "Amrize (AMRZ:NYSE) shares rose 4% to $45.21 on Tuesday after activist investor Elliott Investment Management disclosed a significant stake in the building materials supplier and outlined plans to engage with its board.",
-      "market_cap": 23936317440
-    },
-    {
-      "ticker": "BTE",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.1193,
-      "yesterday_high": 3.92,
-      "yesterday_close": 3.86,
-      "sma200": 4.4904,
-      "premarket_high": 3.94,
-      "last_price": 3.965,
-      "last_bar_et": "12:04",
-      "high_of_day": 4.05,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.11,
-      "catalyst": "Baytex Energy (BTE.TO) on Monday upgraded its three-year outlook, after it closed the sale of its Vi.",
-      "market_cap": 2683919872
-    },
-    {
-      "ticker": "CRK",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.5693,
-      "yesterday_high": 10.8,
-      "yesterday_close": 10.32,
-      "sma200": 14.6721,
-      "premarket_high": 10.57,
-      "last_price": 10.595,
-      "last_bar_et": "12:05",
-      "high_of_day": 10.84,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.05,
-      "catalyst": "Investing.com -- Mizuho named Chevron, Diamondback Energy, Crescent Energy and Viper Energy as its top oil and gas picks for 2027 in a note to clients on Friday, arguing defense may prove the best offense next year.",
-      "market_cap": 3122581504
+      "market_cap": 23915020288
     },
     {
       "ticker": "EQT",
@@ -311,8 +398,8 @@
       "yesterday_close": 46.35,
       "sma200": 54.374,
       "premarket_high": 46.9,
-      "last_price": 47.93,
-      "last_bar_et": "12:05",
+      "last_price": 47.95,
+      "last_bar_et": "12:35",
       "high_of_day": 48.57,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -321,9 +408,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.53,
+      "gap_pct": 3.45,
       "catalyst": "WMB, EQT and AR offer different ways to participate in a gas market supported by winter demand and expanding LNG exports.",
-      "market_cap": 30057650176
+      "market_cap": 29991966720
     },
     {
       "ticker": "EXE",
@@ -334,8 +421,8 @@
       "yesterday_close": 81.83,
       "sma200": 93.0304,
       "premarket_high": 83.28,
-      "last_price": 84.9,
-      "last_bar_et": "12:05",
+      "last_price": 85.07,
+      "last_bar_et": "12:35",
       "high_of_day": 85.7,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -344,9 +431,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.86,
+      "gap_pct": 3.96,
       "catalyst": "Expand Energy has had a mixed ride, with a share price that is well up over five years yet down sharply this year, which naturally raises the question of whether the current valuation still lines up with its earnings…",
-      "market_cap": 19648696320
+      "market_cap": 19640612864
     },
     {
       "ticker": "GILD",
@@ -357,8 +444,8 @@
       "yesterday_close": 155.66,
       "sma200": 144.1243,
       "premarket_high": 163.98,
-      "last_price": 162.09,
-      "last_bar_et": "12:05",
+      "last_price": 161.665,
+      "last_bar_et": "12:35",
       "high_of_day": 162.96,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -367,9 +454,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 4.06,
-      "catalyst": "Gilead Sciences Inc (NASDAQ:GILD, XETRA:GIS) shares rose 3% to $160.44 on Tuesday after American regulators approved a blood cancer treatment that formed the centrepiece of its $7.8 billion acquisition of Arcellx.",
-      "market_cap": 201170272256
+      "gap_pct": 3.87,
+      "catalyst": "Secured through a nearly $8 billion buyout, Zenddmya has faced recent doubts about its ability to compete with Carvykti, the top-selling therapy in its class.",
+      "market_cap": 200475934720
     },
     {
       "ticker": "IQMX",
@@ -381,8 +468,8 @@
       "sma200": 10.2705,
       "premarket_high": 13.39,
       "last_price": 14.25,
-      "last_bar_et": "12:05",
-      "high_of_day": 14.395,
+      "last_bar_et": "12:32",
+      "high_of_day": 14.49,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -390,9 +477,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 5.32,
+      "gap_pct": 5.17,
       "catalyst": "European equities traded in the US as American depositary receipts were slightly higher on Tuesday m.",
-      "market_cap": 2832011776
+      "market_cap": 2854074112
     },
     {
       "ticker": "KBR",
@@ -403,8 +490,8 @@
       "yesterday_close": 35.78,
       "sma200": 36.0338,
       "premarket_high": 36.49,
-      "last_price": 37.435,
-      "last_bar_et": "12:05",
+      "last_price": 37.54,
+      "last_bar_et": "12:35",
       "high_of_day": 38.165,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -413,9 +500,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.58,
+      "gap_pct": 4.89,
       "catalyst": "Investing.com -- Shares of SS&C Technologies Holdings Inc (NASDAQ:SSNC), Miami International Holdings Inc (NYSE:MIAX), and KBR Inc (NYSE:KBR) rose in extended trading Wednesday after S&P Dow Jones Indices announced a…",
-      "market_cap": 4718998016
+      "market_cap": 4730348032
     },
     {
       "ticker": "MP",
@@ -426,8 +513,8 @@
       "yesterday_close": 35.83,
       "sma200": 50.8243,
       "premarket_high": 38.45,
-      "last_price": 39.7981,
-      "last_bar_et": "12:05",
+      "last_price": 40.2201,
+      "last_bar_et": "12:35",
       "high_of_day": 41.69,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -436,32 +523,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 10.08,
+      "gap_pct": 11.44,
       "catalyst": "“The 8:30\" hosts Jake Conley, Julie Hyman, and Pras Subramanian take a look at the premarket sell-off in semiconductor stocks and highlight some of the surprising names, including Xerox (XRX) and MP Materials (MP),…",
-      "market_cap": 7025540608
-    },
-    {
-      "ticker": "SKYD",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.4207,
-      "yesterday_high": 8.48,
-      "yesterday_close": 8.44,
-      "sma200": 9.3643,
-      "premarket_high": 8.44,
-      "last_price": 8.705,
-      "last_bar_et": "12:05",
-      "high_of_day": 8.72,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.2,
-      "catalyst": "Skydance has big plans for 2027, but a lot needs to go right for the stock to be a winner.",
-      "market_cap": 43859513344
+      "market_cap": 7135175680
     },
     {
       "ticker": "USAR",
@@ -472,19 +536,19 @@
       "yesterday_close": 5.2,
       "sma200": 16.4689,
       "premarket_high": 5.43,
-      "last_price": 5.375,
-      "last_bar_et": "12:05",
+      "last_price": 5.4544,
+      "last_bar_et": "12:35",
       "high_of_day": 5.94,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.81,
+      "gap_pct": 4.15,
       "catalyst": "Key TakeawaysMP Materials jumped 11% after China promised to respond to a U.",
-      "market_cap": 2026727680
+      "market_cap": 2032357376
     },
     {
       "ticker": "VIPS",
@@ -495,8 +559,8 @@
       "yesterday_close": 11.5,
       "sma200": 13.8231,
       "premarket_high": 11.58,
-      "last_price": 11.872,
-      "last_bar_et": "12:05",
+      "last_price": 11.88,
+      "last_bar_et": "12:33",
       "high_of_day": 11.9,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -505,9 +569,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.17,
+      "gap_pct": 3.35,
       "catalyst": "Vipshop Holdings shares closed at US$11.45 most recently, after a stretch of weak returns that puts fresh scrutiny on what investors are paying for the company’s earnings.",
-      "market_cap": 5505359872
+      "market_cap": 5507679744
     },
     {
       "ticker": "VIST",
@@ -518,8 +582,8 @@
       "yesterday_close": 50.41,
       "sma200": 66.5592,
       "premarket_high": 51.44,
-      "last_price": 52.34,
-      "last_bar_et": "12:05",
+      "last_price": 52.24,
+      "last_bar_et": "12:34",
       "high_of_day": 52.74,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -528,9 +592,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.09,
+      "gap_pct": 3.61,
       "catalyst": "Argentina has approved tax and investment incentives for Vista Energy’s $5.8 billion Bandurria Norte shale oil project in Vaca Muerta, accelerating the country's push to become a major global crude exporter.",
-      "market_cap": 5757873664
+      "market_cap": 5726043648
     },
     {
       "ticker": "ZTO",
@@ -541,20 +605,20 @@
       "yesterday_close": 20.23,
       "sma200": 22.3298,
       "premarket_high": 20.66,
-      "last_price": 20.87,
-      "last_bar_et": "12:05",
-      "high_of_day": 20.87,
+      "last_price": 20.93,
+      "last_bar_et": "12:34",
+      "high_of_day": 20.93,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
-        "price_above_high_of_day": false
+        "price_above_high_of_day": true
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.02,
+      "gap_pct": 3.36,
       "catalyst": "Hub automation and lean sorting kept unit costs falling even as diesel prices rose, providing a cushion that matters if industry volume growth continues to slow.",
-      "market_cap": 15561396224
+      "market_cap": 15595721728
     }
   ],
-  "scan_time_et": "12:05"
+  "scan_time_et": "12:35"
 }
