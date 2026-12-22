@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-22",
-  "generated_at_et": "2026-12-22 08:35:00 EST",
+  "generated_at_et": "2026-12-22 09:05:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-22.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,7 +10,7 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 7,
+  "candidates": 9,
   "valid_count": 0,
   "valid_entries": [],
   "evaluated": [
@@ -38,7 +38,7 @@
       "sma200": 47.7157,
       "premarket_high": 46.0,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.45,
+      "gap_pct": 4.91,
       "catalyst": "Investing.com -- Amrize’s shares were up 4% on Tuesday after activist investor Elliott Investment Management said it is now one of the building materials maker’s largest shareholders and sees scope for it to sharpen…",
       "market_cap": 23073843200
     },
@@ -52,8 +52,8 @@
       "sma200": 144.1243,
       "premarket_high": 163.98,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.75,
-      "catalyst": "Biotech ETFs often look interchangeable from their tickers, yet what sits inside them can point your money at very different bets.",
+      "gap_pct": 3.22,
+      "catalyst": "Investing.com - Nasdaq and S&P 500 futures fell on Tuesday after the U.S.",
       "market_cap": 193071104000
     },
     {
@@ -78,11 +78,25 @@
       "yesterday_high": 37.37,
       "yesterday_close": 35.83,
       "sma200": 50.8243,
-      "premarket_high": 37.89,
+      "premarket_high": 38.34,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 5.2,
+      "gap_pct": 6.14,
       "catalyst": "China has answered U.S. chip limits five times since 2023, each time with curbs on minerals such as gallium, graphite and rare earths.",
       "market_cap": 6387341824
+    },
+    {
+      "ticker": "NOG",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 0.86,
+      "yesterday_high": 20.28,
+      "yesterday_close": 20.1,
+      "sma200": 24.0047,
+      "premarket_high": 20.75,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.23,
+      "catalyst": "NOG is prioritizing asset quality and capital efficiency through strategic Delaware Basin divestitures and acquisitions.",
+      "market_cap": 2128533888
     },
     {
       "ticker": "RGC",
@@ -108,10 +122,24 @@
       "sma200": 15.4368,
       "premarket_high": 14.28,
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.26,
+      "gap_pct": 3.41,
       "catalyst": "Talos Energy has delivered a 5 year share price gain that raises a simple but important issue for anyone looking at the stock today.",
       "market_cap": 2287926016
+    },
+    {
+      "ticker": "VSNT",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 1.3689,
+      "yesterday_high": 39.52,
+      "yesterday_close": 39.33,
+      "sma200": 37.0585,
+      "premarket_high": 41.0,
+      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
+      "gap_pct": 3.46,
+      "catalyst": "SMCI, VSNT, GTN, ARW and SHG stand out as low price-to-book stocks with favorable Zacks Ranks and long-term earnings growth potential.",
+      "market_cap": 5376123904
     }
   ],
-  "scan_time_et": "08:35"
+  "scan_time_et": "09:05"
 }

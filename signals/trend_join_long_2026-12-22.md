@@ -1,5 +1,5 @@
 **Trend-join Long — 2026-12-22**
-0 valid entries out of 7 pre-market gappers (generated 2026-12-22 08:35:00 EST)
+0 valid entries out of 9 pre-market gappers (generated 2026-12-22 09:05:00 EST)
 
 _No valid entries yet._
 
@@ -9,5 +9,7 @@ Not triggered:
 - GILD: WAITING — Market opens 09:30 ET; signals start 10:00 ET
 - GTES: WAITING — Market opens 09:30 ET; signals start 10:00 ET
 - MP: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- NOG: WAITING — Market opens 09:30 ET; signals start 10:00 ET
 - RGC: WAITING — Market opens 09:30 ET; signals start 10:00 ET
 - TALO: WAITING — Market opens 09:30 ET; signals start 10:00 ET
+- VSNT: WAITING — Market opens 09:30 ET; signals start 10:00 ET
