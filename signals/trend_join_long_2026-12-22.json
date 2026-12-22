@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-22",
-  "generated_at_et": "2026-12-22 09:35:00 EST",
+  "generated_at_et": "2026-12-22 10:05:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-22.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,10 +10,50 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 9,
-  "valid_count": 0,
-  "valid_entries": [],
+  "candidates": 10,
+  "valid_count": 1,
+  "valid_entries": [
+    {
+      "ticker": "CHA",
+      "signal_time_et": "2026-12-22 10:03",
+      "entry_price": 14.25,
+      "last_price": 14.22,
+      "gap_pct": 3.2,
+      "yesterday_high": 13.9,
+      "yesterday_close": 13.71,
+      "sma200": 11.422,
+      "premarket_high": 13.64,
+      "hod_before_signal": 14.23,
+      "catalyst": "KDP's U.S."
+    }
+  ],
   "evaluated": [
+    {
+      "ticker": "CHA",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 0.6259,
+      "yesterday_high": 13.9,
+      "yesterday_close": 13.71,
+      "sma200": 11.422,
+      "premarket_high": 13.64,
+      "last_price": 14.22,
+      "last_bar_et": "10:04",
+      "high_of_day": 14.25,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-22 10:03",
+      "entry_price": 14.25,
+      "hod_before_signal": 14.23,
+      "low_5m": 14.05,
+      "gap_pct": 3.2,
+      "catalyst": "KDP's U.S.",
+      "market_cap": 2699014912
+    },
     {
       "ticker": "AMRZ",
       "status": "FAIL",
@@ -23,8 +63,8 @@
       "yesterday_close": 43.34,
       "sma200": 47.7157,
       "premarket_high": 46.0,
-      "last_price": 45.19,
-      "last_bar_et": "09:34",
+      "last_price": 45.175,
+      "last_bar_et": "10:04",
       "high_of_day": 45.675,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -33,45 +73,22 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.24,
+      "gap_pct": 4.3,
       "catalyst": "Investing.com -- Amrize’s shares were up 4% on Tuesday after activist investor Elliott Investment Management said it is now one of the building materials maker’s largest shareholders and sees scope for it to sharpen…",
-      "market_cap": 24218484736
+      "market_cap": 24045457408
     },
     {
-      "ticker": "BEKE",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 0.4419,
-      "yesterday_high": 18.118,
-      "yesterday_close": 18.02,
-      "sma200": 16.9664,
-      "premarket_high": 18.72,
-      "last_price": 18.54,
-      "last_bar_et": "09:34",
-      "high_of_day": 18.695,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 3.22,
-      "catalyst": "OSCR, BEKE and BLCO made it to the Zacks Rank #1 (Strong Buy) growth stocks list on December 16th, 2026.",
-      "market_cap": 20348712960
-    },
-    {
-      "ticker": "BJ",
+      "ticker": "EQT",
       "status": "FAIL",
       "signal": false,
-      "atr14": 2.562,
-      "yesterday_high": 95.37,
-      "yesterday_close": 93.54,
-      "sma200": 95.7281,
-      "premarket_high": 94.76,
-      "last_price": 96.29,
-      "last_bar_et": "09:34",
-      "high_of_day": 98.39,
+      "atr14": 1.3807,
+      "yesterday_high": 47.38,
+      "yesterday_close": 46.35,
+      "sma200": 54.374,
+      "premarket_high": 46.9,
+      "last_price": 47.9,
+      "last_bar_et": "10:04",
+      "high_of_day": 47.9,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -79,32 +96,78 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.14,
-      "catalyst": "Costco just posted a record quarter, yet the stock slid anyway, and a one-time windfall hides part of the story.",
-      "market_cap": 12177544192
+      "gap_pct": 3.19,
+      "catalyst": "WMB, EQT and AR offer different ways to participate in a gas market supported by winter demand and expanding LNG exports.",
+      "market_cap": 29948741632
     },
     {
       "ticker": "GILD",
-      "status": "WAITING",
+      "status": "NO_SIGNAL",
       "signal": false,
       "atr14": 3.9686,
       "yesterday_high": 156.38,
       "yesterday_close": 155.66,
       "sma200": 144.1243,
       "premarket_high": 163.98,
-      "last_price": 162.475,
-      "last_bar_et": "09:34",
-      "high_of_day": 162.63,
+      "last_price": 161.825,
+      "last_bar_et": "10:04",
+      "high_of_day": 162.96,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": false,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 3.75,
-      "catalyst": "Investing.com -- Shares of Legend Biotech fell more than 6% in premarket trading on Tuesday after the U.S.",
-      "market_cap": 200232697856
+      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
+      "gap_pct": 3.9,
+      "catalyst": "Investing.com -- Gilead Sciences Inc (NASDAQ:GILD) shares rose 3.4% in premarket trading Tuesday after the U.S.",
+      "market_cap": 200711602176
+    },
+    {
+      "ticker": "IQMX",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 1.2891,
+      "yesterday_high": 14.03,
+      "yesterday_close": 13.53,
+      "sma200": 10.2705,
+      "premarket_high": 13.39,
+      "last_price": 13.86,
+      "last_bar_et": "10:04",
+      "high_of_day": 14.33,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
+      "gap_pct": 3.47,
+      "catalyst": "European equities traded in the US as American depositary receipts were rising on Monday morning, in.",
+      "market_cap": 2862096896
+    },
+    {
+      "ticker": "KBR",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.1393,
+      "yesterday_high": 36.34,
+      "yesterday_close": 35.78,
+      "sma200": 36.0338,
+      "premarket_high": 36.49,
+      "last_price": 37.25,
+      "last_bar_et": "10:04",
+      "high_of_day": 37.4299,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.94,
+      "catalyst": "Investing.com -- Shares of SS&C Technologies Holdings Inc (NASDAQ:SSNC), Miami International Holdings Inc (NYSE:MIAX), and KBR Inc (NYSE:KBR) rose in extended trading Wednesday after S&P Dow Jones Indices announced a…",
+      "market_cap": 4700826112
     },
     {
       "ticker": "MP",
@@ -114,104 +177,90 @@
       "yesterday_high": 37.37,
       "yesterday_close": 35.83,
       "sma200": 50.8243,
-      "premarket_high": 38.49,
-      "last_price": 38.24,
-      "last_bar_et": "09:34",
-      "high_of_day": 38.88,
+      "premarket_high": 38.45,
+      "last_price": 39.95,
+      "last_bar_et": "10:04",
+      "high_of_day": 40.25,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.23,
-      "catalyst": "China has answered U.S. chip limits five times since 2023, each time with curbs on minerals such as gallium, graphite and rare earths.",
-      "market_cap": 6841033216
-    },
-    {
-      "ticker": "PAYX",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 2.9714,
-      "yesterday_high": 109.38,
-      "yesterday_close": 107.46,
-      "sma200": 106.1164,
-      "premarket_high": 111.99,
-      "last_price": 111.85,
-      "last_bar_et": "09:34",
-      "high_of_day": 114.82,
-      "checks_now": {
-        "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 6.0,
-      "catalyst": "Investing.com -- Paychex (NASDAQ: PAYX) reported second-quarter adjusted diluted earnings per share of $1.30, beating the analyst consensus estimate of $1.28 by $0.02.",
-      "market_cap": 40674328576
-    },
-    {
-      "ticker": "RDWR",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 2.6786,
-      "yesterday_high": 48.5,
-      "yesterday_close": 47.4,
-      "sma200": 29.8995,
-      "premarket_high": 47.39,
-      "last_price": 47.65,
-      "last_bar_et": "09:33",
-      "high_of_day": 49.62,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Before 10:00 ET signal window",
-      "gap_pct": 4.68,
-      "catalyst": "Radware has delivered a powerful share price run, and with the stock last closing at US$47.50 the real question now is whether that move lines up with the cash it can generate over time.",
-      "market_cap": 2088132992
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 11.72,
+      "catalyst": "“The 8:30\" hosts Jake Conley, Julie Hyman, and Pras Subramanian take a look at the premarket sell-off in semiconductor stocks and highlight some of the surprising names, including Xerox (XRX) and MP Materials (MP),…",
+      "market_cap": 7157458944
     },
     {
-      "ticker": "RGC",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 0.3982,
-      "yesterday_high": 4.86,
-      "yesterday_close": 4.65,
-      "sma200": 13.146,
-      "premarket_high": 4.87,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.73,
-      "catalyst": "Regencell Bioscience Holdings has seen huge swings over the past few years, which raises a basic but important question for anyone looking at the stock today.",
-      "market_cap": 2271150336
-    },
-    {
-      "ticker": "XXI",
+      "ticker": "NOG",
       "status": "FAIL",
       "signal": false,
-      "atr14": 0.389,
-      "yesterday_high": 4.66,
-      "yesterday_close": 4.4,
-      "sma200": 5.9607,
-      "premarket_high": 4.48,
-      "last_price": 4.575,
-      "last_bar_et": "09:34",
-      "high_of_day": 4.575,
+      "atr14": 0.86,
+      "yesterday_high": 20.28,
+      "yesterday_close": 20.1,
+      "sma200": 24.0047,
+      "premarket_high": 20.75,
+      "last_price": 20.69,
+      "last_bar_et": "10:04",
+      "high_of_day": 20.73,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.03,
+      "catalyst": "NOG is prioritizing asset quality and capital efficiency through strategic Delaware Basin divestitures and acquisitions.",
+      "market_cap": 2190483712
+    },
+    {
+      "ticker": "USAR",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.7247,
+      "yesterday_high": 5.52,
+      "yesterday_close": 5.2,
+      "sma200": 16.4689,
+      "premarket_high": 5.43,
+      "last_price": 5.505,
+      "last_bar_et": "10:04",
+      "high_of_day": 5.56,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
         "price_above_premarket_high": true,
-        "price_above_high_of_day": true
+        "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.52,
-      "catalyst": "Twenty One Capital, which holds 43,514 Bitcoin, is looking to buy cash-generating businesses and is considering share repurchases.",
-      "market_cap": 2974109184
+      "gap_pct": 6.06,
+      "catalyst": "Key TakeawaysRoth MKM cut its USA Rare Earth price target to $10 from $20 and kept its Buy rating.",
+      "market_cap": 2069889408
+    },
+    {
+      "ticker": "VSNT",
+      "status": "NO_SIGNAL",
+      "signal": false,
+      "atr14": 1.3689,
+      "yesterday_high": 39.52,
+      "yesterday_close": 39.33,
+      "sma200": 37.0585,
+      "premarket_high": 41.0,
+      "last_price": 40.5,
+      "last_bar_et": "10:04",
+      "high_of_day": 40.75,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
+      "gap_pct": 3.04,
+      "catalyst": "SMCI, VSNT, GTN, ARW and SHG stand out as low price-to-book stocks with favorable Zacks Ranks and long-term earnings growth potential.",
+      "market_cap": 5533320192
     }
   ],
-  "scan_time_et": "09:35"
+  "scan_time_et": "10:05"
 }
