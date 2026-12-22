@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-22",
-  "generated_at_et": "2026-12-22 09:05:00 EST",
+  "generated_at_et": "2026-12-22 09:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-22.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -15,32 +15,73 @@
   "valid_entries": [],
   "evaluated": [
     {
-      "ticker": "ALRM",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 1.6864,
-      "yesterday_high": 66.37,
-      "yesterday_close": 63.96,
-      "sma200": 53.3029,
-      "premarket_high": 70.1,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 7.58,
-      "catalyst": "Alarm.com Holdings has now released the full seven camera Prism Series lineup for commercial clients, offering 8MP resolution, VividNight low light color imaging, up to 1.5TB of onboard storage, and tight integration…",
-      "market_cap": 3137182464
-    },
-    {
       "ticker": "AMRZ",
-      "status": "WAITING",
+      "status": "FAIL",
       "signal": false,
       "atr14": 1.3432,
       "yesterday_high": 43.75,
       "yesterday_close": 43.34,
       "sma200": 47.7157,
       "premarket_high": 46.0,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.91,
+      "last_price": 45.19,
+      "last_bar_et": "09:34",
+      "high_of_day": 45.675,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 5.24,
       "catalyst": "Investing.com -- Amrize’s shares were up 4% on Tuesday after activist investor Elliott Investment Management said it is now one of the building materials maker’s largest shareholders and sees scope for it to sharpen…",
-      "market_cap": 23073843200
+      "market_cap": 24218484736
+    },
+    {
+      "ticker": "BEKE",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 0.4419,
+      "yesterday_high": 18.118,
+      "yesterday_close": 18.02,
+      "sma200": 16.9664,
+      "premarket_high": 18.72,
+      "last_price": 18.54,
+      "last_bar_et": "09:34",
+      "high_of_day": 18.695,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 3.22,
+      "catalyst": "OSCR, BEKE and BLCO made it to the Zacks Rank #1 (Strong Buy) growth stocks list on December 16th, 2026.",
+      "market_cap": 20348712960
+    },
+    {
+      "ticker": "BJ",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 2.562,
+      "yesterday_high": 95.37,
+      "yesterday_close": 93.54,
+      "sma200": 95.7281,
+      "premarket_high": 94.76,
+      "last_price": 96.29,
+      "last_bar_et": "09:34",
+      "high_of_day": 98.39,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.14,
+      "catalyst": "Costco just posted a record quarter, yet the stock slid anyway, and a one-time windfall hides part of the story.",
+      "market_cap": 12177544192
     },
     {
       "ticker": "GILD",
@@ -51,52 +92,88 @@
       "yesterday_close": 155.66,
       "sma200": 144.1243,
       "premarket_high": 163.98,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.22,
-      "catalyst": "Investing.com - Nasdaq and S&P 500 futures fell on Tuesday after the U.S.",
-      "market_cap": 193071104000
-    },
-    {
-      "ticker": "GTES",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 0.7894,
-      "yesterday_high": 23.41,
-      "yesterday_close": 22.96,
-      "sma200": 25.4607,
-      "premarket_high": 24.0,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 4.53,
-      "catalyst": "Gates Industrial has delivered solid gains in recent years, and that raises a clear question for anyone looking at the stock today.",
-      "market_cap": 5766114304
+      "last_price": 162.475,
+      "last_bar_et": "09:34",
+      "high_of_day": 162.63,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 3.75,
+      "catalyst": "Investing.com -- Shares of Legend Biotech fell more than 6% in premarket trading on Tuesday after the U.S.",
+      "market_cap": 200232697856
     },
     {
       "ticker": "MP",
-      "status": "WAITING",
+      "status": "FAIL",
       "signal": false,
       "atr14": 2.5789,
       "yesterday_high": 37.37,
       "yesterday_close": 35.83,
       "sma200": 50.8243,
-      "premarket_high": 38.34,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 6.14,
+      "premarket_high": 38.49,
+      "last_price": 38.24,
+      "last_bar_et": "09:34",
+      "high_of_day": 38.88,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 7.23,
       "catalyst": "China has answered U.S. chip limits five times since 2023, each time with curbs on minerals such as gallium, graphite and rare earths.",
-      "market_cap": 6387341824
+      "market_cap": 6841033216
     },
     {
-      "ticker": "NOG",
+      "ticker": "PAYX",
       "status": "WAITING",
       "signal": false,
-      "atr14": 0.86,
-      "yesterday_high": 20.28,
-      "yesterday_close": 20.1,
-      "sma200": 24.0047,
-      "premarket_high": 20.75,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.23,
-      "catalyst": "NOG is prioritizing asset quality and capital efficiency through strategic Delaware Basin divestitures and acquisitions.",
-      "market_cap": 2128533888
+      "atr14": 2.9714,
+      "yesterday_high": 109.38,
+      "yesterday_close": 107.46,
+      "sma200": 106.1164,
+      "premarket_high": 111.99,
+      "last_price": 111.85,
+      "last_bar_et": "09:34",
+      "high_of_day": 114.82,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 6.0,
+      "catalyst": "Investing.com -- Paychex (NASDAQ: PAYX) reported second-quarter adjusted diluted earnings per share of $1.30, beating the analyst consensus estimate of $1.28 by $0.02.",
+      "market_cap": 40674328576
+    },
+    {
+      "ticker": "RDWR",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 2.6786,
+      "yesterday_high": 48.5,
+      "yesterday_close": 47.4,
+      "sma200": 29.8995,
+      "premarket_high": 47.39,
+      "last_price": 47.65,
+      "last_bar_et": "09:33",
+      "high_of_day": 49.62,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 4.68,
+      "catalyst": "Radware has delivered a powerful share price run, and with the stock last closing at US$47.50 the real question now is whether that move lines up with the cash it can generate over time.",
+      "market_cap": 2088132992
     },
     {
       "ticker": "RGC",
@@ -110,36 +187,31 @@
       "reason": "Market opens 09:30 ET; signals start 10:00 ET",
       "gap_pct": 4.73,
       "catalyst": "Regencell Bioscience Holdings has seen huge swings over the past few years, which raises a basic but important question for anyone looking at the stock today.",
-      "market_cap": 2305862400
+      "market_cap": 2271150336
     },
     {
-      "ticker": "TALO",
-      "status": "WAITING",
+      "ticker": "XXI",
+      "status": "FAIL",
       "signal": false,
-      "atr14": 0.5614,
-      "yesterday_high": 13.965,
-      "yesterday_close": 13.8,
-      "sma200": 15.4368,
-      "premarket_high": 14.28,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.41,
-      "catalyst": "Talos Energy has delivered a 5 year share price gain that raises a simple but important issue for anyone looking at the stock today.",
-      "market_cap": 2287926016
-    },
-    {
-      "ticker": "VSNT",
-      "status": "WAITING",
-      "signal": false,
-      "atr14": 1.3689,
-      "yesterday_high": 39.52,
-      "yesterday_close": 39.33,
-      "sma200": 37.0585,
-      "premarket_high": 41.0,
-      "reason": "Market opens 09:30 ET; signals start 10:00 ET",
-      "gap_pct": 3.46,
-      "catalyst": "SMCI, VSNT, GTN, ARW and SHG stand out as low price-to-book stocks with favorable Zacks Ranks and long-term earnings growth potential.",
-      "market_cap": 5376123904
+      "atr14": 0.389,
+      "yesterday_high": 4.66,
+      "yesterday_close": 4.4,
+      "sma200": 5.9607,
+      "premarket_high": 4.48,
+      "last_price": 4.575,
+      "last_bar_et": "09:34",
+      "high_of_day": 4.575,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": true
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.52,
+      "catalyst": "Twenty One Capital, which holds 43,514 Bitcoin, is looking to buy cash-generating businesses and is considering share repurchases.",
+      "market_cap": 2974109184
     }
   ],
-  "scan_time_et": "09:05"
+  "scan_time_et": "09:35"
 }
