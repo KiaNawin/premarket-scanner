@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-23",
-  "generated_at_et": "2026-12-23 11:05:01 EST",
+  "generated_at_et": "2026-12-23 11:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-23.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,24 +10,63 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 17,
-  "valid_count": 1,
+  "candidates": 20,
+  "valid_count": 2,
   "valid_entries": [
+    {
+      "ticker": "CHKP",
+      "signal_time_et": "2026-12-23 10:00",
+      "entry_price": 181.5733,
+      "last_price": 183.805,
+      "gap_pct": 3.31,
+      "yesterday_high": 179.4,
+      "yesterday_close": 177.69,
+      "sma200": 139.2759,
+      "premarket_high": 180.0,
+      "hod_before_signal": 181.27,
+      "catalyst": "The cybersecurity industry's growth rate looks to seriously accelerate."
+    },
     {
       "ticker": "DIS",
       "signal_time_et": "2026-12-23 10:29",
       "entry_price": 134.645,
-      "last_price": 134.815,
-      "gap_pct": 3.16,
+      "last_price": 134.91,
+      "gap_pct": 3.2,
       "yesterday_high": 131.17,
       "yesterday_close": 130.73,
       "sma200": 106.4527,
       "premarket_high": 132.9542,
       "hod_before_signal": 134.6,
-      "catalyst": "The Federal Reserve’s December interest rate hike has added another layer of uncertainty to an already struggling US stock market."
+      "catalyst": "Morgan Stanley just stamped Disney with a label few stocks earn, and a billion-dollar Marvel opening landed the same day."
     }
   ],
   "evaluated": [
+    {
+      "ticker": "CHKP",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 7.1064,
+      "yesterday_high": 179.4,
+      "yesterday_close": 177.69,
+      "sma200": 139.2759,
+      "premarket_high": 180.0,
+      "last_price": 183.805,
+      "last_bar_et": "11:34",
+      "high_of_day": 183.9,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-23 10:00",
+      "entry_price": 181.5733,
+      "hod_before_signal": 181.27,
+      "low_5m": 180.61,
+      "gap_pct": 3.31,
+      "catalyst": "The cybersecurity industry's growth rate looks to seriously accelerate.",
+      "market_cap": 18742614016
+    },
     {
       "ticker": "DIS",
       "status": "VALID_ENTRY",
@@ -37,8 +76,8 @@
       "yesterday_close": 130.73,
       "sma200": 106.4527,
       "premarket_high": 132.9542,
-      "last_price": 134.815,
-      "last_bar_et": "11:04",
+      "last_price": 134.91,
+      "last_bar_et": "11:34",
       "high_of_day": 135.28,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -50,9 +89,9 @@
       "entry_price": 134.645,
       "hod_before_signal": 134.6,
       "low_5m": 134.35,
-      "gap_pct": 3.16,
-      "catalyst": "The Federal Reserve’s December interest rate hike has added another layer of uncertainty to an already struggling US stock market.",
-      "market_cap": 230370508800
+      "gap_pct": 3.2,
+      "catalyst": "Morgan Stanley just stamped Disney with a label few stocks earn, and a billion-dollar Marvel opening landed the same day.",
+      "market_cap": 230430294016
     },
     {
       "ticker": "ABVX",
@@ -63,9 +102,9 @@
       "yesterday_close": 76.04,
       "sma200": 107.3901,
       "premarket_high": 77.0,
-      "last_price": 78.67,
-      "last_bar_et": "11:04",
-      "high_of_day": 79.26,
+      "last_price": 79.28,
+      "last_bar_et": "11:34",
+      "high_of_day": 79.43,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -73,9 +112,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.67,
-      "catalyst": "ABIVAX Société Anonyme (ENXTPA:ABVX) just reported third quarter 2026 results that combined lower revenue with a narrower loss, giving investors fresh numbers to reassess this clinical stage biotech stock.",
-      "market_cap": 6901992960
+      "gap_pct": 3.91,
+      "catalyst": "European equities traded in the US as American depositary receipts were higher on Wednesday morning,.",
+      "market_cap": 6905495040
     },
     {
       "ticker": "ALM",
@@ -86,8 +125,8 @@
       "yesterday_close": 8.3,
       "sma200": 14.7317,
       "premarket_high": 8.9635,
-      "last_price": 9.385,
-      "last_bar_et": "11:04",
+      "last_price": 9.59,
+      "last_bar_et": "11:34",
       "high_of_day": 9.66,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -96,32 +135,55 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 12.77,
+      "gap_pct": 15.24,
       "catalyst": "Almonty Industries has been reshuffled across the Russell index suite in recent days, dropping from several large and mid cap benchmarks while joining the Russell 2000 and related small cap growth and dynamic indices,…",
-      "market_cap": 2683872512
+      "market_cap": 2735293184
     },
     {
-      "ticker": "APPN",
-      "status": "NO_SIGNAL",
+      "ticker": "BTU",
+      "status": "FAIL",
       "signal": false,
-      "atr14": 2.8246,
-      "yesterday_high": 55.475,
-      "yesterday_close": 54.56,
-      "sma200": 33.7547,
-      "premarket_high": 57.72,
-      "last_price": 56.31,
-      "last_bar_et": "11:04",
-      "high_of_day": 56.75,
+      "atr14": 0.7481,
+      "yesterday_high": 16.365,
+      "yesterday_close": 16.36,
+      "sma200": 24.8556,
+      "premarket_high": 16.675,
+      "last_price": 16.94,
+      "last_bar_et": "11:34",
+      "high_of_day": 17.14,
       "checks_now": {
         "price_above_yesterday_high": true,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
-      "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 3.45,
-      "catalyst": "Appian has rallied strongly this year, which puts a spotlight on a simple but important question for investors who care about valuation.",
-      "market_cap": 4014245120
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.3,
+      "catalyst": "Can ARLP restore coal margins as premium contracts expire and cost savings yield mixed results across its mines?",
+      "market_cap": 2058890880
+    },
+    {
+      "ticker": "FTAI",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 9.5146,
+      "yesterday_high": 197.43,
+      "yesterday_close": 194.23,
+      "sma200": 213.7734,
+      "premarket_high": 187.8298,
+      "last_price": 200.99,
+      "last_bar_et": "11:34",
+      "high_of_day": 202.21,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.93,
+      "catalyst": "For investors hunting growth at a fair price, the market is offering more of a discount than usual: FactSet’s December 11 report put the S&P 500 at 16.6 times expected earnings, below both its five-year and 10-year…",
+      "market_cap": 20614912000
     },
     {
       "ticker": "GME",
@@ -132,8 +194,8 @@
       "yesterday_close": 20.32,
       "sma200": 22.8612,
       "premarket_high": 20.6892,
-      "last_price": 21.18,
-      "last_bar_et": "11:04",
+      "last_price": 21.19,
+      "last_bar_et": "11:34",
       "high_of_day": 21.22,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -142,32 +204,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.36,
+      "gap_pct": 4.21,
       "catalyst": "Key TakeawayseBay (EBAY) CEO Jamie Iannone reaffirmed the board’s rejection of GameStop’s $55.",
-      "market_cap": 10708664320
-    },
-    {
-      "ticker": "IQMX",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 1.2891,
-      "yesterday_high": 14.03,
-      "yesterday_close": 13.53,
-      "sma200": 10.2705,
-      "premarket_high": 14.52,
-      "last_price": 13.9,
-      "last_bar_et": "11:04",
-      "high_of_day": 14.52,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_yesterday_high, price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 4.64,
-      "catalyst": "European equities traded in the US as American depositary receipts were slightly higher on Tuesday m.",
-      "market_cap": 2839653376
+      "market_cap": 10690942976
     },
     {
       "ticker": "KBR",
@@ -178,8 +217,8 @@
       "yesterday_close": 35.78,
       "sma200": 36.0338,
       "premarket_high": 38.55,
-      "last_price": 37.06,
-      "last_bar_et": "11:03",
+      "last_price": 37.08,
+      "last_bar_et": "11:34",
       "high_of_day": 37.91,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -188,9 +227,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.7,
+      "gap_pct": 3.83,
       "catalyst": "Investing.com -- Shares of SS&C Technologies Holdings Inc (NASDAQ:SSNC), Miami International Holdings Inc (NYSE:MIAX), and KBR Inc (NYSE:KBR) rose in extended trading Wednesday after S&P Dow Jones Indices announced a…",
-      "market_cap": 4684318208
+      "market_cap": 4684999168
     },
     {
       "ticker": "KEN",
@@ -201,8 +240,8 @@
       "yesterday_close": 66.4,
       "sma200": 71.2289,
       "premarket_high": 69.14,
-      "last_price": 69.58,
-      "last_bar_et": "10:45",
+      "last_price": 69.99,
+      "last_bar_et": "10:59",
       "high_of_day": 70.59,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -211,22 +250,22 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.79,
+      "gap_pct": 5.41,
       "catalyst": "SINGAPORE (AP) — SINGAPORE (AP) — Kenon Holdings Ltd.",
-      "market_cap": 3625702400
+      "market_cap": 3647066624
     },
     {
-      "ticker": "MOS",
+      "ticker": "LBRT",
       "status": "FAIL",
       "signal": false,
-      "atr14": 0.8693,
-      "yesterday_high": 22.4,
-      "yesterday_close": 21.98,
-      "sma200": 22.625,
-      "premarket_high": 21.85,
-      "last_price": 22.66,
-      "last_bar_et": "11:04",
-      "high_of_day": 23.13,
+      "atr14": 0.8454,
+      "yesterday_high": 12.88,
+      "yesterday_close": 12.6,
+      "sma200": 22.5564,
+      "premarket_high": 12.45,
+      "last_price": 13.11,
+      "last_bar_et": "11:34",
+      "high_of_day": 13.275,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -234,9 +273,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.28,
-      "catalyst": "Potash is the part of Mosaic's business that has kept bringing in cash, and it is the first place to look if you wonder whether the stock can bounce.",
-      "market_cap": 7218002432
+      "gap_pct": 3.89,
+      "catalyst": "Liberty Energy has had a mixed run, with a sharp setback this year but a much stronger result over a 5 year horizon.",
+      "market_cap": 2136175744
     },
     {
       "ticker": "MP",
@@ -247,8 +286,8 @@
       "yesterday_close": 35.83,
       "sma200": 50.8243,
       "premarket_high": 44.22,
-      "last_price": 44.2339,
-      "last_bar_et": "11:04",
+      "last_price": 44.4,
+      "last_bar_et": "11:34",
       "high_of_day": 44.56,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -257,9 +296,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 22.81,
+      "gap_pct": 23.58,
       "catalyst": "MP Materials Corp.",
-      "market_cap": 7842008064
+      "market_cap": 7890140160
     },
     {
       "ticker": "MRP",
@@ -270,8 +309,8 @@
       "yesterday_close": 22.77,
       "sma200": 27.7308,
       "premarket_high": 23.75,
-      "last_price": 23.52,
-      "last_bar_et": "11:04",
+      "last_price": 23.6351,
+      "last_bar_et": "11:34",
       "high_of_day": 23.7798,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -280,9 +319,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.05,
+      "gap_pct": 3.58,
       "catalyst": "Key TakeawaysA $2 billion fund added to British American Tobacco, Millrose Properties and Invitation Homes in the quarter ended Sept.",
-      "market_cap": 3896314368
+      "market_cap": 3916240128
     },
     {
       "ticker": "NTES",
@@ -293,8 +332,8 @@
       "yesterday_close": 107.09,
       "sma200": 118.9973,
       "premarket_high": 111.9227,
-      "last_price": 110.855,
-      "last_bar_et": "11:03",
+      "last_price": 110.59,
+      "last_bar_et": "11:34",
       "high_of_day": 111.97,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -303,9 +342,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.57,
+      "gap_pct": 3.25,
       "catalyst": "NetEase Cloud Music has seen a sharp change in direction this year, with a share price that has fallen significantly year to date yet moved higher in recent weeks.",
-      "market_cap": 71000104960
+      "market_cap": 70744039424
     },
     {
       "ticker": "PPTA",
@@ -316,8 +355,8 @@
       "yesterday_close": 15.92,
       "sma200": 22.9701,
       "premarket_high": 16.67,
-      "last_price": 16.72,
-      "last_bar_et": "11:04",
+      "last_price": 16.83,
+      "last_bar_et": "11:34",
       "high_of_day": 17.21,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -326,9 +365,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.5,
+      "gap_pct": 5.34,
       "catalyst": "Perpetua Resources has delivered a very large share price gain over the past three years, which puts fresh attention on whether its book value still lines up with where the stock trades today.",
-      "market_cap": 2097890176
+      "market_cap": 2096639104
+    },
+    {
+      "ticker": "PTEN",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.5329,
+      "yesterday_high": 10.77,
+      "yesterday_close": 10.49,
+      "sma200": 10.959,
+      "premarket_high": 10.56,
+      "last_price": 10.9395,
+      "last_bar_et": "11:34",
+      "high_of_day": 10.97,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.39,
+      "catalyst": "Patterson-UTI Energy has delivered a strong share price recovery over the past year, which puts fresh focus on whether the current valuation still lines up with the revenue the business is generating.",
+      "market_cap": 4154635520
     },
     {
       "ticker": "RRC",
@@ -339,8 +401,8 @@
       "yesterday_close": 45.5,
       "sma200": 42.4977,
       "premarket_high": 48.1888,
-      "last_price": 47.3,
-      "last_bar_et": "11:04",
+      "last_price": 47.31,
+      "last_bar_et": "11:34",
       "high_of_day": 47.61,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -349,9 +411,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_premarket_high, price_above_high_of_day",
-      "gap_pct": 3.77,
+      "gap_pct": 3.81,
       "catalyst": "Range Resources has delivered a powerful long run for shareholders, yet with an all stock acquisition by EQT Corporation on the table and a richer history of gains, the real issue is whether today's valuation lines up…",
-      "market_cap": 11033711616
+      "market_cap": 11039554560
     },
     {
       "ticker": "SA",
@@ -362,8 +424,8 @@
       "yesterday_close": 21.74,
       "sma200": 28.011,
       "premarket_high": 24.02,
-      "last_price": 23.85,
-      "last_bar_et": "11:04",
+      "last_price": 23.82,
+      "last_bar_et": "11:34",
       "high_of_day": 24.21,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -372,9 +434,19 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 9.56,
+      "gap_pct": 8.92,
       "catalyst": "Toronto, Ontario — December 23, 2026 — Leads & Copy — The British Columbia Environmental Assessment Office (EAO) has once again designated the KSM Project as substantially started, confirming the validity of its…",
-      "market_cap": 2572840960
+      "market_cap": 2557169408
+    },
+    {
+      "ticker": "SMDS",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 11 trading days of history (< 200 needed for SMA200)",
+      "history_days": 11,
+      "gap_pct": 3.59,
+      "catalyst": "The fair value price target for International Paper has been trimmed, moving from US$40.70 to US$38.22.",
+      "market_cap": 2433024000
     },
     {
       "ticker": "SPCX",
@@ -382,9 +454,9 @@
       "signal": false,
       "reason": "Only 133 trading days of history (< 200 needed for SMA200)",
       "history_days": 133,
-      "gap_pct": 4.27,
+      "gap_pct": 4.65,
       "catalyst": "SpaceX completed the second leg of its \"double catch\" of both Starship and Super Heavy booster in its latest launch, with Starship landing at Starbase's Mechazilla platform around 2:45 p.m.",
-      "market_cap": 2150493585408
+      "market_cap": 2154500063232
     },
     {
       "ticker": "USAR",
@@ -395,9 +467,9 @@
       "yesterday_close": 5.2,
       "sma200": 16.4689,
       "premarket_high": 6.1183,
-      "last_price": 6.515,
-      "last_bar_et": "11:04",
-      "high_of_day": 6.7,
+      "last_price": 6.745,
+      "last_bar_et": "11:34",
+      "high_of_day": 6.78,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -405,10 +477,10 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 24.27,
+      "gap_pct": 28.56,
       "catalyst": "Rare earth stocks surge amid risks of China-US trade tensions flaring up.",
-      "market_cap": 2426443520
+      "market_cap": 2505260544
     }
   ],
-  "scan_time_et": "11:05"
+  "scan_time_et": "11:35"
 }
