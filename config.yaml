@@ -264,6 +264,14 @@ books:                                # real-money swing trades kept apart from 
     trades: portfolio/trade_book/trades.csv
     meta: portfolio/trade_book/meta.csv
 
+entry:                                # ไม่ไล่ราคา — รอย่อ (ผู้ใช้สั่ง 24 ธ.ค.; claude/no-chase-rule.md)
+  no_chase: true                      # every long-term add is a limit at a support (daily_entry.entry.buy_at)
+  max_atr_above_zone: 0.5             # price this many daily ATR above the support it would buy at → ran, wait
+  max_atr_above_ema21: 1.0            # ... or this far above EMA21
+  min_room_r_daily: 0.5               # ... or room to the daily R1 below this × R
+  sell_crash_atr_below_ema21: 1.5     # sells: price this far under EMA21 → just fell hard, sell on the bounce
+  max_sell_atr_above: 2.0             # sells: limit at the nearer of daily R1 / EMA21, but no higher than this × ATR
+
 extended:                             # "allowed to add, but wait for a pullback" when price has run too far
   max_atr_above_ema21: 2.0            # close more than this many daily ATR above EMA21
   max_pct_above_sma10w: 10.0          # ... or more than this % above the 10-week SMA

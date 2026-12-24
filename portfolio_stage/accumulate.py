@@ -279,6 +279,104 @@ def daily_entry(r: dict, gate: dict, min_room_r: float = 1.0) -> dict:
     return out
 
 
+def _f(x):
+    try:
+        return None if x is None else float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def entry_plan(r: dict, cfg: dict) -> dict | None:
+    """ไม่ไล่ราคา — รอย่อ (user 24 Dec 2026, claude/no-chase-rule.md): every long-term add is a LIMIT at a support,
+    never a buy-stop above yesterday's high. Called after daily_entry, level_zones, ema21 and atr are known.
+      buy_at   = top of the weekly support zone for a weekly-zone (⭐/weekly_support) entry, else top of daily S1
+                 (or EMA21 when that is higher and still under price) · price already inside/under the zone → price now
+      chase    = price has run away from that support: (a) > max_atr_above_zone × ATR above the zone top, or
+                 (b) > max_atr_above_ema21 × ATR above EMA21, or (c) room to the daily R1 < min_room_r_daily × R
+    A chase hides today's buy point (shown False → 🟡 รอย่อ) but keeps the plan, so the size is still computed for
+    when price comes back. Returns the plan (also stored as daily_entry["entry"]) or None (rule off / no buy point)."""
+    ec = (cfg or {}).get("entry") or {}
+    de = r.get("daily_entry")
+    if not ec.get("no_chase", True) or not de or not de.get("shown"):
+        return None
+    p, atr, e21 = _f(r.get("p")), _f(r.get("atr")), _f(r.get("ema21"))
+    if not p or p <= 0:
+        return None
+    wk, lz = r.get("weekly_levels") or {}, r.get("level_zones") or {}
+    weekly = bool(de.get("weekly_zone") or de.get("signal") == "weekly_support") and wk.get("support")
+    zone = wk.get("support") if weekly else lz.get("S1")
+    hi = _f((zone or {}).get("hi"))
+    if hi is None:
+        return None
+    where = "แนวรับรายสัปดาห์" if weekly else "แนวรับรายวัน"
+    buy = hi
+    if not weekly and e21 is not None and hi < e21 < p:
+        buy, where = e21, "EMA21"
+    now = p <= buy
+    if now:
+        buy = p
+    why = []
+    if not now and atr:
+        k = (p - buy) / atr
+        if k > float(ec.get("max_atr_above_zone", 0.5)):
+            why.append(f"เหนือ{where} {k:.1f}×ATR")
+    if not now and atr and e21 is not None and (p - e21) / atr > float(ec.get("max_atr_above_ema21", 1.0)):
+        why.append(f"เหนือ EMA21 {(p - e21) / atr:.1f}×ATR")
+    r1, stop = _f((lz.get("R1") or {}).get("lo")), _f(r.get("stop"))
+    if r1 is not None and r1 > p and stop is not None and stop < p:
+        room = (r1 - p) / (p - stop)
+        if room < float(ec.get("min_room_r_daily", 0.5)):
+            why.append(f"ใกล้แนวต้านรายวัน ${r1:,.2f} ({room:.1f}R)")
+    if why and now:                              # in the zone but right under resistance → bid the zone's middle
+        lo = _f((zone or {}).get("lo"))
+        if lo is not None and lo < p:
+            buy, now = (lo + min(hi, p)) / 2, False
+    out = {"buy_at": round(buy, 2), "at_market": now, "zone": where, "chase": bool(why),
+           "why": " · ".join(why) or None}
+    out["text"] = ("ซื้อได้ที่ราคาตอนนี้ (อยู่ในโซน" + where + ")" if now else
+                   f"ตั้งซื้อที่ ${buy:,.2f} ({where}, รอย่อ)")
+    if why:
+        out["text"] = f"ราคาวิ่งไปแล้ว ({out['why']}) — ไม่ไล่ราคา · {out['text']}"
+        de["shown"] = False
+        de["hidden_reason"] = out["text"]
+    de["entry"] = out
+    return out
+
+
+def sell_plan(r: dict, cfg: dict) -> dict | None:
+    """Price to sell at when a sell is due (Weights ก, trend broken ค, trimming tier C) — the mirror of entry_plan:
+    sell into a bounce, not into a drop. sell_at = the nearer of the daily R1 bottom and EMA21 that is above price;
+    price already at/over R1 → sell now · price fallen > sell_crash_atr_below_ema21 × ATR under EMA21 → "just fell
+    hard, don't sell today". ข (stretched, weekly RSI hot) is a sale into strength and sells at the price now —
+    callers decide which rule applies. Returns {sell_at, now, crash, text} or None."""
+    ec = (cfg or {}).get("entry") or {}
+    if not ec.get("no_chase", True):
+        return None
+    p, atr, e21 = _f(r.get("p")), _f(r.get("atr")), _f(r.get("ema21"))
+    if not p or p <= 0:
+        return None
+    r1 = _f(((r.get("level_zones") or {}).get("R1") or {}).get("lo"))
+    cands = [x for x in (r1, e21) if x is not None and x > p]
+    crash = bool(atr and e21 is not None and (e21 - p) / atr > float(ec.get("sell_crash_atr_below_ema21", 1.5)))
+    if r1 is not None and p >= r1:
+        tgt, now = p, True
+    elif cands:
+        tgt, now = min(cands), False
+        cap = float(ec.get("max_sell_atr_above", 2.0))
+        if atr and tgt > p + cap * atr:            # far resistance: a realistic bounce, not a full retrace
+            tgt = p + cap * atr
+    else:
+        tgt, now = p, True
+    if now and not crash:
+        text = "ขายได้ที่ราคาตอนนี้"
+    else:
+        lab = ("EMA21" if e21 is not None and abs(tgt - e21) < 1e-9 else
+               "แนวต้านรายวัน" if r1 is not None and abs(tgt - r1) < 1e-9 else f"เด้ง {ec.get('max_sell_atr_above', 2.0):g}×ATR")
+        text = (("ราคาเพิ่งร่วงแรง — ไม่ขายวันนี้ · " if crash else "") +
+                (f"ตั้งขายที่ ${tgt:,.2f} ({lab}, ขายตอนเด้ง)" if not now else "รอเด้งก่อนขาย"))
+    return {"sell_at": round(tgt, 2), "now": now and not crash, "crash": crash, "text": text}
+
+
 def weekly_room(r: dict) -> dict | None:
     """Distance from price to the bottom of the next weekly resistance zone, in units of the weekly-zone risk
     (price − weekly stop). None when there is no resistance above, no stop or no price."""
@@ -358,10 +456,14 @@ def _size_target_weight(r: dict, total_usd: float | None, sc: dict, ctx: dict | 
     ctx = ctx or {}
     de, g = r.get("daily_entry") or {}, r.get("add_gate") or {}
     p = r.get("p")
-    if not sc.get("enabled", True) or not de.get("shown") or not g.get("allowed") or g.get("extended"):
+    plan = de.get("entry") or {}
+    waiting = bool(plan.get("chase"))           # ไม่ไล่ราคา: no buy today, size kept for when price comes back
+    if not sc.get("enabled", True) or not (de.get("shown") or waiting) or not g.get("allowed") or g.get("extended"):
         return None
     if not total_usd or p is None or p <= 0:
         return None
+    if plan.get("buy_at"):                      # shares at the limit price, not at today's close
+        p = float(plan["buy_at"])
     caps = sc.get("tier_cap_pct") or {}
     target = float(caps.get(r.get("tier") or "", sc.get("default_cap_pct", 5.0)))
     held = float(r.get("value") or 0)
@@ -424,6 +526,8 @@ def _size_target_weight(r: dict, total_usd: float | None, sc: dict, ctx: dict | 
                     "group_room_usd": round(max(groom, 0.0), 2) if groom is not None else None})
     if swap >= min_usd:
         out["swap_usd"] = round(min(swap, usd), 2)
+    if plan.get("text"):
+        out["buy_at"], out["waiting"], out["entry_text"] = plan.get("buy_at"), waiting, plan["text"]
     out["text"] = size_text(out)
     return out
 
@@ -454,7 +558,12 @@ def size_text(sz: dict) -> str:
             warn = f"⚠️ งบออก {int(d[8:10])}/{int(d[5:7])} — ไม่ควรเติมก่อนงบ ถ้าเติม: "
         sw = (f" · กลุ่ม {sz.get('group')} เกินเพดาน: ขาย tier C/ETF ธีมในกลุ่ม ~${sz['swap_usd']:,.0f} คู่กัน"
               if sz.get("swap_usd") else "")
-        return (f"{warn}{head}{part} ~${sz['usd']:,.0f} ({sz['shares']:g} หุ้น) · "
+        pre = ("รอย่อ: " if sz.get("waiting") else "")
+        at = ""
+        if sz.get("buy_at") is not None:
+            at = (" · ซื้อได้ที่ราคาตอนนี้" if "ราคาตอนนี้" in (sz.get("entry_text") or "")
+                  else f" · ตั้งซื้อที่ ${sz['buy_at']:,.2f}")
+        return (f"{warn}{pre}{head}{part} ~${sz['usd']:,.0f} ({sz['shares']:g} หุ้น){at} · "
                 f"น้ำหนัก {sz['weight_pct']:g}% → เป้า {sz['target_pct']:g}%{rv}{sw}")
     if sz["limited_by"] == "full":
         return f"เต็มเพดาน {sz['cap_pct']:g}% ของพอร์ตแล้ว — ไม่เติม"

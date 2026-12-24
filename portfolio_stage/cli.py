@@ -363,6 +363,8 @@ def cmd_run(args, cfg) -> int:
             "gap_pct": A.r2(gap), "unrealized_pct": A.r2((px / p.avg_cost - 1) * 100) if p.avg_cost else None,
         })
         nr.update(lv["_reasons"])
+        AC.entry_plan(r, cfg)                     # ไม่ไล่ราคา: buy at a support (limit), hide the buy when price ran
+        r["sell_at"] = AC.sell_plan(r, cfg)       # where a sell (ก/ค/tier C trim) should be placed — into a bounce
         if st["stage"] is None:
             nr["stage"] = st["reason"]
         if rs is None or rs_note:
@@ -905,7 +907,10 @@ def plan_alerts(rows, cfg, total: float, prev_rows: dict) -> list[tuple[str, str
             continue
         cut = sorted([(t, v) for t, v in items if AC.role_of(rows[t], any_roles) == "out"], key=lambda x: -x[1])
         over = gv - total * cap / 100
-        names = ", ".join(f"{t} {v / total * 100:.1f}%" for t, v in cut[:6]) or ("ไม่มี tier C/ETF ธีม — ลดตัวที่ถือเกินเป้า" if any_roles
+        def _at(t):
+            sa = rows[t].get("sell_at") or {}
+            return "" if not sa else " (ขายได้เลย)" if sa.get("now") else f" (ตั้งขาย ${sa['sell_at']:,.2f})"
+        names = ", ".join(f"{t} {v / total * 100:.1f}%{_at(t)}" for t, v in cut[:6]) or ("ไม่มี tier C/ETF ธีม — ลดตัวที่ถือเกินเป้า" if any_roles
                                                                     else "ใส่ tier ใน meta.csv เพื่อให้ระบุตัวที่ควรลด")
         out.append(("Weights", f"กลุ่ม **{g}** {gv / total * 100:.1f}% เกินเพดาน {cap:g}% (~${over:,.0f}) — "
                                f"ลด tier C/ETF ธีมก่อน (ขายตอนเด้ง): {names}"))
@@ -929,7 +934,9 @@ def plan_alerts(rows, cfg, total: float, prev_rows: dict) -> list[tuple[str, str
                                        f"แล้วรอซื้อคืนตอนย่อ"))
         b, ob = r.get("below_sma30w_weeks") or 0, old.get("below_sma30w_weeks") or 0
         if b >= nb > ob:
-            broke[AC.role_of(r, any_roles)].append(f"{t} {b}")
+            sa, rl = r.get("sell_at") or {}, AC.role_of(r, any_roles)
+            at = ("" if rl == "core" or not sa else " ขายได้เลย" if sa.get("now") else f" ตั้งขาย ${sa['sell_at']:,.2f}")
+            broke[rl].append(f"{t} {b}{at}")
     head = f"ปิดต่ำกว่าเส้น 30 สัปดาห์ ≥{nb} สัปดาห์ (ตัวเลข = จำนวนสัปดาห์)"
     for role, act in (("out", "tier C/ETF ธีม → ขายตอนเด้ง"), ("div", "tier B/ETF กระจาย → ลดครึ่งตอนเด้ง"),
                       ("core", "tier A → ไม่บังคับขาย ทบทวนงบ/เหตุผลที่ถือ")):
@@ -970,7 +977,8 @@ def weight_alerts(rows, cfg, total: float | None = None) -> list[tuple[str, str]
         cap = ((cfg.get("sizing") or {}).get("tier_cap_pct") or {}).get(r.get("tier") or "", ac["max_weight_pct"])
         if w(r) > cap:
             ex = f" — ขายส่วนเกิน ~${(r.get('value') or 0) - total * cap / 100:,.0f}" if total else ""
-            out.append(("Weights", f"**{t}** {w(r):.1f}% (เกิน {cap:g}%){ex}"))
+            sa = (r.get("sell_at") or {}).get("text")
+            out.append(("Weights", f"**{t}** {w(r):.1f}% (เกิน {cap:g}%){ex}" + (f" · {sa}" if sa and ex else "")))
     c_total = sum(w(r) for r in rows.values() if r.get("tier") == "C")
     if c_total > ac["max_quality_c_pct"]:
         names = ", ".join(t for t, r in rows.items() if r.get("tier") == "C")
