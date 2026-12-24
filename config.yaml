@@ -271,6 +271,8 @@ entry:                                # ไม่ไล่ราคา — ร�
   min_room_r_daily: 0.5               # ... or room to the daily R1 below this × R
   sell_crash_atr_below_ema21: 1.5     # sells: price this far under EMA21 → just fell hard, sell on the bounce
   max_sell_atr_above: 2.0             # sells: limit at the nearer of daily R1 / EMA21, but no higher than this × ATR
+  track_days: 20                      # stats: a wait that doesn't fill within this many bars counts as missed
+  wait_weeks: 6                       # Saturday: tier A waiting this long with weight < half target → review
 
 extended:                             # "allowed to add, but wait for a pullback" when price has run too far
   max_atr_above_ema21: 2.0            # close more than this many daily ATR above EMA21

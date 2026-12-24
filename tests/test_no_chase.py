@@ -95,3 +95,43 @@ class SellPlan(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Track(unittest.TestCase):
+    def _rows(self, chase=True, low=100.0, p=101.0, shown=False, tier="A", value=100.0):
+        e = {"chase": chase, "buy_at": 99.0} if chase else {}
+        return {"X": {"p": p, "tier": tier, "value": value, "_nc": {"low": low},
+                      "add_gate": {"allowed": True}, "daily_entry": {"shown": shown, "entry": e}}}
+
+    def test_open_then_filled(self):
+        st = {}
+        AC.no_chase_track(self._rows(), st, "2026-12-23", True, 10_000, CFG)
+        self.assertIn("X", st["open"])
+        m = AC.no_chase_track(self._rows(low=98.5), st, "2026-12-24", True, 10_000, CFG)
+        self.assertEqual(m["filled"], 1)
+        self.assertNotIn("X", st["open"])
+
+    def test_same_bar_counted_once(self):
+        st = {}
+        AC.no_chase_track(self._rows(), st, "2026-12-23", True, 10_000, CFG)
+        AC.no_chase_track(self._rows(), st, "2026-12-23", True, 10_000, CFG)
+        self.assertEqual(st["open"]["X"]["bars"], 0)
+
+    def test_missed_after_track_days(self):
+        st, cfg = {}, {"entry": dict(DEFAULTS["entry"], track_days=2)}
+        AC.no_chase_track(self._rows(p=100.0), st, "2026-12-21", True, 10_000, cfg)
+        AC.no_chase_track(self._rows(p=104.0), st, "2026-12-22", True, 10_000, cfg)
+        m = AC.no_chase_track(self._rows(p=110.0), st, "2026-12-23", True, 10_000, cfg)
+        self.assertEqual(m["missed"], 1)
+        self.assertEqual(st["done"][0]["chg_pct"], 10.0)
+
+    def test_tier_a_waiting_long(self):
+        st = {"wait": {"X": "2026-11-01"}}
+        m = AC.no_chase_track(self._rows(chase=False), st, "2026-12-24", True, 10_000, CFG)
+        self.assertEqual(m["waiting_long"][0]["t"], "X")
+        self.assertIn("รอย่อมา", m["waiting_long_text"][0])
+
+    def test_wait_reset_when_buy_shows(self):
+        st = {"wait": {"X": "2026-11-01"}}
+        AC.no_chase_track(self._rows(chase=False, shown=True), st, "2026-12-24", True, 10_000, CFG)
+        self.assertNotIn("X", st["wait"])

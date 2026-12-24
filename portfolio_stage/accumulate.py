@@ -377,6 +377,77 @@ def sell_plan(r: dict, cfg: dict) -> dict | None:
     return {"sell_at": round(tgt, 2), "now": now and not crash, "crash": crash, "text": text}
 
 
+def no_chase_track(rows: dict, state: dict, as_of: str, bar_complete: bool, total_usd: float, cfg: dict) -> dict:
+    """ไม่ไล่ราคา — ตัววัด (claude/no-chase-rule.md ข้อ 4). Updates `state` in place (cache/no_chase_state.json):
+      open[T] = a chase seen (buy_at, close, since) → filled when a later bar's low ≤ buy_at, missed after
+                `track_days` bars without it (missed % = close then vs close when it started)
+      wait[T] = first date a buy-allowed holding had no buy point shown (chase, no signal or stretched) —
+                reset when a buy point shows again
+    Counts each new completed bar once (state.last). Returns meta.no_chase = {filled, missed, open, missed_avg_pct,
+    waiting_long: [tier A waiting ≥ wait_weeks with weight < half the target], text}."""
+    ec = (cfg or {}).get("entry") or {}
+    days, wk = int(ec.get("track_days", 20)), float(ec.get("wait_weeks", 6))
+    caps = ((cfg or {}).get("sizing") or {}).get("tier_cap_pct") or {}
+    st_open, st_wait, done = state.setdefault("open", {}), state.setdefault("wait", {}), state.setdefault("done", [])
+    new_bar = bar_complete and state.get("last") != as_of
+    for t, r in rows.items():
+        nc = r.get("_nc") or {}
+        de, g = r.get("daily_entry") or {}, r.get("add_gate") or {}
+        e = de.get("entry") or {}
+        if new_bar:
+            o, closed = st_open.get(t), False
+            if o:
+                o["bars"] = o.get("bars", 0) + 1
+                low = nc.get("low")
+                if low is not None and low <= o["buy_at"]:
+                    done.append({"t": t, "since": o["since"], "buy_at": o["buy_at"], "filled": True, "bars": o["bars"],
+                                 "on": as_of})
+                    st_open.pop(t)
+                    closed = True
+                elif o["bars"] >= days:
+                    chg = (r["p"] / o["close"] - 1) * 100 if r.get("p") and o.get("close") else None
+                    done.append({"t": t, "since": o["since"], "buy_at": o["buy_at"], "filled": False, "bars": o["bars"],
+                                 "chg_pct": None if chg is None else round(chg, 2), "on": as_of})
+                    st_open.pop(t)
+                    closed = True
+            if e.get("chase") and t not in st_open and not closed:
+                st_open[t] = {"since": as_of, "buy_at": e["buy_at"], "close": r.get("p"), "bars": 0}
+        if g.get("allowed") and not de.get("shown"):
+            st_wait.setdefault(t, as_of)
+        else:
+            st_wait.pop(t, None)
+    for t in [t for t in st_open if t not in rows]:
+        st_open.pop(t)
+    for t in [t for t in st_wait if t not in rows]:
+        st_wait.pop(t)
+    if new_bar:
+        state["last"] = as_of
+    del done[:-200]
+    fil = [d for d in done if d["filled"]]
+    mis = [d for d in done if not d["filled"]]
+    avg = round(sum(d["chg_pct"] for d in mis if d.get("chg_pct") is not None) / max(1, len(mis)), 2) if mis else None
+    import datetime as _dt
+    today = _dt.date.fromisoformat(as_of)
+    long = []
+    for t, since in st_wait.items():
+        r = rows.get(t) or {}
+        if r.get("tier") != "A" or not total_usd:
+            continue
+        weeks = (today - _dt.date.fromisoformat(since)).days / 7
+        w, cap = (r.get("value") or 0) / total_usd * 100, float(caps.get("A", 8.0))
+        if weeks >= wk and w < cap / 2:
+            long.append({"t": t, "weeks": round(weeks, 1), "weight_pct": round(w, 2), "target_pct": cap})
+    long.sort(key=lambda x: -x["weeks"])
+    txt = (f"ไม่ไล่ราคา: ได้ราคา {len(fil)}/{len(fil) + len(mis)} ครั้ง · พลาด (ราคาไม่ย่อใน {days} วัน) {len(mis)} ครั้ง"
+           + (f" เฉลี่ย {avg:+.1f}%" if avg is not None else "") + f" · กำลังรอ {len(st_open)} ตัว")
+    if not done:
+        txt = f"ไม่ไล่ราคา: เริ่มเก็บสถิติแล้ว · กำลังรอ {len(st_open)} ตัว (ยังไม่มีไม้ที่ครบ {days} วัน)"
+    return {"filled": len(fil), "missed": len(mis), "open": len(st_open), "missed_avg_pct": avg,
+            "waiting_long": long, "text": txt,
+            "waiting_long_text": [f"{x['t']} รอย่อมา {x['weeks']:g} สัปดาห์ ราคาไม่ย่อ (น้ำหนัก {x['weight_pct']:g}% "
+                                  f"จากเป้า {x['target_pct']:g}%) — ทบทวนว่าจะคงกฎรอย่อหรือไม่" for x in long]}
+
+
 def weekly_room(r: dict) -> dict | None:
     """Distance from price to the bottom of the next weekly resistance zone, in units of the weekly-zone risk
     (price − weekly stop). None when there is no resistance above, no stop or no price."""

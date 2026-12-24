@@ -66,7 +66,7 @@ DEFAULTS = {
     "books": {"trade": {"trades": "portfolio/trade_book/trades.csv", "meta": "portfolio/trade_book/meta.csv"}},
     "extended": {"max_atr_above_ema21": 2.0, "max_pct_above_sma10w": 10.0},
     "entry": {"no_chase": True, "max_atr_above_zone": 0.5, "max_atr_above_ema21": 1.0, "min_room_r_daily": 0.5,
-              "sell_crash_atr_below_ema21": 1.5, "max_sell_atr_above": 2.0},
+              "sell_crash_atr_below_ema21": 1.5, "max_sell_atr_above": 2.0, "track_days": 20, "wait_weeks": 6},
     "macd_w": {"enabled": True, "fast": 12, "slow": 26, "signal": 9, "min_weeks": 35},
     "insider": {"enabled": True, "window_days": 30, "cluster_buyers": 2, "exec_buy_usd": 100_000, "sell_cluster_sellers": 3},
     "accumulate": {"min_weeks": 60, "oversold_rsi": 30, "oversold_lookback_weeks": 26, "low_lookback_weeks": 52,

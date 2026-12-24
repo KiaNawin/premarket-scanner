@@ -364,6 +364,10 @@ def cmd_run(args, cfg) -> int:
         })
         nr.update(lv["_reasons"])
         AC.entry_plan(r, cfg)                     # ไม่ไล่ราคา: buy at a support (limit), hide the buy when price ran
+        try:                                      # last bar's low for the no-chase fill check (popped before output)
+            r["_nc"] = {"low": float(df["Low"].iloc[-1])}
+        except Exception:
+            r["_nc"] = {}
         r["sell_at"] = AC.sell_plan(r, cfg)       # where a sell (ก/ค/tier C trim) should be placed — into a bounce
         if st["stage"] is None:
             nr["stage"] = st["reason"]
@@ -545,6 +549,15 @@ def cmd_run(args, cfg) -> int:
     fh_alert = FH.status_alert(FH.status(fh_dir), cfg)    # Webull history fetch failing (home IP changed?)
     if fh_alert:
         alerts.append(("Missing data", fh_alert))
+    nc_path = os.path.join(cfg["paths"]["cache"], "no_chase_state.json")   # ไม่ไล่ราคา: fills vs misses
+    try:
+        nc_state = D.cache_json(nc_path) or {}
+        meta_out["no_chase"] = AC.no_chase_track(rows, nc_state, as_of.isoformat(), bar_complete, sz_total, cfg)
+        D.save_json(nc_path, nc_state)
+    except Exception as e:
+        meta_out["no_chase"] = {"error": f"{type(e).__name__}: {e}"}
+    for r in rows.values():
+        r.pop("_nc", None)
     for t, r in rows.items():                             # how much to add at a shown buy point
         sz = AC.position_size(r, sz_total, cfg, sz_ctx)
         if sz and r.get("daily_entry") is not None:
