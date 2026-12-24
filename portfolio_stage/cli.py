@@ -783,7 +783,7 @@ def level_events(r: dict, old: dict, cfg: dict) -> list[str]:
             if hit_tp:
                 crossed.add("TP1")
         if tp is not None and "TP1" not in crossed and op < tp <= p:
-            out.append(f"ถึงเป้า TP1 {_px(tp)} (ตอนนี้ {_px(p)}) — พิจารณาขายทำกำไร / เลื่อน stop ขึ้น")
+            out.append(f"ใกล้แนวต้านรายวัน {_px(tp)} (ตอนนี้ {_px(p)}) — ยังไม่ควรเติมเพิ่ม (ไม่ใช่สัญญาณขาย)")
             crossed.add("TP1")
 
     def near(px, zones, lvls, key, atr):

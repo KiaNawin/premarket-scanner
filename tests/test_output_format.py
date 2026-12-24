@@ -480,7 +480,8 @@ class LevelAlerts(unittest.TestCase):
     def test_tp1_above_r1(self):
         old = {"p": 118, "atr": 2, "levels": {"S1": 110, "S2": 100, "R1": None, "TP1": 120}}
         out = self.ev(121, {"S1": 110, "S2": 100, "R1": None, "TP1": 127}, old)
-        self.assertTrue(any("ถึงเป้า TP1 $120.00" in x for x in out))
+        self.assertTrue(any("ใกล้แนวต้านรายวัน $120.00" in x and "ไม่ใช่สัญญาณขาย" in x for x in out))
+        self.assertFalse(any("ขายทำกำไร" in x for x in out))
 
     def test_approach_only_when_new(self):
         lv = {"S1": 99.5, "S2": 95, "R1": 120, "TP1": 120}
