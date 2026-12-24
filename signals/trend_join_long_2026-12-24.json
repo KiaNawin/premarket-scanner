@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-24",
-  "generated_at_et": "2026-12-24 09:05:00 EST",
+  "generated_at_et": "2026-12-24 09:35:00 EST",
   "source_premarket_file": "premarket_scan_2026-12-24.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,9 +10,112 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 0,
+  "candidates": 5,
   "valid_count": 0,
   "valid_entries": [],
-  "evaluated": [],
-  "scan_time_et": "09:05"
+  "evaluated": [
+    {
+      "ticker": "AGLT",
+      "status": "WAITING",
+      "signal": false,
+      "atr14": 1.57,
+      "yesterday_high": 17.67,
+      "yesterday_close": 14.54,
+      "sma200": 11.5674,
+      "premarket_high": 15.48,
+      "last_price": 15.965,
+      "last_bar_et": "09:34",
+      "high_of_day": 16.14,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Before 10:00 ET signal window",
+      "gap_pct": 7.91,
+      "catalyst": "Agility Robotics (NasdaqGM:AGLT) is moving its Digit humanoid robots from pilots into commercial deployments in logistics and automotive manufacturing.",
+      "market_cap": 3868596224
+    },
+    {
+      "ticker": "ANT",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 24 trading days of history (< 200 needed for SMA200)",
+      "history_days": 24,
+      "gap_pct": 3.42,
+      "catalyst": "Anthropic (NASDAQ:ANT) is now in the same two-week stretch that saw customer spending fall about 20% last Christmas.",
+      "market_cap": 2106181943296
+    },
+    {
+      "ticker": "CWEN",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.87,
+      "yesterday_high": 32.68,
+      "yesterday_close": 32.31,
+      "sma200": 34.5717,
+      "premarket_high": 32.6,
+      "last_price": 34.635,
+      "last_bar_et": "09:34",
+      "high_of_day": 34.735,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 7.18,
+      "catalyst": "Fluence Energy (FLNC) reported earnings 30 days ago.",
+      "market_cap": 4207194880
+    },
+    {
+      "ticker": "GLNG",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.1271,
+      "yesterday_high": 44.86,
+      "yesterday_close": 44.05,
+      "sma200": 49.3306,
+      "premarket_high": 46.1,
+      "last_price": 45.45,
+      "last_bar_et": "09:34",
+      "high_of_day": 46.12,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.75,
+      "catalyst": "Global gas trade is being reshaped in real time as energy security, war damage in the Middle East, and a fresh wave of LNG and pipeline construction collide.",
+      "market_cap": 4665832960
+    },
+    {
+      "ticker": "HSAI",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.8719,
+      "yesterday_high": 17.39,
+      "yesterday_close": 16.81,
+      "sma200": 17.5481,
+      "premarket_high": 17.97,
+      "last_price": 17.75,
+      "last_bar_et": "09:34",
+      "high_of_day": 17.8,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.94,
+      "catalyst": "HSAI's lidar growth and robotics push broaden its opportunity, but a premium sales valuation and margin pressure put execution in focus.",
+      "market_cap": 2749549056
+    }
+  ],
+  "scan_time_et": "09:35"
 }
