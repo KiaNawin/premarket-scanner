@@ -1,7 +1,7 @@
 {
   "strategy": "Trend-join Long",
   "scan_date": "2026-12-24",
-  "generated_at_et": "2026-12-24 11:06:47 EST",
+  "generated_at_et": "2026-12-24 11:39:11 EST",
   "source_premarket_file": "premarket_scan_2026-12-24.json",
   "criteria": [
     "Price > yesterday's daily high",
@@ -10,15 +10,15 @@
     "Price > current high of day (new HOD)",
     "Signal only after 10:00 AM ET"
   ],
-  "candidates": 30,
-  "valid_count": 10,
+  "candidates": 40,
+  "valid_count": 13,
   "valid_entries": [
     {
       "ticker": "MGNI",
       "signal_time_et": "2026-12-24 10:00",
       "entry_price": 32.94,
-      "last_price": 33.23,
-      "gap_pct": 5.37,
+      "last_price": 33.12,
+      "gap_pct": 5.49,
       "yesterday_high": 32.48,
       "yesterday_close": 31.5,
       "sma200": 20.4575,
@@ -30,8 +30,8 @@
       "ticker": "ZLAB",
       "signal_time_et": "2026-12-24 10:01",
       "entry_price": 25.06,
-      "last_price": 24.99,
-      "gap_pct": 4.51,
+      "last_price": 24.94,
+      "gap_pct": 4.26,
       "yesterday_high": 24.11,
       "yesterday_close": 23.96,
       "sma200": 21.9621,
@@ -40,11 +40,24 @@
       "catalyst": "Zai Lab Limited (NASDAQ:ZLAB) reported preliminary results from the first-in-human portion of its global Phase 1/1b clinical trial evaluating ZL-1503, an investigational bispecific antibody for moderate-to-severe…"
     },
     {
+      "ticker": "HPQ",
+      "signal_time_et": "2026-12-24 10:02",
+      "entry_price": 32.345,
+      "last_price": 33.165,
+      "gap_pct": 3.42,
+      "yesterday_high": 32.21,
+      "yesterday_close": 32.02,
+      "sma200": 26.4548,
+      "premarket_high": 32.02,
+      "hod_before_signal": 32.32,
+      "catalyst": "Dell's PC business faces mounting pressure from Apple and HP amid weak demand and rising costs."
+    },
+    {
       "ticker": "GNRC",
       "signal_time_et": "2026-12-24 10:03",
       "entry_price": 239.05,
-      "last_price": 239.98,
-      "gap_pct": 6.37,
+      "last_price": 240.46,
+      "gap_pct": 6.91,
       "yesterday_high": 225.56,
       "yesterday_close": 225.12,
       "sma200": 220.0768,
@@ -56,8 +69,8 @@
       "ticker": "AGLT",
       "signal_time_et": "2026-12-24 10:04",
       "entry_price": 17.88,
-      "last_price": 17.655,
-      "gap_pct": 20.29,
+      "last_price": 17.73,
+      "gap_pct": 21.39,
       "yesterday_high": 17.67,
       "yesterday_close": 14.54,
       "sma200": 11.5674,
@@ -69,8 +82,8 @@
       "ticker": "LYFT",
       "signal_time_et": "2026-12-24 10:05",
       "entry_price": 16.005,
-      "last_price": 16.11,
-      "gap_pct": 3.37,
+      "last_price": 16.265,
+      "gap_pct": 4.01,
       "yesterday_high": 15.66,
       "yesterday_close": 15.6,
       "sma200": 15.2915,
@@ -82,8 +95,8 @@
       "ticker": "ATHM",
       "signal_time_et": "2026-12-24 10:13",
       "entry_price": 23.6,
-      "last_price": 23.89,
-      "gap_pct": 3.65,
+      "last_price": 23.86,
+      "gap_pct": 3.82,
       "yesterday_high": 23.1,
       "yesterday_close": 23.04,
       "sma200": 20.1629,
@@ -92,11 +105,24 @@
       "catalyst": "Autohome shares closed at US$22.03 recently, and after a mixed run that leaves the 5 year return down 13.2%, investors are asking whether that price still lines up with the cash the business can generate."
     },
     {
+      "ticker": "U",
+      "signal_time_et": "2026-12-24 10:13",
+      "entry_price": 53.29,
+      "last_price": 53.24,
+      "gap_pct": 3.56,
+      "yesterday_high": 52.52,
+      "yesterday_close": 51.38,
+      "sma200": 35.827,
+      "premarket_high": 51.62,
+      "hod_before_signal": 53.23,
+      "catalyst": "Investing.com -- Citi has updated its stock rankings for the US Interactive Media & Entertainment sector, naming Fox as its top pick while also highlighting Unity and AppLovin as strong opportunities."
+    },
+    {
       "ticker": "NTSK",
       "signal_time_et": "2026-12-24 10:15",
       "entry_price": 40.4554,
-      "last_price": 40.4331,
-      "gap_pct": 3.38,
+      "last_price": 40.29,
+      "gap_pct": 3.32,
       "yesterday_high": 39.66,
       "yesterday_close": 39.02,
       "sma200": 16.1852,
@@ -108,8 +134,8 @@
       "ticker": "ETON",
       "signal_time_et": "2026-12-24 10:34",
       "entry_price": 71.34,
-      "last_price": 70.45,
-      "gap_pct": 4.52,
+      "last_price": 70.19,
+      "gap_pct": 3.67,
       "yesterday_high": 71.03,
       "yesterday_close": 67.74,
       "sma200": 44.4606,
@@ -121,8 +147,8 @@
       "ticker": "GRAL",
       "signal_time_et": "2026-12-24 10:39",
       "entry_price": 92.01,
-      "last_price": 91.515,
-      "gap_pct": 4.0,
+      "last_price": 91.57,
+      "gap_pct": 4.94,
       "yesterday_high": 88.555,
       "yesterday_close": 87.5,
       "sma200": 82.6267,
@@ -134,14 +160,27 @@
       "ticker": "GRND",
       "signal_time_et": "2026-12-24 10:44",
       "entry_price": 18.53,
-      "last_price": 18.45,
-      "gap_pct": 3.67,
+      "last_price": 18.41,
+      "gap_pct": 3.02,
       "yesterday_high": 18.5,
       "yesterday_close": 17.87,
       "sma200": 14.3534,
       "premarket_high": 18.0,
       "hod_before_signal": 18.52,
       "catalyst": "Grindr has seen its stock post strong multi year returns, which naturally raises a simple question for anyone looking at the ticker today: Is the current share price at US$17.13 adequately supported by the earnings the…"
+    },
+    {
+      "ticker": "TSCO",
+      "signal_time_et": "2026-12-24 11:27",
+      "entry_price": 36.5,
+      "last_price": 36.39,
+      "gap_pct": 3.15,
+      "yesterday_high": 35.44,
+      "yesterday_close": 35.36,
+      "sma200": 35.12,
+      "premarket_high": 35.73,
+      "hod_before_signal": 36.45,
+      "catalyst": "Investing.com -- Jefferies analysts led by Jonathan Matuszewski outlined key investing themes for U.S. hardlines retailers in 2027, flagging new profit streams and home-equity-funded projects as opportunities, and…"
     }
   ],
   "evaluated": [
@@ -154,8 +193,8 @@
       "yesterday_close": 31.5,
       "sma200": 20.4575,
       "premarket_high": 31.666,
-      "last_price": 33.23,
-      "last_bar_et": "11:06",
+      "last_price": 33.12,
+      "last_bar_et": "11:39",
       "high_of_day": 33.51,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -167,9 +206,9 @@
       "entry_price": 32.94,
       "hod_before_signal": 32.9,
       "low_5m": 32.62,
-      "gap_pct": 5.37,
+      "gap_pct": 5.49,
       "catalyst": "LONDON - Having successfully monetized the television commercial break, the pause button and virtually every other moment of human inactivity in the living room, the advertising industry has identified another…",
-      "market_cap": 4766174720
+      "market_cap": 4770481152
     },
     {
       "ticker": "ZLAB",
@@ -180,8 +219,8 @@
       "yesterday_close": 23.96,
       "sma200": 21.9621,
       "premarket_high": 24.12,
-      "last_price": 24.99,
-      "last_bar_et": "11:05",
+      "last_price": 24.94,
+      "last_bar_et": "11:38",
       "high_of_day": 25.13,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -193,9 +232,35 @@
       "entry_price": 25.06,
       "hod_before_signal": 25.01,
       "low_5m": 24.865,
-      "gap_pct": 4.51,
+      "gap_pct": 4.26,
       "catalyst": "Zai Lab Limited (NASDAQ:ZLAB) reported preliminary results from the first-in-human portion of its global Phase 1/1b clinical trial evaluating ZL-1503, an investigational bispecific antibody for moderate-to-severe…",
-      "market_cap": 3123578368
+      "market_cap": 3116711936
+    },
+    {
+      "ticker": "HPQ",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 1.2886,
+      "yesterday_high": 32.21,
+      "yesterday_close": 32.02,
+      "sma200": 26.4548,
+      "premarket_high": 32.02,
+      "last_price": 33.165,
+      "last_bar_et": "11:38",
+      "high_of_day": 33.22,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-24 10:02",
+      "entry_price": 32.345,
+      "hod_before_signal": 32.32,
+      "low_5m": 32.24,
+      "gap_pct": 3.42,
+      "catalyst": "Dell's PC business faces mounting pressure from Apple and HP amid weak demand and rising costs.",
+      "market_cap": 29316001792
     },
     {
       "ticker": "GNRC",
@@ -206,9 +271,9 @@
       "yesterday_close": 225.12,
       "sma200": 220.0768,
       "premarket_high": 227.11,
-      "last_price": 239.98,
-      "last_bar_et": "11:06",
-      "high_of_day": 240.42,
+      "last_price": 240.46,
+      "last_bar_et": "11:39",
+      "high_of_day": 241.9,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -219,9 +284,9 @@
       "entry_price": 239.05,
       "hod_before_signal": 238.79,
       "low_5m": 236.52,
-      "gap_pct": 6.37,
+      "gap_pct": 6.91,
       "catalyst": "TORONTO, Ontario — December 22, 2026 — Leads & Copy — The European Central Bank (ECB) has endorsed the use of physical cash for household emergency preparedness, a move that echoes similar advice from Canada and the…",
-      "market_cap": 14113703936
+      "market_cap": 14201008128
     },
     {
       "ticker": "AGLT",
@@ -232,11 +297,11 @@
       "yesterday_close": 14.54,
       "sma200": 11.5674,
       "premarket_high": 15.48,
-      "last_price": 17.655,
-      "last_bar_et": "11:06",
+      "last_price": 17.73,
+      "last_bar_et": "11:39",
       "high_of_day": 18.25,
       "checks_now": {
-        "price_above_yesterday_high": false,
+        "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
         "price_above_premarket_high": true,
         "price_above_high_of_day": false
@@ -245,9 +310,9 @@
       "entry_price": 17.88,
       "hod_before_signal": 17.8,
       "low_5m": 17.15,
-      "gap_pct": 20.29,
+      "gap_pct": 21.39,
       "catalyst": "Agility Robotics (NasdaqGM:AGLT) is moving its Digit humanoid robots from pilots into commercial deployments in logistics and automotive manufacturing.",
-      "market_cap": 4224468736
+      "market_cap": 4280149248
     },
     {
       "ticker": "LYFT",
@@ -258,9 +323,9 @@
       "yesterday_close": 15.6,
       "sma200": 15.2915,
       "premarket_high": 15.6,
-      "last_price": 16.11,
-      "last_bar_et": "11:06",
-      "high_of_day": 16.195,
+      "last_price": 16.265,
+      "last_bar_et": "11:39",
+      "high_of_day": 16.29,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -271,9 +336,9 @@
       "entry_price": 16.005,
       "hod_before_signal": 15.97,
       "low_5m": 15.9,
-      "gap_pct": 3.37,
+      "gap_pct": 4.01,
       "catalyst": "Key TakeawaysJosh Brown expects shareholders to push for Travis Kalanick’s return to Uber Technologies (UBER:NYSE) if the stock stays below $70 through next year’s Q1.",
-      "market_cap": 6093577216
+      "market_cap": 6137035264
     },
     {
       "ticker": "ATHM",
@@ -284,9 +349,9 @@
       "yesterday_close": 23.04,
       "sma200": 20.1629,
       "premarket_high": 23.11,
-      "last_price": 23.89,
-      "last_bar_et": "11:05",
-      "high_of_day": 23.9,
+      "last_price": 23.86,
+      "last_bar_et": "11:38",
+      "high_of_day": 23.97,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -297,9 +362,35 @@
       "entry_price": 23.6,
       "hod_before_signal": 23.58,
       "low_5m": 23.505,
-      "gap_pct": 3.65,
+      "gap_pct": 3.82,
       "catalyst": "Autohome shares closed at US$22.03 recently, and after a mixed run that leaves the 5 year return down 13.2%, investors are asking whether that price still lines up with the cash the business can generate.",
-      "market_cap": 2751432960
+      "market_cap": 2753736448
+    },
+    {
+      "ticker": "U",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 3.0501,
+      "yesterday_high": 52.52,
+      "yesterday_close": 51.38,
+      "sma200": 35.827,
+      "premarket_high": 51.62,
+      "last_price": 53.24,
+      "last_bar_et": "11:39",
+      "high_of_day": 53.545,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-24 10:13",
+      "entry_price": 53.29,
+      "hod_before_signal": 53.23,
+      "low_5m": 52.92,
+      "gap_pct": 3.56,
+      "catalyst": "Investing.com -- Citi has updated its stock rankings for the US Interactive Media & Entertainment sector, naming Fox as its top pick while also highlighting Unity and AppLovin as strong opportunities.",
+      "market_cap": 23627220992
     },
     {
       "ticker": "NTSK",
@@ -310,8 +401,8 @@
       "yesterday_close": 39.02,
       "sma200": 16.1852,
       "premarket_high": 39.4,
-      "last_price": 40.4331,
-      "last_bar_et": "11:06",
+      "last_price": 40.29,
+      "last_bar_et": "11:38",
       "high_of_day": 40.56,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -323,9 +414,9 @@
       "entry_price": 40.4554,
       "hod_before_signal": 40.43,
       "low_5m": 40.14,
-      "gap_pct": 3.38,
+      "gap_pct": 3.32,
       "catalyst": "Cyberattacks aimed at banks are getting smarter, faster and harder to spot, and that shift is rattling confidence in parts of the financial system.",
-      "market_cap": 16804784128
+      "market_cap": 16771457024
     },
     {
       "ticker": "ETON",
@@ -336,8 +427,8 @@
       "yesterday_close": 67.74,
       "sma200": 44.4606,
       "premarket_high": 69.7,
-      "last_price": 70.45,
-      "last_bar_et": "11:06",
+      "last_price": 70.19,
+      "last_bar_et": "11:37",
       "high_of_day": 71.7,
       "checks_now": {
         "price_above_yesterday_high": false,
@@ -349,9 +440,9 @@
       "entry_price": 71.34,
       "hod_before_signal": 71.0,
       "low_5m": 69.9418,
-      "gap_pct": 4.52,
+      "gap_pct": 3.67,
       "catalyst": "MBX Biosciences' obesity drug data and $460.2 million offering have lifted its shares, with monthly dosing in focus.",
-      "market_cap": 2042173056
+      "market_cap": 2021839360
     },
     {
       "ticker": "GRAL",
@@ -362,9 +453,9 @@
       "yesterday_close": 87.5,
       "sma200": 82.6267,
       "premarket_high": 88.4853,
-      "last_price": 91.515,
-      "last_bar_et": "11:06",
-      "high_of_day": 92.0999,
+      "last_price": 91.57,
+      "last_bar_et": "11:37",
+      "high_of_day": 92.3,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": true,
@@ -375,9 +466,9 @@
       "entry_price": 92.01,
       "hod_before_signal": 91.88,
       "low_5m": 90.62,
-      "gap_pct": 4.0,
+      "gap_pct": 4.94,
       "catalyst": "A new blood test finds his cancer at 54, years before he can touch his 401(k) without a penalty.",
-      "market_cap": 4341634560
+      "market_cap": 4387913728
     },
     {
       "ticker": "GRND",
@@ -388,9 +479,9 @@
       "yesterday_close": 17.87,
       "sma200": 14.3534,
       "premarket_high": 18.0,
-      "last_price": 18.45,
-      "last_bar_et": "11:06",
-      "high_of_day": 18.566,
+      "last_price": 18.41,
+      "last_bar_et": "11:38",
+      "high_of_day": 18.57,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": true,
@@ -401,9 +492,35 @@
       "entry_price": 18.53,
       "hod_before_signal": 18.52,
       "low_5m": 18.48,
-      "gap_pct": 3.67,
+      "gap_pct": 3.02,
       "catalyst": "Grindr has seen its stock post strong multi year returns, which naturally raises a simple question for anyone looking at the ticker today: Is the current share price at US$17.13 adequately supported by the earnings the…",
-      "market_cap": 3274798336
+      "market_cap": 3253590784
+    },
+    {
+      "ticker": "TSCO",
+      "status": "VALID_ENTRY",
+      "signal": true,
+      "atr14": 1.2286,
+      "yesterday_high": 35.44,
+      "yesterday_close": 35.36,
+      "sma200": 35.12,
+      "premarket_high": 35.73,
+      "last_price": 36.39,
+      "last_bar_et": "11:38",
+      "high_of_day": 36.51,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": true,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "signal_time_et": "2026-12-24 11:27",
+      "entry_price": 36.5,
+      "hod_before_signal": 36.45,
+      "low_5m": 36.35,
+      "gap_pct": 3.15,
+      "catalyst": "Investing.com -- Jefferies analysts led by Jonathan Matuszewski outlined key investing themes for U.S. hardlines retailers in 2027, flagging new profit streams and home-equity-funded projects as opportunities, and…",
+      "market_cap": 18909790208
     },
     {
       "ticker": "AMC",
@@ -414,8 +531,8 @@
       "yesterday_close": 3.77,
       "sma200": 2.3426,
       "premarket_high": 3.79,
-      "last_price": 3.9301,
-      "last_bar_et": "11:06",
+      "last_price": 3.925,
+      "last_bar_et": "11:39",
       "high_of_day": 3.97,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -424,9 +541,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Failing now: price_above_high_of_day",
-      "gap_pct": 3.71,
+      "gap_pct": 3.85,
       "catalyst": "The term “Penny Stocks” carries a certain reputation.",
-      "market_cap": 3488834560
+      "market_cap": 3481158144
     },
     {
       "ticker": "ANT",
@@ -434,9 +551,9 @@
       "signal": false,
       "reason": "Only 24 trading days of history (< 200 needed for SMA200)",
       "history_days": 24,
-      "gap_pct": 4.58,
-      "catalyst": "Anthropic (NASDAQ:ANT) is now in the same two-week stretch that saw customer spending fall about 20% last Christmas.",
-      "market_cap": 2137593479168
+      "gap_pct": 4.83,
+      "catalyst": "Barron's associate editor Al Root joins \"The 8:30\" hosts Jake Conley and Pras Subramanian to discuss METR's report, a third-party safety evaluator, on Anthropic (ANT), which says the company is struggling to monitor…",
+      "market_cap": 2142605934592
     },
     {
       "ticker": "AXON",
@@ -447,9 +564,9 @@
       "yesterday_close": 423.93,
       "sma200": 451.1019,
       "premarket_high": 426.6618,
-      "last_price": 446.24,
-      "last_bar_et": "11:06",
-      "high_of_day": 446.95,
+      "last_price": 448.81,
+      "last_bar_et": "11:39",
+      "high_of_day": 449.79,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -457,9 +574,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.12,
+      "gap_pct": 5.72,
       "catalyst": "Axon Enterprise (AXON) remains one of my top stock picks for 2027, as its growing software business creates another avenue for earnings growth.",
-      "market_cap": 36288868352
+      "market_cap": 36481855488
     },
     {
       "ticker": "BIRK",
@@ -470,8 +587,8 @@
       "yesterday_close": 27.53,
       "sma200": 36.932,
       "premarket_high": 27.87,
-      "last_price": 28.64,
-      "last_bar_et": "11:06",
+      "last_price": 28.53,
+      "last_bar_et": "11:38",
       "high_of_day": 28.84,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -480,9 +597,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.5,
-      "catalyst": "Investors need to pay close attention to BIRK stock based on the movements in the options market lately.",
-      "market_cap": 4753339392
+      "gap_pct": 3.58,
+      "catalyst": "Michael Burry says the AI bubble has already popped, yet he just put real money behind one chip giant.",
+      "market_cap": 4711050752
+    },
+    {
+      "ticker": "BMNR",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.8804,
+      "yesterday_high": 13.316,
+      "yesterday_close": 13.25,
+      "sma200": 19.4533,
+      "premarket_high": 13.72,
+      "last_price": 13.806,
+      "last_bar_et": "11:39",
+      "high_of_day": 13.9,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.08,
+      "catalyst": "The fiscal 2026 total includes $33 million in cash that wasn’t tied to revenue or share-price targets, while most of his share awards depend on milestones.",
+      "market_cap": 8635627520
     },
     {
       "ticker": "COIN",
@@ -493,19 +633,42 @@
       "yesterday_close": 98.23,
       "sma200": 164.0755,
       "premarket_high": 102.072,
-      "last_price": 101.61,
-      "last_bar_et": "11:06",
+      "last_price": 102.2301,
+      "last_bar_et": "11:39",
       "high_of_day": 102.96,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
+        "price_above_premarket_high": true,
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.76,
+      "gap_pct": 4.28,
       "catalyst": "Former CFTC Chairman J.",
-      "market_cap": 26982809600
+      "market_cap": 27123689472
+    },
+    {
+      "ticker": "CRWV",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 4.4803,
+      "yesterday_high": 56.26,
+      "yesterday_close": 55.74,
+      "sma200": 83.5788,
+      "premarket_high": 56.3,
+      "last_price": 57.6,
+      "last_bar_et": "11:39",
+      "high_of_day": 57.81,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.37,
+      "catalyst": "Brad Gerstner said his firm bought more Nvidia (NASDAQ:NVDA) and CoreWeave (NASDAQ:CRWV) shares because both stocks got \"too cheap to ignore.\" \"Nvidia was down 50%.",
+      "market_cap": 32401240064
     },
     {
       "ticker": "CWEN",
@@ -516,8 +679,8 @@
       "yesterday_close": 32.31,
       "sma200": 34.5717,
       "premarket_high": 32.6,
-      "last_price": 33.595,
-      "last_bar_et": "11:06",
+      "last_price": 33.455,
+      "last_bar_et": "11:38",
       "high_of_day": 34.92,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -526,9 +689,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.67,
-      "catalyst": "Fluence Energy (FLNC) reported earnings 30 days ago.",
-      "market_cap": 4058755072
+      "gap_pct": 3.65,
+      "catalyst": "Fervo Energy stock has risen about 30% since the U.S.",
+      "market_cap": 4058149632
     },
     {
       "ticker": "EROC",
@@ -536,9 +699,9 @@
       "signal": false,
       "reason": "Only 137 trading days of history (< 200 needed for SMA200)",
       "history_days": 137,
-      "gap_pct": 6.27,
+      "gap_pct": 6.81,
       "catalyst": "ERock says bridge power periods are stretching to five to seven years, and those periods generate about three times the service revenue of backup use.",
-      "market_cap": 2414924800
+      "market_cap": 2435963904
     },
     {
       "ticker": "GLNG",
@@ -549,9 +712,9 @@
       "yesterday_close": 44.05,
       "sma200": 49.3306,
       "premarket_high": 46.1,
-      "last_price": 46.15,
-      "last_bar_et": "11:06",
-      "high_of_day": 46.21,
+      "last_price": 46.135,
+      "last_bar_et": "11:39",
+      "high_of_day": 46.305,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -559,9 +722,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.77,
+      "gap_pct": 4.82,
       "catalyst": "Global gas trade is being reshaped in real time as energy security, war damage in the Middle East, and a fresh wave of LNG and pipeline construction collide.",
-      "market_cap": 4711776768
+      "market_cap": 4715350016
     },
     {
       "ticker": "GLXY",
@@ -572,9 +735,9 @@
       "yesterday_close": 9.83,
       "sma200": 21.9217,
       "premarket_high": 10.09,
-      "last_price": 10.545,
-      "last_bar_et": "11:06",
-      "high_of_day": 10.605,
+      "last_price": 10.665,
+      "last_bar_et": "11:39",
+      "high_of_day": 10.7778,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -582,9 +745,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 7.12,
+      "gap_pct": 9.16,
       "catalyst": "Key TakeawaysApplied Digital shares jumped 8% today after Altimeter Capital’s Brad Gerstner said he’s buying Nvidia again, along with the AI cloud that rents Applied Digital’s Polaris Forge 1 campus.",
-      "market_cap": 4054095616
+      "market_cap": 4135762944
+    },
+    {
+      "ticker": "GME",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.1829,
+      "yesterday_high": 21.4,
+      "yesterday_close": 21.4,
+      "sma200": 22.825,
+      "premarket_high": 21.53,
+      "last_price": 22.065,
+      "last_bar_et": "11:39",
+      "high_of_day": 22.1,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.01,
+      "catalyst": "GameStop once offered a premium for eBay and got rejected.",
+      "market_cap": 11125144576
     },
     {
       "ticker": "HSAI",
@@ -595,8 +781,8 @@
       "yesterday_close": 16.81,
       "sma200": 17.5481,
       "premarket_high": 17.97,
-      "last_price": 17.865,
-      "last_bar_et": "11:06",
+      "last_price": 17.78,
+      "last_bar_et": "11:39",
       "high_of_day": 18.275,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -605,9 +791,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 6.48,
+      "gap_pct": 6.22,
       "catalyst": "Asian equities traded in the US as American depositary receipts were slightly lower on Thursday morn.",
-      "market_cap": 2794022400
+      "market_cap": 2783879168
     },
     {
       "ticker": "INFQ",
@@ -618,9 +804,9 @@
       "yesterday_close": 9.11,
       "sma200": 11.5752,
       "premarket_high": 9.25,
-      "last_price": 9.575,
-      "last_bar_et": "11:06",
-      "high_of_day": 9.575,
+      "last_price": 9.5881,
+      "last_bar_et": "11:38",
+      "high_of_day": 9.635,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -628,9 +814,19 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.46,
+      "gap_pct": 5.48,
       "catalyst": "Hewlett Packard Enterprise (HPE) reported earnings 30 days ago.",
-      "market_cap": 2153871104
+      "market_cap": 2173101824
+    },
+    {
+      "ticker": "IOND",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 105 trading days of history (< 200 needed for SMA200)",
+      "history_days": 105,
+      "gap_pct": 4.42,
+      "catalyst": "Investment bank Roth has issued a buy rating on Ionic Digital with a $124 price target over the next 12 months, implying approximately 125% upside from the company's $55.19 share…",
+      "market_cap": 2636775936
     },
     {
       "ticker": "IREN",
@@ -641,8 +837,8 @@
       "yesterday_close": 12.65,
       "sma200": 38.6425,
       "premarket_high": 12.82,
-      "last_price": 13.795,
-      "last_bar_et": "11:05",
+      "last_price": 13.7186,
+      "last_bar_et": "11:39",
       "high_of_day": 13.92,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -651,9 +847,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 8.66,
-      "catalyst": "We just published the list of Jim Cramer vs.",
-      "market_cap": 5832792064
+      "gap_pct": 8.18,
+      "catalyst": "NEW YORK (AP) — prices for the Nasdaq composite, NYSE and NYSE American listed most active stocks.",
+      "market_cap": 5800965120
     },
     {
       "ticker": "MSTR",
@@ -664,8 +860,8 @@
       "yesterday_close": 61.41,
       "sma200": 124.6693,
       "premarket_high": 64.3229,
-      "last_price": 65.0799,
-      "last_bar_et": "11:06",
+      "last_price": 66.16,
+      "last_bar_et": "11:39",
       "high_of_day": 66.2199,
       "checks_now": {
         "price_above_yesterday_high": true,
@@ -674,9 +870,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 5.72,
-      "catalyst": "Investing.com -- Bitcoin rose on Thursday, lifting shares of cryptocurrency-linked companies as digital asset prices strengthened and investor sentiment toward the sector improved.",
-      "market_cap": 28242071552
+      "gap_pct": 7.63,
+      "catalyst": "Shares are down nearly 60% and critics are shouting \"death spiral,\" yet one investor keeps adding to Strategy Inc. while bitcoin slides.",
+      "market_cap": 28738693120
     },
     {
       "ticker": "NESR",
@@ -687,9 +883,9 @@
       "yesterday_close": 20.6,
       "sma200": 25.218,
       "premarket_high": 21.02,
-      "last_price": 21.44,
-      "last_bar_et": "11:06",
-      "high_of_day": 21.535,
+      "last_price": 21.425,
+      "last_bar_et": "11:38",
+      "high_of_day": 21.69,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -697,9 +893,32 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.37,
+      "gap_pct": 5.0,
       "catalyst": "National Energy Services Reunited (NESR) reported earnings 30 days ago.",
-      "market_cap": 2186457088
+      "market_cap": 2204839424
+    },
+    {
+      "ticker": "OKLO",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 1.6685,
+      "yesterday_high": 21.06,
+      "yesterday_close": 20.48,
+      "sma200": 44.3206,
+      "premarket_high": 20.65,
+      "last_price": 21.03,
+      "last_bar_et": "11:39",
+      "high_of_day": 21.2,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.25,
+      "catalyst": "The next-gen nuclear reactor maker still has a lot to prove.",
+      "market_cap": 4127445760
     },
     {
       "ticker": "ONDS",
@@ -710,42 +929,9 @@
       "yesterday_close": 4.7,
       "sma200": 7.899,
       "premarket_high": 4.93,
-      "last_price": 4.88,
-      "last_bar_et": "11:06",
-      "high_of_day": 4.89,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": false,
-        "price_above_premarket_high": false,
-        "price_above_high_of_day": false
-      },
-      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.4,
-      "catalyst": "The agreement expands Ondas' and DZYNE's role in JIATF-401's Counter-UAS Marketplace, where government buyers can evaluate and procure compatible commercial counter-drone systems.",
-      "market_cap": 2907549440
-    },
-    {
-      "ticker": "QNT",
-      "status": "SHORT_HISTORY",
-      "signal": false,
-      "reason": "Only 141 trading days of history (< 200 needed for SMA200)",
-      "history_days": 141,
-      "gap_pct": 3.23,
-      "catalyst": "We just published a list of the 10 Next Generation Stocks to Buy According to Hedge Funds and Quantinuum (NASDAQ:QNT) ranked 8th on this list.",
-      "market_cap": 17281884160
-    },
-    {
-      "ticker": "RUN",
-      "status": "FAIL",
-      "signal": false,
-      "atr14": 0.431,
-      "yesterday_high": 8.12,
-      "yesterday_close": 7.95,
-      "sma200": 10.5576,
-      "premarket_high": 8.0,
-      "last_price": 8.255,
-      "last_bar_et": "11:06",
-      "high_of_day": 8.345,
+      "last_price": 5.0677,
+      "last_bar_et": "11:39",
+      "high_of_day": 5.09,
       "checks_now": {
         "price_above_yesterday_high": true,
         "yesterday_close_above_sma": false,
@@ -753,9 +939,42 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 4.15,
-      "catalyst": "Can solar stocks rebound in 2027?",
-      "market_cap": 2010693120
+      "gap_pct": 8.3,
+      "catalyst": "The agreement expands Ondas' and DZYNE's role in JIATF-401's Counter-UAS Marketplace, where government buyers can evaluate and procure compatible commercial counter-drone systems.",
+      "market_cap": 3012244992
+    },
+    {
+      "ticker": "QBTS",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.8802,
+      "yesterday_high": 9.46,
+      "yesterday_close": 8.965,
+      "sma200": 17.0634,
+      "premarket_high": 9.11,
+      "last_price": 9.311,
+      "last_bar_et": "11:38",
+      "high_of_day": 9.378,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 4.18,
+      "catalyst": "D-Wave Quantum (NasdaqGS: QBTS) plans to showcase commercial quantum computing applications at CES 2027 with live demonstrations.",
+      "market_cap": 3547926272
+    },
+    {
+      "ticker": "QNT",
+      "status": "SHORT_HISTORY",
+      "signal": false,
+      "reason": "Only 141 trading days of history (< 200 needed for SMA200)",
+      "history_days": 141,
+      "gap_pct": 5.0,
+      "catalyst": "We just published a list of the 10 Next Generation Stocks to Buy According to Hedge Funds and Quantinuum (NASDAQ:QNT) ranked 8th on this list.",
+      "market_cap": 17618063360
     },
     {
       "ticker": "SKYD",
@@ -766,9 +985,55 @@
       "yesterday_close": 8.48,
       "sma200": 9.3423,
       "premarket_high": 8.5,
-      "last_price": 8.765,
-      "last_bar_et": "11:06",
+      "last_price": 8.7726,
+      "last_bar_et": "11:39",
       "high_of_day": 8.805,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.54,
+      "catalyst": "The David Ellison-led media behemoth offered voluntary buyouts this past October — just weeks after Skydance completed its $110 billion acquisition of Warner Bros. — in a “one time offer.”.",
+      "market_cap": 44263051264
+    },
+    {
+      "ticker": "VKTX",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 3.1693,
+      "yesterday_high": 28.71,
+      "yesterday_close": 28.13,
+      "sma200": 32.3588,
+      "premarket_high": 28.51,
+      "last_price": 29.1635,
+      "last_bar_et": "11:39",
+      "high_of_day": 29.195,
+      "checks_now": {
+        "price_above_yesterday_high": true,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": true,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.45,
+      "catalyst": "Viking Therapeutics shares fell nearly 28% after AbbVie licensed drugs from Raynovent instead of acquiring Viking, shifting focus to VK2735's 2027 Phase 3 trial results.",
+      "market_cap": 3718547200
+    },
+    {
+      "ticker": "WIX",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 3.4341,
+      "yesterday_high": 61.208,
+      "yesterday_close": 56.46,
+      "sma200": 68.1105,
+      "premarket_high": 56.85,
+      "last_price": 59.075,
+      "last_bar_et": "11:37",
+      "high_of_day": 59.3563,
       "checks_now": {
         "price_above_yesterday_high": false,
         "yesterday_close_above_sma": false,
@@ -776,32 +1041,9 @@
         "price_above_high_of_day": false
       },
       "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
-      "gap_pct": 3.42,
-      "catalyst": "The David Ellison-led media behemoth offered voluntary buyouts this past October — just weeks after Skydance completed its $110 billion acquisition of Warner Bros. — in a “one time offer.”.",
-      "market_cap": 44262043648
-    },
-    {
-      "ticker": "VSNT",
-      "status": "NO_SIGNAL",
-      "signal": false,
-      "atr14": 1.5068,
-      "yesterday_high": 42.97,
-      "yesterday_close": 41.2,
-      "sma200": 37.1063,
-      "premarket_high": 40.77,
-      "last_price": 42.46,
-      "last_bar_et": "11:06",
-      "high_of_day": 42.645,
-      "checks_now": {
-        "price_above_yesterday_high": false,
-        "yesterday_close_above_sma": true,
-        "price_above_premarket_high": true,
-        "price_above_high_of_day": false
-      },
-      "reason": "Failing now: price_above_yesterday_high, price_above_high_of_day",
-      "gap_pct": 3.14,
-      "catalyst": "Zacks Media Conglomerates industry players like TME, VSNT, RSVR and AENT gain from the rising demand for high-speed Internet and increased media consumption.",
-      "market_cap": 5820375040
+      "gap_pct": 4.5,
+      "catalyst": "Bluevine announced that it launched Websites with Bluevine x Wix, giving its small business customers direct access to Wix.com's website creation, commerce, bookings, and marketing tools from the Bluevine dashboard…",
+      "market_cap": 2534942464
     },
     {
       "ticker": "XE",
@@ -809,10 +1051,33 @@
       "signal": false,
       "reason": "Only 169 trading days of history (< 200 needed for SMA200)",
       "history_days": 169,
-      "gap_pct": 9.89,
+      "gap_pct": 10.8,
       "catalyst": "Amazon, Vistra, and X-Energy announced a 20-year power purchase agreement and a proposed 960-megawatt nuclear expansion at Pennsylvania's Beaver Valley plant using small modular reactors.",
-      "market_cap": 4474091008
+      "market_cap": 4505462272
+    },
+    {
+      "ticker": "XXI",
+      "status": "FAIL",
+      "signal": false,
+      "atr14": 0.3665,
+      "yesterday_high": 4.62,
+      "yesterday_close": 4.33,
+      "sma200": 5.9367,
+      "premarket_high": 4.58,
+      "last_price": 4.47,
+      "last_bar_et": "11:38",
+      "high_of_day": 4.555,
+      "checks_now": {
+        "price_above_yesterday_high": false,
+        "yesterday_close_above_sma": false,
+        "price_above_premarket_high": false,
+        "price_above_high_of_day": false
+      },
+      "reason": "Yesterday's close is below the 200 SMA (not in an uptrend)",
+      "gap_pct": 3.28,
+      "catalyst": "We just published the list of the 10 Best NYSE Penny Stocks to Buy According to Hedge Funds and Twenty One Capital Inc.",
+      "market_cap": 2913519360
     }
   ],
-  "scan_time_et": "11:06"
+  "scan_time_et": "11:39"
 }
