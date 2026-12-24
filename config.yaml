@@ -416,6 +416,13 @@ events:                               # "งบ & ข่าวใหญ่สั
 
 # ---- long-term "add gate" -> GitHub secret INVEST_GATE (read by the intraday alerts on GitHub)
 # Needs the GitHub CLI on this PC, logged in once: gh auth login
+estimates:                            # 📈 earnings vs estimate + analyst EPS revisions (Yahoo) — information only (INV-20)
+  enabled: true
+  beat_quarters: 4                    # beat record over the last N reported quarters
+  up_pct: 2.0                         # next-year EPS estimate +2% in 30 days (and raises >= cuts) = 📈
+  down_pct: 2.0                       # -2% (or more cuts than raises while falling) = 📉
+  sharp_cut_pct: 5.0                  # -5% in 30 days = listed in the Saturday message
+
 gate_export:
   enabled: true
   repo: KiaNawin/premarket-scanner

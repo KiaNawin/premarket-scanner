@@ -50,9 +50,9 @@ def _num(x):
         return None
 
 
-def earnings_events(ticker: str, cfg: dict, as_of: dt.date, ticker_obj=None) -> tuple[list[dict], str | None]:
-    """[{date, when, eps_est, eps_actual, surprise_pct, reported}] within the week window."""
-    ec = cfg["events"]
+def earnings_rows(ticker: str, cfg: dict, as_of: dt.date, ticker_obj=None) -> dict:
+    """Yahoo earnings dates (last ~8, past and next) cached per run day: {rows: [...], error}.
+    Shared by this week's earnings and the beat record in estimates.py (one Yahoo call)."""
     path = os.path.join(cfg["paths"]["cache"], "events", as_of.isoformat(), f"{ticker}_earnings.json")
     hit = D.cache_json(path)
     if hit is None:
@@ -72,6 +72,13 @@ def earnings_events(ticker: str, cfg: dict, as_of: dt.date, ticker_obj=None) -> 
             err = f"earnings dates lookup failed: {type(e).__name__}: {e}"
         hit = {"fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(), "rows": rows, "error": err}
         D.save_json(path, hit)
+    return hit
+
+
+def earnings_events(ticker: str, cfg: dict, as_of: dt.date, ticker_obj=None) -> tuple[list[dict], str | None]:
+    """[{date, when, eps_est, eps_actual, surprise_pct, reported}] within the week window."""
+    ec = cfg["events"]
+    hit = earnings_rows(ticker, cfg, as_of, ticker_obj)
     start, end = week_window(as_of, ec["earnings_ahead_days"])
     out = []
     for r in hit["rows"]:

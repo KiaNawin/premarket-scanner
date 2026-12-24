@@ -490,6 +490,16 @@ def cmd_run(args, cfg) -> int:
             name = (fu or {}).get("name")
             ev["news"], n_err = EV.big_news(yt, name, cfg, as_of)
             ev["errors"] = [e for e in (e_err if not ev["earnings"] else None, n_err) if e]
+            if (cfg.get("estimates") or {}).get("enabled", True):          # 📈 information only (INV-20)
+                from . import estimates as ES
+                try:
+                    r["est_sig"] = ES.signal(EV.earnings_rows(yt, cfg, as_of)["rows"], ES.fetch(yt, cfg, as_of),
+                                             as_of, cfg)
+                    if r["est_sig"] is None:
+                        nr["est_sig"] = "Yahoo has no earnings history or EPS trend for this stock"
+                except Exception as e:  # noqa: BLE001
+                    r["est_sig"] = None
+                    nr["est_sig"] = f"{type(e).__name__}: {e}"[:200]
         rows[t] = r
 
     if q_state:
@@ -500,7 +510,7 @@ def cmd_run(args, cfg) -> int:
         nr = r["null_reasons"]
         for k in R.KEYS:                          # any remaining null gets a reason
             if k in ("levels", "quality", "earnings_soon", "gaps_open", "first_retest", "valuation", "profile", "margins",
-                     "insider", "insider_sig", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf",
+                     "insider", "insider_sig", "est_sig", "financials", "accumulate", "add_gate", "daily_entry", "macd_w", "rdcf",
                      "quality_v1", "growth_capex", "growth_trend", "fcf_per_share", "debt", "quality_notes", "tier_suggested",
                      "tier_mismatch", "lender", "cyclical_rev", "cyclical_why", "consistency_basis", "fin_history") or "all" in nr:
                 continue
@@ -575,6 +585,11 @@ def cmd_run(args, cfg) -> int:
         meta_out["no_chase"] = {"error": f"{type(e).__name__}: {e}"}
     for r in rows.values():
         r.pop("_nc", None)
+    try:                                                  # 📈 Saturday lines: estimate cut sharply / last quarter missed
+        from . import estimates as ES
+        meta_out["estimates_watch"] = ES.watch_lines(rows)
+    except Exception as e:  # noqa: BLE001
+        meta_out["estimates_watch"] = [f"error: {type(e).__name__}: {e}"]
     for t, r in rows.items():                             # how much to add at a shown buy point
         sz = AC.position_size(r, sz_total, cfg, sz_ctx)
         if sz and r.get("daily_entry") is not None:

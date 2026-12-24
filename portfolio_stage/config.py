@@ -97,6 +97,7 @@ DEFAULTS = {
                                      "offering", "lawsuit", "downgrad", "upgrad", "CEO", "contract", "buyback"],
                "exclude_keywords": ["stocks? to (buy|watch|own)", "should you (buy|sell)"],
                "exclude_questions": True},
+    "estimates": {"enabled": True, "beat_quarters": 4, "up_pct": 2.0, "down_pct": 2.0, "sharp_cut_pct": 5.0},
 }
 
 

@@ -47,7 +47,7 @@ VALUE_KEYS = ["valuation", "pe", "forward_pe", "ps"]
 DETAIL_KEYS = ["rdcf", "level_zones", "weekly_levels", "accumulate", "macd_w", "add_gate", "daily_entry", "quality_pct",
                "quality_v1", "growth_capex", "lender", "cyclical_rev", "cyclical_why", "consistency_basis", "growth_trend",
                "fcf_per_share", "debt", "quality_notes", "tier_suggested", "tier_suggested_why", "tier_mismatch", "fin_history",
-               "profile", "margins", "insider", "insider_sig", "financials"]
+               "profile", "margins", "insider", "insider_sig", "est_sig", "financials"]
 KEYS = SPEC_KEYS + SWING_KEYS + VALUE_KEYS + ["atr", "slope", "trend_label", "tt_score", "rs_mansfield", "ret3m_vs_spy", "support",
                     "resistance", "stop", "target", "rr", "earnings_date", "earnings_soon", "history_days", "mcap",
                     "rev_growth", "ni", "fcf", "shares_chg"] + DETAIL_KEYS
