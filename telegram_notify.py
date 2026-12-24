@@ -405,7 +405,8 @@ TRADE_TAG = "⚡ เล่นรอบ (แผนนี้ = บัญชีเ�
 GATE_ENV = "INVEST_GATE"
 GATE_MAX_AGE_DAYS = 4
 _TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
-_SIG_TH = {"first_retest": "retest ครั้งแรก", "base_tight": "ฐานแน่น", "weekly_support": "แนวรับรายสัปดาห์"}
+_SIG_TH = {"first_retest": "retest ครั้งแรก", "base_tight": "ฐานแน่น", "weekly_support": "แนวรับรายสัปดาห์",
+           "sma10w": "เส้น 10 สัปดาห์"}
 
 
 def load_invest_gate(raw: str | None = None) -> dict | None:

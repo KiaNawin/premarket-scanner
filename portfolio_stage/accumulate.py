@@ -297,6 +297,8 @@ def entry_plan(r: dict, cfg: dict) -> dict | None:
     when price comes back. Returns the plan (also stored as daily_entry["entry"]) or None (rule off / no buy point)."""
     ec = (cfg or {}).get("entry") or {}
     de = r.get("daily_entry")
+    if de and de.get("mode") == "weekly":       # แบบผสม: the weekly plan already set the limit (weekly_entry)
+        return de.get("entry")
     if not ec.get("no_chase", True) or not de or not de.get("shown"):
         return None
     p, atr, e21 = _f(r.get("p")), _f(r.get("atr")), _f(r.get("ema21"))
@@ -340,6 +342,83 @@ def entry_plan(r: dict, cfg: dict) -> dict | None:
         de["shown"] = False
         de["hidden_reason"] = out["text"]
     de["entry"] = out
+    return out
+
+
+def _dm(d) -> str:
+    import datetime as _dt
+    d = _dt.date.fromisoformat(str(d)[:10])
+    return f"{d.day}/{d.month}"
+
+
+def weekly_plan(dec: dict | None, gate: dict | None) -> dict:
+    """แบบผสม (user 25 Dec 2026; claude/entry-backtest-2026-12-20.md round 2): the add is decided ONCE A WEEK on the
+    close of the last completed week, and its limit stays good all of the next week (Mon–Fri).
+      dec = {"fri", "close", "wk_support": {lo, hi} | None, "wk_near", "sma10w", "sma30w"} — all as of that Friday
+      no plan when the gate does not allow adds or price was stretched that Friday (gate.extended)
+      in the weekly support zone at the close (near and close ≤ zone top) → limit = zone top, buy now  · ⭐ 1/2
+      otherwise limit = the higher of the weekly support top below the close (⭐ 1/2) and the 10-week line below the
+      close when it is at/above the 30-week line (🟢 1/3) — bought the first day the low reaches it
+    Returns {"lim", "kind", "where", "in_zone", "fri", "valid_to"} or {"none": reason}."""
+    import datetime as _dt
+    g = gate or {}
+    if not g.get("allowed"):
+        return {"none": g.get("reason") or "ยังไม่ผ่านเกณฑ์เติม"}
+    if g.get("extended"):
+        return {"none": g["extended"].get("text") or "ราคายืด — รอย่อ"}
+    if not dec or not _f(dec.get("close")):
+        return {"none": "ข้อมูลสัปดาห์ที่แล้วไม่พอ"}
+    c = _f(dec["close"])
+    hi = _f((dec.get("wk_support") or {}).get("hi"))
+    s10, s30 = _f(dec.get("sma10w")), _f(dec.get("sma30w"))
+    fri = _dt.date.fromisoformat(str(dec["fri"])[:10])
+    base = {"fri": fri.isoformat(), "valid_to": (fri + _dt.timedelta(days=7)).isoformat()}
+    if dec.get("wk_near") and hi is not None and c <= hi:
+        return {**base, "lim": round(hi, 2), "kind": "star", "where": "แนวรับรายสัปดาห์", "in_zone": True}
+    levels = []
+    if hi is not None and hi < c:
+        levels.append((hi, "star", "แนวรับรายสัปดาห์"))
+    if s10 is not None and s30 is not None and s10 >= s30 and s10 < c:
+        levels.append((s10, "normal", "เส้น 10 สัปดาห์"))
+    if not levels:
+        return {"none": "ไม่มีแนวรับรายสัปดาห์หรือเส้น 10 สัปดาห์ใต้ราคา — รอแผนสัปดาห์หน้า"}
+    lim, kind, where = max(levels, key=lambda x: x[0])
+    return {**base, "lim": round(lim, 2), "kind": kind, "where": where, "in_zone": False}
+
+
+def weekly_entry(r: dict, plan: dict | None, low_since: float | None = None, bought_on: str | None = None) -> dict:
+    """daily_entry for the weekly mode (entry.mode: weekly). Same keys as daily_entry so labels, sizing, INVEST_GATE
+    and the no-chase stats keep working:
+      price at/below the week's limit → shown (buy at the price now; ⭐ when the limit is the weekly zone)
+      above it → not shown, entry.chase True (= waiting at the limit: size still computed, "รอย่อ:")
+      already bought this week (a BUY in trades.csv since Monday) → no more adds until the next plan (Saturday)
+    low_since = lowest low since the plan week began (information: plan.touched)."""
+    wk = r.get("weekly_levels") or {}
+    out = {"mode": "weekly", "signal": None, "shown": False, "hidden_reason": None, "weekly_zone": bool(wk.get("near"))}
+    if not plan or plan.get("none") or not plan.get("lim"):
+        out["hidden_reason"] = (plan or {}).get("none")
+        return out
+    lim, where, to = float(plan["lim"]), plan["where"], _dm(plan["valid_to"])
+    out["signal"] = "weekly_support" if plan["kind"] == "star" else "sma10w"
+    out["plan"] = dict(plan, touched=bool(low_since is not None and low_since <= lim))
+    if plan["kind"] == "star":
+        out["grade"] = "⭐"
+    if bought_on:
+        txt = f"ซื้อแล้วสัปดาห์นี้ ({_dm(bought_on)}) — ไม้ถัดไปรอแผนวันเสาร์"
+        out["hidden_reason"] = txt
+        out["entry"] = {"buy_at": round(lim, 2), "limit": round(lim, 2), "at_market": False, "zone": where,
+                        "chase": False, "done": True, "why": None, "valid_to": plan["valid_to"], "text": txt}
+        return out
+    p = _f(r.get("p"))
+    now = p is not None and p <= lim
+    out["shown"] = now
+    e = {"buy_at": round(p if now else lim, 2), "limit": round(lim, 2), "at_market": now, "zone": where,
+         "chase": not now, "why": None if now else "รอราคาลงมาถึงราคาตั้งซื้อของสัปดาห์", "valid_to": plan["valid_to"]}
+    e["text"] = (f"ซื้อได้ที่ราคาตอนนี้ (ไม่เกินราคาตั้งซื้อ ${lim:,.2f} ที่{where} · แผนถึงศุกร์ {to})" if now else
+                 f"ตั้งซื้อที่ ${lim:,.2f} ({where}, รอย่อ · ตั้งค้างได้ถึงศุกร์ {to})")
+    if not now:
+        out["hidden_reason"] = e["text"]
+    out["entry"] = e
     return out
 
 

@@ -254,6 +254,12 @@ def cmd_run(args, cfg) -> int:
     from . import details as DT
     from . import rdcf as RD
     from . import sectors as SC
+    weekly_mode = ((cfg.get("entry") or {}).get("mode") or "daily") == "weekly"
+    last_buy = {}                                      # ticker → date of the latest BUY (ET date from trades.csv)
+    for tr in trades:
+        if (tr.get("side") or "").upper() == "BUY" and tr.get("ticker"):
+            d = (tr.get("datetime") or "")[:10]
+            last_buy[tr["ticker"]] = max(d, last_buy.get(tr["ticker"], ""))
     for t, p in held.items():
         yt = D.to_yahoo(t)
         m = meta.get(t, {})
@@ -322,8 +328,12 @@ def cmd_run(args, cfg) -> int:
                 nr["ret_rank_top_pct"] = "needs ret_1m, ret_3m and ret_6m — " + (
                     sw_why.get("ret_6m") or sw_why.get("ret_3m") or sw_why.get("ret_1m") or "missing")
         r["add_gate"] = AC.add_gate(None if st["stage"] is None else int(st["stage"]), r["accumulate"])
+        week_dec = _week_decision(df, fri, st, cfg) if weekly_mode else None
         if r["add_gate"]["allowed"]:                  # allowed, but stretched far above support -> wait for a pullback
-            r["add_gate"]["extended"] = AC.extension(px, r.get("ema21"), lv["atr"], st["sma10w"], cfg)
+            r["add_gate"]["extended"] = (week_dec or {}).get("extended") if weekly_mode else \
+                AC.extension(px, r.get("ema21"), lv["atr"], st["sma10w"], cfg)
+        if weekly_mode:                               # แบบผสม: the whole add decision is as of the last week's close
+            r["add_gate"]["week_end"] = (week_dec or {}).get("week_end")
         wl = A.weekly_levels(df, cfg)
         r["weekly_levels"] = None if wl is None else {
             "support": _zone(wl["support"]), "resistance": _zone(wl["resistance"]), "near": wl["near"],
@@ -332,8 +342,15 @@ def cmd_run(args, cfg) -> int:
         if wl is None:
             nr["weekly_levels"] = "weekly history too short"
         r["p"] = px                                   # daily_entry needs it for the room to weekly resistance
-        r["daily_entry"] = AC.daily_entry(r, r["add_gate"],
-                                          (cfg["levels"].get("weekly") or {}).get("min_room_r", 1.0))
+        if weekly_mode:                               # แบบผสม: weekly limit, good Mon–Fri (entry.mode: weekly)
+            nxt = df[df.index.date > fri]
+            low_since = float(nxt["Low"].min()) if len(nxt) and nxt["Low"].notna().any() else None
+            b = last_buy.get(t)
+            bought = b if b and b >= (fri + dt.timedelta(days=3)).isoformat() else None
+            r["daily_entry"] = AC.weekly_entry(r, AC.weekly_plan(week_dec, r["add_gate"]), low_since, bought)
+        else:
+            r["daily_entry"] = AC.daily_entry(r, r["add_gate"],
+                                              (cfg["levels"].get("weekly") or {}).get("min_room_r", 1.0))
         sup, res = lv["supports"], lv["resistances"]
         sz, rz = lv["support_zones"], lv["resistance_zones"]
         r["levels"] = {"S1": A.r2(sup[0]) if sup else None, "S2": A.r2(sup[1]) if len(sup) > 1 else None,
@@ -713,6 +730,24 @@ def short_date(iso: str | None) -> str:
 
 def _px(x) -> str:
     return f"${x:,.2f}"
+
+
+def _week_decision(df, fri: dt.date, st: dict, cfg: dict) -> dict | None:
+    """แบบผสม: inputs of the weekly add decision as of the last completed week's close (bars through `fri`) —
+    the close, the stretch check (EMA21/ATR that day, 10-week line), the weekly support zone and 10/30-week lines.
+    st = compute_stage on weekly closes through fri (already the Friday values)."""
+    from . import swing as SW
+    dfw = df[df.index.date <= fri]
+    if len(dfw) < 60:
+        return None
+    lv = A.levels(dfw, cfg)
+    px = A.round_px(lv["p"])
+    sw, _ = SW.compute(dfw)
+    wl = A.weekly_levels(dfw, cfg) or {}
+    return {"fri": fri.isoformat(), "week_end": dfw.index[-1].date().isoformat(), "close": px,
+            "extended": AC.extension(px, sw.get("ema21"), lv["atr"], st.get("sma10w"), cfg),
+            "wk_support": wl.get("support"), "wk_near": bool(wl.get("near")),
+            "sma10w": st.get("sma10w"), "sma30w": st.get("sma30w")}
 
 
 def _zone(z: dict | None) -> dict | None:

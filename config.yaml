@@ -265,6 +265,9 @@ books:                                # real-money swing trades kept apart from 
     meta: portfolio/trade_book/meta.csv
 
 entry:                                # ไม่ไล่ราคา — รอย่อ (ผู้ใช้สั่ง 24 ธ.ค.; claude/no-chase-rule.md)
+  mode: weekly                        # แบบผสม (ผู้ใช้สั่ง 25 ธ.ค.): ตัดสินจากแท่งปิดสัปดาห์ที่แล้ว → ตั้งซื้อค้างทั้งสัปดาห์
+                                      # ที่ขอบบนโซนแนวรับรายสัปดาห์ (⭐ 1/2) หรือเส้น 10 สัปดาห์ (🟢 1/3) · ซื้อแล้วในสัปดาห์ = รอแผนใหม่
+                                      # daily = แบบ INV-19 เดิม (ราคาตั้งซื้อตามสัญญาณรายวัน) · ผลทดสอบ claude/entry-backtest-2026-12-20.md
   no_chase: true                      # every long-term add is a limit at a support (daily_entry.entry.buy_at)
   max_atr_above_zone: 0.5             # price this many daily ATR above the support it would buy at → ran, wait
   max_atr_above_ema21: 1.0            # ... or this far above EMA21
