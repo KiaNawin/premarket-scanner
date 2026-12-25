@@ -590,6 +590,32 @@ def cmd_run(args, cfg) -> int:
         meta_out["estimates_watch"] = ES.watch_lines(rows)
     except Exception as e:  # noqa: BLE001
         meta_out["estimates_watch"] = [f"error: {type(e).__name__}: {e}"]
+    try:                                                  # 🧭 why we hold it + ⚖️ tier C trim order (information only)
+        from . import thesis as TH
+        prev_rows = R.previous_run(cfg["paths"]["output"], as_of.isoformat())[1] or {}
+        for t, r in rows.items():
+            r["asym"] = TH.asym(r)
+            th = TH.check(r, meta.get(t, {}))
+            if th:
+                r["thesis"] = th
+        alerts += thesis_alerts(rows, prev_rows)
+        cap_c = cfg["alerts"]["max_quality_c_pct"]
+        meta_out["trim_order_c"] = TH.trim_order(rows, sz_total, cap_c)
+        prev_c = [r for r in prev_rows.values() if r.get("tier") == "C"]
+        old_to = (TH.trim_order(prev_rows, sz_total, cap_c)
+                  if prev_c and all("asym" in r for r in prev_c) else None)   # older runs had no asym → no alert
+        new_to = meta_out["trim_order_c"]
+        if new_to and new_to["over_usd"] > 0:            # the ⚖️ tier C line lists names in trim order with amounts
+            seq = " → ".join(f"{x['t']} ~${x['cut_usd']:,.0f}" + (" (ขายได้เลย)" if (rows[x['t']].get('sell_at') or {}).get('now')
+                             else f" (ตั้งขาย ${rows[x['t']]['sell_at']['sell_at']:,.2f})" if rows[x['t']].get('sell_at') else "")
+                             for x in new_to["items"] if x["cut_usd"])
+            alerts = [(k, (x.split(":")[0] + f" — ลดตามลำดับ: {seq}") if k == "Weights" and x.startswith("Quality C รวม") else x)
+                      for k, x in alerts]
+        if old_to and new_to and new_to["over_usd"] > 0 and old_to["order"] != new_to["order"]:
+            alerts.append(("Trim order", f"ลำดับลด tier C เปลี่ยน: {' → '.join(old_to['order'])} ⇒ "
+                                         f"{' → '.join(new_to['order'])} (ตามขึ้นได้/ลงได้ล่าสุด · คุณตัดสิน)"))
+    except Exception as e:  # noqa: BLE001
+        meta_out["trim_order_c"] = {"error": f"{type(e).__name__}: {e}"}
     for t, r in rows.items():                             # how much to add at a shown buy point
         sz = AC.position_size(r, sz_total, cfg, sz_ctx)
         if sz and r.get("daily_entry") is not None:
@@ -1005,6 +1031,21 @@ def plan_alerts(rows, cfg, total: float, prev_rows: dict) -> list[tuple[str, str
                       ("core", "tier A → ไม่บังคับขาย ทบทวนงบ/เหตุผลที่ถือ")):
         if broke[role]:
             out.append(("Take profit", f"แนวโน้มรายสัปดาห์เสีย · {act}: {', '.join(broke[role])} — {head}"))
+    return out
+
+
+def thesis_alerts(rows: dict, prev_rows: dict) -> list[tuple[str, str]]:
+    """🧭 Morning line when a holding newly breaks its thesis (meta.csv thesis columns; thesis.check), once per new
+    reason vs the previous run. No previous run → nothing (avoids a first-day flood; the Saturday summary lists all)."""
+    out = []
+    if not prev_rows:
+        return out
+    for t, r in sorted(rows.items()):
+        th = r.get("thesis") or {}
+        now = {b["k"] for b in th.get("broken") or []}
+        was = {b["k"] for b in ((prev_rows.get(t) or {}).get("thesis") or {}).get("broken") or []}
+        if now - was:
+            out.append(("Thesis", f"**{t}** {th['line']}"))
     return out
 
 

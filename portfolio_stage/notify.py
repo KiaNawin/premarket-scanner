@@ -15,7 +15,7 @@ def _md_to_html(text: str) -> str:
 
 
 _TICKER = re.compile(r"\*\*([^*]+)\*\*")
-TOP_KINDS = ["Stop broken", "Take profit", "Weekly support", "Insider buy", "Tier suggestion", "Stage change", "Earnings this week"]
+TOP_KINDS = ["Stop broken", "Take profit", "Weekly support", "Insider buy", "Tier suggestion", "Thesis", "Stage change", "Earnings this week"]
 TOP_MAX = 3
 
 

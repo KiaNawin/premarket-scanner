@@ -130,7 +130,11 @@ def read_meta(path: str) -> dict[str, dict]:
     with open(path, encoding="utf-8-sig", newline="") as f:
         return {normalize_ticker(r["ticker"]): {"group": (r.get("group") or "").strip(),
                                                 "quality": (r.get("quality") or "").strip().upper(),
-                                                "role": (r.get("role") or "").strip().lower()}
+                                                "role": (r.get("role") or "").strip().lower(),
+                                                # 🧭 why we hold it (optional columns, user 25 Dec 2026)
+                                                "thesis": (r.get("thesis") or "").strip(),
+                                                "thesis_rev_floor": (r.get("thesis_rev_floor") or "").strip(),
+                                                "thesis_watch": (r.get("thesis_watch") or "").strip()}
                 for r in csv.DictReader(f) if r.get("ticker")}
 
 
